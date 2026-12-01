@@ -3,7 +3,7 @@ title: "2026 Monthly Report (November 01 - November 30)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
 description: "Apache APISIX adds configurable request-header reading, self-describing encrypted plugin values, and certificate verification for Eureka and logging integrations."
 tags: [Community]
-image: /TODO_COVER_IMAGE_EN
+image: https://static.api7.ai/uploads/2026/12/01/cbVHDtsb_2026-nov-monthly-report-cover-en.webp
 ---
 
 > Recently, we introduced and updated features for request-header handling, encrypted plugin values, and TLS verification in service discovery and log delivery. For more details, please read this month's newsletter.
@@ -14,13 +14,13 @@ image: /TODO_COVER_IMAGE_EN
 
 In November, the Apache APISIX community made progress in request handling, sensitive configuration encryption, and TLS verification for external services. This report covers configurable request-header reading, self-describing encryption markers, and stronger certificate verification for Eureka discovery and log delivery.
 
-From November 1 to November 30, Apache APISIX recorded 84 commits and welcomed contributions from 14 people, including 7 first-time contributors. Thank you to everyone who took part. We welcome anyone who wants to help improve Apache APISIX.
+From November 1 to November 30, 20 contributors made 121 commits, and 10 of them contributed for the first time. Thank you to everyone who took part. We welcome anyone who wants to help improve Apache APISIX.
 
 ## Contributor Statistics
 
-<img src="/TODO_CONTRIBUTOR_LIST_IMAGE" alt="Apache APISIX Contributors List" />
+![Apache APISIX Contributors List](https://static.api7.ai/uploads/2026/12/01/OSIVCjwv_2026-nov-contributor-list.webp)
 
-<img src="/TODO_NEW_CONTRIBUTORS_IMAGE" alt="New Contributors List" />
+![New Contributors List](https://static.api7.ai/uploads/2026/12/01/j8lSGhCD_2026-nov-new-contributors.webp)
 
 ## Feature Highlights
 

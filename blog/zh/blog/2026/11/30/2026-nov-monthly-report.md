@@ -3,7 +3,7 @@ title: "2026 社区月报 (11.01 - 11.30)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
 description: "Apache APISIX 2026 年 11 月支持配置请求头读取数量，为加密插件配置增加自描述标记，并强化 Eureka 服务发现和日志传输链路的证书校验。"
 tags: [Community]
-image: /TODO_COVER_IMAGE_ZH
+image: https://static.api7.ai/uploads/2026/12/01/cKWe6rUv_2026-nov-monthly-report-cover-cn.webp
 ---
 
 > 最近，我们引入并更新了多项功能，涵盖请求头处理、插件配置加密，以及服务发现和日志传输链路的 TLS 校验等方向。有关更多细节，请阅读本期月报。
@@ -14,13 +14,13 @@ image: /TODO_COVER_IMAGE_ZH
 
 11 月，Apache APISIX 社区在请求处理、敏感配置加密和外部服务 TLS 校验等方面带来了新的进展。本期月报将介绍可配置的请求头读取上限、自描述加密标记，以及 Eureka 服务发现和日志传输链路的证书校验增强。
 
-11 月 1 日至 30 日，Apache APISIX 社区共收到 84 次提交，有 14 位贡献者参与，其中包括 7 位新贡献者。感谢大家的参与和支持，欢迎更多伙伴一起完善 Apache APISIX！
+11 月 1 日至 30 日，20 位贡献者为社区带来了 121 次提交，其中包括 10 位新贡献者。感谢大家的参与和支持，欢迎更多伙伴一起完善 Apache APISIX！
 
 ## 贡献者统计
 
-<img src="/TODO_CONTRIBUTOR_LIST_IMAGE" alt="贡献者名单" />
+![贡献者名单](https://static.api7.ai/uploads/2026/12/01/OSIVCjwv_2026-nov-contributor-list.webp)
 
-<img src="/TODO_NEW_CONTRIBUTORS_IMAGE" alt="新晋贡献者" />
+![新晋贡献者](https://static.api7.ai/uploads/2026/12/01/j8lSGhCD_2026-nov-new-contributors.webp)
 
 ## 近期亮点功能
 
