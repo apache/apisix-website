@@ -6,8 +6,8 @@ module.exports = [
     shape: 'triangle',
     color: '#e8433e',
     githubRepo: 'apache/apisix',
-    version: '3.19.0',
-    releaseDate: '2026-09-28',
+    version: '3.21.0',
+    releaseDate: '2026-11-19',
     firstDocPath: '/getting-started',
   },
   {
