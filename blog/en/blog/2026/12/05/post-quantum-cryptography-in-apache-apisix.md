@@ -1,5 +1,5 @@
 ---
-title: "Post-Quantum TLS in Apache APISIX: How X25519MLKEM768 Works and How to Roll It Out Safely"
+title: "Post-Quantum TLS (X25519MLKEM768) in Apache APISIX"
 authors:
   - name: "Ming Wen"
     title: "Apache APISIX PMC Member"
@@ -13,7 +13,7 @@ keywords:
   - ML-KEM
   - TLS 1.3
   - OpenSSL 3.5
-description: "Apache APISIX 3.20.0+ ships with OpenSSL 3.5.9 and enables hybrid post-quantum TLS 1.3 key exchange (X25519MLKEM768) by default. Here is why key exchange comes before certificates, what changes on the wire, and how to verify and roll it out safely."
+description: "Apache APISIX 3.20.0+ enables hybrid post-quantum TLS 1.3 (X25519MLKEM768) via OpenSSL 3.5.9. Learn how to verify, log, and roll it out safely."
 tags: [Ecosystem]
 ---
 
@@ -87,8 +87,8 @@ Adding an `ML-KEM-768` key share pushes a TLS 1.3 `ClientHello` to ~1,200–1,50
 If upstream HTTPS requests start timing out right after upgrading to APISIX 3.20.0+, run a two-line comparison from the APISIX host:
 
 ```shell
-openssl s_client -connect "<upstream-host>:443" -tls1_3 -groups X25519MLKEM768 -brief </dev/null
-openssl s_client -connect "<upstream-host>:443" -tls1_3 -groups X25519 -brief </dev/null
+openssl s_client -connect "<upstream-host>:443" -servername "<upstream-sni>" -tls1_3 -groups X25519MLKEM768 -brief </dev/null
+openssl s_client -connect "<upstream-host>:443" -servername "<upstream-sni>" -tls1_3 -groups X25519 -brief </dev/null
 ```
 
 If `X25519` succeeds while `X25519MLKEM768` hangs or resets, you have found a network device that mishandles multi-packet `ClientHello` messages. While the network team updates that device, you can temporarily restrict outbound HTTP proxy groups in `conf/config.yaml`:
@@ -99,10 +99,10 @@ nginx_config:
     proxy_ssl_conf_command Groups X25519:prime256v1:secp384r1;
 ```
 
-For `grpcs://` upstreams, add `grpc_ssl_conf_command Groups X25519:prime256v1:secp384r1;` in the same snippet. For L4 Stream TLS routes, place the matching directive under `nginx_config.stream_configuration_snippet`.
+For `grpcs://` upstreams, add `grpc_ssl_conf_command Groups X25519:prime256v1:secp384r1;` in the same snippet. For APISIX-to-etcd and other OpenResty Lua cosocket connections (not `proxy_pass`), use `lua_ssl_conf_command Groups X25519:prime256v1:secp384r1;` in `nginx_config.http_configuration_snippet`. For TLS-terminating or TLS-originating L4 Stream routes (not `tls_passthrough`), place the matching directive under `nginx_config.stream_configuration_snippet`.
 
 Note one protocol detail that trips people up: restricting `ssl_ecdh_curve` on the server side only controls server group selection and `ServerHello` size. It cannot fix an appliance dropping an inbound client's oversized `ClientHello`, because the client sends `ClientHello` before seeing anything from APISIX.
 
 ## Next Steps
 
-If you are planning an upgrade to Apache APISIX 3.20.0+ or answering a PQC security review, the full reference—including hop-by-hop coverage, `grpcs://` and Admin API notes, and verification commands—is available in the [Apache APISIX Post-Quantum Cryptography documentation](/docs/apisix/post-quantum-cryptography/). If you run into an edge case with a legacy network appliance or custom OpenSSL build, open an issue on the [Apache APISIX GitHub repository](https://github.com/apache/apisix/issues).
+If you are planning an upgrade to Apache APISIX 3.20.0+ or answering a PQC security review, the full reference—including hop-by-hop coverage, `grpcs://` and Admin API notes, and verification commands—is available in the [Apache APISIX Post-Quantum Cryptography documentation](/docs/apisix/post-quantum-cryptography/) alongside the [SSL Protocol guide](/docs/apisix/ssl-protocol/). If you run into an edge case with a legacy network appliance or custom OpenSSL build, open an issue on the [Apache APISIX GitHub repository](https://github.com/apache/apisix/issues).

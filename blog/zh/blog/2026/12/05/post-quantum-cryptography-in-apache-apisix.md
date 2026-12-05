@@ -87,8 +87,8 @@ nginx_config:
 如果升级到 APISIX 3.20.0+ 之后，发现访问某条 HTTPS 上游开始报握手超时，可以在 APISIX 宿主机上直接跑两条对比命令定位：
 
 ```shell
-openssl s_client -connect "<upstream-host>:443" -tls1_3 -groups X25519MLKEM768 -brief </dev/null
-openssl s_client -connect "<upstream-host>:443" -tls1_3 -groups X25519 -brief </dev/null
+openssl s_client -connect "<upstream-host>:443" -servername "<upstream-sni>" -tls1_3 -groups X25519MLKEM768 -brief </dev/null
+openssl s_client -connect "<upstream-host>:443" -servername "<upstream-sni>" -tls1_3 -groups X25519 -brief </dev/null
 ```
 
 只要出现“`X25519` 秒通、`X25519MLKEM768` 卡住或重置”，基本就能锁定是中间设备不兼容多包 `ClientHello`。在网络团队升级防火墙固件之前，可以先在 `conf/config.yaml` 里把发往 HTTP 上游的组临时退回经典曲线兜底：
@@ -99,10 +99,10 @@ nginx_config:
     proxy_ssl_conf_command Groups X25519:prime256v1:secp384r1;
 ```
 
-如果有 `grpcs://` 上游受影响，在同一个 snippet 里补一行 `grpc_ssl_conf_command Groups X25519:prime256v1:secp384r1;`；L4 Stream TLS 路由则放到 `nginx_config.stream_configuration_snippet`。
+如果有 `grpcs://` 上游受影响，在同一个 snippet 里补一行 `grpc_ssl_conf_command Groups X25519:prime256v1:secp384r1;`；APISIX 到 etcd 等 OpenResty Lua cosocket 连接（不走 `proxy_pass`）则改用 `nginx_config.http_configuration_snippet` 里的 `lua_ssl_conf_command Groups X25519:prime256v1:secp384r1;`；对于终结或发起 TLS 的 L4 Stream 路由（不含 `tls_passthrough`），则放到 `nginx_config.stream_configuration_snippet`。
 
 这里顺带提一个容易搞混的细节：服务端配置的 `ssl_ecdh_curve` 只影响 APISIX 自己选组和 `ServerHello` 的大小，**没法解决中间设备丢弃客户端发来的入向 `ClientHello`**——因为客户端发 `ClientHello` 时还没收到服务端任何回应，入向被拦还是得修中间设备或调整客户端。
 
 ## 写在最后
 
-关于版本要求、完整配置示例和排查步骤，都已经整理进了官方的 [Apache APISIX 后量子密码学文档](/zh/docs/apisix/post-quantum-cryptography/)。如果你的线上环境在升级 OpenSSL 3.5 或对接老旧网络设备时遇到边界情况，欢迎直接到 [Apache APISIX GitHub 仓库](https://github.com/apache/apisix/issues) 提 issue 交流。
+关于版本要求、完整配置示例和排查步骤，都已经整理进了官方的 [Apache APISIX 后量子密码学文档](/zh/docs/apisix/post-quantum-cryptography/)，可搭配 [SSL 协议文档](/zh/docs/apisix/ssl-protocol/) 一起查看。如果你的线上环境在升级 OpenSSL 3.5 或对接老旧网络设备时遇到边界情况，欢迎直接到 [Apache APISIX GitHub 仓库](https://github.com/apache/apisix/issues) 提 issue 交流。
