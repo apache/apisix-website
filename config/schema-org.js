@@ -24,9 +24,16 @@ module.exports = function () {
                 logo: 'https://apisix.apache.org/img/logo2.svg',
                 sameAs: [
                   'https://github.com/apache/apisix',
+                  'https://www.wikidata.org/wiki/Q89693754',
+                  'https://projects.apache.org/project.html?apisix',
                   'https://twitter.com/ApacheAPISIX',
                   'https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g',
                 ],
+                parentOrganization: {
+                  '@type': 'Organization',
+                  name: 'The Apache Software Foundation',
+                  url: 'https://www.apache.org/',
+                },
               },
             ]),
           },

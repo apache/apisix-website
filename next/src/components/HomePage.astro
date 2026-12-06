@@ -1,7 +1,7 @@
 ---
 /** Full port of the production homepage: same sections, same copy, zero JS. */
 import Base from '../layouts/Base.astro';
-import { t, localePrefix, SOCIAL_IMAGE, type Locale } from '../lib/site';
+import { APISIX_SAME_AS, t, localePrefix, SOCIAL_IMAGE, type Locale } from '../lib/site';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -125,6 +125,8 @@ const SOFTWARE_APPLICATION_SCHEMA = {
   description:
     'Apache APISIX is a dynamic, high-performance, open-source API gateway and AI gateway with load balancing, authentication, rate limiting, observability, and 100+ plugins.',
   url: 'https://apisix.apache.org/',
+  codeRepository: 'https://github.com/apache/apisix',
+  sameAs: APISIX_SAME_AS,
   license: 'https://www.apache.org/licenses/LICENSE-2.0',
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },

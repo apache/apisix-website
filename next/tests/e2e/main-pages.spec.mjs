@@ -373,3 +373,34 @@ test('final overlay retains Docusaurus-owned routes', async ({ page }) => {
     await expectNoPageOverflow(page);
   }
 });
+
+test('homepage and downloads emit Organization and SoftwareApplication JSON-LD with Wikidata and ASF project sameAs', async ({ page }) => {
+  for (const route of ['/', '/downloads/']) {
+    await page.goto(route);
+    const schemas = JSON.parse(
+      await page.locator('script[type="application/ld+json"]').textContent(),
+    );
+    const org = schemas.find((item) => item['@type'] === 'Organization');
+    const app = schemas.find((item) => item['@type'] === 'SoftwareApplication');
+
+    expect(org?.sameAs).toEqual(
+      expect.arrayContaining([
+        'https://github.com/apache/apisix',
+        'https://www.wikidata.org/wiki/Q89693754',
+        'https://projects.apache.org/project.html?apisix',
+      ]),
+    );
+    expect(org?.parentOrganization).toEqual({
+      '@type': 'Organization',
+      name: 'The Apache Software Foundation',
+      url: 'https://www.apache.org/',
+    });
+    expect(app?.sameAs).toEqual(
+      expect.arrayContaining([
+        'https://www.wikidata.org/wiki/Q89693754',
+        'https://projects.apache.org/project.html?apisix',
+      ]),
+    );
+    expect(app?.codeRepository).toBe('https://github.com/apache/apisix');
+  }
+});

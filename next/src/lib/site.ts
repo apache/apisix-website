@@ -105,6 +105,14 @@ export const FOOTER = {
   legal: 'Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation.',
 };
 
+export const APISIX_SAME_AS = [
+  'https://github.com/apache/apisix',
+  'https://www.wikidata.org/wiki/Q89693754',
+  'https://projects.apache.org/project.html?apisix',
+  'https://twitter.com/ApacheAPISIX',
+  'https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g',
+];
+
 export const ORG_JSONLD = [
   {
     '@context': 'https://schema.org',
@@ -118,10 +126,11 @@ export const ORG_JSONLD = [
     name: 'Apache APISIX',
     url: SITE,
     logo: 'https://apisix.apache.org/img/logo2.svg',
-    sameAs: [
-      'https://github.com/apache/apisix',
-      'https://twitter.com/ApacheAPISIX',
-      'https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g',
-    ],
+    sameAs: APISIX_SAME_AS,
+    parentOrganization: {
+      '@type': 'Organization',
+      name: 'The Apache Software Foundation',
+      url: 'https://www.apache.org/',
+    },
   },
 ];

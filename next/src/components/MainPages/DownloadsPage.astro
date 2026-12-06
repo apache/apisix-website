@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getDownloads, getRepoInfo } from '../../lib/site-data';
-import { t, type Locale } from '../../lib/site';
+import { APISIX_SAME_AS, t, type Locale } from '../../lib/site';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -28,9 +28,11 @@ const softwareSchema = {
   operatingSystem: 'Linux, macOS, Docker, Kubernetes',
   license: 'https://www.apache.org/licenses/LICENSE-2.0',
   url: 'https://apisix.apache.org/downloads/',
+  codeRepository: 'https://github.com/apache/apisix',
+  sameAs: APISIX_SAME_AS,
   author: {
     '@type': 'Organization',
-    name: 'Apache Software Foundation',
+    name: 'The Apache Software Foundation',
     url: 'https://www.apache.org/',
   },
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
