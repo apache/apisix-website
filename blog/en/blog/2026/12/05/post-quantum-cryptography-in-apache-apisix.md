@@ -1,5 +1,5 @@
 ---
-title: "API Gateway Post-Quantum TLS (X25519MLKEM768)"
+title: "API Gateway Post-Quantum TLS: X25519MLKEM768"
 authors:
   - name: "Ming Wen"
     title: "Apache APISIX PMC Member"
