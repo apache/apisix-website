@@ -1,5 +1,5 @@
 ---
-title: "Apache APISIX 的后量子 TLS 实践：X25519MLKEM768 怎么生效，生产怎么平滑上线"
+title: "API 网关抗量子与后量子 TLS 实践：X25519MLKEM768 指南"
 authors:
   - name: "温铭"
     title: "Apache APISIX PMC Member"
@@ -7,17 +7,23 @@ authors:
     image_url: "https://github.com/moonming.png"
 keywords:
   - Apache APISIX
+  - API 网关
   - 后量子密码学
+  - 抗量子
+  - 抗量子加密
+  - 抗量子 TLS
   - PQC
   - X25519MLKEM768
   - ML-KEM
+  - ML-KEM-768
+  - FIPS 203
   - TLS 1.3
   - OpenSSL 3.5
-description: "Apache APISIX 3.20.0 起内置 OpenSSL 3.5.9，默认在 TLS 1.3 上开启混合后量子密钥交换 X25519MLKEM768。本文拆解为什么行业先做密钥交换而不是证书、报文体积变大后会遇到什么坑，以及线上如何验证、观测与应急回退。"
+description: "Apache APISIX API 网关 3.20.0+ 内置 OpenSSL 3.5.9，默认开启抗量子 TLS 1.3（X25519MLKEM768），详解验证与排查。"
 tags: [Ecosystem]
 ---
 
-最近社区里来问 Apache APISIX 支不支持后量子密码（PQC）的人明显变多了。聊下来大家碰到的场景很一致：安全或合规团队发来一张评估表，问 API 网关有没有应对量子计算的准备，而运维同学打开配置一看，并不清楚现在到底做到哪一步、升级会不会把老客户端打断。
+在安全与合规评审中，越来越多团队开始评估 API 网关对后量子与抗量子密码（PQC）的支持情况。聊下来大家碰到的场景很一致：安全或合规团队发来一张评估表，问 API 网关有没有应对量子计算的准备，而运维同学打开配置一看，并不清楚现在到底做到哪一步、升级会不会把老客户端打断。
 
 <!--truncate-->
 
@@ -105,4 +111,4 @@ nginx_config:
 
 ## 写在最后
 
-关于版本要求、完整配置示例和排查步骤，都已经整理进了官方的 [Apache APISIX 后量子密码学文档](/zh/docs/apisix/post-quantum-cryptography/)，可搭配 [SSL 协议文档](/zh/docs/apisix/ssl-protocol/) 一起查看。如果你的线上环境在升级 OpenSSL 3.5 或对接老旧网络设备时遇到边界情况，欢迎直接到 [Apache APISIX GitHub 仓库](https://github.com/apache/apisix/issues) 提 issue 交流。
+关于版本要求、完整配置示例和排查步骤，都已经整理进了官方的 [Apache APISIX 后量子密码学文档](/zh/docs/apisix/post-quantum-cryptography/)，可搭配 [SSL 协议](/zh/docs/apisix/ssl-protocol/) 与 [双向认证（mTLS）](/zh/docs/apisix/mtls/) 文档一起查看。如果你的线上环境在升级 OpenSSL 3.5 或对接老旧网络设备时遇到边界情况，欢迎直接到 [Apache APISIX GitHub 仓库](https://github.com/apache/apisix/issues) 提 issue 交流。

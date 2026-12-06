@@ -1,5 +1,5 @@
 ---
-title: "Post-Quantum TLS (X25519MLKEM768) in Apache APISIX"
+title: "API Gateway Post-Quantum TLS (X25519MLKEM768)"
 authors:
   - name: "Ming Wen"
     title: "Apache APISIX PMC Member"
@@ -7,13 +7,17 @@ authors:
     image_url: "https://github.com/moonming.png"
 keywords:
   - Apache APISIX
+  - API Gateway
   - Post-Quantum Cryptography
   - PQC
+  - quantum-safe
   - X25519MLKEM768
   - ML-KEM
+  - ML-KEM-768
+  - FIPS 203
   - TLS 1.3
   - OpenSSL 3.5
-description: "Apache APISIX 3.20.0+ enables hybrid post-quantum TLS 1.3 (X25519MLKEM768) via OpenSSL 3.5.9. Learn how to verify, log, and roll it out safely."
+description: "Apache APISIX 3.20.0+ brings hybrid post-quantum TLS 1.3 (X25519MLKEM768) to the API gateway via OpenSSL 3.5.9. Verify, log, and roll out safely."
 tags: [Ecosystem]
 ---
 
@@ -105,4 +109,4 @@ Note one protocol detail that trips people up: restricting `ssl_ecdh_curve` on t
 
 ## Next Steps
 
-If you are planning an upgrade to Apache APISIX 3.20.0+ or answering a PQC security review, the full reference—including hop-by-hop coverage, `grpcs://` and Admin API notes, and verification commands—is available in the [Apache APISIX Post-Quantum Cryptography documentation](/docs/apisix/post-quantum-cryptography/) alongside the [SSL Protocol guide](/docs/apisix/ssl-protocol/). If you run into an edge case with a legacy network appliance or custom OpenSSL build, open an issue on the [Apache APISIX GitHub repository](https://github.com/apache/apisix/issues).
+If you are planning an upgrade to Apache APISIX 3.20.0+ or answering a PQC security review, the full reference—including hop-by-hop coverage, `grpcs://` and Admin API notes, and verification commands—is available in the [Apache APISIX Post-Quantum Cryptography documentation](/docs/apisix/post-quantum-cryptography/) alongside the [SSL Protocol](/docs/apisix/ssl-protocol/) and [mTLS](/docs/apisix/mtls/) guides. If you run into an edge case with a legacy network appliance or custom OpenSSL build, open an issue on the [Apache APISIX GitHub repository](https://github.com/apache/apisix/issues).
