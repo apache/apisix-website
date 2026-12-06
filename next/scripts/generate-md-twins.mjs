@@ -42,9 +42,12 @@ const COLLECTIONS = [
   ['docs-apisix-en', ['/docs/apisix']],
   ['docs-apisix-zh', ['/zh/docs/apisix'], 'docs-apisix-en'],
 ];
+const ZH_ENABLED_SUBPROJECTS = new Set(['ingress-controller', 'docker']);
 for (const p of ['ingress-controller', 'helm-chart', 'docker', 'java-plugin-runner', 'go-plugin-runner', 'python-plugin-runner']) {
   COLLECTIONS.push([`docs-${p}-en`, [`/docs/${p}`]]);
-  COLLECTIONS.push([`docs-${p}-zh`, [`/zh/docs/${p}`], `docs-${p}-en`]);
+  if (ZH_ENABLED_SUBPROJECTS.has(p)) {
+    COLLECTIONS.push([`docs-${p}-zh`, [`/zh/docs/${p}`], `docs-${p}-en`]);
+  }
 }
 
 const walk = (d) => (fs.existsSync(d)
@@ -82,12 +85,13 @@ function normalizedDocProse(src) {
 }
 
 /** Keep parity with `isMeaningfulTranslation` in `src/lib/content.ts`. */
-function isMeaningfulZhDoc(enSrc, zhSrc, zhFm) {
-  if (!zhSrc) return false;
-  if (zhFm.translated === 'false') return false;
-  if (zhFm.translated === 'true') return true;
-  const enText = enSrc ? normalizedDocProse(enSrc) : '';
-  const zhText = normalizedDocProse(zhSrc);
+function isMeaningfulZhDoc(enBody, zhBody, zhFm) {
+  if (!zhBody) return false;
+  const rawTranslated = (zhFm.translated || '').replace(/\s+#.*$/, '').trim();
+  if (rawTranslated === 'false') return false;
+  if (rawTranslated === 'true') return true;
+  const enText = enBody ? normalizedDocProse(enBody) : '';
+  const zhText = normalizedDocProse(zhBody);
   if (!zhText || zhText === enText) return false;
   return (zhText.match(/[\u3400-\u9fff]/g) ?? []).length >= 20;
 }
@@ -145,7 +149,8 @@ for (const [dir, urlPrefixes, enCompanionDir] of COLLECTIONS) {
       const rel = path.relative(collectionRoot, file);
       const enFile = path.join(content, enCompanionDir, rel);
       const enSrc = fs.existsSync(enFile) ? fs.readFileSync(enFile, 'utf8') : '';
-      if (!isMeaningfulZhDoc(enSrc, src, fm)) {
+      const enBody = enSrc ? splitFrontmatter(enSrc).body : '';
+      if (!isMeaningfulZhDoc(enBody, body, fm)) {
         skippedFallbackZh += 1;
         continue;
       }
@@ -256,9 +261,23 @@ if (!conciseText.includes(`${SITE}/llms-full.txt`)) {
   console.error('/llms.txt does not link to /llms-full.txt');
   process.exit(1);
 }
-for (const m of conciseText.matchAll(/\]\(https:\/\/apisix\.apache\.org(\/[^)]*?index\.md)\)/g)) {
-  if (!fs.existsSync(path.join(dist, m[1]))) {
-    console.error(`/llms.txt links to missing Markdown twin: ${m[1]}`);
+for (const m of conciseText.matchAll(/\]\(https:\/\/apisix\.apache\.org(\/[^)#\s]*)\)/g)) {
+  const linkPath = m[1];
+  if (linkPath === '/llms-full.txt') continue;
+  if (linkPath.endsWith('/index.md')) {
+    if (!fs.existsSync(path.join(dist, linkPath))) {
+      console.error(`/llms.txt links to missing Markdown twin: ${linkPath}`);
+      process.exit(1);
+    }
+    continue;
+  }
+  const normalized = linkPath.endsWith('/') ? linkPath : `${linkPath}/`;
+  const subproj = normalized.match(/^\/docs\/([^/]+)\//)?.[1];
+  if (subproj && subproj !== 'apisix' && subproj !== 'general' && !fs.existsSync(path.join(content, `docs-${subproj}-en`))) {
+    continue;
+  }
+  if (!fs.existsSync(path.join(dist, normalized, 'index.html')) || written.has(normalized)) {
+    console.error(`/llms.txt contains unresolved or un-twinned link: ${linkPath}`);
     process.exit(1);
   }
 }
@@ -296,14 +315,22 @@ const brokenMarkdownAlternates = [];
     const url = relDir ? `/${relDir}/` : '/';
     const html = fs.readFileSync(p, 'utf8');
 
-    // Every advertised <link rel="alternate" type="text/markdown"> must resolve to a built twin.
-    for (const m of html.matchAll(/<link\b[^>]*\btype=["']text\/markdown["'][^>]*>/gi)) {
+    // Every advertised <link rel="alternate" type="text/markdown"> must resolve to a built twin,
+    // and every local index.md must match its page's advertised self-alternate.
+    const hasLocalTwin = fs.existsSync(path.join(dir, 'index.md'));
+    const mdTagMatches = [...html.matchAll(/<link\b[^>]*\btype=["']text\/markdown["'][^>]*>/gi)];
+    if (hasLocalTwin && mdTagMatches.length === 0) {
+      brokenMarkdownAlternates.push(`${url} has index.md but no text/markdown alternate link`);
+    }
+    for (const m of mdTagMatches) {
       const hrefMatch = m[0].match(/\bhref=["']([^"']+)["']/i);
       if (!hrefMatch) continue;
       const decodedHref = decodeHTML(hrefMatch[1]);
       const mdPath = decodedHref.startsWith(SITE) ? decodedHref.slice(SITE.length) : decodedHref;
       if (!fs.existsSync(path.join(dist, mdPath))) {
         brokenMarkdownAlternates.push(`${url} -> ${decodedHref}`);
+      } else if (hasLocalTwin && decodedHref !== `${SITE}${url}index.md`) {
+        leakedFallbackTwins.push(`${url} (advertises ${decodedHref} while local index.md exists)`);
       }
     }
 

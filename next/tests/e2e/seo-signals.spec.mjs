@@ -189,6 +189,24 @@ test('emits accurate text/markdown alternates and deduplicated llms.txt / llms-f
   await page.goto('/ai-gateway/');
   await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveCount(0);
 
+  await page.goto('/zh/articles/Apache-APISIX-From-OpenSource-Commercialization/');
+  await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute(
+    'href',
+    `${SITE}/articles/Apache-APISIX-From-OpenSource-Commercialization/index.md`,
+  );
+  const zhArticleFallbackRes = await request.get('/zh/articles/Apache-APISIX-From-OpenSource-Commercialization/index.md');
+  expect(zhArticleFallbackRes.status()).toBe(404);
+
+  for (const ecoPath of ['/integrations/redis/', '/zh/integrations/redis/']) {
+    await page.goto(ecoPath);
+    await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute(
+      'href',
+      `${SITE}${ecoPath}index.md`,
+    );
+    const ecoRes = await request.get(`${ecoPath}index.md`);
+    expect(ecoRes.status()).toBe(200);
+  }
+
   const enTwinRes = await request.get(`${enDoc}index.md`);
   expect(enTwinRes.status()).toBe(200);
   expect(await enTwinRes.text()).toContain(`Source: ${SITE}${enDoc}`);
