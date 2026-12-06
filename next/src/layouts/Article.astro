@@ -49,6 +49,11 @@ const jsonLd = [{
   publisher: { '@type': 'Organization', name: 'Apache APISIX', url: SITE },
   mainEntityOfPage: `${SITE}${locale === 'zh' ? '/zh' : ''}${path}`,
 }, ...jsonLdExtra];
+const isEnglishFallback = locale === 'zh'
+  && Boolean(canonicalOverride?.startsWith(`${SITE}/`) && !canonicalOverride.startsWith(`${SITE}/zh/`));
+const markdownUrl = isEnglishFallback
+  ? `${canonicalOverride}index.md`
+  : `${SITE}${locale === 'zh' ? '/zh' : ''}${path}index.md`;
 ---
 <Base
   title={post.title}
@@ -61,6 +66,7 @@ const jsonLd = [{
   hasAlternate={Boolean(alternatePaths)}
   alternatePaths={alternatePaths}
   canonicalOverride={canonicalOverride}
+  markdownUrl={markdownUrl}
   languageSwitchPath={languageSwitchPath}
 >
   <div class={`container article-wrap${showToc || (tagBase && post.tags.length) ? ' with-rails' : ''}`}>

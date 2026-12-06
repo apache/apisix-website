@@ -34,6 +34,8 @@ interface Props {
   search?: boolean;
   /** Cross-site canonical embedded in upstream docs (docs.api7.ai hub pages). */
   canonicalOverride?: string;
+  /** Agent-readable Markdown twin URL (<page>/index.md), emitted only when a twin exists. */
+  markdownUrl?: string;
   /** Set false when the title is already the complete tag (homepage). */
   titleSuffix?: boolean;
 }
@@ -50,6 +52,7 @@ const {
   languageSwitchPath,
   noindex = false,
   canonicalOverride,
+  markdownUrl,
   titleSuffix = true,
   ogType = 'website',
   search = false,
@@ -84,6 +87,7 @@ const allJsonLd = [...ORG_JSONLD, ...jsonLd];
   {emitAlternates && <link rel="alternate" hreflang="en" href={enUrl} />}
   {emitAlternates && <link rel="alternate" hreflang="zh" href={zhUrl} />}
   {emitAlternates && <link rel="alternate" hreflang="x-default" href={enUrl} />}
+  {markdownUrl && <link rel="alternate" type="text/markdown" href={markdownUrl} />}
   <link rel="icon" href={FAVICON} />
   <link rel="sitemap" type="application/xml" href={locale === 'zh' ? '/zh/sitemap.xml' : '/sitemap.xml'} />
   <meta property="og:type" content={ogType} />

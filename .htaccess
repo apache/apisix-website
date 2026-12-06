@@ -14,12 +14,28 @@ CheckSpelling on
 
 Options -Indexes
 
+<IfModule mod_mime.c>
+    AddType text/markdown .md
+    AddCharset UTF-8 .md
+</IfModule>
+
 <IfModule mod_headers.c>
     Header set Access-Control-Allow-Origin: https://apisix.apache.org
     Header set Access-Control-Allow-Methods "*"
     Header set Access-Control-Allow-Headers "*"
     Header set Content-Security-Policy "frame-src 'self' https://www.google.com https://app.netlify.com"
+    Header merge Vary Accept
 </IfModule>
+
+# Agent content negotiation: serve `<page>/index.md` when the client explicitly
+# requests `Accept: text/markdown` (with non-zero q, and without preferring
+# `text/html` ahead of a lower-q `text/markdown`) and a twin exists on disk.
+RewriteCond %{REQUEST_URI} !\.md$ [NC]
+RewriteCond %{HTTP_ACCEPT} (?:^|,)\s*text/markdown\b [NC]
+RewriteCond %{HTTP_ACCEPT} !text/markdown\s*;[^,]*\bq=0(?:\.0+)?\b [NC]
+RewriteCond %{HTTP_ACCEPT} !(?:^|,)\s*text/html\s*(?:;|,|$)(?!\s*q=0(?:\.0+)?\b).*,\s*text/markdown\s*;\s*q=0\.[0-9]+ [NC]
+RewriteCond %{DOCUMENT_ROOT}/$1/index.md -f
+RewriteRule ^(.+?)/?$ /$1/index.md [L]
 
 <IfModule mod_expires.c>
     ExpiresActive on

@@ -161,3 +161,56 @@ test('English and Chinese blog feeds are published as valid RSS and Atom', async
     expect(body, path).toContain('<title>Apache APISIX');
   }
 });
+
+test('emits accurate text/markdown alternates and deduplicated llms.txt / llms-full.txt indexes', async ({ page, request }) => {
+  const enDoc = '/docs/apisix/installation-guide/';
+  const zhTranslatedDoc = '/zh/docs/apisix/installation-guide/';
+  const zhFallbackDoc = '/zh/docs/apisix/deployment-modes/';
+  const enFallbackTarget = 'https://apisix.apache.org/docs/apisix/deployment-modes/index.md';
+
+  await page.goto(enDoc);
+  await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute(
+    'href',
+    `${SITE}${enDoc}index.md`,
+  );
+
+  await page.goto(zhTranslatedDoc);
+  await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute(
+    'href',
+    `${SITE}${zhTranslatedDoc}index.md`,
+  );
+
+  await page.goto(zhFallbackDoc);
+  await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute(
+    'href',
+    enFallbackTarget,
+  );
+
+  await page.goto('/ai-gateway/');
+  await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveCount(0);
+
+  const enTwinRes = await request.get(`${enDoc}index.md`);
+  expect(enTwinRes.status()).toBe(200);
+  expect(await enTwinRes.text()).toContain(`Source: ${SITE}${enDoc}`);
+
+  const zhTwinRes = await request.get(`${zhTranslatedDoc}index.md`);
+  expect(zhTwinRes.status()).toBe(200);
+  expect(await zhTwinRes.text()).toContain(`Source: ${SITE}${zhTranslatedDoc}`);
+
+  const zhFallbackTwinRes = await request.get(`${zhFallbackDoc}index.md`);
+  expect(zhFallbackTwinRes.status()).toBe(404);
+
+  const llmsRes = await request.get('/llms.txt');
+  expect(llmsRes.status()).toBe(200);
+  const llmsBody = await llmsRes.text();
+  expect(Buffer.byteLength(llmsBody, 'utf8')).toBeLessThanOrEqual(32_768);
+  expect(llmsBody).toContain(`${SITE}/llms-full.txt`);
+  expect(llmsBody).toContain(`${SITE}/docs/apisix/getting-started/README/index.md`);
+
+  const llmsFullRes = await request.get('/llms-full.txt');
+  expect(llmsFullRes.status()).toBe(200);
+  const llmsFullBody = await llmsFullRes.text();
+  expect(llmsFullBody).toContain(`${SITE}${enDoc}index.md`);
+  expect(llmsFullBody).toContain(`${SITE}${zhTranslatedDoc}index.md`);
+  expect(llmsFullBody).not.toContain(`${SITE}${zhFallbackDoc}index.md`);
+});

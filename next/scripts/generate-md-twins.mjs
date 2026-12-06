@@ -1,19 +1,18 @@
 /**
  * Post-build agent-readable surfaces.
  *
- * For every content page the build produced, emit a Markdown twin next to the
- * HTML (`<page>/index.md`) and index them all in `/llms.txt`. Agents that read
- * docs — and the crawlers behind them — get clean prose instead of parsing a
- * page of markup.
- *
- * The twin is the *synced source* markdown, with frontmatter replaced by a
- * title heading and a link back to the canonical HTML. Source markdown lives
- * in content/ (written by sync-content.mjs), so this runs after `astro build`
- * and needs no MDX evaluation.
+ * For every primary content page the build produced, emit a Markdown twin next
+ * to the HTML (`<page>/index.md`), publish a concise curated entrypoint at
+ * `/llms.txt`, and index the complete deduplicated twin catalog in
+ * `/llms-full.txt`. Untranslated `/zh/` fallback pages that render English
+ * prose and canonicalize to English URLs do not emit duplicate `/zh/.../index.md`
+ * files; their `<link rel="alternate" type="text/markdown">` points to the
+ * canonical English twin.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { decodeHTML } from 'entities';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const args = process.argv.slice(2);
@@ -23,33 +22,29 @@ const content = path.join(root, 'content');
 const SITE = 'https://apisix.apache.org';
 
 /**
- * content/ subdir -> every URL prefix its pages are published under. Several
- * collections have one source that renders at both locales (the zh site falls
- * back to the English text where no translation exists), so a source file can
- * legitimately map to two URLs.
+ * [collectionDir, urlPrefixes, optionalEnCompanionDir]
+ *
+ * English-only collections emit twins only at their canonical English URLs.
+ * Chinese doc collections compare against their English companion using the
+ * same `isMeaningfulTranslation` check as `src/lib/content.ts` so copied
+ * English files in `zh/` never produce duplicate English Markdown twins.
  */
 const COLLECTIONS = [
   ['blog-en', ['/blog']],
   ['blog-zh', ['/zh/blog']],
-  // Learning-center articles are English-only. The Chinese landing page links
-  // to these URLs directly; retired /zh/learning-center/<slug>/ pages redirect.
   ['learning-center', ['/learning-center']],
-  ['articles', ['/articles', '/zh/articles']],
+  ['articles', ['/articles']],
   ['integrations-en', ['/integrations']],
   ['integrations-zh', ['/zh/integrations']],
   ['cookbooks-en', ['/cookbooks']],
   ['cookbooks-zh', ['/zh/cookbooks']],
-  ['docs-general', ['/docs/general', '/zh/docs/general']],
-  // The zh APISIX docs fall back to the English source where no translation
-  // exists, so the English collection is also offered the zh prefix. The zh
-  // collection is processed after and wins for pages that are translated —
-  // both the file and, because the index is keyed by URL, the index entry.
-  ['docs-apisix-en', ['/docs/apisix', '/zh/docs/apisix']],
-  ['docs-apisix-zh', ['/zh/docs/apisix']],
+  ['docs-general', ['/docs/general']],
+  ['docs-apisix-en', ['/docs/apisix']],
+  ['docs-apisix-zh', ['/zh/docs/apisix'], 'docs-apisix-en'],
 ];
 for (const p of ['ingress-controller', 'helm-chart', 'docker', 'java-plugin-runner', 'go-plugin-runner', 'python-plugin-runner']) {
-  COLLECTIONS.push([`docs-${p}-en`, [`/docs/${p}`, `/zh/docs/${p}`]]);
-  COLLECTIONS.push([`docs-${p}-zh`, [`/zh/docs/${p}`]]);
+  COLLECTIONS.push([`docs-${p}-en`, [`/docs/${p}`]]);
+  COLLECTIONS.push([`docs-${p}-zh`, [`/zh/docs/${p}`], `docs-${p}-en`]);
 }
 
 const walk = (d) => (fs.existsSync(d)
@@ -71,28 +66,63 @@ function splitFrontmatter(src) {
   return { fm, body: src.slice(m[0].length) };
 }
 
+function normalizedDocProse(src) {
+  return src
+    .replace(/^---[\s\S]*?---\s*/m, '')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`[^`]*`/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[#*_>|{}()[\]-]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+/** Keep parity with `isMeaningfulTranslation` in `src/lib/content.ts`. */
+function isMeaningfulZhDoc(enSrc, zhSrc, zhFm) {
+  if (!zhSrc) return false;
+  if (zhFm.translated === 'false') return false;
+  if (zhFm.translated === 'true') return true;
+  const enText = enSrc ? normalizedDocProse(enSrc) : '';
+  const zhText = normalizedDocProse(zhSrc);
+  if (!zhText || zhText === enText) return false;
+  return (zhText.match(/[\u3400-\u9fff]/g) ?? []).length >= 20;
+}
+
 /**
  * Map a source file to the URL its page was published at, by finding the built
  * HTML. Slug/id frontmatter overrides and date-based blog paths mean the file
  * path alone is not authoritative, so candidates are checked against dist/.
  */
-function resolveUrl(file, collectionDir, urlPrefix) {
+function resolveUrl(file, collectionDir, urlPrefix, enCompanionDir) {
   const rel = path.relative(path.join(content, collectionDir), file)
     .replace(/\.md$/, '')
     .split(path.sep).join('/');
   const { fm } = splitFrontmatter(fs.readFileSync(file, 'utf8'));
+  const enFile = enCompanionDir
+    ? path.join(content, enCompanionDir, `${rel}.md`)
+    : null;
+  const enFm = enFile && fs.existsSync(enFile)
+    ? splitFrontmatter(fs.readFileSync(enFile, 'utf8')).fm
+    : {};
   const candidates = [];
 
   if (collectionDir.startsWith('blog-')) {
-    // Blog: /blog/YYYY/MM/DD/<name>/, or a slug override replacing the path.
     const m = rel.match(/^(\d{4})\/(\d{2})\/(\d{2})\/(.+)$/);
     const slug = (fm.slug || '').replace(/^\/+/, '');
     if (slug && slug.includes('/')) candidates.push(`${urlPrefix}/${slug}/`);
     if (m) candidates.push(`${urlPrefix}/${m[1]}/${m[2]}/${m[3]}/${slug || m[4]}/`);
   } else {
-    const id = (fm.slug || fm.id || '').replace(/^\/+/, '');
+    // Subproject & APISIX doc routes derive URL ids from the English source
+    // frontmatter (`src/lib/content.ts`), so check both `fm` and `enFm`.
     const dir = rel.includes('/') ? `${rel.slice(0, rel.lastIndexOf('/'))}/` : '';
-    if (id) candidates.push(`${urlPrefix}/${id.includes('/') ? id : dir + id}/`);
+    for (const rawId of [enFm.slug, enFm.id, fm.slug, fm.id]) {
+      const id = (rawId || '').replace(/^\/+/, '');
+      if (id) candidates.push(`${urlPrefix}/${id.includes('/') ? id : dir + id}/`);
+    }
     candidates.push(`${urlPrefix}/${rel}/`);
   }
 
@@ -102,26 +132,32 @@ function resolveUrl(file, collectionDir, urlPrefix) {
   return null;
 }
 
-// Keyed by URL: a page can be reached by more than one collection (the zh docs
-// fall back to the English source), and the last write wins for the file, so
-// the index must record the same winner rather than one entry per attempt.
 const written = new Map();
 let skipped = 0;
+let skippedFallbackZh = 0;
 
-for (const [dir, urlPrefixes] of COLLECTIONS) {
-  for (const file of walk(path.join(content, dir))) {
+for (const [dir, urlPrefixes, enCompanionDir] of COLLECTIONS) {
+  const collectionRoot = path.join(content, dir);
+  for (const file of walk(collectionRoot)) {
     const src = fs.readFileSync(file, 'utf8');
     const { fm, body } = splitFrontmatter(src);
+    if (enCompanionDir) {
+      const rel = path.relative(collectionRoot, file);
+      const enFile = path.join(content, enCompanionDir, rel);
+      const enSrc = fs.existsSync(enFile) ? fs.readFileSync(enFile, 'utf8') : '';
+      if (!isMeaningfulZhDoc(enSrc, src, fm)) {
+        skippedFallbackZh += 1;
+        continue;
+      }
+    }
+
     const title = fm.title || path.basename(file, '.md');
     let matched = false;
 
     for (const urlPrefix of urlPrefixes) {
-      const url = resolveUrl(file, dir, urlPrefix);
+      const url = resolveUrl(file, dir, urlPrefix, enCompanionDir);
       if (!url) continue;
       matched = true;
-      // Upstream files open with the ASF licence header as an HTML comment;
-      // it is legal boilerplate, not content, and only wastes an agent's
-      // context window. The licence still ships with the source repo.
       const prose = body.replace(/^\s*<!--[\s\S]*?-->\s*/, '').trim();
       const doc = [
         `# ${title}`,
@@ -140,7 +176,6 @@ for (const [dir, urlPrefixes] of COLLECTIONS) {
   }
 }
 
-// /llms.txt — the index agents fetch first.
 const pages = [...written.values()].sort((a, b) => a.url.localeCompare(b.url));
 const section = (label, items) => (items.length
   ? [`## ${label}`, '', ...items.map((p) => `- [${p.title}](${SITE}${p.url}index.md)${p.description ? ` — ${p.description}` : ''}`), '']
@@ -149,35 +184,48 @@ const section = (label, items) => (items.length
 const isZh = (p) => p.url.startsWith('/zh/');
 const en = pages.filter((p) => !isZh(p));
 const zh = pages.filter(isZh);
-// Match on the section prefix, not anywhere in the URL: /docs/general/blog/ is
-// a docs page, and a substring test would file it under both docs and blog.
 const group = (items, frag) => {
   const prefix = frag === '/docs/' ? /^(\/zh)?\/docs\// : new RegExp(`^(\\/zh)?${frag.replace(/\//g, '\\/')}`);
   return items.filter((p) => prefix.test(p.url));
 };
 
-/**
- * The site ships a hand-curated llms.txt (website/static/llms.txt): ~48 entries
- * grouped by topic, each with a sentence on what it is for. That editorial
- * judgement is worth more to an agent than a flat list, so it stays at the top
- * — trimmed of its own heading — and the generated full index follows it.
- */
 const curatedFile = path.join(root, '..', 'website', 'static', 'llms.txt');
-const curated = fs.existsSync(curatedFile)
+const rawCurated = fs.existsSync(curatedFile)
   ? fs.readFileSync(curatedFile, 'utf8')
-    .replace(/^#[^\n]*\n+/, '')            // drop its H1; ours is the page title
-    .replace(/^>.*\n+/m, '')               // and its blurb; ours carries one
+    .replace(/^#[^\n]*\n+/, '')
+    .replace(/^>.*\n+/m, '')
     .trim()
   : '';
 
-const llms = [
+// Rewrite curated links to point directly at `<page>/index.md` when that page
+// has a generated Markdown twin, keeping hub/landing links as clean HTML URLs.
+const curatedWithTwins = rawCurated.replace(
+  /\]\(https:\/\/apisix\.apache\.org(\/[^)#\s]*?)\)/g,
+  (full, rawPath) => {
+    const normalized = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+    return written.has(normalized)
+      ? `](${SITE}${normalized}index.md)`
+      : full;
+  },
+);
+
+const llmsConcise = [
   '# Apache APISIX',
   '',
-  '> Apache APISIX is a dynamic, real-time, high-performance API gateway and AI gateway.',
+  '> Apache APISIX is a dynamic, real-time, high-performance open-source API gateway and AI gateway under the Apache Software Foundation, providing load balancing, authentication, rate limiting, observability, MCP/LLM traffic governance, and 100+ plugins.',
   '',
-  ...(curated ? [curated, ''] : []),
-  ...(curated ? ['# Full index', ''] : []),
-  'Every content-detail page in the full index below is available as Markdown — append `index.md` to its page URL.',
+  'Agents and crawlers can fetch clean Markdown for any documentation, learning-center, integration, cookbook, article, or blog detail page either by appending `index.md` to its canonical URL or by sending `Accept: text/markdown`.',
+  '',
+  ...(curatedWithTwins ? [curatedWithTwins, ''] : []),
+  '## Full Documentation & Content Index',
+  '',
+  `- [Complete Markdown Index (llms-full.txt)](${SITE}/llms-full.txt): Full deduplicated catalog of ${en.length} English and ${zh.length} translated Chinese Markdown pages`,
+].join('\n');
+
+const llmsFull = [
+  '# Apache APISIX — Full Markdown Index',
+  '',
+  '> Complete deduplicated catalog of agent-readable Markdown twins (`<page>/index.md`) published on apisix.apache.org. For a concise curated entrypoint, start with https://apisix.apache.org/llms.txt.',
   '',
   ...section('Documentation', group(en, '/docs/')),
   ...section('Learning center', group(en, '/learning-center/')),
@@ -189,30 +237,46 @@ const llms = [
   ...section('中文集成', group(zh, '/integrations/')),
   ...section('中文 Cookbook', group(zh, '/cookbooks/')),
   ...section('中文博客', group(zh, '/blog/')),
-  ...section('中文技术文章', group(zh, '/articles/')),
 ].join('\n');
 
-fs.writeFileSync(path.join(dist, 'llms.txt'), `${llms}\n`);
+fs.writeFileSync(path.join(dist, 'llms.txt'), `${llmsConcise}\n`);
+fs.writeFileSync(path.join(dist, 'llms-full.txt'), `${llmsFull}\n`);
 
-console.log(`markdown twins: ${written.size} written, ${skipped} source files had no built page`);
-console.log(`llms.txt: ${en.length} en + ${zh.length} zh pages indexed`);
+console.log(`markdown twins: ${written.size} written, ${skippedFallbackZh} untranslated zh docs skipped, ${skipped} source files had no built page`);
+console.log(`llms.txt: ${Buffer.byteLength(llmsConcise, 'utf8')} bytes (curated entrypoint)`);
+console.log(`llms-full.txt: ${en.length} en + ${zh.length} zh pages indexed`);
 
-// Every content-detail page must have a twin, and every twin must be indexed.
-// Section landing pages are intentionally excluded from this promise.
-const llmsText = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
-const indexedUrls = [...llmsText.matchAll(/\]\(https:\/\/apisix\.apache\.org([^)]*?)index\.md\)/g)].map((m) => m[1]);
+// Validate concise /llms.txt budget and links.
+const conciseText = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
+if (Buffer.byteLength(conciseText, 'utf8') > 32_768) {
+  console.error(`/llms.txt exceeds 32 KB concise budget: ${Buffer.byteLength(conciseText, 'utf8')} bytes`);
+  process.exit(1);
+}
+if (!conciseText.includes(`${SITE}/llms-full.txt`)) {
+  console.error('/llms.txt does not link to /llms-full.txt');
+  process.exit(1);
+}
+for (const m of conciseText.matchAll(/\]\(https:\/\/apisix\.apache\.org(\/[^)]*?index\.md)\)/g)) {
+  if (!fs.existsSync(path.join(dist, m[1]))) {
+    console.error(`/llms.txt links to missing Markdown twin: ${m[1]}`);
+    process.exit(1);
+  }
+}
+
+// Validate complete /llms-full.txt uniqueness and parity with dist/.
+const fullText = fs.readFileSync(path.join(dist, 'llms-full.txt'), 'utf8');
+const indexedUrls = [...fullText.matchAll(/\]\(https:\/\/apisix\.apache\.org([^)]*?)index\.md\)/g)].map((m) => m[1]);
 const indexed = new Set(indexedUrls);
 if (indexedUrls.length !== indexed.size) {
   const seen = new Set();
   const dupes = [...new Set(indexedUrls.filter((u) => (seen.has(u) ? true : (seen.add(u), false))))];
-  console.error(`\n/llms.txt lists ${indexedUrls.length - indexed.size} duplicate entries:`);
+  console.error(`\n/llms-full.txt lists ${indexedUrls.length - indexed.size} duplicate entries:`);
   for (const u of dupes.slice(0, 10)) console.error(`  ${u}`);
   process.exit(1);
 }
+
 const CONTENT_PREFIXES = ['/blog/', '/learning-center/', '/articles/', '/integrations/', '/cookbooks/', '/docs/',
   '/zh/blog/', '/zh/learning-center/', '/zh/articles/', '/zh/integrations/', '/zh/cookbooks/', '/zh/docs/'];
-// Section landing pages (/blog/, /docs/, …) are component-rendered indexes
-// with no markdown source, as are listing, tag, and archive pages.
 const SECTION_INDEX = new Set([...CONTENT_PREFIXES,
   '/docs/general/events/', '/zh/docs/general/events/']);
 const isContentPage = (url) => CONTENT_PREFIXES.some((p) => url.startsWith(p))
@@ -220,20 +284,58 @@ const isContentPage = (url) => CONTENT_PREFIXES.some((p) => url.startsWith(p))
   && !/\/(page|tags|archive)\//.test(url) && !/\/(tags|archive)\/$/.test(url);
 
 const missing = [];
+const leakedFallbackTwins = [];
+const brokenMarkdownAlternates = [];
+
 (function scan(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) { scan(p); continue; }
     if (e.name !== 'index.html') continue;
-    const url = `/${path.relative(dist, dir).split(path.sep).join('/')}/`;
-    if (isContentPage(url) && !indexed.has(url)) missing.push(url);
+    const relDir = path.relative(dist, dir).split(path.sep).join('/');
+    const url = relDir ? `/${relDir}/` : '/';
+    const html = fs.readFileSync(p, 'utf8');
+
+    // Every advertised <link rel="alternate" type="text/markdown"> must resolve to a built twin.
+    for (const m of html.matchAll(/<link\b[^>]*\btype=["']text\/markdown["'][^>]*>/gi)) {
+      const hrefMatch = m[0].match(/\bhref=["']([^"']+)["']/i);
+      if (!hrefMatch) continue;
+      const decodedHref = decodeHTML(hrefMatch[1]);
+      const mdPath = decodedHref.startsWith(SITE) ? decodedHref.slice(SITE.length) : decodedHref;
+      if (!fs.existsSync(path.join(dist, mdPath))) {
+        brokenMarkdownAlternates.push(`${url} -> ${decodedHref}`);
+      }
+    }
+
+    if (!isContentPage(url)) continue;
+
+    if (url.startsWith('/zh/') && !indexed.has(url)) {
+      const enUrl = url.slice(3);
+      if (!indexed.has(enUrl)) {
+        missing.push(url);
+      } else if (fs.existsSync(path.join(dist, url, 'index.md'))) {
+        leakedFallbackTwins.push(url);
+      }
+      continue;
+    }
+
+    if (!indexed.has(url)) missing.push(url);
   }
 })(dist);
 
-if (missing.length) {
-  console.error(`\n${missing.length} content pages have no Markdown twin:`);
-  for (const u of missing.slice(0, 20)) console.error(`  ${u}`);
-  if (missing.length > 20) console.error(`  … and ${missing.length - 20} more`);
+if (missing.length || leakedFallbackTwins.length || brokenMarkdownAlternates.length) {
+  if (missing.length) {
+    console.error(`\n${missing.length} content pages have no Markdown twin:`);
+    for (const u of missing.slice(0, 20)) console.error(`  ${u}`);
+  }
+  if (leakedFallbackTwins.length) {
+    console.error(`\n${leakedFallbackTwins.length} untranslated /zh/ fallback pages leaked duplicate twins:`);
+    for (const u of leakedFallbackTwins.slice(0, 20)) console.error(`  ${u}`);
+  }
+  if (brokenMarkdownAlternates.length) {
+    console.error(`\n${brokenMarkdownAlternates.length} pages advertise a missing text/markdown alternate:`);
+    for (const u of brokenMarkdownAlternates.slice(0, 20)) console.error(`  ${u}`);
+  }
   process.exit(1);
 }
-console.log('parity: every content page has a twin, and every twin is indexed');
+console.log('parity: every primary content page has an indexed twin, and all text/markdown alternates resolve');
