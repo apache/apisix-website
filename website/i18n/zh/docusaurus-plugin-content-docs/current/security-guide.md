@@ -14,7 +14,7 @@ Apache APISIX 遵循 [Apache 软件基金会漏洞处理流程](https://www.apac
 
 ## 报告安全漏洞
 
-如果你在 Apache APISIX 或 Apache APISIX Ingress Controller 中发现了潜在安全漏洞，请先发送私密邮件至 Apache 安全团队：[security@apache.org](mailto:security@apache.org)。
+如果你在 Apache APISIX 相关项目（如 Apache APISIX 或 Apache APISIX Ingress Controller）中发现了潜在安全漏洞，请先发送私密邮件至 Apache 安全团队：[security@apache.org](mailto:security@apache.org)。
 
 :::important
 
@@ -24,7 +24,7 @@ Apache APISIX 遵循 [Apache 软件基金会漏洞处理流程](https://www.apac
 
 请为每个漏洞单独发送一封未加密的纯文本邮件，并包含以下信息：
 
-- 受影响的项目与组件名称（`Apache APISIX` 或 `Apache APISIX Ingress Controller`）及版本号
+- 受影响的项目与组件名称（如 `Apache APISIX` 或 `Apache APISIX Ingress Controller`）及版本号
 - 部署模式以及触发问题所需的路由、插件或 `config.yaml` 配置前提
 - 安全影响说明与可复现的步骤或概念验证（PoC）
 
@@ -40,4 +40,4 @@ Apache APISIX 目前未指定活跃的长期支持（LTS）分支，安全修复
 
 ## 验证官方发行包
 
-每个官方 Apache APISIX 源码发行包均附带 OpenPGP 独立签名（`.asc`）和 SHA-512 校验和（`.sha512`）。在编译或安装源码包前，请从 Apache 主分发目录获取 [`KEYS`](https://downloads.apache.org/apisix/KEYS) 公钥文件，并按照[下载页面](https://apisix.apache.org/downloads/)的说明校验签名与完整性。
+每个官方 Apache APISIX 源码发行包均附带 OpenPGP 独立签名（`.asc`）和 SHA-512 校验和（`.sha512`）。在编译或安装源码包前，请从 Apache 主分发目录获取 [`KEYS`](https://downloads.apache.org/apisix/KEYS) 公钥文件，并按照[下载页面](https://apisix.apache.org/zh/downloads/)的说明校验签名与完整性。

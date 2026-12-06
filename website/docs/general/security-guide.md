@@ -14,7 +14,7 @@ Apache APISIX follows the [Apache Software Foundation vulnerability handling pro
 
 ## Report a Vulnerability
 
-If you discover a potential security vulnerability in Apache APISIX or Apache APISIX Ingress Controller, report it privately to the Apache Security Team at [security@apache.org](mailto:security@apache.org).
+If you discover a potential security vulnerability in an Apache APISIX project (such as Apache APISIX or Apache APISIX Ingress Controller), report it privately to the Apache Security Team at [security@apache.org](mailto:security@apache.org).
 
 :::important
 
@@ -24,9 +24,9 @@ Do not disclose potential security vulnerabilities in public GitHub issues, pull
 
 Send one plain-text, unencrypted email per vulnerability and include:
 
-- The project and component name (`Apache APISIX` or `Apache APISIX Ingress Controller`) and affected version
+- The project and component name (such as `Apache APISIX` or `Apache APISIX Ingress Controller`) and affected version
 - Deployment mode and any required route, plugin, or `config.yaml` settings
-- A clear description of the security impact and steps to reproduce the issue
+- A clear description of the security impact and steps or proof-of-concept to reproduce the issue
 
 ## Scope and Threat Model
 
