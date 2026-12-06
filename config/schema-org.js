@@ -35,7 +35,7 @@ module.exports = function () {
                   url: 'https://www.apache.org/',
                 },
               },
-            ]),
+            ]).replace(/</g, '\\u003c'),
           },
         ],
       };

@@ -62,25 +62,50 @@ const Downloads: FC = () => (
       <meta name="description" content={translate({ id: 'download.meta.description', message: 'Download Apache APISIX, the cloud-native API Gateway and AI Gateway. Get the latest release, verify signatures, and access historical versions.' })} />
       <meta property="og:description" content={translate({ id: 'download.meta.ogDescription', message: 'Download Apache APISIX, the cloud-native API Gateway and AI Gateway. Get the latest release and historical versions.' })} />
       <script type="application/ld+json">
-        {JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'SoftwareApplication',
-          name: 'Apache APISIX',
-          applicationCategory: 'DeveloperApplication',
-          operatingSystem: 'Linux, macOS, Docker, Kubernetes',
-          license: 'https://www.apache.org/licenses/LICENSE-2.0',
-          url: 'https://apisix.apache.org/downloads/',
-          author: {
-            '@type': 'Organization',
-            name: 'Apache Software Foundation',
-            url: 'https://www.apache.org/',
+        {JSON.stringify([
+          {
+            '@context': 'https://schema.org',
+            '@type': 'SoftwareApplication',
+            '@id': 'https://apisix.apache.org/#software',
+            name: 'Apache APISIX',
+            applicationCategory: 'DeveloperApplication',
+            operatingSystem: 'Linux, macOS, Docker, Kubernetes',
+            license: 'https://www.apache.org/licenses/LICENSE-2.0',
+            url: 'https://apisix.apache.org/downloads/',
+            sameAs: [
+              'https://github.com/apache/apisix',
+              'https://www.wikidata.org/wiki/Q89693754',
+              'https://projects.apache.org/project.html?apisix',
+              'https://twitter.com/ApacheAPISIX',
+              'https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g',
+            ],
+            author: {
+              '@type': 'Organization',
+              name: 'The Apache Software Foundation',
+              url: 'https://www.apache.org/',
+            },
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'USD',
+            },
           },
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
+          {
+            '@context': 'https://schema.org',
+            '@type': 'SoftwareSourceCode',
+            name: 'Apache APISIX',
+            codeRepository: 'https://github.com/apache/apisix',
+            license: 'https://www.apache.org/licenses/LICENSE-2.0',
+            sameAs: [
+              'https://github.com/apache/apisix',
+              'https://www.wikidata.org/wiki/Q89693754',
+              'https://projects.apache.org/project.html?apisix',
+              'https://twitter.com/ApacheAPISIX',
+              'https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g',
+            ],
+            targetProduct: { '@id': 'https://apisix.apache.org/#software' },
           },
-        })}
+        ]).replace(/</g, '\\u003c')}
       </script>
     </Head>
     <DownloadsPage>

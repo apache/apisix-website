@@ -113,6 +113,18 @@ export const APISIX_SAME_AS = [
   'https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g',
 ];
 
+export const APISIX_SOFTWARE_ID = `${SITE}/#software`;
+
+export const APISIX_SOURCE_CODE_JSONLD = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: 'Apache APISIX',
+  codeRepository: 'https://github.com/apache/apisix',
+  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  sameAs: APISIX_SAME_AS,
+  targetProduct: { '@id': APISIX_SOFTWARE_ID },
+};
+
 export const ORG_JSONLD = [
   {
     '@context': 'https://schema.org',
