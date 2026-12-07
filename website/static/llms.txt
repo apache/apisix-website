@@ -4,7 +4,7 @@
 
 ## Core Documentation
 
-- [Getting Started](https://apisix.apache.org/docs/apisix/getting-started/): Install and configure Apache APISIX
+- [Getting Started](https://apisix.apache.org/docs/apisix/getting-started/README/): Install and configure Apache APISIX
 - [Architecture](https://apisix.apache.org/docs/apisix/architecture-design/apisix/): How APISIX works internally
 - [Routes](https://apisix.apache.org/docs/apisix/terminology/route/): Define routing rules for API traffic
 - [Upstreams](https://apisix.apache.org/docs/apisix/terminology/upstream/): Configure backend service targets
