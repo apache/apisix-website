@@ -83,6 +83,7 @@ const blogZhModules = import.meta.glob('/content/blog-zh/**/*.md', { eager: true
 const learningModules = import.meta.glob('/content/learning-center/*.md', { eager: true }) as MdMap;
 const articleModules = import.meta.glob('/content/articles/*.md', { eager: true }) as MdMap;
 const docsGeneralModules = import.meta.glob('/content/docs-general/**/*.md', { eager: true }) as MdMap;
+const docsGeneralZhModules = import.meta.glob('/content/docs-general-zh/**/*.md', { eager: true }) as MdMap;
 const docsApisixEn = import.meta.glob('/content/docs-apisix-en/**/*.md', { eager: true }) as MdMap;
 const docsApisixZh = import.meta.glob('/content/docs-apisix-zh/**/*.md', { eager: true }) as MdMap;
 const docsIngressEn = import.meta.glob('/content/docs-ingress-controller-en/**/*.md', { eager: true }) as MdMap;
@@ -360,20 +361,28 @@ function docMetadata(
 }
 
 export function getGeneralDocs(locale: Locale): DocEntry[] {
+  const zh = new Map(Object.entries(docsGeneralZhModules).filter(([p]) => p.endsWith('.md'))
+    .map(([p, mod]) => [docId(p, 'docs-general-zh'), mod]));
   return Object.entries(docsGeneralModules)
-    .filter(([p]) => !p.endsWith('sidebars.json'))
+    .filter(([p]) => p.endsWith('.md'))
     .map(([p, mod]) => {
       const id = docId(p, 'docs-general', mod.frontmatter);
+      const pathId = docId(p, 'docs-general');
+      const zhMod = zh.get(pathId);
+      const hasTranslation = isMeaningfulTranslation(mod, zhMod);
+      const translated = locale === 'zh' && hasTranslation ? zhMod : undefined;
+      const effective = translated ?? mod;
+      const canonical = effective.frontmatter.canonical ?? mod.frontmatter.canonical;
       return {
         id,
-        pathId: docId(p, 'docs-general'),
-        // docs/general lives in this repo and has no per-locale source split.
-        sourceLocale: 'en' as Locale,
-        hasTranslation: false,
+        pathId,
+        sourceLocale: (translated ? 'zh' : 'en') as Locale,
+        hasTranslation,
         url: `${localePrefix(locale)}/docs/general/${id}/`,
-        title: docTitle(mod, id),
-        description: mod.frontmatter.description ?? excerpt(mod),
-        mod,
+        title: docTitle(effective, id),
+        description: effective.frontmatter.description ?? excerpt(effective),
+        canonical,
+        mod: effective,
       };
     });
 }

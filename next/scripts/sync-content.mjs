@@ -169,6 +169,8 @@ copyTree(path.join(WEBSITE_REPO, 'website/cookbooks/en'), path.join(OUT, 'cookbo
 copyTree(path.join(WEBSITE_REPO, 'website/cookbooks/zh'), path.join(OUT, 'cookbooks-zh'));
 copyTree(path.join(WEBSITE_REPO, 'website/docs/general'), path.join(OUT, 'docs-general'),
   { docBase: '/docs/general', ghProject: 'apisix-website' });
+copyTree(path.join(WEBSITE_REPO, 'website/i18n/zh/docusaurus-plugin-content-docs/current'), path.join(OUT, 'docs-general-zh'),
+  { docBase: '/zh/docs/general', ghProject: 'apisix-website' });
 
 // Upstream project docs (current version), en + zh where present.
 // key = URL segment under /docs/, repo = apache/<repo> checkout under .sync/.

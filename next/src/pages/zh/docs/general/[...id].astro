@@ -18,5 +18,7 @@ const urlById = (id: string) => `/zh/docs/general/${id}/`;
   sidebar={sidebar}
   titleById={titleById}
   urlById={urlById}
-  editUrl={`https://github.com/apache/apisix-website/edit/master/website/docs/general/${entry.id}.md`}
+  editUrl={entry.sourceLocale === 'zh'
+    ? `https://github.com/apache/apisix-website/edit/master/website/i18n/zh/docusaurus-plugin-content-docs/current/${entry.pathId}.md`
+    : `https://github.com/apache/apisix-website/edit/master/website/docs/general/${entry.pathId}.md`}
 />
