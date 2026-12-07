@@ -1,10 +1,20 @@
 ---
-title: "API Gateway vs API Management: Key Differences"
+title: "API Gateway vs API Management Compared"
 description: "Compare API gateways and API management across runtime traffic control, API lifecycle, governance, developer experience, and when teams need both."
 slug: api-gateway-vs-api-management
 date: 2026-08-20
 tags: [api-gateway, api-management, comparison]
 hide_table_of_contents: false
+faq:
+  - q: "Is an API gateway the same as an API management platform?"
+    a: >-
+      No. An API gateway sits in the live request path and enforces runtime traffic policies such as routing, authentication, rate limiting, and telemetry. API management spans the wider API lifecycle, including design standards, catalogs, developer onboarding, governance, analytics, and version retirement.
+  - q: "When is an open-source API gateway enough without a full APIM suite?"
+    a: >-
+      A standalone API gateway is often sufficient when consumers are internal or known partner teams and existing Git, CI/CD, identity, observability, and documentation systems already handle API ownership and lifecycle workflows.
+  - q: "Can Apache APISIX be used inside an API management architecture?"
+    a: >-
+      Yes. Apache APISIX provides the runtime enforcement layer—routes, consumers, credentials, plugins, and telemetry—and can be paired with external OpenAPI linters, service catalogs, developer portals, and CI/CD approval pipelines.
 ---
 
 An API gateway and API management solve related but different problems. An API gateway sits in the request path and applies runtime policies such as routing, authentication, rate limiting, and observability. API management covers the wider API lifecycle, which can include design standards, publishing, discovery, developer onboarding, governance, analytics, and retirement. A gateway can be a component of an API management program, but it is not the entire program.
@@ -164,3 +174,17 @@ Use these questions to define the required scope before comparing products:
 10. Who owns each layer after launch, including exceptions and deprecations?
 
 The answers usually make the category decision clearer. Choose a gateway for runtime policy enforcement. Build or adopt API management capabilities when the organizational and lifecycle requirements extend beyond the request path.
+
+## FAQ
+
+### Is an API gateway the same as an API management platform?
+
+No. An API gateway sits in the live request path and enforces runtime traffic policies such as routing, authentication, rate limiting, and telemetry. API management spans the wider API lifecycle, including design standards, catalogs, developer onboarding, governance, analytics, and version retirement.
+
+### When is an open-source API gateway enough without a full APIM suite?
+
+A standalone API gateway is often sufficient when consumers are internal or known partner teams and existing Git, CI/CD, identity, observability, and documentation systems already handle API ownership and lifecycle workflows.
+
+### Can Apache APISIX be used inside an API management architecture?
+
+Yes. Apache APISIX provides the runtime enforcement layer—routes, consumers, credentials, plugins, and telemetry—and can be paired with external OpenAPI linters, service catalogs, developer portals, and CI/CD approval pipelines.

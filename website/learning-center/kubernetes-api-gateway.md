@@ -1,10 +1,23 @@
 ---
-title: "Kubernetes API Gateway: Gateway API & Ingress"
+title: "Kubernetes API Gateway: Gateway API Guide"
 description: "Compare Kubernetes Gateway API vs Ingress, understand controller architecture, and evaluate Apache APISIX deployment patterns for Kubernetes."
 slug: kubernetes-api-gateway
 date: 2026-04-14
 tags: [kubernetes, ingress-controller, gateway-api]
 hide_table_of_contents: false
+faq:
+  - q: "Should I use Ingress or Gateway API for new Kubernetes deployments?"
+    a: >-
+      Use Gateway API for new deployments that benefit from role-based ownership, native traffic splitting, header matching, and multi-protocol routes. Ingress remains supported for simple HTTP routing, and APISIX Ingress Controller supports both for incremental migration.
+  - q: "How does APISIX Ingress Controller compare to the NGINX Ingress Controller?"
+    a: >-
+      APISIX Ingress Controller pairs a Kubernetes control plane with Apache APISIX for dynamic route updates without worker reloads, Gateway API support, and plugin-based authentication and traffic policies. Compare exact Gateway API conformance, lifecycle status, and workload benchmarks for your target versions.
+  - q: "Can I run multiple ingress controllers in the same Kubernetes cluster?"
+    a: >-
+      Yes. Kubernetes isolates controllers using IngressClass on Ingress resources and GatewayClass on Gateway API resources, allowing teams to run Apache APISIX for external APIs alongside another controller for internal endpoints.
+  - q: "What is the resource overhead of running APISIX in Kubernetes?"
+    a: >-
+      Resource usage depends on payload sizes, TLS termination, active plugins, logging, and traffic concurrency. Size the controller separately from APISIX data-plane pods and tune CPU, memory, and HorizontalPodAutoscaler thresholds from load tests of your production policy chain.
 ---
 
 A Kubernetes API gateway manages external traffic entering a cluster and routes it to the appropriate Services. An ingress or Gateway API controller translates Kubernetes resources into gateway routing and policy configuration. Apache APISIX can also use [Kubernetes service discovery](/docs/apisix/discovery/kubernetes/) when a route needs to resolve changing backend endpoints without static upstream addresses.

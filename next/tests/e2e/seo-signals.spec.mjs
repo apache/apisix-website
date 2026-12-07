@@ -71,6 +71,21 @@ test('selected APISIX docs use intent-specific SEO metadata', async ({ page }) =
       description: 'Learn how Apache APISIX supports HTTP/3 and QUIC, including transport behavior, TLS requirements, and configuration considerations.',
     },
     {
+      path: '/docs/apisix/mtls/',
+      title: 'mTLS Authentication & Client Certificates | Apache APISIX',
+      description: 'Configure mutual TLS (mTLS) client certificate authentication in Apache APISIX for client-to-gateway routes, upstream services, and the Admin API.',
+    },
+    {
+      path: '/docs/apisix/tutorials/client-to-apisix-mtls/',
+      title: 'Client-to-Gateway mTLS Certificate Setup | Apache APISIX',
+      description: 'Configure client-to-gateway mutual TLS (mTLS) in Apache APISIX with OpenSSL CA, server, and client X.509 certificates and SNI SSL verification.',
+    },
+    {
+      path: '/docs/apisix/grpc-proxy/',
+      title: 'gRPC Gateway Proxy & Streaming Guide | Apache APISIX',
+      description: 'Configure Apache APISIX as a gRPC gateway to proxy unary and streaming gRPC services over HTTP/2 and TLS (gRPCS) with route-level traffic policies.',
+    },
+    {
       path: '/docs/apisix/plugins/lago/',
       title: 'Lago Plugin | Apache APISIX',
       description: 'Configure the Apache APISIX Lago plugin to report API usage and billing events to Lago.',
@@ -231,4 +246,83 @@ test('emits accurate text/markdown alternates and deduplicated llms.txt / llms-f
   expect(llmsFullBody).toContain(`${SITE}${enDoc}index.md`);
   expect(llmsFullBody).toContain(`${SITE}${zhTranslatedDoc}index.md`);
   expect(llmsFullBody).not.toContain(`${SITE}${zhFallbackDoc}index.md`);
+});
+
+test('Learning Center guides emit 50-60 char titles, FAQPage JSON-LD, and single visible FAQ sections', async ({ page }) => {
+  const guides = [
+    {
+      path: '/learning-center/what-is-mutual-tls/',
+      title: 'What Is mTLS? Mutual TLS vs TLS Guide | Apache APISIX',
+      hasBodyFaq: true,
+      minFaqCount: 5,
+    },
+    {
+      path: '/learning-center/what-is-grpc/',
+      title: 'What Is gRPC? Streaming & API Gateway Guide | Apache APISIX',
+      hasBodyFaq: true,
+      minFaqCount: 4,
+    },
+    {
+      path: '/learning-center/api-gateway-authentication/',
+      title: 'API Gateway Authentication Methods Guide | Apache APISIX',
+      hasBodyFaq: true,
+      minFaqCount: 4,
+    },
+    {
+      path: '/learning-center/mcp-protocol-ai-gateway/',
+      title: 'MCP & AI Gateway Architecture for LLMs | Apache APISIX',
+      hasBodyFaq: true,
+      minFaqCount: 4,
+    },
+    {
+      path: '/learning-center/open-source-api-gateway-comparison/',
+      title: 'Open Source API Gateway Comparison Guide | Apache APISIX',
+      hasBodyFaq: true,
+      minFaqCount: 4,
+    },
+    {
+      path: '/learning-center/apisix-vs-kong/',
+      title: 'APISIX vs Kong: Architecture & Tradeoffs | Apache APISIX',
+      hasBodyFaq: false,
+      minFaqCount: 3,
+    },
+  ];
+
+  for (const guide of guides) {
+    await page.goto(guide.path);
+    await expect(page, guide.path).toHaveTitle(guide.title);
+    expect(guide.title.length, `${guide.path} title length`).toBeGreaterThanOrEqual(50);
+    expect(guide.title.length, `${guide.path} title length`).toBeLessThanOrEqual(60);
+
+    const description = await page.locator('meta[name="description"]').getAttribute('content');
+    expect(description?.length ?? 0, `${guide.path} description length`).toBeGreaterThanOrEqual(120);
+    expect(description?.length ?? 0, `${guide.path} description length`).toBeLessThanOrEqual(160);
+
+    const ldBlocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const schemas = ldBlocks.flatMap((raw) => JSON.parse(raw));
+    const faqSchema = schemas.find((item) => item['@type'] === 'FAQPage');
+    expect(faqSchema, `${guide.path} FAQPage JSON-LD`).toBeTruthy();
+    expect(faqSchema.mainEntity.length, `${guide.path} FAQPage items`).toBeGreaterThanOrEqual(guide.minFaqCount);
+    for (const entity of faqSchema.mainEntity) {
+      expect(entity['@type']).toBe('Question');
+      expect(entity.name.length).toBeGreaterThan(10);
+      expect(entity.acceptedAnswer?.['@type']).toBe('Answer');
+      expect(entity.acceptedAnswer?.text?.length ?? 0).toBeGreaterThan(20);
+    }
+
+    if (guide.hasBodyFaq) {
+      await expect(page.locator('section.faq'), `${guide.path} avoids duplicate fallback FAQ`).toHaveCount(0);
+      await expect(
+        page.locator('article h2').filter({ hasText: /^(?:FAQs?|Frequently Asked Questions)$/i }),
+        `${guide.path} renders single body FAQ heading`,
+      ).toHaveCount(1);
+    } else {
+      await expect(page.locator('section.faq'), `${guide.path} renders fallback FAQ section`).toHaveCount(1);
+    }
+  }
+
+  await page.goto('/learning-center/mcp-protocol-ai-gateway/');
+  await expect(page.locator('main')).toContainText(
+    'Apache APISIX should not be described as a dedicated gateway product for MCP',
+  );
 });

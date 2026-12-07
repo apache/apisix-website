@@ -1,10 +1,20 @@
 ---
-title: "API Gateway vs Service Mesh: Differences, Overlap, and When to Use Both"
+title: "API Gateway vs Service Mesh Architecture"
 description: "Compare API gateways and service meshes by traffic scope, identity, policy enforcement, deployment model, and operations, and learn when one or both fit."
 slug: api-gateway-vs-service-mesh
 date: 2026-09-20
 tags: [api-gateway, service-mesh, microservices, architecture, comparison]
 hide_table_of_contents: false
+faq:
+  - q: "Does a service mesh replace an API gateway?"
+    a: >-
+      Only when the mesh ingress already satisfies all external routing and caller policy requirements. Teams typically keep an API gateway when they need consumer-centric controls such as API keys, OAuth or OIDC flows, per-consumer quotas, or request transformation managed separately from workload mesh policy.
+  - q: "Can an API gateway and a service mesh run together?"
+    a: >-
+      Yes. A common pattern places the API gateway at the API consumer boundary for client authentication, quotas, and routing, then hands requests off to service-mesh workloads that enforce workload identity and service-to-service mTLS.
+  - q: "How should retries and timeouts be split between an API gateway and a service mesh?"
+    a: >-
+      Define a single end-to-end timeout and retry budget across the request path and assign retry ownership to one layer per failure boundary. Uncoordinated retries in both the gateway and the mesh can multiply traffic during partial outages.
 ---
 
 An API gateway and a service mesh both control network traffic, but they usually operate at different boundaries. An API gateway provides an API-facing entry point and applies policies for clients and consumers. A service mesh manages communication between workloads and can provide workload identity, service-to-service encryption, traffic policy, and telemetry across a group of services.
@@ -152,3 +162,17 @@ Before choosing one layer or both, answer these questions:
 - How will identity and trace context cross the gateway-to-mesh boundary?
 
 An API gateway and a service mesh are complementary when they enforce policies for different identities and traffic paths. They become redundant when both layers are deployed without a clear ownership model. Start with the required trust boundaries and operational responsibilities, then add only the infrastructure needed to enforce them.
+
+## FAQ
+
+### Does a service mesh replace an API gateway?
+
+Only when the mesh ingress already satisfies all external routing and caller policy requirements. Teams typically keep an API gateway when they need consumer-centric controls such as API keys, OAuth or OIDC flows, per-consumer quotas, or request transformation managed separately from workload mesh policy.
+
+### Can an API gateway and a service mesh run together?
+
+Yes. A common pattern places the API gateway at the API consumer boundary for client authentication, quotas, and routing, then hands requests off to service-mesh workloads that enforce workload identity and service-to-service mTLS.
+
+### How should retries and timeouts be split between an API gateway and a service mesh?
+
+Define a single end-to-end timeout and retry budget across the request path and assign retry ownership to one layer per failure boundary. Uncoordinated retries in both the gateway and the mesh can multiply traffic during partial outages.

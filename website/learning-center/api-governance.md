@@ -5,6 +5,16 @@ slug: api-governance
 date: 2026-08-20
 tags: [api-governance, api-management, api-security]
 hide_table_of_contents: false
+faq:
+  - q: "What is the difference between API governance and an API gateway?"
+    a: >-
+      API governance defines decision rights, ownership, design standards, exception handling, and lifecycle accountability across an organization's APIs, whereas an API gateway enforces runtime policies such as authentication, rate limiting, and routing on live traffic.
+  - q: "Should API governance be centralized or federated?"
+    a: >-
+      Most multi-team organizations use a hybrid model: a central platform group maintains minimum security baselines, automated contract linters, and exception policies, while domain teams retain federated ownership of their API schemas and release cadence.
+  - q: "What can automated OpenAPI linting verify—and what can it not verify?"
+    a: >-
+      Automated linters such as Spectral check whether an API specification follows naming, error-format, and schema rules in CI, but they do not prove backward compatibility under production traffic or verify that the deployed service enforces object-level authorization.
 ---
 
 API governance is the system of decision rights, standards, processes, and controls that helps an organization operate APIs consistently throughout their lifecycle. It defines who owns an API, which rules apply, how exceptions are approved, where controls are enforced, and what evidence shows that the rules are working.
@@ -180,3 +190,17 @@ For the Orders API, the release reviewer can use the following control-to-eviden
 | **Version retirement:** API owner | Before removal: notify consumers and remove retired entry points | Usage review, notification record, and retirement decision |
 
 Keep these artifacts with the release or link them from a maintained record. A reviewer should be able to trace a requirement to the configuration or service behavior that enforces it, and to evidence showing what was actually checked.
+
+## FAQ
+
+### What is the difference between API governance and an API gateway?
+
+API governance defines decision rights, ownership, design standards, exception handling, and lifecycle accountability across an organization's APIs, whereas an API gateway enforces runtime policies such as authentication, rate limiting, and routing on live traffic.
+
+### Should API governance be centralized or federated?
+
+Most multi-team organizations use a hybrid model: a central platform group maintains minimum security baselines, automated contract linters, and exception policies, while domain teams retain federated ownership of their API schemas and release cadence.
+
+### What can automated OpenAPI linting verify—and what can it not verify?
+
+Automated linters such as Spectral check whether an API specification follows naming, error-format, and schema rules in CI, but they do not prove backward compatibility under production traffic or verify that the deployed service enforces object-level authorization.

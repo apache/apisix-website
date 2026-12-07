@@ -324,6 +324,18 @@ const SEO_DOC_OVERRIDES: Record<string, { title: string; description: string }> 
     title: 'HTTP/3 and QUIC in Apache APISIX',
     description: 'Learn how Apache APISIX supports HTTP/3 and QUIC, including transport behavior, TLS requirements, and configuration considerations.',
   },
+  'apisix/mtls': {
+    title: 'mTLS Authentication & Client Certificates',
+    description: 'Configure mutual TLS (mTLS) client certificate authentication in Apache APISIX for client-to-gateway routes, upstream services, and the Admin API.',
+  },
+  'apisix/tutorials/client-to-apisix-mtls': {
+    title: 'Client-to-Gateway mTLS Certificate Setup',
+    description: 'Configure client-to-gateway mutual TLS (mTLS) in Apache APISIX with OpenSSL CA, server, and client X.509 certificates and SNI SSL verification.',
+  },
+  'apisix/grpc-proxy': {
+    title: 'gRPC Gateway Proxy & Streaming Guide',
+    description: 'Configure Apache APISIX as a gRPC gateway to proxy unary and streaming gRPC services over HTTP/2 and TLS (gRPCS) with route-level traffic policies.',
+  },
   'apisix/plugins/lago': {
     title: 'Lago Plugin',
     description: 'Configure the Apache APISIX Lago plugin to report API usage and billing events to Lago.',

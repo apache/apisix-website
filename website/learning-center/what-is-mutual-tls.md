@@ -1,10 +1,26 @@
 ---
-title: "What Is Mutual TLS (mTLS)? Authentication and Certificates"
-description: "Learn how mutual TLS (mTLS) authentication uses client and server certificates, how TLS vs mTLS differs, and how Apache APISIX enforces mTLS."
+title: "What Is mTLS? Mutual TLS vs TLS Guide"
+description: "Learn how mutual TLS (mTLS) authentication verifies client certificates, how mTLS vs TLS differs, and how Apache APISIX enforces mTLS at the API gateway."
 slug: what-is-mutual-tls
 date: 2026-04-14
 tags: [mtls, security, tls]
 hide_table_of_contents: false
+faq:
+  - q: "What is an mTLS client certificate and how is it verified?"
+    a: >-
+      An mTLS client certificate is an X.509 certificate presented by a connecting client or workload during the TLS handshake, paired with a CertificateVerify signature proving possession of the matching private key. The server or API gateway validates the certificate chain against its configured CA trust store, expiration window, and optional revocation status before accepting the connection.
+  - q: "What happens if a client certificate expires during an active mTLS connection?"
+    a: >-
+      Existing connections continue functioning until they are closed because TLS authentication occurs during the handshake, not continuously. Any new connection attempt with the expired certificate fails, so short-lived certificates should be paired with automated rotation and connection draining.
+  - q: "Is mTLS the same as two-way SSL?"
+    a: >-
+      Yes. Two-way SSL, mutual SSL, and mutual TLS all describe bilateral certificate authentication where both endpoints present and verify X.509 certificates. Mutual TLS is the modern term because TLS 1.2 and TLS 1.3 superseded SSL.
+  - q: "Does mTLS replace the need for API keys or OAuth tokens?"
+    a: >-
+      No. mTLS authenticates transport-layer machine or service identity, while API keys and OAuth tokens authenticate application-layer caller, user, or tenant identity. Defense-in-depth architectures often combine mTLS with application-layer authentication and authorization.
+  - q: "How does mTLS perform at scale in Kubernetes?"
+    a: >-
+      In Kubernetes, a service mesh or certificate controller automates workload certificate issuance and rotation, while connection reuse amortizes handshake work. Operators should still monitor certificate expiration, CA availability, rotation failures, and control-plane resource usage.
 ---
 
 Mutual TLS (mTLS) authentication is a security protocol where both the client and server authenticate each other using X.509 digital certificates during the TLS handshake. The certificate binds an identity to a public key, and each side verifies the peer's certificate chain before accepting the connection. Unlike standard TLS, which only verifies the server's identity, mTLS provides mutual authentication: both parties prove their identities before exchanging application data over a secure connection.
@@ -92,7 +108,7 @@ Apache APISIX supports mTLS at both the edge (between clients and APISIX) and in
 
 ### Client-to-Gateway mTLS
 
-To require client certificates for incoming connections, configure an SSL resource for the relevant SNI names and set `client.ca` to the CA certificate trusted for client authentication. `client.depth` controls the maximum verification depth. APISIX rejects a client that does not present a certificate that can be verified against the configured CA. See the [mTLS documentation](/docs/apisix/mtls/) for configuration examples.
+To require client certificates for incoming connections, configure an SSL resource for the relevant SNI names and set `client.ca` to the CA certificate trusted for client authentication. `client.depth` controls the maximum verification depth. APISIX rejects a client that does not present a certificate that can be verified against the configured CA. See the [mTLS documentation](/docs/apisix/mtls/) and the [client-to-APISIX mTLS certificate setup tutorial](/docs/apisix/tutorials/client-to-apisix-mtls/) for end-to-end configuration examples.
 
 ### Gateway-to-Upstream mTLS
 
@@ -117,6 +133,10 @@ The [certificate guide](/docs/apisix/certificate/) explains how APISIX selects c
 5. **Enable OCSP stapling.** Reduce certificate validation latency by stapling OCSP responses at the server rather than requiring clients to contact the CA's OCSP responder.
 
 ## FAQ
+
+### What is an mTLS client certificate and how is it verified?
+
+An mTLS client certificate is an X.509 certificate presented by a connecting client or workload during the TLS handshake, paired with a `CertificateVerify` signature proving possession of the matching private key. The server or API gateway validates the certificate chain against its configured CA trust store, expiration window, and optional revocation status before accepting the connection.
 
 ### What happens if a client certificate expires during an active mTLS connection?
 

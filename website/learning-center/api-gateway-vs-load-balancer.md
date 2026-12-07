@@ -1,5 +1,5 @@
 ---
-title: "API Gateway vs Load Balancer: Key Differences Explained"
+title: "API Gateway vs Load Balancer Differences"
 description: "Understand the differences between an API gateway and a load balancer. Learn when to use each, how they complement each other, and where they overlap."
 slug: api-gateway-vs-load-balancer
 date: 2026-04-14

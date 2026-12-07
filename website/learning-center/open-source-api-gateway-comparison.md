@@ -1,6 +1,6 @@
 ---
-title: "Open Source API Gateway Comparison"
-description: "Compare Apache APISIX, Kong, Envoy, and Traefik across architecture, extensibility, Kubernetes support, operations, and community."
+title: "Open Source API Gateway Comparison Guide"
+description: "Compare open-source API gateways—Apache APISIX, Kong OSS, Envoy, and Traefik—across architecture, dynamic routing, plugins, Kubernetes, and selection fit."
 slug: open-source-api-gateway-comparison
 date: 2026-04-14
 tags: [comparison, api-gateway, open-source]

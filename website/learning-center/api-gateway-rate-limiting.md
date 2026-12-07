@@ -5,6 +5,19 @@ slug: api-gateway-rate-limiting
 date: 2026-04-14
 tags: [rate-limiting, traffic-control, api-gateway]
 hide_table_of_contents: false
+faq:
+  - q: "What HTTP status code should I return for rate-limited requests?"
+    a: >-
+      Return HTTP 429 (Too Many Requests) as defined in RFC 6585, and include a Retry-After header when the server can estimate a retry window. In Apache APISIX, rate-limiting plugins allow configuring the rejection status, and limit-count can emit X-RateLimit-Limit, X-RateLimit-Remaining, and X-RateLimit-Reset headers.
+  - q: "How do I handle rate limiting in a distributed gateway deployment?"
+    a: >-
+      Use a shared counter store such as Redis when multiple gateway nodes must enforce one shared quota. Apache APISIX supports Redis-backed policies for limit-count, limit-req, and limit-conn, while local policies maintain independent per-node counters.
+  - q: "Should I rate limit internal service-to-service traffic?"
+    a: >-
+      Yes, when one internal caller can exceed a downstream service's measured capacity. Base internal thresholds on load tests and failure objectives rather than commercial quotas, and pair rate limits with circuit breakers for unhealthy downstreams.
+  - q: "How do I communicate rate limits to API consumers?"
+    a: >-
+      Document rate limits, HTTP 429 response behavior, and quota headers in your API reference and onboarding guides, and expose current quota state or threshold alerts for consumers on tiered plans.
 ---
 
 API gateway rate limiting controls how many requests a client can make within a defined time window. Enforcing limits at the gateway protects backend services from overload, constrains abusive traffic, and gives consumers predictable usage boundaries. Apache APISIX provides dedicated [rate-limiting plugins and configuration examples](/docs/apisix/getting-started/rate-limiting/) for common gateway policies.
