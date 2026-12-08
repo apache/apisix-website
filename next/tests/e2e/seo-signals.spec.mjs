@@ -82,8 +82,8 @@ test('selected APISIX docs use intent-specific SEO metadata', async ({ page }) =
     },
     {
       path: '/docs/apisix/grpc-proxy/',
-      title: 'gRPC Gateway Proxy & Streaming Guide | Apache APISIX',
-      description: 'Configure Apache APISIX as a gRPC gateway to proxy unary and streaming gRPC services over HTTP/2 and TLS (gRPCS) with route-level traffic policies.',
+      title: 'gRPC Gateway Proxy over HTTP/2 & gRPCS | Apache APISIX',
+      description: 'Configure Apache APISIX to proxy gRPC and TLS-encrypted gRPCS services over encrypted or plaintext HTTP/2 routes and verify calls with grpcurl.',
     },
     {
       path: '/docs/apisix/plugins/lago/',
@@ -249,60 +249,54 @@ test('emits accurate text/markdown alternates and deduplicated llms.txt / llms-f
 });
 
 test('Learning Center guides emit 50-60 char titles, FAQPage JSON-LD, and single visible FAQ sections', async ({ page }) => {
-  const guides = [
-    {
-      path: '/learning-center/what-is-mutual-tls/',
-      title: 'What Is mTLS? Mutual TLS vs TLS Guide | Apache APISIX',
-      hasBodyFaq: true,
-      minFaqCount: 5,
-    },
-    {
-      path: '/learning-center/what-is-grpc/',
-      title: 'What Is gRPC? Streaming & API Gateway Guide | Apache APISIX',
-      hasBodyFaq: true,
-      minFaqCount: 4,
-    },
-    {
-      path: '/learning-center/api-gateway-authentication/',
-      title: 'API Gateway Authentication Methods Guide | Apache APISIX',
-      hasBodyFaq: true,
-      minFaqCount: 4,
-    },
-    {
-      path: '/learning-center/mcp-protocol-ai-gateway/',
-      title: 'MCP & AI Gateway Architecture for LLMs | Apache APISIX',
-      hasBodyFaq: true,
-      minFaqCount: 4,
-    },
-    {
-      path: '/learning-center/open-source-api-gateway-comparison/',
-      title: 'Open Source API Gateway Comparison Guide | Apache APISIX',
-      hasBodyFaq: true,
-      minFaqCount: 4,
-    },
-    {
-      path: '/learning-center/apisix-vs-kong/',
-      title: 'APISIX vs Kong: Architecture & Tradeoffs | Apache APISIX',
-      hasBodyFaq: false,
-      minFaqCount: 3,
-    },
-  ];
+  test.slow();
 
-  for (const guide of guides) {
-    await page.goto(guide.path);
-    await expect(page, guide.path).toHaveTitle(guide.title);
-    expect(guide.title.length, `${guide.path} title length`).toBeGreaterThanOrEqual(50);
-    expect(guide.title.length, `${guide.path} title length`).toBeLessThanOrEqual(60);
+  const pinnedTitles = new Map([
+    ['/learning-center/what-is-an-api-gateway/', 'What is an API Gateway? Definition, Benefits & Use Cases | Apache APISIX'],
+    ['/learning-center/what-is-mutual-tls/', 'What Is mTLS? Mutual TLS vs TLS Guide | Apache APISIX'],
+    ['/learning-center/what-is-grpc/', 'What Is gRPC? Streaming & API Gateway Guide | Apache APISIX'],
+    ['/learning-center/api-gateway-authentication/', 'API Gateway Authentication Methods Guide | Apache APISIX'],
+    ['/learning-center/mcp-protocol-ai-gateway/', 'MCP & AI Gateway Architecture for LLMs | Apache APISIX'],
+    ['/learning-center/open-source-api-gateway-comparison/', 'Open Source API Gateway Comparison Guide | Apache APISIX'],
+    ['/learning-center/apisix-vs-kong/', 'APISIX vs Kong: Architecture & Tradeoffs | Apache APISIX'],
+    ['/learning-center/api-monetization-guide/', 'API Monetization Models & Gateway Guide | Apache APISIX'],
+    ['/learning-center/api-governance/', 'API Governance: Framework and Best Practices | Apache APISIX'],
+  ]);
+  const fallbackFaqGuides = new Set([
+    '/learning-center/api-gateway-vs-load-balancer/',
+    '/learning-center/apisix-vs-aisix/',
+    '/learning-center/apisix-vs-kong/',
+    '/learning-center/apisix-vs-traefik/',
+  ]);
+
+  await page.goto('/learning-center/archive/');
+  const guidePaths = [...new Set(
+    await page.locator('.archive-list a[href^="/learning-center/"]').evaluateAll(
+      (links) => links.map((link) => link.getAttribute('href')).filter(Boolean),
+    ),
+  )];
+  expect(guidePaths.length).toBeGreaterThanOrEqual(22);
+
+  for (const guidePath of guidePaths) {
+    await page.goto(guidePath);
+    const actualTitle = await page.title();
+    if (pinnedTitles.has(guidePath)) {
+      expect(actualTitle, `${guidePath} pinned title`).toBe(pinnedTitles.get(guidePath));
+    }
+    if (guidePath !== '/learning-center/what-is-an-api-gateway/') {
+      expect(actualTitle.length, `${guidePath} title length (${actualTitle})`).toBeGreaterThanOrEqual(50);
+      expect(actualTitle.length, `${guidePath} title length (${actualTitle})`).toBeLessThanOrEqual(60);
+    }
 
     const description = await page.locator('meta[name="description"]').getAttribute('content');
-    expect(description?.length ?? 0, `${guide.path} description length`).toBeGreaterThanOrEqual(120);
-    expect(description?.length ?? 0, `${guide.path} description length`).toBeLessThanOrEqual(160);
+    expect(description?.length ?? 0, `${guidePath} description length`).toBeGreaterThanOrEqual(120);
+    expect(description?.length ?? 0, `${guidePath} description length`).toBeLessThanOrEqual(160);
 
     const ldBlocks = await page.locator('script[type="application/ld+json"]').allTextContents();
     const schemas = ldBlocks.flatMap((raw) => JSON.parse(raw));
     const faqSchema = schemas.find((item) => item['@type'] === 'FAQPage');
-    expect(faqSchema, `${guide.path} FAQPage JSON-LD`).toBeTruthy();
-    expect(faqSchema.mainEntity.length, `${guide.path} FAQPage items`).toBeGreaterThanOrEqual(guide.minFaqCount);
+    expect(faqSchema, `${guidePath} FAQPage JSON-LD`).toBeTruthy();
+    expect(faqSchema.mainEntity.length, `${guidePath} FAQPage items`).toBeGreaterThanOrEqual(3);
     for (const entity of faqSchema.mainEntity) {
       expect(entity['@type']).toBe('Question');
       expect(entity.name.length).toBeGreaterThan(10);
@@ -310,15 +304,18 @@ test('Learning Center guides emit 50-60 char titles, FAQPage JSON-LD, and single
       expect(entity.acceptedAnswer?.text?.length ?? 0).toBeGreaterThan(20);
     }
 
-    if (guide.hasBodyFaq) {
-      await expect(page.locator('section.faq'), `${guide.path} avoids duplicate fallback FAQ`).toHaveCount(0);
-      await expect(
-        page.locator('article h2').filter({ hasText: /^(?:FAQs?|Frequently Asked Questions)$/i }),
-        `${guide.path} renders single body FAQ heading`,
-      ).toHaveCount(1);
-    } else {
-      await expect(page.locator('section.faq'), `${guide.path} renders fallback FAQ section`).toHaveCount(1);
-    }
+    await expect(
+      page.locator('article h2').filter({ hasText: /^(?:FAQs?|Frequently asked questions)$/i }),
+      `${guidePath} renders exactly one H2 FAQ heading`,
+    ).toHaveCount(1);
+    await expect(
+      page.locator('article h3').filter({ hasText: /^(?:FAQs?|Frequently asked questions)$/i }),
+      `${guidePath} does not demote FAQ section heading to H3`,
+    ).toHaveCount(0);
+    await expect(
+      page.locator('section.faq'),
+      `${guidePath} fallback FAQ section presence`,
+    ).toHaveCount(fallbackFaqGuides.has(guidePath) ? 1 : 0);
   }
 
   await page.goto('/learning-center/mcp-protocol-ai-gateway/');

@@ -333,8 +333,8 @@ const SEO_DOC_OVERRIDES: Record<string, { title: string; description: string }> 
     description: 'Configure client-to-gateway mutual TLS (mTLS) in Apache APISIX with OpenSSL CA, server, and client X.509 certificates and SNI SSL verification.',
   },
   'apisix/grpc-proxy': {
-    title: 'gRPC Gateway Proxy & Streaming Guide',
-    description: 'Configure Apache APISIX as a gRPC gateway to proxy unary and streaming gRPC services over HTTP/2 and TLS (gRPCS) with route-level traffic policies.',
+    title: 'gRPC Gateway Proxy over HTTP/2 & gRPCS',
+    description: 'Configure Apache APISIX to proxy gRPC and TLS-encrypted gRPCS services over encrypted or plaintext HTTP/2 routes and verify calls with grpcurl.',
   },
   'apisix/plugins/lago': {
     title: 'Lago Plugin',
