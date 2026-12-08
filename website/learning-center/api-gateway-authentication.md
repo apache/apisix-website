@@ -1,10 +1,23 @@
 ---
-title: "API Gateway Authentication: Methods, Best Practices & Implementation"
+title: "API Gateway Authentication Methods Guide"
 description: "Compare API gateway authentication methods including API keys, JWT, OAuth 2.0, OIDC, mTLS, and HMAC, with implementation guidance for Apache APISIX."
 slug: api-gateway-authentication
 date: 2026-04-14
 tags: [authentication, security, api-gateway]
 hide_table_of_contents: false
+faq:
+  - q: "Should I use JWT or OAuth 2.0 for my API?"
+    a: >-
+      JWT and OAuth 2.0 are not mutually exclusive: OAuth 2.0 is an authorization framework that often issues JWT access tokens. Standalone JWT authentication can serve controlled first-party clients, while OAuth 2.0 or OpenID Connect is appropriate when third-party or user-delegated access lifecycle management is required.
+  - q: "Is API key authentication secure enough for production?"
+    a: >-
+      API key authentication can fit controlled server-to-server integrations over TLS when keys are stored securely, scoped, monitored, and rotated. Never embed static secret API keys in public browser or mobile clients; use OAuth 2.0 or OIDC for user-facing and delegated flows.
+  - q: "How does mTLS differ from standard TLS at the gateway?"
+    a: >-
+      In standard server-authenticated TLS, only the server presents a certificate verified by the client. mTLS adds client-certificate authentication during the TLS handshake so the gateway validates the client certificate against a configured CA trust policy before application-level authorization runs.
+  - q: "Can I combine multiple authentication methods on a single route?"
+    a: >-
+      Yes, when the intended evaluation rule is explicit. Apache APISIX provides the multi-auth plugin for a Route or Service that should accept a request when any configured authentication method succeeds, whereas attaching independent auth plugins directly does not provide alternative-method semantics.
 ---
 
 API gateway authentication verifies client identity for requests routed through the gateway and covered by its authentication policy. Depending on the client and trust model, credentials can be a username and password, API key, signed token, OAuth access token, or client certificate. Centralized enforcement can reduce duplicated authentication logic; backend services still enforce business and resource-level authorization.

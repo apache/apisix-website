@@ -58,24 +58,24 @@
 ## Learning Center
 
 - [What is an API Gateway?](https://apisix.apache.org/learning-center/what-is-an-api-gateway/): Definition, benefits, and use cases
-- [API Gateway vs API Management: Key Differences](https://apisix.apache.org/learning-center/api-gateway-vs-api-management/): Runtime gateway capabilities compared with full API lifecycle management
-- [API Gateway vs Service Mesh: Differences, Overlap, and When to Use Both](https://apisix.apache.org/learning-center/api-gateway-vs-service-mesh/): API consumer policies compared with workload communication, including overlap and combined architectures
+- [API Gateway vs API Management Compared](https://apisix.apache.org/learning-center/api-gateway-vs-api-management/): Runtime gateway capabilities compared with full API lifecycle management
+- [API Gateway vs Service Mesh Architecture](https://apisix.apache.org/learning-center/api-gateway-vs-service-mesh/): API consumer policies compared with workload communication, including overlap and combined architectures
 - [API Governance: Framework and Best Practices](https://apisix.apache.org/learning-center/api-governance/): Design-time and runtime governance, operating models, and implementation practices
-- [API Gateway Authentication: Methods, Best Practices & Implementation](https://apisix.apache.org/learning-center/api-gateway-authentication/): Auth at gateway layer (JWT, OAuth2, mTLS, HMAC)
-- [API Gateway for Microservices: Architecture, Patterns & Best Practices](https://apisix.apache.org/learning-center/api-gateway-for-microservices/): Microservices architecture with API gateway
+- [API Gateway Authentication Methods Guide](https://apisix.apache.org/learning-center/api-gateway-authentication/): Auth at gateway layer (JWT, OAuth 2.0, OIDC, mTLS, HMAC)
+- [API Gateway for Microservices Patterns](https://apisix.apache.org/learning-center/api-gateway-for-microservices/): Microservices architecture with API gateway
 - [API Gateway Rate Limiting: Algorithms](https://apisix.apache.org/learning-center/api-gateway-rate-limiting/): Algorithm tradeoffs, APISIX plugin roles, distributed counters, and client response guidance
-- [API Gateway vs Load Balancer: Key Differences Explained](https://apisix.apache.org/learning-center/api-gateway-vs-load-balancer/): Gateway vs load balancer comparison
-- [Kubernetes API Gateway: Gateway API, Ingress Controllers & Best Practices](https://apisix.apache.org/learning-center/kubernetes-api-gateway/): Kubernetes Gateway API and Ingress
-- [API Monetization: Models, Strategies & Implementation Guide](https://apisix.apache.org/learning-center/api-monetization-guide/): API pricing and monetization models
-- [Open Source API Gateway Comparison: APISIX vs Kong vs Envoy vs Traefik](https://apisix.apache.org/learning-center/open-source-api-gateway-comparison/): API gateway comparison
-- [What is gRPC? Protocol Buffers, Performance & API Gateway Integration](https://apisix.apache.org/learning-center/what-is-grpc/): gRPC basics and gateway integration
-- [What is Mutual TLS (mTLS)? How Two-Way Authentication Works](https://apisix.apache.org/learning-center/what-is-mutual-tls/): mTLS and zero-trust security
-- [API Gateway Security: Threats, Best Practices & Implementation](https://apisix.apache.org/learning-center/api-gateway-security/): API security, WAF, rate limiting, zero trust
-- [Apache APISIX vs Kong: Architecture, Features, and Tradeoffs](https://apisix.apache.org/learning-center/apisix-vs-kong/): Compare deployment topology, configuration, plugins, Kubernetes integration, performance testing, and migration tradeoffs
-- [Apache APISIX vs AISIX: General-Purpose vs AI-Native Gateway](https://apisix.apache.org/learning-center/apisix-vs-aisix/): General-purpose API and AI gateway vs a dedicated AI-native gateway
-- [Apache APISIX vs AWS API Gateway: Self-Hosted vs Managed](https://apisix.apache.org/learning-center/apisix-vs-aws-api-gateway/): Open-source self-hosted gateway vs managed cloud service, cost at scale, lock-in
-- [Apache APISIX vs NGINX: API Gateway vs Reverse Proxy](https://apisix.apache.org/learning-center/apisix-vs-nginx/): How APISIX builds a full API gateway on top of NGINX; NGINX Plus comparison
-- [Apache APISIX vs Envoy: API Gateway vs Service Proxy](https://apisix.apache.org/learning-center/apisix-vs-envoy/): Turnkey gateway vs a proxy that needs a separate control plane; service mesh
-- [Apache APISIX vs Traefik: Architecture, Routing, and Kubernetes](https://apisix.apache.org/learning-center/apisix-vs-traefik/): Configuration, service discovery, Kubernetes, extensibility, and performance testing
-- [Apache APISIX vs Apigee: Open-Source Gateway vs API Management Platform](https://apisix.apache.org/learning-center/apisix-vs-apigee/): Open-source gateway vs full enterprise API management platform, scope and cost
-- [MCP Protocol & AI Gateways: Managing AI Agent Traffic at Scale](https://apisix.apache.org/learning-center/mcp-protocol-ai-gateway/): MCP and AI gateway architecture
+- [API Gateway vs Load Balancer Differences](https://apisix.apache.org/learning-center/api-gateway-vs-load-balancer/): Gateway vs load balancer comparison
+- [Kubernetes API Gateway: Gateway API Guide](https://apisix.apache.org/learning-center/kubernetes-api-gateway/): Kubernetes Gateway API and Ingress
+- [API Monetization Models & Gateway Guide](https://apisix.apache.org/learning-center/api-monetization-guide/): API pricing and monetization models
+- [Open Source API Gateway Comparison Guide](https://apisix.apache.org/learning-center/open-source-api-gateway-comparison/): Apache APISIX, Kong OSS, Envoy, and Traefik compared
+- [What Is gRPC? Streaming & API Gateway Guide](https://apisix.apache.org/learning-center/what-is-grpc/): gRPC protocol, streaming, and API gateway proxying and transcoding
+- [What Is mTLS? Mutual TLS vs TLS Guide](https://apisix.apache.org/learning-center/what-is-mutual-tls/): Mutual TLS client certificates and zero-trust security
+- [API Gateway Security Best Practices](https://apisix.apache.org/learning-center/api-gateway-security/): API security, WAF, rate limiting, zero trust
+- [APISIX vs Kong: Architecture & Tradeoffs](https://apisix.apache.org/learning-center/apisix-vs-kong/): Compare deployment topology, configuration, plugins, Kubernetes integration, performance testing, and migration tradeoffs
+- [APISIX vs AISIX: API vs AI-Native Gateway](https://apisix.apache.org/learning-center/apisix-vs-aisix/): General-purpose API and AI gateway vs a dedicated AI-native gateway
+- [APISIX vs AWS API Gateway: OSS vs Cloud](https://apisix.apache.org/learning-center/apisix-vs-aws-api-gateway/): Open-source self-hosted gateway vs managed cloud service, cost at scale, lock-in
+- [APISIX vs NGINX: API Gateway vs Proxy](https://apisix.apache.org/learning-center/apisix-vs-nginx/): How APISIX builds a full API gateway on top of NGINX; NGINX Plus comparison
+- [APISIX vs Envoy: API Gateway vs Proxy](https://apisix.apache.org/learning-center/apisix-vs-envoy/): Turnkey gateway vs a proxy that needs a separate control plane; service mesh
+- [APISIX vs Traefik: Routing & Kubernetes](https://apisix.apache.org/learning-center/apisix-vs-traefik/): Configuration, service discovery, Kubernetes, extensibility, and performance testing
+- [APISIX vs Apigee: Gateway vs Full APIM](https://apisix.apache.org/learning-center/apisix-vs-apigee/): Open-source gateway vs full enterprise API management platform, scope and cost
+- [MCP & AI Gateway Architecture for LLMs](https://apisix.apache.org/learning-center/mcp-protocol-ai-gateway/): Model Context Protocol and AI gateway architecture for LLM API traffic

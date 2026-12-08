@@ -14,8 +14,13 @@ const newer = idx > 0 ? pool[idx - 1] : undefined;
 const older = idx >= 0 && idx < pool.length - 1 ? pool[idx + 1] : undefined;
 
 // learning-center pages carry structured FAQ data in frontmatter — emit FAQPage
-// JSON-LD exactly like the current SEO setup.
+// JSON-LD exactly like the current SEO setup, and only render the fallback
+// <section class="faq"> when the Markdown body does not already render its own
+// FAQ section.
 const faq = post.mod.frontmatter.faq;
+const hasBodyFaq = post.mod
+  .getHeadings()
+  .some((h) => (h.depth === 2 || h.depth === 3) && /^(?:faqs?|frequently asked questions)$/i.test(h.text.trim()));
 const jsonLdExtra: object[] = Array.isArray(faq) && faq.length
   ? [{
       '@context': 'https://schema.org',
@@ -40,7 +45,7 @@ const jsonLdExtra: object[] = Array.isArray(faq) && faq.length
   newer={newer}
   older={older}
 >
-  {Array.isArray(faq) && faq.length > 0 && (
+  {Array.isArray(faq) && faq.length > 0 && !hasBodyFaq && (
     <section class="faq">
       <h2>Frequently asked questions</h2>
       {faq.map((f: any) => (

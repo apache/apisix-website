@@ -1,5 +1,5 @@
 ---
-title: "Apache APISIX vs Traefik: Architecture, Routing, and Kubernetes"
+title: "APISIX vs Traefik: Routing & Kubernetes"
 description: "Compare Apache APISIX and Traefik Proxy across configuration, service discovery, Kubernetes, Gateway API, extensibility, TLS, and performance testing."
 slug: apisix-vs-traefik
 date: 2026-06-24

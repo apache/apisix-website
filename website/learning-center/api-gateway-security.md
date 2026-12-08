@@ -5,6 +5,16 @@ slug: api-gateway-security
 date: 2026-04-14
 tags: [security, api-gateway, best-practices]
 hide_table_of_contents: false
+faq:
+  - q: "What is the difference between API gateway security and API security?"
+    a: >-
+      API security spans the entire API lifecycle across design, development, testing, and runtime, whereas API gateway security covers runtime controls enforced at the gateway edge—such as authentication, rate limiting, TLS/mTLS, and request validation. Backend services must still enforce object-level authorization and secure coding practices.
+  - q: "Should I terminate TLS at the API gateway or at the backend service?"
+    a: >-
+      TLS commonly terminates at the API gateway when centralized certificate and edge-policy management fit the architecture. Re-encrypt gateway-to-upstream traffic when the network threat model requires confidentiality, and enable upstream mTLS when backends must also verify gateway identity.
+  - q: "How many rate limiting layers should an API gateway enforce?"
+    a: >-
+      Select rate-limiting dimensions from measured backend capacity and the threat model—combining global, per-consumer, per-route, or concurrency limits only when each layer addresses a distinct operational or abuse risk.
 ---
 
 API gateway security best practices protect API infrastructure at the edge by combining authentication, coarse-grained authorization, rate limiting, request validation, and traffic filtering before requests reach backend services. These controls reduce the attack surface and provide consistent protection for traffic routed through the gateway, while backend services remain responsible for business authorization and resource ownership.

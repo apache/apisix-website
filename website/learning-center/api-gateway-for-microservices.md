@@ -1,10 +1,23 @@
 ---
-title: "API Gateway for Microservices: Architecture, Patterns & Best Practices"
+title: "API Gateway for Microservices Patterns"
 description: "Learn when microservices benefit from an API gateway, when a simpler alternative is enough, how responsibilities split, and how to evaluate Apache APISIX."
 slug: api-gateway-for-microservices
 date: 2026-04-14
 tags: [microservices, architecture, api-gateway]
 hide_table_of_contents: false
+faq:
+  - q: "Do I need an API gateway if I already use a service mesh?"
+    a: >-
+      Not always. If the mesh ingress already provides the external routing and policy model an application needs, a separate API gateway may add unnecessary operational work. Add an API gateway when the system needs consumer-oriented authentication, quotas, request transformation, or an API policy boundary managed separately from workload policy.
+  - q: "How does an API gateway handle partial failures across microservices?"
+    a: >-
+      An API gateway can apply timeouts, bounded retries, circuit-breaking policies, and configured health checks before or while routing to an upstream. Those controls contain upstream failures, while partial-result degradation for multi-service composition belongs in the composition or BFF layer.
+  - q: "Should each microservice team manage their own gateway routes?"
+    a: >-
+      A federated model where service teams declare version-controlled route configurations and promote them through CI/CD works well at scale, provided the platform team defines global authentication, rate-limiting, and logging baselines.
+  - q: "What is the performance impact of adding an API gateway to a microservices architecture?"
+    a: >-
+      An API gateway adds a network hop and the processing cost of each enabled policy. Benchmark Apache APISIX with the planned routes, TLS settings, logging, and plugin chain, and include the gateway hop in service latency and capacity budgets.
 ---
 
 Microservices architectures often use an [API gateway](/learning-center/what-is-an-api-gateway/) as a stable entry point for API consumers and to route requests to the correct backend services. The gateway can apply shared edge policies such as client authentication, rate limiting, protocol translation, and traffic observability. Services still own business authorization, domain validation, and telemetry for work that happens behind or outside the gateway.

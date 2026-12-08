@@ -1,5 +1,5 @@
 ---
-title: "Apache APISIX vs AISIX: General-Purpose vs AI-Native Gateway"
+title: "APISIX vs AISIX: API vs AI-Native Gateway"
 description: "Compare Apache APISIX and AISIX across architecture, API and AI traffic, model routing, guardrails, observability, deployment, and when to use one or both."
 slug: apisix-vs-aisix
 date: 2026-07-27

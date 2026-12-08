@@ -1,10 +1,23 @@
 ---
-title: "MCP Protocol & AI Gateways: Managing AI Agent Traffic at Scale"
-description: "Learn what Model Context Protocol means for AI agent traffic and how API gateways such as Apache APISIX can secure, observe, and control surrounding LLM API calls."
+title: "MCP & AI Gateway Architecture for LLMs"
+description: "Learn how Model Context Protocol (MCP) connects AI agents to tools and how an AI gateway or Apache APISIX secures, routes, and observes LLM API traffic."
 slug: mcp-protocol-ai-gateway
 date: 2026-04-14
 tags: [mcp, ai-gateway, ai-agents, llm]
 hide_table_of_contents: false
+faq:
+  - q: "What is the difference between an AI gateway and a traditional API gateway?"
+    a: >-
+      An AI gateway extends traditional API gateway routing, authentication, and load balancing with LLM-specific controls such as token-based rate limiting, model routing, prompt inspection, response caching, and streaming telemetry. Platforms such as Apache APISIX support both traditional API traffic and LLM proxy plugins in one gateway runtime.
+  - q: "How does MCP relate to function calling and tool use in LLMs?"
+    a: >-
+      Function calling is the model capability that emits structured tool-invocation arguments, whereas Model Context Protocol (MCP) standardizes how the host application discovers tool servers, sends tool requests, and returns results to the model. MCP complements function calling rather than replacing it.
+  - q: "Can I use an AI gateway without adopting MCP?"
+    a: >-
+      Yes. AI gateways manage direct LLM API calls, multi-provider routing, token rate limiting, and observability regardless of whether applications use MCP, custom tool integrations, or single-turn prompt workflows.
+  - q: "Does Apache APISIX provide a dedicated gateway product for MCP?"
+    a: >-
+      No. Apache APISIX should not be described as a dedicated gateway product for MCP. MCP-related architectures can still use APISIX around HTTP and LLM API traffic for routing, authentication, rate limiting, observability, and security controls.
 ---
 
 An AI gateway is a specialized API gateway that manages traffic between applications and large language models (LLMs), enforcing token-based rate limiting, model routing, cost controls, and content safety policies. As AI agents adopt the Model Context Protocol (MCP) to interact with external tools and data sources, AI gateways become essential infrastructure for securing, observing, and scaling these interactions in production environments.

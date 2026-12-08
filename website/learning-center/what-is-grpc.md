@@ -1,10 +1,23 @@
 ---
-title: "What is gRPC? Protocol Buffers, Performance & API Gateway Integration"
-description: "Learn what the gRPC protocol is, how gRPC APIs use Protocol Buffers, streaming, and HTTP/2, and how Apache APISIX proxies and transforms gRPC traffic."
+title: "What Is gRPC? Streaming & API Gateway Guide"
+description: "Learn how the gRPC protocol uses Protocol Buffers, HTTP/2, and streaming, and how Apache APISIX operates as a gRPC gateway for proxying and transcoding."
 slug: what-is-grpc
 date: 2026-04-14
 tags: [grpc, protocols, api-gateway]
 hide_table_of_contents: false
+faq:
+  - q: "Can gRPC completely replace REST?"
+    a: >-
+      Not in most architectures. gRPC is a strong fit for internal service-to-service communication where type safety and streaming matter, whereas REST is easier for public browser-facing APIs and standard HTTP caching. Many architectures run gRPC internally and expose REST or gRPC-Web at the API gateway edge.
+  - q: "How do I debug gRPC calls if the payloads are binary?"
+    a: >-
+      Tools such as grpcurl and clients supporting gRPC reflection can inspect services and issue test calls. In production, capture transport status, method names, latency, and trace context at the gateway and service layers, using schema-aware tooling only when payload inspection is authorized.
+  - q: "What is the performance difference between gRPC and REST in practice?"
+    a: >-
+      gRPC can reduce serialization and connection overhead through binary Protocol Buffers, generated clients, HTTP/2 multiplexing, and streaming, though it is not automatically faster for every workload. Benchmark representative payloads, concurrency, network conditions, and gateway policies before choosing a protocol for performance reasons.
+  - q: "Does gRPC work with WebAssembly or edge computing?"
+    a: >-
+      Yes. Protocol Buffer libraries target WebAssembly, and gRPC-Web lets browser applications reach gRPC services through a compatible gateway proxy. Verify transport support across the client, edge proxy, and upstream because native gRPC and gRPC-Web have distinct HTTP/2 framing requirements.
 ---
 
 gRPC is a high-performance, open-source remote procedure call (RPC) framework originally developed by Google. The gRPC protocol uses Protocol Buffers for binary serialization and HTTP/2 for transport, enabling strongly typed gRPC APIs, bidirectional streaming, and smaller payloads than equivalent JSON over REST.
@@ -124,7 +137,7 @@ Apache APISIX provides native gRPC support across all three integration patterns
 
 ### Native gRPC Proxying
 
-APISIX proxies gRPC traffic over HTTP/2, including unary and streaming calls. Routes use a `grpc` or `grpcs` upstream scheme. Route-level policies that operate on supported request metadata can then be applied, but plugin compatibility should be verified for the specific gRPC traffic and payload behavior.
+APISIX proxies gRPC traffic over HTTP/2, including unary and streaming calls. Routes use a `grpc` or `grpcs` upstream scheme, as shown in the [gRPC proxy documentation](/docs/apisix/grpc-proxy/). Route-level policies that operate on supported request metadata can then be applied, but plugin compatibility should be verified for the specific gRPC traffic and payload behavior.
 
 ### gRPC-Web Support
 

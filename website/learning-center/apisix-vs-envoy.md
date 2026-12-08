@@ -1,5 +1,5 @@
 ---
-title: "Apache APISIX vs Envoy: API Gateway vs Service Proxy"
+title: "APISIX vs Envoy: API Gateway vs Proxy"
 description: "Compare Apache APISIX and Envoy: a turnkey API gateway with a built-in control plane vs a high-performance proxy that needs one (Istio, Gloo)."
 slug: apisix-vs-envoy
 date: 2026-06-24
