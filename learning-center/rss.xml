@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+    <channel>
+        <title>Apache APISIX Blog</title>
+        <link>https://apisix.apache.org/learning-center</link>
+        <description>Apache APISIX Blog</description>
+        <lastBuildDate>Sun, 20 Sep 2026 00:00:00 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>https://github.com/jpmonette/feed</generator>
+        <item>
+            <title><![CDATA[API Gateway vs Service Mesh Architecture]]></title>
+            <link>https://apisix.apache.org/learning-center/api-gateway-vs-service-mesh</link>
+            <guid>api-gateway-vs-service-mesh</guid>
+            <pubDate>Sun, 20 Sep 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Compare API gateways and service meshes by traffic scope, identity, policy enforcement, deployment model, and operations, and learn when one or both fit.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[API Gateway vs API Management Compared]]></title>
+            <link>https://apisix.apache.org/learning-center/api-gateway-vs-api-management</link>
+            <guid>api-gateway-vs-api-management</guid>
+            <pubDate>Thu, 20 Aug 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Compare API gateways and API management across runtime traffic control, API lifecycle, governance, developer experience, and when teams need both.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[API Governance: Framework and Best Practices]]></title>
+            <link>https://apisix.apache.org/learning-center/api-governance</link>
+            <guid>api-governance</guid>
+            <pubDate>Thu, 20 Aug 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Learn how API governance aligns ownership, design standards, security, lifecycle controls, runtime enforcement, and evidence across API teams.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[APISIX vs AISIX: API vs AI-Native Gateway]]></title>
+            <link>https://apisix.apache.org/learning-center/apisix-vs-aisix</link>
+            <guid>apisix-vs-aisix</guid>
+            <pubDate>Mon, 27 Jul 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Compare Apache APISIX and AISIX across architecture, API and AI traffic, model routing, guardrails, observability, deployment, and when to use one or both.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[APISIX vs Apigee: Gateway vs Full APIM]]></title>
+            <link>https://apisix.apache.org/learning-center/apisix-vs-apigee</link>
+            <guid>apisix-vs-apigee</guid>
+            <pubDate>Wed, 24 Jun 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Compare the Apache APISIX gateway with Google Cloud’s Apigee API gateway and management platform across scope, cost, deployment, and portability.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[APISIX vs AWS API Gateway: OSS vs Cloud]]></title>
+            <link>https://apisix.apache.org/learning-center/apisix-vs-aws-api-gateway</link>
+            <guid>apisix-vs-aws-api-gateway</guid>
+            <pubDate>Wed, 24 Jun 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Compare Apache APISIX and AWS API Gateway: self-hosted open source vs a managed cloud service, pricing at scale, vendor lock-in, and performance.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[APISIX vs Envoy: API Gateway vs Proxy]]></title>
+            <link>https://apisix.apache.org/learning-center/apisix-vs-envoy</link>
+            <guid>apisix-vs-envoy</guid>
+            <pubDate>Wed, 24 Jun 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Compare Apache APISIX and Envoy: a turnkey API gateway with a built-in control plane vs a high-performance proxy that needs one (Istio, Gloo).]]></description>
+        </item>
+        <item>
+            <title><![CDATA[APISIX vs NGINX: API Gateway vs Proxy]]></title>
+            <link>https://apisix.apache.org/learning-center/apisix-vs-nginx</link>
+            <guid>apisix-vs-nginx</guid>
+            <pubDate>Wed, 24 Jun 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Compare Apache APISIX and NGINX as API gateways. APISIX is built on NGINX but adds dynamic config, 100+ plugins, and an Admin API; NGINX Plus too.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[APISIX vs Traefik: Routing & Kubernetes]]></title>
+            <link>https://apisix.apache.org/learning-center/apisix-vs-traefik</link>
+            <guid>apisix-vs-traefik</guid>
+            <pubDate>Wed, 24 Jun 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Compare Apache APISIX and Traefik Proxy across configuration, service discovery, Kubernetes, Gateway API, extensibility, TLS, and performance testing.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[API Gateway Authentication Methods Guide]]></title>
+            <link>https://apisix.apache.org/learning-center/api-gateway-authentication</link>
+            <guid>api-gateway-authentication</guid>
+            <pubDate>Tue, 14 Apr 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Compare API gateway authentication methods including API keys, JWT, OAuth 2.0, OIDC, mTLS, and HMAC, with implementation guidance for Apache APISIX.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[API Gateway for Microservices Patterns]]></title>
+            <link>https://apisix.apache.org/learning-center/api-gateway-for-microservices</link>
+            <guid>api-gateway-for-microservices</guid>
+            <pubDate>Tue, 14 Apr 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Learn when microservices benefit from an API gateway, when a simpler alternative is enough, how responsibilities split, and how to evaluate Apache APISIX.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[API Gateway Rate Limiting: Algorithms]]></title>
+            <link>https://apisix.apache.org/learning-center/api-gateway-rate-limiting</link>
+            <guid>api-gateway-rate-limiting</guid>
+            <pubDate>Tue, 14 Apr 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Understand gateway rate limiting, including token bucket, sliding window, leaky bucket, quotas, distributed counters, and client response guidance.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[API Gateway Security Best Practices]]></title>
+            <link>https://apisix.apache.org/learning-center/api-gateway-security</link>
+            <guid>api-gateway-security</guid>
+            <pubDate>Tue, 14 Apr 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Learn API Gateway security best practices with Apache APISIX, including authentication, authorization, rate limiting, WAF, mTLS, and zero-trust controls.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[API Gateway vs Load Balancer Differences]]></title>
+            <link>https://apisix.apache.org/learning-center/api-gateway-vs-load-balancer</link>
+            <guid>api-gateway-vs-load-balancer</guid>
+            <pubDate>Tue, 14 Apr 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Understand the differences between an API gateway and a load balancer. Learn when to use each, how they complement each other, and where they overlap.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[API Monetization Models & Gateway Guide]]></title>
+            <link>https://apisix.apache.org/learning-center/api-monetization-guide</link>
+            <guid>api-monetization-guide</guid>
+            <pubDate>Tue, 14 Apr 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Learn how to monetize APIs with freemium, pay-per-call, subscription tiers, and revenue sharing using API gateway metering, quotas, and billing logs.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[APISIX vs Kong: Architecture & Tradeoffs]]></title>
+            <link>https://apisix.apache.org/learning-center/apisix-vs-kong</link>
+            <guid>apisix-vs-kong</guid>
+            <pubDate>Tue, 14 Apr 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Compare Apache APISIX and Kong across deployment topology, configuration, plugins, Kubernetes integration, performance testing, and migration tradeoffs.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Kubernetes API Gateway: Gateway API Guide]]></title>
+            <link>https://apisix.apache.org/learning-center/kubernetes-api-gateway</link>
+            <guid>kubernetes-api-gateway</guid>
+            <pubDate>Tue, 14 Apr 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Compare Kubernetes Gateway API vs Ingress, understand controller architecture, and evaluate Apache APISIX deployment patterns for Kubernetes.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[MCP & AI Gateway Architecture for LLMs]]></title>
+            <link>https://apisix.apache.org/learning-center/mcp-protocol-ai-gateway</link>
+            <guid>mcp-protocol-ai-gateway</guid>
+            <pubDate>Tue, 14 Apr 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Learn how Model Context Protocol (MCP) connects AI agents to tools and how an AI gateway or Apache APISIX secures, routes, and observes LLM API traffic.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[Open Source API Gateway Comparison Guide]]></title>
+            <link>https://apisix.apache.org/learning-center/open-source-api-gateway-comparison</link>
+            <guid>open-source-api-gateway-comparison</guid>
+            <pubDate>Tue, 14 Apr 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Compare open-source API gateways—Apache APISIX, Kong OSS, Envoy, and Traefik—across architecture, dynamic routing, plugins, Kubernetes, and selection fit.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[What is an API Gateway? Definition, Benefits & Use Cases]]></title>
+            <link>https://apisix.apache.org/learning-center/what-is-an-api-gateway</link>
+            <guid>what-is-an-api-gateway</guid>
+            <pubDate>Tue, 14 Apr 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Learn what an API Gateway is, how it handles routing, authentication, rate limiting, observability, and where Apache APISIX fits.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[What Is gRPC? Streaming & API Gateway Guide]]></title>
+            <link>https://apisix.apache.org/learning-center/what-is-grpc</link>
+            <guid>what-is-grpc</guid>
+            <pubDate>Tue, 14 Apr 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Learn how the gRPC protocol uses Protocol Buffers, HTTP/2, and streaming, and how Apache APISIX operates as a gRPC gateway for proxying and transcoding.]]></description>
+        </item>
+        <item>
+            <title><![CDATA[What Is mTLS? Mutual TLS vs TLS Guide]]></title>
+            <link>https://apisix.apache.org/learning-center/what-is-mutual-tls</link>
+            <guid>what-is-mutual-tls</guid>
+            <pubDate>Tue, 14 Apr 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Learn how mutual TLS (mTLS) authentication verifies client certificates, how mTLS vs TLS differs, and how Apache APISIX enforces mTLS at the API gateway.]]></description>
+        </item>
+    </channel>
+</rss>

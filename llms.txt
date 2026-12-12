@@ -1,0 +1,87 @@
+# Apache APISIX
+
+> Apache APISIX is a dynamic, real-time, high-performance open-source API gateway and AI gateway under the Apache Software Foundation, providing load balancing, authentication, rate limiting, observability, MCP/LLM traffic governance, and 100+ plugins.
+
+Agents and crawlers can fetch clean Markdown for any documentation, learning-center, integration, cookbook, article, or blog detail page either by appending `index.md` to its canonical URL or by sending `Accept: text/markdown`.
+
+## Core Documentation
+
+- [Getting Started](https://apisix.apache.org/docs/apisix/getting-started/README/index.md): Install and configure Apache APISIX
+- [Architecture](https://apisix.apache.org/docs/apisix/architecture-design/apisix/index.md): How APISIX works internally
+- [Routes](https://apisix.apache.org/docs/apisix/terminology/route/index.md): Define routing rules for API traffic
+- [Upstreams](https://apisix.apache.org/docs/apisix/terminology/upstream/index.md): Configure backend service targets
+- [Plugins](https://apisix.apache.org/docs/apisix/terminology/plugin/index.md): Extend APISIX with built-in and custom plugins
+- [Plugin Hub](https://apisix.apache.org/plugins/): Browse all 100+ available plugins
+- [Admin API](https://apisix.apache.org/docs/apisix/admin-api/index.md): Manage APISIX configuration via REST API
+
+## Authentication & Security
+
+- [Key Authentication](https://apisix.apache.org/docs/apisix/plugins/key-auth/index.md): Simple API key-based authentication
+- [JWT Authentication](https://apisix.apache.org/docs/apisix/plugins/jwt-auth/index.md): JSON Web Token validation
+- [OpenID Connect](https://apisix.apache.org/docs/apisix/plugins/openid-connect/index.md): SSO with OIDC providers
+- [mTLS](https://apisix.apache.org/docs/apisix/mtls/index.md): Mutual TLS for zero-trust security
+- [CORS](https://apisix.apache.org/docs/apisix/plugins/cors/index.md): Cross-origin resource sharing
+
+## Traffic Control
+
+- [Rate Limiting (limit-req)](https://apisix.apache.org/docs/apisix/plugins/limit-req/index.md): Request rate limiting with leaky bucket
+- [Rate Limiting (limit-count)](https://apisix.apache.org/docs/apisix/plugins/limit-count/index.md): Fixed window counter-based rate limiting
+- [Concurrency Limiting](https://apisix.apache.org/docs/apisix/plugins/limit-conn/index.md): Connection concurrency control
+- [Traffic Split](https://apisix.apache.org/docs/apisix/plugins/traffic-split/index.md): Canary releases and A/B testing
+- [Proxy Cache](https://apisix.apache.org/docs/apisix/plugins/proxy-cache/index.md): Response caching
+
+## AI Gateway
+
+- [AI Gateway Overview](https://apisix.apache.org/ai-gateway/): LLM proxy for AI workloads
+- [AI Proxy Plugin](https://apisix.apache.org/docs/apisix/plugins/ai-proxy/index.md): Route requests to documented LLM providers and OpenAI-compatible endpoints
+- [AI RAG Plugin](https://apisix.apache.org/docs/apisix/plugins/ai-rag/index.md): Retrieval-augmented generation support
+
+## Integrations & Cookbooks
+
+- [Integration Hub](https://apisix.apache.org/integrations/): How Apache APISIX connects to external products, with version and testing details
+- [Apache APISIX with LocalAI](https://apisix.apache.org/integrations/localai/index.md): Route OpenAI-compatible LocalAI chat traffic through Apache APISIX
+- [Apache APISIX with Redis](https://apisix.apache.org/integrations/redis/index.md): Redis-backed AI response caching, shared token counters, and distributed request quotas
+- [Cookbooks](https://apisix.apache.org/cookbooks/): Step-by-step guides for common Apache APISIX tasks
+- [LocalAI chat completions](https://apisix.apache.org/cookbooks/localai-chat-completions/index.md): Put APISIX in front of a private LocalAI chat endpoint
+- [Redis exact and semantic AI cache](https://apisix.apache.org/cookbooks/redis-ai-cache/index.md): Set up and test exact hits, semantic matches, tenant isolation, and Redis failures
+- [Shared Redis token quota](https://apisix.apache.org/cookbooks/redis-shared-token-quota/index.md): Share an LLM token counter across APISIX nodes with Redis
+
+## Observability
+
+- [Prometheus](https://apisix.apache.org/docs/apisix/plugins/prometheus/index.md): Metrics export for monitoring
+- [Datadog](https://apisix.apache.org/docs/apisix/plugins/datadog/index.md): Integration with Datadog
+- [Zipkin](https://apisix.apache.org/docs/apisix/plugins/zipkin/index.md): Distributed tracing
+
+## Kubernetes
+
+- [APISIX Ingress Controller](https://apisix.apache.org/docs/ingress-controller/overview/index.md): Kubernetes-native API gateway
+- [Gateway API](https://apisix.apache.org/docs/ingress-controller/concepts/gateway-api/index.md): Kubernetes Gateway API support
+
+## Learning Center
+
+- [What is an API Gateway?](https://apisix.apache.org/learning-center/what-is-an-api-gateway/index.md): Definition, benefits, and use cases
+- [API Gateway vs API Management Compared](https://apisix.apache.org/learning-center/api-gateway-vs-api-management/index.md): Runtime gateway capabilities compared with full API lifecycle management
+- [API Gateway vs Service Mesh Architecture](https://apisix.apache.org/learning-center/api-gateway-vs-service-mesh/index.md): API consumer policies compared with workload communication, including overlap and combined architectures
+- [API Governance: Framework and Best Practices](https://apisix.apache.org/learning-center/api-governance/index.md): Design-time and runtime governance, operating models, and implementation practices
+- [API Gateway Authentication Methods Guide](https://apisix.apache.org/learning-center/api-gateway-authentication/index.md): Auth at gateway layer (JWT, OAuth 2.0, OIDC, mTLS, HMAC)
+- [API Gateway for Microservices Patterns](https://apisix.apache.org/learning-center/api-gateway-for-microservices/index.md): Microservices architecture with API gateway
+- [API Gateway Rate Limiting: Algorithms](https://apisix.apache.org/learning-center/api-gateway-rate-limiting/index.md): Algorithm tradeoffs, APISIX plugin roles, distributed counters, and client response guidance
+- [API Gateway vs Load Balancer Differences](https://apisix.apache.org/learning-center/api-gateway-vs-load-balancer/index.md): Gateway vs load balancer comparison
+- [Kubernetes API Gateway: Gateway API Guide](https://apisix.apache.org/learning-center/kubernetes-api-gateway/index.md): Kubernetes Gateway API and Ingress
+- [API Monetization Models & Gateway Guide](https://apisix.apache.org/learning-center/api-monetization-guide/index.md): API pricing and monetization models
+- [Open Source API Gateway Comparison Guide](https://apisix.apache.org/learning-center/open-source-api-gateway-comparison/index.md): Apache APISIX, Kong OSS, Envoy, and Traefik compared
+- [What Is gRPC? Streaming & API Gateway Guide](https://apisix.apache.org/learning-center/what-is-grpc/index.md): gRPC protocol, streaming, and API gateway proxying and transcoding
+- [What Is mTLS? Mutual TLS vs TLS Guide](https://apisix.apache.org/learning-center/what-is-mutual-tls/index.md): Mutual TLS client certificates and zero-trust security
+- [API Gateway Security Best Practices](https://apisix.apache.org/learning-center/api-gateway-security/index.md): API security, WAF, rate limiting, zero trust
+- [APISIX vs Kong: Architecture & Tradeoffs](https://apisix.apache.org/learning-center/apisix-vs-kong/index.md): Compare deployment topology, configuration, plugins, Kubernetes integration, performance testing, and migration tradeoffs
+- [APISIX vs AISIX: API vs AI-Native Gateway](https://apisix.apache.org/learning-center/apisix-vs-aisix/index.md): General-purpose API and AI gateway vs a dedicated AI-native gateway
+- [APISIX vs AWS API Gateway: OSS vs Cloud](https://apisix.apache.org/learning-center/apisix-vs-aws-api-gateway/index.md): Open-source self-hosted gateway vs managed cloud service, cost at scale, lock-in
+- [APISIX vs NGINX: API Gateway vs Proxy](https://apisix.apache.org/learning-center/apisix-vs-nginx/index.md): How APISIX builds a full API gateway on top of NGINX; NGINX Plus comparison
+- [APISIX vs Envoy: API Gateway vs Proxy](https://apisix.apache.org/learning-center/apisix-vs-envoy/index.md): Turnkey gateway vs a proxy that needs a separate control plane; service mesh
+- [APISIX vs Traefik: Routing & Kubernetes](https://apisix.apache.org/learning-center/apisix-vs-traefik/index.md): Configuration, service discovery, Kubernetes, extensibility, and performance testing
+- [APISIX vs Apigee: Gateway vs Full APIM](https://apisix.apache.org/learning-center/apisix-vs-apigee/index.md): Open-source gateway vs full enterprise API management platform, scope and cost
+- [MCP & AI Gateway Architecture for LLMs](https://apisix.apache.org/learning-center/mcp-protocol-ai-gateway/index.md): Model Context Protocol and AI gateway architecture for LLM API traffic
+
+## Full Documentation & Content Index
+
+- [Complete Markdown Index (llms-full.txt)](https://apisix.apache.org/llms-full.txt): Full deduplicated catalog of 624 English and 507 translated Chinese Markdown pages
