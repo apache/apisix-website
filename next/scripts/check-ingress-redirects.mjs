@@ -156,6 +156,8 @@ for (const slug of [
   'how-to-build-extra/',
   'how-to-buildXmd/',
   '3.9/how-to-build/',
+  '3.12/how-to-build/',
+  '3X13/how-to-build/',
   '3.15/how-to-build/',
 ]) {
   assert.equal(firstRedirect(`/docs/apisix/${slug}`), null, `Unexpected redirect for ${slug}`);
