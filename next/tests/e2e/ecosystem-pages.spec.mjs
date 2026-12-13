@@ -202,12 +202,24 @@ test('the downloadable dashboard uses the selected Prometheus data source and li
   const dashboard = JSON.parse(await readFile(file, 'utf8'));
   expect(dashboard.__inputs).toContainEqual(expect.objectContaining({ name: 'DS_PROMETHEUS', pluginId: 'prometheus' }));
   expect(dashboard.links.map((link) => link.url)).toContain('https://apisix.apache.org/cookbooks/ai-gateway-grafana/');
+  const source = { type: 'prometheus', uid: '${DS_PROMETHEUS}' };
+  expect(dashboard.templating.list).toContainEqual(expect.objectContaining({
+    name: 'route_id', datasource: source, multi: true, includeAll: true, allValue: '.+',
+  }));
   const panels = dashboard.panels.filter((panel) => panel.type !== 'row');
   expect(panels).toHaveLength(12);
   for (const panel of panels) {
-    expect(panel.datasource).toEqual({ type: 'prometheus', uid: '${DS_PROMETHEUS}' });
+    expect(panel.datasource).toEqual(source);
     expect(panel.targets.length).toBeGreaterThan(0);
-    for (const target of panel.targets) expect(target.expr).toContain('$route_id');
+    for (const target of panel.targets) {
+      expect(target.datasource ?? panel.datasource).toEqual(source);
+      const selectors = [...target.expr.matchAll(/(apisix_\w+)\{([^}]+)\}/g)];
+      expect(selectors.length).toBeGreaterThan(0);
+      for (const [, metric, labels] of selectors) {
+        const key = metric === 'apisix_http_status' ? 'route' : 'route_id';
+        expect(labels.split(',')).toContain(key + '=~"$route_id"');
+      }
+    }
   }
 });
 

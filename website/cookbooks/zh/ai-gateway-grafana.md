@@ -7,7 +7,7 @@ difficulty: 中等
 duration: 15 分钟
 ---
 
-[下载 AI 网关 Grafana 仪表盘 JSON](https://raw.githubusercontent.com/apache/apisix-website/master/examples/ai-gateway-grafana/dashboard.json)，比较收到首个 Token 和上游返回完整响应各要等多久。仪表盘使用 APISIX 3.21.0 导出的 Prometheus 指标，默认汇总所选数据源中所有路由 ID 非空的数据。
+[下载 AI 网关 Grafana 仪表盘 JSON](https://raw.githubusercontent.com/apache/apisix-website/master/examples/ai-gateway-grafana/dashboard.json)，比较流式请求的首块数据延迟和上游响应总耗时。仪表盘使用 APISIX 3.21.0 导出的 Prometheus 指标，默认汇总所选数据源中所有路由 ID 非空的数据。
 
 ## 导入仪表盘并选择路由
 
@@ -23,9 +23,11 @@ duration: 15 分钟
 | 面板 | 指标含义 |
 |---|---|
 | AI request rate | 每秒分类为 `ai_chat` 或 `ai_stream` 的响应数，包含错误响应。可按 HTTP 状态码查看明细。 |
-| Streaming TTFT | 流式请求的首个 Token 延迟。对比 p50 和 p95，了解响应较慢的请求需要多等多久。 |
-| Full response | 上游返回完整响应的耗时，单位为毫秒，流式请求计算到最后一块数据。若首个 Token 延迟稳定而完整响应的 p95 上升，可以检查输出长度。 |
+| Streaming TTFT | APISIX 读到第一块上游响应数据所需的时间。对比 p50 和 p95，了解响应较慢的请求需要多等多久。 |
+| Full response | 到上游响应读取结束时的总耗时，单位为毫秒。若首个 Token 延迟稳定而完整响应的 p95 上升，可以检查输出长度。 |
 | Input / Output tokens | 按模型统计每秒输入和输出的 Token 数。提供商未返回用量时可能显示为零，缓存命中可能归入 **Unspecified**。 |
+
+对于流式请求，APISIX [在解码第一块数据之前就记录 TTFT](https://github.com/apache/apisix/blob/07446140f87b475330ab86f280b94eaf2aeda020/apisix/plugins/ai-providers/base.lua#L568-L673)。这一块可能只包含元数据，此时用户还看不到生成的文本。即使数据流在发送 HTTP 200 后中断，请求也可能计入响应总耗时。排查响应截断时，还需要核对模型服务是否发出了结束事件。
 
 APISIX 仅在状态码小于 400 且首个 Token 耗时非零时[记录延迟](https://github.com/apache/apisix/blob/07446140f87b475330ab86f280b94eaf2aeda020/apisix/plugins/prometheus/exporter.lua#L876-L900)。Prometheus [根据直方图的桶估算分位数](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile)。两个 p95 的差值不能用来推算某个请求从首个 Token 到结束的耗时。
 

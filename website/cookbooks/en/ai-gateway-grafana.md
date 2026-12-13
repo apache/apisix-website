@@ -35,9 +35,11 @@ evidence_url: https://github.com/apache/apisix/blob/07446140f87b475330ab86f280b9
 | Panel | What it measures |
 |---|---|
 | AI request rate | Responses per second classified as `ai_chat` or `ai_stream`, including errors. Check the HTTP status chart for the breakdown. |
-| Streaming TTFT | Time to first token for streaming requests. Compare p50 with p95 to see how much longer slower requests take to start. |
-| Full response | Upstream time through the final chunk, in milliseconds. A stable TTFT and rising full response p95 can be a reason to check response lengths. |
+| Streaming TTFT | Time until APISIX reads the first upstream body chunk. Compare p50 with p95 to see how much longer slower requests take to start. |
+| Full response | Elapsed time until the upstream read ends, in milliseconds. A stable TTFT and rising full response p95 can be a reason to check response lengths. |
 | Input and output tokens | Prompt and completion tokens per second by model. A provider that omits usage can leave these at zero. Cache hits can appear under **Unspecified**. |
+
+For streams, APISIX [records TTFT before decoding the first chunk](https://github.com/apache/apisix/blob/07446140f87b475330ab86f280b94eaf2aeda020/apisix/plugins/ai-providers/base.lua#L568-L673). That chunk can contain metadata before any text appears. A stream interrupted after HTTP 200 can still contribute to full response latency. Check the provider’s completion event separately when diagnosing truncated responses.
 
 APISIX [records latency](https://github.com/apache/apisix/blob/07446140f87b475330ab86f280b94eaf2aeda020/apisix/plugins/prometheus/exporter.lua#L876-L900) only for status codes below 400 with a nonzero first-token time. Prometheus [estimates percentiles from histogram buckets](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile). Subtracting two p95 values cannot tell you how long an individual stream took after its first token.
 
