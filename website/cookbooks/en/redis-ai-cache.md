@@ -18,7 +18,7 @@ reviewed_at: "2026-08-25"
 evidence_url: https://github.com/apache/apisix/blob/0796d9c2cbedb1f8bf8194292ff526599f4fde20/apisix/plugins/ai-cache.lua
 ---
 
-A `MISS` followed by a `HIT` is not enough to validate an AI cache. This cookbook checks that cache hits avoid model calls, semantic matching stays within the supported request format, tenants remain isolated, incomplete streams are not cached, and Redis failures fall back to the LLM.
+A `MISS` followed by a `HIT` is not enough to validate response caching in the [APISIX AI Gateway](/ai-gateway/). This cookbook checks that cache hits avoid model calls, semantic matching stays within the supported request format, tenants remain isolated, incomplete streams are not cached, and Redis failures fall back to the LLM.
 
 ## What you'll test
 

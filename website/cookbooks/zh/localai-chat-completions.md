@@ -7,7 +7,7 @@ difficulty: 中等
 duration: 30 分钟
 ---
 
-本指南只创建一条对外的 Chat Completions Route。客户端使用 OpenAI 风格的 Bearer Token 向 APISIX 认证；APISIX 删除该 Token，再使用另一份 LocalAI 凭据访问上游。
+本指南在 [APISIX AI 网关](/zh/ai-gateway/) 上创建一条对外的 Chat Completions Route，代理对私有 LocalAI 端点的请求。客户端使用 OpenAI 风格的 Bearer Token 向 APISIX 认证；APISIX 删除该 Token，再使用另一份 LocalAI 凭据访问上游。
 
 ## 准备工作
 
