@@ -1,0 +1,565 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_PROMETHEUS",
+      "label": "Prometheus",
+      "description": "Select the data source that scrapes Apache APISIX.",
+      "type": "datasource",
+      "pluginId": "prometheus",
+      "pluginName": "Prometheus"
+    }
+  ],
+  "id": null,
+  "uid": "apache-apisix-ai-gateway",
+  "title": "Apache APISIX AI Gateway",
+  "description": "Monitor AI traffic, upstream latency, token usage and optional ai-cache lookups. Requires the default apisix_ prefix and labels, with prefer_name disabled. Queries aggregate matching routes across all targets in this data source. Set the Prometheus data source scrape interval to match your scrape job.",
+  "tags": ["apache-apisix", "ai-gateway", "prometheus"],
+  "links": [
+    {
+      "type": "link",
+      "title": "APISIX setup and troubleshooting",
+      "url": "https://apisix.apache.org/cookbooks/ai-gateway-grafana/",
+      "targetBlank": true,
+      "includeVars": false,
+      "keepTime": false
+    }
+  ],
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "timezone": "browser",
+  "time": {"from": "now-1h", "to": "now"},
+  "refresh": "30s",
+  "graphTooltip": 1,
+  "templating": {
+    "list": [
+      {
+        "name": "route_id",
+        "label": "Route ID",
+        "description": "Select one or more route IDs. Keep prefer_name disabled and retain the default route and route_id labels. All includes every nonempty ID in this data source.",
+        "type": "query",
+        "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+        "query": {
+          "query": "label_values({__name__=~\"apisix_llm_prompt_tokens|apisix_ai_cache_(hits|misses|bypasses)_total\",route_id!=\"\"}, route_id)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".+",
+        "current": {"selected": true, "text": ["All"], "value": ["$__all"]},
+        "options": []
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "AI request rate",
+      "description": "HTTP responses classified as ai_chat or ai_stream, including errors. The HTTP counter uses the route label. Keep prefer_name disabled to match the route IDs in the other panels.",
+      "gridPos": {"x": 0, "y": 0, "w": 6, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {
+        "defaults": {"unit": "reqps", "min": 0, "color": {"mode": "fixed", "fixedColor": "blue"}},
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "reduceOptions": {"calcs": ["last"], "fields": "", "values": false}
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(apisix_http_status{route=~\"$route_id\",request_type=~\"ai_chat|ai_stream\"}[$__rate_interval]))",
+          "legendFormat": "Requests",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Streaming TTFT · p95",
+      "description": "Estimated time to first token for ai_stream responses. APISIX excludes status codes of 400 or higher and requests with a zero first-token time. Non-streaming traffic produces no TTFT samples.",
+      "gridPos": {"x": 6, "y": 0, "w": 6, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {
+        "defaults": {"unit": "ms", "min": 0, "color": {"mode": "fixed", "fixedColor": "orange"}},
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "reduceOptions": {"calcs": ["last"], "fields": "", "values": false}
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le)(rate(apisix_llm_latency_bucket{route_id=~\"$route_id\",type=\"ttft\",request_type=\"ai_stream\"}[$__rate_interval]))) >= 0",
+          "legendFormat": "p95",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Full response · p95",
+      "description": "Estimated time until the full upstream response completes, including the last chunk for streams. APISIX excludes status codes of 400 or higher and requests with a zero first-token time.",
+      "gridPos": {"x": 12, "y": 0, "w": 6, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {
+        "defaults": {"unit": "ms", "min": 0, "color": {"mode": "fixed", "fixedColor": "yellow"}},
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "reduceOptions": {"calcs": ["last"], "fields": "", "values": false}
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le)(rate(apisix_llm_latency_bucket{route_id=~\"$route_id\",type=\"total\"}[$__rate_interval]))) >= 0",
+          "legendFormat": "p95",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Cache hit ratio",
+      "description": "Hits divided by hits plus misses across the selected routes. Bypasses are excluded. An absent hit or miss rate contributes zero only when the other rate is positive. Gaps indicate no measured lookups.",
+      "gridPos": {"x": 18, "y": 0, "w": 6, "h": 4},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "color": {"mode": "fixed", "fixedColor": "purple"},
+          "max": 1,
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "reduceOptions": {"calcs": ["last"], "fields": "", "values": false}
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(sum(rate(apisix_ai_cache_hits_total{route_id=~\"$route_id\"}[$__rate_interval])) or vector(0)) / (((sum(rate(apisix_ai_cache_hits_total{route_id=~\"$route_id\"}[$__rate_interval])) or vector(0)) + (sum(rate(apisix_ai_cache_misses_total{route_id=~\"$route_id\"}[$__rate_interval])) or vector(0))) > 0)",
+          "legendFormat": "Hit ratio",
+          "instant": true,
+          "range": false
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "row",
+      "title": "Traffic and concurrency",
+      "collapsed": false,
+      "gridPos": {"x": 0, "y": 4, "w": 24, "h": 1},
+      "panels": []
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "AI requests by HTTP status",
+      "description": "HTTP responses classified as ai_chat or ai_stream, including errors. The HTTP counter uses the route label. Keep prefer_name disabled to match the route IDs in the other panels.",
+      "gridPos": {"x": 0, "y": 5, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "min": 0,
+          "color": {"mode": "palette-classic"},
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 8,
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "spanNulls": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {"id": "byRegexp", "options": "^HTTP 4[0-9]{2}$"},
+            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "orange"}}]
+          },
+          {
+            "matcher": {"id": "byRegexp", "options": "^HTTP 5[0-9]{2}$"},
+            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "red"}}]
+          }
+        ]
+      },
+      "options": {
+        "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (code)(rate(apisix_http_status{route=~\"$route_id\",request_type=~\"ai_chat|ai_stream\"}[$__rate_interval]))",
+          "legendFormat": "HTTP {{code}}",
+          "instant": false,
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Active upstream requests by instance",
+      "description": "Sum of the sampled connection gauge by LLM instance. Short calls can finish between samples. Retries in ai-proxy-multi can leave the gauge inflated on failed instances.",
+      "gridPos": {"x": 12, "y": 5, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0,
+          "color": {"mode": "palette-classic"},
+          "decimals": 0,
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 8,
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (node) (apisix_llm_active_connections{route_id=~\"$route_id\"})",
+          "legendFormat": "{{node}}",
+          "instant": false,
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "row",
+      "title": "Upstream latency",
+      "collapsed": false,
+      "gridPos": {"x": 0, "y": 13, "w": 24, "h": 1},
+      "panels": []
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Streaming time to first token",
+      "description": "Estimated time to first token for ai_stream responses. APISIX excludes status codes of 400 or higher and requests with a zero first-token time. Non-streaming traffic produces no TTFT samples.",
+      "gridPos": {"x": 0, "y": 14, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "min": 0,
+          "color": {"mode": "palette-classic"},
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 8,
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "spanNulls": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {"id": "byName", "options": "p50"},
+            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "blue"}}]
+          },
+          {
+            "matcher": {"id": "byName", "options": "p95"},
+            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "orange"}}]
+          }
+        ]
+      },
+      "options": {
+        "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.5, sum by (le)(rate(apisix_llm_latency_bucket{route_id=~\"$route_id\",type=\"ttft\",request_type=\"ai_stream\"}[$__rate_interval]))) >= 0",
+          "legendFormat": "p50",
+          "instant": false,
+          "range": true
+        },
+        {
+          "refId": "B",
+          "expr": "histogram_quantile(0.95, sum by (le)(rate(apisix_llm_latency_bucket{route_id=~\"$route_id\",type=\"ttft\",request_type=\"ai_stream\"}[$__rate_interval]))) >= 0",
+          "legendFormat": "p95",
+          "instant": false,
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Full response by request type · p95",
+      "description": "Estimated time until the full upstream response completes, including the last chunk for streams. APISIX excludes status codes of 400 or higher and requests with a zero first-token time.",
+      "gridPos": {"x": 12, "y": 14, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "min": 0,
+          "color": {"mode": "palette-classic"},
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 8,
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le, request_type)(rate(apisix_llm_latency_bucket{route_id=~\"$route_id\",type=\"total\"}[$__rate_interval]))) >= 0",
+          "legendFormat": "{{request_type}}",
+          "instant": false,
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "row",
+      "title": "Token usage",
+      "collapsed": false,
+      "gridPos": {"x": 0, "y": 22, "w": 24, "h": 1},
+      "panels": []
+    },
+    {
+      "id": 12,
+      "type": "timeseries",
+      "title": "Input tokens by model",
+      "description": "Reported prompt tokens per second, grouped by effective target model. Unspecified groups empty model labels, including cache hits. A zero can also mean the provider omitted usage data.",
+      "gridPos": {"x": 0, "y": 23, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: tokens/s",
+          "min": 0,
+          "color": {"mode": "palette-classic"},
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 8,
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (llm_model)(rate(apisix_llm_prompt_tokens{route_id=~\"$route_id\",llm_model!=\"\"}[$__rate_interval]))",
+          "legendFormat": "{{llm_model}}",
+          "instant": false,
+          "range": true
+        },
+        {
+          "refId": "B",
+          "expr": "sum(rate(apisix_llm_prompt_tokens{route_id=~\"$route_id\",llm_model=\"\"}[$__rate_interval]))",
+          "legendFormat": "Unspecified",
+          "instant": false,
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "type": "timeseries",
+      "title": "Output tokens by model",
+      "description": "Reported completion tokens per second, grouped by effective target model. Unspecified groups empty model labels, including cache hits. A zero can also mean the provider omitted usage data.",
+      "gridPos": {"x": 12, "y": 23, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: tokens/s",
+          "min": 0,
+          "color": {"mode": "palette-classic"},
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 8,
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (llm_model)(rate(apisix_llm_completion_tokens{route_id=~\"$route_id\",llm_model!=\"\"}[$__rate_interval]))",
+          "legendFormat": "{{llm_model}}",
+          "instant": false,
+          "range": true
+        },
+        {
+          "refId": "B",
+          "expr": "sum(rate(apisix_llm_completion_tokens{route_id=~\"$route_id\",llm_model=\"\"}[$__rate_interval]))",
+          "legendFormat": "Unspecified",
+          "instant": false,
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "type": "row",
+      "title": "AI cache",
+      "collapsed": false,
+      "gridPos": {"x": 0, "y": 31, "w": 24, "h": 1},
+      "panels": []
+    },
+    {
+      "id": 15,
+      "type": "timeseries",
+      "title": "Cache hit ratio over time",
+      "description": "Hits divided by hits plus misses across the selected routes. Bypasses are excluded. An absent hit or miss rate contributes zero only when the other rate is positive. Gaps indicate no measured lookups.",
+      "gridPos": {"x": 0, "y": 32, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "color": {"mode": "fixed", "fixedColor": "purple"},
+          "max": 1,
+          "decimals": 1,
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 8,
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(sum(rate(apisix_ai_cache_hits_total{route_id=~\"$route_id\"}[$__rate_interval])) or vector(0)) / (((sum(rate(apisix_ai_cache_hits_total{route_id=~\"$route_id\"}[$__rate_interval])) or vector(0)) + (sum(rate(apisix_ai_cache_misses_total{route_id=~\"$route_id\"}[$__rate_interval])) or vector(0))) > 0)",
+          "legendFormat": "Hit ratio",
+          "instant": false,
+          "range": true
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "type": "timeseries",
+      "title": "Cache outcomes by layer",
+      "description": "Only hits carry the layer label. Misses and bypasses each count once per request. Each series appears after APISIX records that outcome and Prometheus has enough samples.",
+      "gridPos": {"x": 12, "y": 32, "w": 12, "h": 8},
+      "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "min": 0,
+          "color": {"mode": "palette-classic"},
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 8,
+            "lineWidth": 2,
+            "showPoints": "auto",
+            "spanNulls": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {"id": "byName", "options": "Hit · exact"},
+            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "green"}}]
+          },
+          {
+            "matcher": {"id": "byName", "options": "Hit · semantic"},
+            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "blue"}}]
+          },
+          {
+            "matcher": {"id": "byName", "options": "Miss"},
+            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "orange"}}]
+          },
+          {
+            "matcher": {"id": "byName", "options": "Bypass"},
+            "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "purple"}}]
+          }
+        ]
+      },
+      "options": {
+        "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (layer)(rate(apisix_ai_cache_hits_total{route_id=~\"$route_id\"}[$__rate_interval]))",
+          "legendFormat": "Hit · {{layer}}",
+          "instant": false,
+          "range": true
+        },
+        {
+          "refId": "B",
+          "expr": "sum(rate(apisix_ai_cache_misses_total{route_id=~\"$route_id\"}[$__rate_interval]))",
+          "legendFormat": "Miss",
+          "instant": false,
+          "range": true
+        },
+        {
+          "refId": "C",
+          "expr": "sum(rate(apisix_ai_cache_bypasses_total{route_id=~\"$route_id\"}[$__rate_interval]))",
+          "legendFormat": "Bypass",
+          "instant": false,
+          "range": true
+        }
+      ]
+    }
+  ]
+}
