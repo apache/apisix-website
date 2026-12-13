@@ -329,7 +329,7 @@ for (const prefix of ['', '/zh']) {
     const path = '/blog/2026/12/13/ai-gateway-opentelemetry-tracing/';
     const cover = '/img/ai-gateway/jaeger-chat.png';
     const canonical = SITE + prefix + path;
-    await page.goto(`${prefix}/blog/2022/02/28/apisix-integration-opentelemetry-plugin/`);
+    await page.goto(`${prefix}/blog/2022/02/28/apisix-integration-opentelemetry-plugin/`, { waitUntil: 'domcontentloaded' });
     await page.locator(`article.prose p a[href="${prefix}${path}"]`).click();
     await expect(page).toHaveURL(prefix + path);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
@@ -339,6 +339,7 @@ for (const prefix of ['', '/zh']) {
 
     const image = page.locator('article.prose img');
     await expect(image).toHaveAttribute('src', cover);
+    await expect(image).toHaveAttribute('alt', /Jaeger.*chat.*local-ai.*200/);
     await expect.poll(() => image.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', SITE + cover);
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', SITE + cover);
@@ -347,7 +348,7 @@ for (const prefix of ['', '/zh']) {
       mainEntityOfPage: canonical, image: SITE + cover,
     });
 
-    const header = 'traceparent: 00-${trace_id}-${parent_id}-01';
+    const header = '-H "traceparent: 00-${trace_id}-${parent_id}-01"';
     await expect(page.locator('article pre').filter({ hasText: header })).toHaveCount(1);
     const markdown = await page.request.get(prefix + path + 'index.md');
     expect(markdown.status()).toBe(200);

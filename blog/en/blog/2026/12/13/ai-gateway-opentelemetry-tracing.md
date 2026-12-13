@@ -9,6 +9,7 @@ keywords:
   - Jaeger
 tags: [Ecosystem]
 image: /img/ai-gateway/jaeger-chat.png
+imageAlt: "Jaeger span for the chat route and local-ai service ID showing an upstream HTTP 200 response"
 ---
 
 When chat latency rises, use Prometheus to find the affected AI Gateway route and time window. Search Jaeger for OpenTelemetry spans on that route. To follow one new request through Apache APISIX, send a known trace ID. A p95 chart alone cannot tell you which request was slow.

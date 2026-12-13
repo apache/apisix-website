@@ -9,6 +9,7 @@ keywords:
   - Jaeger
 tags: [Ecosystem]
 image: /img/ai-gateway/jaeger-chat.png
+imageAlt: "Jaeger 中的网关 span 显示路由为 chat，服务 ID 为 local-ai，上游返回 HTTP 200"
 ---
 
 聊天响应变慢时，先用 Prometheus 找出 AI 网关中延迟升高的路由和时间段，再到 Jaeger 查找这条路由的 OpenTelemetry span。要追踪一次新的请求，可以在调用 Apache APISIX 时指定 Trace ID。单凭 p95 曲线无法反推出具体是哪次请求慢。
