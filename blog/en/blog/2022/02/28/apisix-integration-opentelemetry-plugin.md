@@ -156,7 +156,7 @@ curl http://127.0.0.1:9080/apisix/admin/routes/1001 \
 You can enable `opentelemetry` plugin in any of the above three methods. The following example uses the example of method three to create a route. After the creation is successful, you can refer to the following commands to access the route:
 
 ```Shell
-curl -X PUT -H `x-custom-ot-key: test-ot-val` http://127.0.0.1:9080/put
+curl -X PUT -H 'x-custom-ot-key: test-ot-val' http://127.0.0.1:9080/put
 ```
 
 After the access is successful, you can see the details of the span similar to `/put` in the Jaeger UI, and you can see that the custom tags in the route are displayed in the Tags list: `http_x-custom-ot-key` and `route_id`.

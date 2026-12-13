@@ -85,7 +85,7 @@ We use Apache APISIX to bind a single CPU on AWS c7g.large, GCP t2a-standard-2, 
 
 Use the [APISIX benchmark guide](/docs/apisix/benchmark/) to check the workload and units before comparing results. Its reverse proxy test uses a 1 KB response and reports latency in microseconds. The charts below describe the four instances tested in 2022.
 
-1. Record the APISIX release, instance type, CPU allocation, client location, response size and connection settings. Save the revision of the [benchmark script](https://github.com/apache/apisix/blob/master/benchmark/run.sh) you use.
+1. Use an isolated test environment. Record the APISIX release, instance type, CPU allocation, client location, response size and connection settings. Include the load generator version and the target request rate.
 2. Send the same request directly to the upstream and through a single APISIX route. Keep the offered load fixed and record successful requests per second, latency percentiles and errors for each path.
 3. Enable [limit-count](/docs/apisix/plugins/limit-count/) and [Prometheus](/docs/apisix/plugins/prometheus/) on that route. Report rate-limited requests separately. A quick rejection can lower the measured latency even when successful requests take longer.
 
