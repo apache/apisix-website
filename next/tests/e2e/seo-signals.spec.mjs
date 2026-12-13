@@ -323,3 +323,34 @@ test('Learning Center guides emit 50-60 char titles, FAQPage JSON-LD, and single
     'Apache APISIX should not be described as a dedicated gateway product for MCP',
   );
 });
+
+for (const prefix of ['', '/zh']) {
+  test(`tracing guide is linked and publishes a local cover with absolute metadata (${prefix || 'en'})`, async ({ page }) => {
+    const path = '/blog/2026/12/13/ai-gateway-opentelemetry-tracing/';
+    const cover = '/img/ai-gateway/jaeger-chat.png';
+    const canonical = SITE + prefix + path;
+    await page.goto(`${prefix}/blog/2022/02/28/apisix-integration-opentelemetry-plugin/`);
+    await page.locator(`article.prose p a[href="${prefix}${path}"]`).click();
+    await expect(page).toHaveURL(prefix + path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
+    expect(await alternateMap(page)).toEqual({
+      en: SITE + path, zh: SITE + '/zh' + path, 'x-default': SITE + path,
+    });
+
+    const image = page.locator('article.prose img');
+    await expect(image).toHaveAttribute('src', cover);
+    await expect.poll(() => image.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', SITE + cover);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', SITE + cover);
+    const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    expect(schema.find((entry) => entry['@type'] === 'BlogPosting')).toMatchObject({
+      mainEntityOfPage: canonical, image: SITE + cover,
+    });
+
+    const header = 'traceparent: 00-${trace_id}-${parent_id}-01';
+    await expect(page.locator('article pre').filter({ hasText: header })).toHaveCount(1);
+    const markdown = await page.request.get(prefix + path + 'index.md');
+    expect(markdown.status()).toBe(200);
+    expect(await markdown.text()).toContain(header);
+  });
+}

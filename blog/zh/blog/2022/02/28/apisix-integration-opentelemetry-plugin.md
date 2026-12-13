@@ -310,6 +310,8 @@ services:
 
 ![error/Zipkin example.png](https://static.apiseven.com/202108/1646045376329-e1344754-58b4-4a73-8aea-50e6a04f3b70.png)
 
+要通过 Trace ID 查找一次聊天请求，请参阅[用 OpenTelemetry、Prometheus 和 Jaeger 追踪 AI 网关请求](/zh/blog/2026/12/13/ai-gateway-opentelemetry-tracing/)。
+
 ## 禁用插件
 
 如果您暂时不需要某个路由的 Trace 采集，则仅需修改路由配置，将配置中的 `plugins` 下的 `opentelemetry` 相关配置删除即可。
