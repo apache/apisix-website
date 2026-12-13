@@ -85,7 +85,7 @@
       "id": 2,
       "type": "stat",
       "title": "Streaming TTFT · p95",
-      "description": "APISIX measures streaming TTFT up to the first upstream body chunk. That chunk can contain metadata before any generated text. APISIX excludes status codes of 400 or higher and requests with a zero first-token time. Non-streaming traffic produces no TTFT samples.",
+      "description": "APISIX measures streaming TTFT up to the first upstream body chunk. That chunk can contain metadata before any generated text. APISIX excludes status codes of 400 or higher and requests without recorded upstream timing. Non-streaming traffic produces no TTFT samples.",
       "gridPos": {"x": 6, "y": 0, "w": 6, "h": 4},
       "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
       "fieldConfig": {
@@ -112,7 +112,7 @@
       "id": 3,
       "type": "stat",
       "title": "Full response · p95",
-      "description": "Estimated time until the upstream read ends. A stream interrupted after HTTP 200 can still contribute. APISIX excludes status codes of 400 or higher and requests with a zero first-token time.",
+      "description": "Estimated time until the upstream read ends. A stream interrupted after HTTP 200 can still contribute. APISIX excludes status codes of 400 or higher and requests without recorded upstream timing.",
       "gridPos": {"x": 12, "y": 0, "w": 6, "h": 4},
       "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
       "fieldConfig": {
@@ -270,7 +270,7 @@
       "id": 9,
       "type": "timeseries",
       "title": "Streaming time to first token",
-      "description": "APISIX measures streaming TTFT up to the first upstream body chunk. That chunk can contain metadata before any generated text. APISIX excludes status codes of 400 or higher and requests with a zero first-token time. Non-streaming traffic produces no TTFT samples.",
+      "description": "APISIX measures streaming TTFT up to the first upstream body chunk. That chunk can contain metadata before any generated text. APISIX excludes status codes of 400 or higher and requests without recorded upstream timing. Non-streaming traffic produces no TTFT samples.",
       "gridPos": {"x": 0, "y": 14, "w": 12, "h": 8},
       "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
       "fieldConfig": {
@@ -322,7 +322,7 @@
       "id": 10,
       "type": "timeseries",
       "title": "Full response by request type · p95",
-      "description": "Estimated time until the upstream read ends. A stream interrupted after HTTP 200 can still contribute. APISIX excludes status codes of 400 or higher and requests with a zero first-token time.",
+      "description": "Estimated time until the upstream read ends. A stream interrupted after HTTP 200 can still contribute. APISIX excludes status codes of 400 or higher and requests without recorded upstream timing.",
       "gridPos": {"x": 12, "y": 14, "w": 12, "h": 8},
       "datasource": {"type": "prometheus", "uid": "${DS_PROMETHEUS}"},
       "fieldConfig": {

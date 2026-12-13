@@ -41,7 +41,7 @@ evidence_url: https://github.com/apache/apisix/blob/07446140f87b475330ab86f280b9
 
 For streams, APISIX [records TTFT before decoding the first chunk](https://github.com/apache/apisix/blob/07446140f87b475330ab86f280b94eaf2aeda020/apisix/plugins/ai-providers/base.lua#L568-L673). That chunk can contain metadata before any text appears. A stream interrupted after HTTP 200 can still contribute to full response latency. Check the provider’s completion event separately when diagnosing truncated responses.
 
-APISIX [records latency](https://github.com/apache/apisix/blob/07446140f87b475330ab86f280b94eaf2aeda020/apisix/plugins/prometheus/exporter.lua#L876-L900) only for status codes below 400 with a nonzero first-token time. Prometheus [estimates percentiles from histogram buckets](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile). Subtracting two p95 values cannot tell you how long an individual stream took after its first token.
+APISIX [records latency](https://github.com/apache/apisix/blob/07446140f87b475330ab86f280b94eaf2aeda020/apisix/plugins/prometheus/exporter.lua#L876-L900) only when the status code is below 400 and APISIX has recorded upstream timing. Prometheus [estimates percentiles from histogram buckets](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile). Subtracting two p95 values cannot tell you how long an individual stream took after its first token.
 
 ## Troubleshoot missing data
 

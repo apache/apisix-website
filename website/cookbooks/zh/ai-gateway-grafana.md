@@ -29,7 +29,7 @@ duration: 15 分钟
 
 对于流式请求，APISIX [在解码第一块数据之前就记录 TTFT](https://github.com/apache/apisix/blob/07446140f87b475330ab86f280b94eaf2aeda020/apisix/plugins/ai-providers/base.lua#L568-L673)。这一块可能只包含元数据，此时用户还看不到生成的文本。即使数据流在发送 HTTP 200 后中断，请求也可能计入响应总耗时。排查响应截断时，还需要核对模型服务是否发出了结束事件。
 
-APISIX 仅在状态码小于 400 且首个 Token 耗时非零时[记录延迟](https://github.com/apache/apisix/blob/07446140f87b475330ab86f280b94eaf2aeda020/apisix/plugins/prometheus/exporter.lua#L876-L900)。Prometheus [根据直方图的桶估算分位数](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile)。两个 p95 的差值不能用来推算某个请求从首个 Token 到结束的耗时。
+APISIX 仅在状态码小于 400 且已记录上游计时数据时[记录延迟](https://github.com/apache/apisix/blob/07446140f87b475330ab86f280b94eaf2aeda020/apisix/plugins/prometheus/exporter.lua#L876-L900)。Prometheus [根据直方图的桶估算分位数](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile)。两个 p95 的差值不能用来推算某个请求从首个 Token 到结束的耗时。
 
 ## 排查面板数据缺失
 
