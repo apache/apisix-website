@@ -4,6 +4,7 @@ description: "Compare Apache APISIX and NGINX as API gateways. APISIX is built o
 slug: apisix-vs-nginx
 date: 2026-06-24
 tags: [comparison, apisix, nginx, api-gateway]
+related: [kubernetes-api-gateway, api-gateway-vs-load-balancer, open-source-api-gateway-comparison]
 hide_table_of_contents: false
 faq:
   - q: "Isn't Apache APISIX just NGINX with extra steps?"

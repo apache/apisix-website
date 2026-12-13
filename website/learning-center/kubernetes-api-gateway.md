@@ -4,6 +4,7 @@ description: "Compare Kubernetes Gateway API vs Ingress, understand controller a
 slug: kubernetes-api-gateway
 date: 2026-04-14
 tags: [kubernetes, ingress-controller, gateway-api]
+related: [apisix-vs-nginx, open-source-api-gateway-comparison, api-gateway-vs-service-mesh]
 hide_table_of_contents: false
 faq:
   - q: "Should I use Ingress or Gateway API for new Kubernetes deployments?"

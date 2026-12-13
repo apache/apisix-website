@@ -4,6 +4,7 @@ description: "Compare Apache APISIX and AISIX across architecture, API and AI tr
 slug: apisix-vs-aisix
 date: 2026-07-27
 tags: [comparison, apisix, aisix, ai-gateway]
+related: [mcp-protocol-ai-gateway, open-source-api-gateway-comparison, api-gateway-rate-limiting]
 hide_table_of_contents: false
 faq:
   - q: "Is AISIX a replacement for Apache APISIX?"

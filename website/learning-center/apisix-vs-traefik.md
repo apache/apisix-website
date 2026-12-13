@@ -4,6 +4,7 @@ description: "Compare Apache APISIX and Traefik Proxy across configuration, serv
 slug: apisix-vs-traefik
 date: 2026-06-24
 tags: [comparison, apisix, traefik, api-gateway]
+related: [kubernetes-api-gateway, open-source-api-gateway-comparison, apisix-vs-nginx]
 hide_table_of_contents: false
 faq:
   - q: "Can Apache APISIX read Docker labels the way Traefik does?"

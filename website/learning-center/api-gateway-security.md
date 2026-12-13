@@ -4,6 +4,7 @@ description: "Learn API Gateway security best practices with Apache APISIX, incl
 slug: api-gateway-security
 date: 2026-04-14
 tags: [security, api-gateway, best-practices]
+related: [api-gateway-authentication, what-is-mutual-tls, api-governance]
 hide_table_of_contents: false
 faq:
   - q: "What is the difference between API gateway security and API security?"

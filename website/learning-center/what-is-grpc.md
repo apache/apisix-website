@@ -4,6 +4,7 @@ description: "Learn how the gRPC protocol uses Protocol Buffers, HTTP/2, and str
 slug: what-is-grpc
 date: 2026-04-14
 tags: [grpc, protocols, api-gateway]
+related: [api-gateway-for-microservices, what-is-mutual-tls, apisix-vs-envoy]
 hide_table_of_contents: false
 faq:
   - q: "Can gRPC completely replace REST?"

@@ -4,6 +4,7 @@ description: "Learn when microservices benefit from an API gateway, when a simpl
 slug: api-gateway-for-microservices
 date: 2026-04-14
 tags: [microservices, architecture, api-gateway]
+related: [kubernetes-api-gateway, api-gateway-vs-service-mesh, what-is-an-api-gateway]
 hide_table_of_contents: false
 faq:
   - q: "Do I need an API gateway if I already use a service mesh?"

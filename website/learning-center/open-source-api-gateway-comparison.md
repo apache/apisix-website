@@ -4,6 +4,7 @@ description: "Compare open-source API gateways—Apache APISIX, Kong OSS, Envoy,
 slug: open-source-api-gateway-comparison
 date: 2026-04-14
 tags: [comparison, api-gateway, open-source]
+related: [apisix-vs-kong, apisix-vs-traefik, kubernetes-api-gateway]
 hide_table_of_contents: false
 faq:
   - q: "Is Apache APISIX production-ready for enterprise workloads?"

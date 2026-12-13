@@ -4,6 +4,7 @@ description: "Understand gateway rate limiting, including token bucket, sliding 
 slug: api-gateway-rate-limiting
 date: 2026-04-14
 tags: [rate-limiting, traffic-control, api-gateway]
+related: [api-gateway-authentication, api-monetization-guide, mcp-protocol-ai-gateway]
 hide_table_of_contents: false
 faq:
   - q: "What HTTP status code should I return for rate-limited requests?"
