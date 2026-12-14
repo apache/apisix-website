@@ -4,6 +4,7 @@ description: "Compare API gateway authentication methods including API keys, JWT
 slug: api-gateway-authentication
 date: 2026-04-14
 tags: [authentication, security, api-gateway]
+related: [what-is-mutual-tls, api-gateway-security, what-is-an-api-gateway]
 hide_table_of_contents: false
 faq:
   - q: "Should I use JWT or OAuth 2.0 for my API?"

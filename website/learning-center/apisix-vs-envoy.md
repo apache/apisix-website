@@ -4,6 +4,7 @@ description: "Compare Apache APISIX and Envoy: a turnkey API gateway with a buil
 slug: apisix-vs-envoy
 date: 2026-06-24
 tags: [comparison, apisix, envoy, api-gateway]
+related: [api-gateway-vs-service-mesh, what-is-grpc, open-source-api-gateway-comparison]
 hide_table_of_contents: false
 faq:
   - q: "Are Apache APISIX and Envoy competitors or complementary?"

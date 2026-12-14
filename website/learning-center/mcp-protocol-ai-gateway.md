@@ -4,6 +4,7 @@ description: "Learn how Model Context Protocol (MCP) connects AI agents to tools
 slug: mcp-protocol-ai-gateway
 date: 2026-04-14
 tags: [mcp, ai-gateway, ai-agents, llm]
+related: [apisix-vs-aisix, api-gateway-authentication, api-gateway-rate-limiting]
 hide_table_of_contents: false
 faq:
   - q: "What is the difference between an AI gateway and a traditional API gateway?"

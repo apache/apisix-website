@@ -248,6 +248,20 @@ test('emits accurate text/markdown alternates and deduplicated llms.txt / llms-f
   expect(llmsFullBody).not.toContain(`${SITE}${zhFallbackDoc}index.md`);
 });
 
+test('Learning Center readers can follow curated recommendations in order', async ({ page }) => {
+  await page.goto('/learning-center/apisix-vs-kong/');
+  const cards = page.locator('section.related-posts a.post-card');
+  const comparison = '/learning-center/open-source-api-gateway-comparison/';
+  expect(await cards.evaluateAll((links) => links.map((link) => link.getAttribute('href')))).toEqual([
+    comparison,
+    '/learning-center/kubernetes-api-gateway/',
+    '/learning-center/apisix-vs-nginx/',
+  ]);
+  await cards.first().click();
+  await expect(page).toHaveURL(comparison);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', SITE + comparison);
+});
+
 test('Learning Center guides emit 50-60 char titles, FAQPage JSON-LD, and single visible FAQ sections', async ({ page }) => {
   test.slow();
 
@@ -279,6 +293,13 @@ test('Learning Center guides emit 50-60 char titles, FAQPage JSON-LD, and single
 
   for (const guidePath of guidePaths) {
     await page.goto(guidePath);
+    const related = await page.locator('section.related-posts a.post-card')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+    expect(related, guidePath).toHaveLength(3);
+    expect(new Set(related).size, guidePath).toBe(3);
+    expect(related, guidePath).not.toContain(guidePath);
+    for (const target of related) expect(guidePaths, guidePath).toContain(target);
+
     const actualTitle = await page.title();
     if (pinnedTitles.has(guidePath)) {
       expect(actualTitle, `${guidePath} pinned title`).toBe(pinnedTitles.get(guidePath));

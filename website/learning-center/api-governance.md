@@ -4,6 +4,7 @@ description: "Learn how API governance aligns ownership, design standards, secur
 slug: api-governance
 date: 2026-08-20
 tags: [api-governance, api-management, api-security]
+related: [api-gateway-vs-api-management, api-gateway-security, mcp-protocol-ai-gateway]
 hide_table_of_contents: false
 faq:
   - q: "What is the difference between API governance and an API gateway?"

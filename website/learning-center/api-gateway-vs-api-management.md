@@ -4,6 +4,7 @@ description: "Compare API gateways and API management across runtime traffic con
 slug: api-gateway-vs-api-management
 date: 2026-08-20
 tags: [api-gateway, api-management, comparison]
+related: [what-is-an-api-gateway, api-governance, api-monetization-guide]
 hide_table_of_contents: false
 faq:
   - q: "Is an API gateway the same as an API management platform?"

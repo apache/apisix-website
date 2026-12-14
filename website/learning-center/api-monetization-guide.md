@@ -4,6 +4,7 @@ description: "Learn how to monetize APIs with freemium, pay-per-call, subscripti
 slug: api-monetization-guide
 date: 2026-04-14
 tags: [api-monetization, business, api-management]
+related: [api-gateway-rate-limiting, api-gateway-authentication, api-gateway-vs-api-management]
 hide_table_of_contents: false
 faq:
   - q: "How do I price my API if I have no usage data yet?"

@@ -4,6 +4,7 @@ description: "Learn how mutual TLS (mTLS) authentication verifies client certifi
 slug: what-is-mutual-tls
 date: 2026-04-14
 tags: [mtls, security, tls]
+related: [api-gateway-authentication, api-gateway-security, what-is-grpc]
 hide_table_of_contents: false
 faq:
   - q: "What is an mTLS client certificate and how is it verified?"

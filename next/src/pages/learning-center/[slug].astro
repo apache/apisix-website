@@ -8,7 +8,17 @@ export function getStaticPaths() {
 const { post } = Astro.props;
 const path = `/learning-center/${post.slug}/`;
 const pool = getLearningPosts();
-const related = relatedPosts(post, pool);
+// Guides can list three related slugs in reading order. Leave the field
+// out to use the usual tag and recency recommendations.
+const slugs = post.mod.frontmatter.related;
+if (slugs !== undefined && (!Array.isArray(slugs) || slugs.length !== 3 || new Set(slugs).size !== 3)) {
+  throw new Error(`${path}: related must list three distinct guide slugs`);
+}
+const related = slugs === undefined ? relatedPosts(post, pool) : slugs.map((slug: string) => {
+  const guide = pool.find((p) => p.slug === slug && p.url !== post.url);
+  if (!guide) throw new Error(`${path}: invalid related guide "${slug}"`);
+  return guide;
+});
 const idx = pool.findIndex((p) => p.url === post.url);
 const newer = idx > 0 ? pool[idx - 1] : undefined;
 const older = idx >= 0 && idx < pool.length - 1 ? pool[idx + 1] : undefined;

@@ -4,6 +4,7 @@ description: "Compare Apache APISIX and AWS API Gateway: self-hosted open source
 slug: apisix-vs-aws-api-gateway
 date: 2026-06-24
 tags: [comparison, apisix, aws-api-gateway, api-gateway]
+related: [kubernetes-api-gateway, apisix-vs-apigee, api-gateway-vs-api-management]
 hide_table_of_contents: false
 faq:
   - q: "Is Apache APISIX cheaper than AWS API Gateway?"

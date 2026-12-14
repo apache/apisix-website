@@ -4,6 +4,7 @@ description: "Compare API gateways and service meshes by traffic scope, identity
 slug: api-gateway-vs-service-mesh
 date: 2026-09-20
 tags: [api-gateway, service-mesh, microservices, architecture, comparison]
+related: [kubernetes-api-gateway, api-gateway-for-microservices, apisix-vs-envoy]
 hide_table_of_contents: false
 faq:
   - q: "Does a service mesh replace an API gateway?"

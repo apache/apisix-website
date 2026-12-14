@@ -4,6 +4,7 @@ description: "Learn what an API Gateway is, how it handles routing, authenticati
 slug: what-is-an-api-gateway
 date: 2026-04-14
 tags: [api-gateway, concepts]
+related: [open-source-api-gateway-comparison, api-gateway-for-microservices, api-gateway-vs-load-balancer]
 hide_table_of_contents: false
 faq:
   - q: "What is the difference between an API gateway and a load balancer?"
