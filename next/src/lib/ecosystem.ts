@@ -3,7 +3,7 @@ import type { Locale } from './site';
 
 export type LocalizedText = { en: string; zh: string };
 export type VerificationStatus = 'verified' | 'documented' | 'validation-in-progress';
-export type IntegrationCategory = 'ai-runtime' | 'data';
+export type IntegrationCategory = 'ai-runtime' | 'data' | 'observability';
 export type CookbookCategory = 'cost' | 'deployment' | 'reliability';
 
 interface BaseResource {
@@ -56,6 +56,7 @@ export const verificationLabels: { [key: VerificationStatus]: LocalizedText } = 
 
 export const integrationCategoryLabels: { [key: IntegrationCategory]: LocalizedText } = {
   'ai-runtime': { en: 'AI model runtimes', zh: 'AI 模型运行时' },
+  observability: { en: 'Observability', zh: '可观测性' },
   data: { en: 'Data stores, caching, and rate limiting', zh: '数据存储、缓存与限流' },
 };
 
@@ -129,7 +130,7 @@ function verification(mod: MdModule): VerificationStatus {
 
 function integrationCategory(mod: MdModule): IntegrationCategory {
   const value = requiredString(mod, 'category');
-  if (!['ai-runtime', 'data'].includes(value)) {
+  if (!['ai-runtime', 'data', 'observability'].includes(value)) {
     throw new Error(`${sourceName(mod)}: unsupported integration category ${value}`);
   }
   return value as IntegrationCategory;
