@@ -1,5 +1,5 @@
 ---
-title: "APISIX OpenTelemetry Plugin: Distributed Tracing"
+title: "API Gateway Tracing with OpenTelemetry"
 authors:
   - name: "Haochao Zhuang"
     title: "Author"
@@ -15,14 +15,23 @@ keywords:
 - OpenTelemetry
 - Observability
 - Ecosystem
-description: Enable distributed tracing in APISIX with the OpenTelemetry plugin. Learn setup, configuration, and deployment steps.
+description: "Trace API gateway requests with Apache APISIX and OpenTelemetry. Check plugin loading, sampling, and trace delivery to the Collector over OTLP/HTTP."
 tags: [Plugins,Ecosystem]
 image: https://static.apiseven.com/2022/blog/0818/plugins/opentelemetry.png
 ---
 
-> This article introduces you to the Apache APISIX `opentelemetry` plugin concept and how to enable and deploy the `opentelemetry` plugin.
+> Apache APISIX sends API gateway spans to an OpenTelemetry Collector over OTLP/HTTP. This February 2022 walkthrough shows the original setup. For APISIX 3.21, load the plugin, configure the Collector in plugin metadata and choose a sampler on the route before testing.
 
 <!--truncate-->
+
+## How can I verify trace delivery on APISIX 3.21?
+
+1. Follow the [plugin loading instructions](/docs/apisix/plugins/opentelemetry/#enable-opentelemetry-plugin). The plugin is disabled by default. Preserve the rest of your plugin list when enabling it.
+2. Set the [Collector address in plugin metadata](/docs/apisix/plugins/opentelemetry/#configurations). Check that the gateway can reach the Collector's OTLP HTTP receiver.
+3. Use the [single-route tracing example](/docs/apisix/plugins/opentelemetry/#send-traces-to-opentelemetry) to send one request and check for its span at the Collector. The default sampler is `always_off`. Use `always_on` on an isolated test route, then restore your intended sampling policy.
+
+The configuration snippets below reflect the 2022 deployment.
+
 ## Background Information
 
 Apache APISIX is a dynamic, real-time, high-performance API gateway that provides rich traffic management features such as load balancing, dynamic upstream, canary release, circuit breaking, authentication, observability, and more. It not only has many useful plugins, but also supports plugin dynamic change and hot swap.
@@ -51,7 +60,7 @@ It is assumed that you have already deployed the OpenTelemetry Collector and ena
 
 > If you have not completed the deployment, you can refer to the Scenario Example section in the next section to complete the deployment of OpenTelemetry Collector.
 
-The default port of the OTLP HTTP Receiver is `4318`, and the address of `collector` is the HTTP Receiver address of the OpenTelemetry Collector. For related fields, please refer to the [Apache APISIX official documentation](https://apisix.apache.org/zh/docs/apisix/next/plugins/opentelemetry/).
+The OTLP HTTP receiver listens on port `4318` by default. The example below shows how the 2022 deployment configured the receiver address.
 
   ```YAML
   plugins
@@ -114,7 +123,7 @@ You can also enable `opentelemetry` plugin through the Apache APISIX Plugins fea
 
 #### Method 3: Customize labels for Span through `additional_attributes`
 
-For the configuration of `sampler` and `additional_attributes`, you can refer to the [Apache APISIX official documentation](https://apisix.apache.org/docs/apisix/next/plugins/opentelemetry/#attributes), where `additional_attributes` is a series of `Key:Value` key value pairs, you can use it to customize the label for Span, and can follow Span to display on the Web UI. Add `route_id` and `http_x-custom-ot-key` to the span of a route through `additional_attributes`, you can refer to the following configuration:
+The [OpenTelemetry plugin attributes](/docs/apisix/plugins/opentelemetry/#attributes) describe how to choose a sampler and include APISIX variables on a span. This example adds `route_id` and `http_x-custom-ot-key` through `additional_attributes`.
 
   ```Shell
 curl http://127.0.0.1:9080/apisix/admin/routes/1001 \
@@ -147,7 +156,7 @@ curl http://127.0.0.1:9080/apisix/admin/routes/1001 \
 You can enable `opentelemetry` plugin in any of the above three methods. The following example uses the example of method three to create a route. After the creation is successful, you can refer to the following commands to access the route:
 
 ```Shell
-curl -X PUT -H `x-custom-ot-key: test-ot-val` http://127.0.0.1:9080/put
+curl -X PUT -H 'x-custom-ot-key: test-ot-val' http://127.0.0.1:9080/put
 ```
 
 After the access is successful, you can see the details of the span similar to `/put` in the Jaeger UI, and you can see that the custom tags in the route are displayed in the Tags list: `http_x-custom-ot-key` and `route_id`.
