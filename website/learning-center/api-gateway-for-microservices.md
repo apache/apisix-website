@@ -172,6 +172,6 @@ An API gateway adds a network hop and the processing cost of each enabled policy
 
 ## Related
 
-- [Kubernetes API gateway](/learning-center/kubernetes-api-gateway/)
+- [Migrate from ingress-nginx to Kubernetes Gateway API](/learning-center/kubernetes-api-gateway/#migrate-from-ingress-nginx-to-gateway-api)
 - [Compare API gateways](/comparisons/)
 - [Get started with Apache APISIX](/docs/apisix/getting-started/)
