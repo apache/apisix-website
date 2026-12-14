@@ -47,7 +47,7 @@ configs:
       routes:
         - id: prometheus-mcp
           uri: /mcp
-          methods: [POST]
+          methods: [GET, POST]
           plugins:
             openapi-to-mcp:
               transport: streamable_http

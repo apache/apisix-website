@@ -135,7 +135,7 @@ docker compose -p apisix-mcp-check up -d
 
 ### Verify tool discovery and the upstream response
 
-The client waits up to 60 seconds for Prometheus to collect its first sample. It then initializes a session at `http://127.0.0.1:19880/mcp`. Check the three lines of output.
+The client waits up to 60 seconds for Prometheus to collect its first sample. It then probes `GET /mcp`. The route accepts GET so that the plugin can return [HTTP 405](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#listening-for-messages-from-the-server) for this stateless endpoint. A 404 here means the request missed the route. The SDK uses POST to initialize a session at `http://127.0.0.1:19880/mcp`. Check the three lines of output.
 
 ```text
 tools/list: listLabelValues

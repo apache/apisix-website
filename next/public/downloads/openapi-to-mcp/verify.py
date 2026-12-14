@@ -31,9 +31,11 @@ async def get_jobs(http):
 async def main():
     async with httpx.AsyncClient(trust_env=False, timeout=15) as http:
         direct = await get_jobs(http)
-        async with streamable_http_client(
-            "http://127.0.0.1:19880/mcp", http_client=http
-        ) as (read, write, _):
+        endpoint = "http://127.0.0.1:19880/mcp"
+        async with http.stream("GET", endpoint, headers={"Accept": "text/event-stream"}) as probe:
+            if probe.status_code != 405:
+                raise RuntimeError(f"Expected HTTP 405 on GET /mcp, got {probe.status_code}.")
+        async with streamable_http_client(endpoint, http_client=http) as (read, write, _):
             async with ClientSession(read, write) as session:
                 await session.initialize()
                 tools = (await session.list_tools()).tools

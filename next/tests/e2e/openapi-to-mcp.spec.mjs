@@ -13,8 +13,12 @@ for (const prefix of ['', '/zh']) {
     await expect(page).toHaveURL(`${guide}#${section}`);
     await expect(page.locator(`article h2#${section}`)).toBeInViewport();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://apisix.apache.org${guide}`);
-    await expect(page.locator('article pre').filter({ hasText: 'tools/list: listLabelValues' }))
-      .toContainText('tools/call: rejected missing name');
+    const output = page.locator('article pre').filter({ hasText: 'tools/list: listLabelValues' });
+    await expect(output).toHaveText([
+      'tools/list: listLabelValues',
+      "tools/call: matches Prometheus ['prometheus']",
+      'tools/call: rejected missing name',
+    ].join('\n'));
 
     const markdown = await page.request.get(`${guide}index.md`);
     expect(markdown.status()).toBe(200);
