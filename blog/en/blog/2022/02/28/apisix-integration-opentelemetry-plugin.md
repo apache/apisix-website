@@ -310,6 +310,8 @@ After the redeployment is completed, you can access the Jaeger UI or Zipkin UI t
 
 ![error/Zipkin example.png](https://static.apiseven.com/202108/1646045376329-e1344754-58b4-4a73-8aea-50e6a04f3b70.png)
 
+To look up a single chat request by trace ID, follow the [AI Gateway tracing guide for OpenTelemetry, Prometheus and Jaeger](/blog/2026/12/13/ai-gateway-opentelemetry-tracing/).
+
 ## Disable Plugin
 
 If you do not need trace collection of a route temporarily, you only need to modify the route configuration and delete the related configuration of `opentelemetry` under `plugins` in the configuration.
