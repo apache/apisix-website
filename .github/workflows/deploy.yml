@@ -695,6 +695,10 @@ jobs:
 
   publish:
     needs: build
+    # Builds can finish out of order. Serialize only writes to asf-site.
+    concurrency:
+      group: publish-asf-site
+      queue: max
     if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/master') || github.event_name == 'schedule' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -708,7 +712,21 @@ jobs:
           name: website-build
           path: website/build
 
+      - name: Check that the build still matches master
+        id: revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/master" --jq '.object.sha')
+          test -n "$head"
+          if [ "$GITHUB_SHA" = "$head" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping $GITHUB_SHA because master is now $head." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Deploy
+        if: steps.revision.outputs.current == 'true'
         uses: peaceiris/actions-gh-pages@v3.9.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
