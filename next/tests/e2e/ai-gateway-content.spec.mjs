@@ -110,3 +110,35 @@ test('AI agent articles do not describe APISIX as an MCP Gateway', async ({ page
   await openContentPage(page, '/zh/blog/2026/07/10/manage-apache-apisix-with-ai-agents/');
   await expect(page.locator('main')).not.toContainText(/MCP 支持|MCP Gateway/);
 });
+
+const cookbooks = [
+  { plugin: 'ai-proxy', slug: 'localai-chat-completions', version: 'LocalAI 4.7.1' },
+  { plugin: 'ai-rate-limiting', slug: 'redis-shared-token-quota', version: 'Redis Open Source 8.10.1' },
+  { plugin: 'ai-cache', slug: 'redis-ai-cache', version: 'Redis Open Source 8.10.1' },
+];
+
+['', '/zh'].forEach((prefix) => {
+  const gateway = `${prefix}/ai-gateway/`;
+  cookbooks.forEach(({ plugin, slug, version }) => {
+    test(`${gateway} links to the ${slug} cookbook and back`, async ({ page, request }) => {
+      await openContentPage(page, gateway);
+      const pluginPath = `${prefix}/docs/apisix/plugins/${plugin}/`;
+      const row = page.getByRole('row').filter({ has: page.getByRole('link', { name: plugin, exact: true }) });
+      await expect(row.locator(`a[href="${pluginPath}"]`)).toBeVisible();
+      expect((await request.get(pluginPath)).status()).toBe(200);
+
+      const cookbook = `${prefix}/cookbooks/${slug}/`;
+      await row.locator(`a[href="${cookbook}"]`).click();
+      await expect(page).toHaveURL(cookbook);
+      await expect(page.locator('.verification')).toHaveText(prefix ? '验证进行中' : 'Validation in progress');
+      const facts = page.locator('.resource-facts');
+      await expect(facts.getByText('3.18.0', { exact: true })).toBeVisible();
+      await expect(facts.getByText(version, { exact: true })).toBeVisible();
+      await expectNoPageOverflow(page);
+
+      await page.locator(`.resource-prose a[href="${gateway}"]`).click();
+      await expect(page).toHaveURL(gateway);
+      await expect(row).toBeVisible();
+    });
+  });
+});
