@@ -1,0 +1,80 @@
+# Licensed under the Apache License, Version 2.0 (the "License").
+# https://www.apache.org/licenses/LICENSE-2.0
+services:
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports:
+      - "127.0.0.1:19890:9090"
+  apisix:
+    image: apache/apisix:3.21.0-ubuntu
+    ports:
+      - "127.0.0.1:19880:9080"
+    configs:
+      - source: gateway
+        target: /usr/local/apisix/conf/config.yaml
+      - source: routes
+        target: /usr/local/apisix/conf/apisix.yaml
+      - source: spec
+        target: /usr/local/apisix/conf/prometheus.json
+
+configs:
+  gateway:
+    content: |
+      deployment:
+        role: data_plane
+        role_data_plane:
+          config_provider: yaml
+      apisix:
+        dns_resolver: [127.0.0.11]
+        node_listen: 9080
+        enable_ipv6: false
+        enable_admin: false
+        enable_control: false
+        ssl:
+          enable: false
+      nginx_config:
+        worker_processes: 1
+        http_configuration_snippet: |
+          server {
+              listen 127.0.0.1:9081;
+              location = /prometheus.json {
+                  alias /usr/local/apisix/conf/prometheus.json;
+                  default_type application/json;
+              }
+          }
+  routes:
+    content: |
+      routes:
+        - id: prometheus-mcp
+          uri: /mcp
+          methods: [POST]
+          plugins:
+            openapi-to-mcp:
+              transport: streamable_http
+              openapi_url: http://127.0.0.1:9081/prometheus.json
+              base_url: http://prometheus:9090
+              flatten_parameters: true
+      #END
+  spec:
+    content: |
+      {
+        "openapi": "3.0.3",
+        "info": {"title": "Prometheus labels", "version": "1.0.0"},
+        "paths": {
+          "/api/v1/label/{name}/values": {
+            "get": {
+              "operationId": "listLabelValues",
+              "summary": "List values for the Prometheus job label",
+              "parameters": [
+                {
+                  "name": "name",
+                  "in": "path",
+                  "required": true,
+                  "schema": {"type": "string", "enum": ["job"]}
+                }
+              ],
+              "responses": {"200": {"description": "Label values"}}
+            }
+          }
+        }
+      }
