@@ -231,7 +231,7 @@ Redirect 301 "/zh/docs/apisix/architecture-design/plugin/" "/zh/docs/apisix/term
 Redirect 301 "/zh/docs/apisix/2.13/FAQ/plugins.md/" "/zh/docs/apisix/terminology/plugin-config/"
 Redirect 301 "/zh/docs/apisix/admin-api/terminology/plugin-config.md/" "/zh/docs/apisix/terminology/plugin-config/"
 Redirect 301 "/zh/docs/general/community/" "/zh/docs/general/join/"
-Redirect 301 "/zh/docs/general/subscribe-guide/" "/zh/docs/general/join/"
+RedirectMatch 301 "^/zh/docs/general/subscribe-guide/?$" "/zh/docs/general/join/"
 
 Redirect 301 "/zh/blog/2021/08/14/contributors-the-golden-metric-of-openSource-projects-en" "/zh/blog/2021/08/14/contributors-the-golden-metric-of-opensource-projects/"
 Redirect 301 "/zh/blog/2022/02/10/apisix-splunk-integration/" "/zh/blog/2022/02/10/splunk-apisix-integration/"
