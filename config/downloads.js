@@ -23,10 +23,10 @@ module.exports = [
     color: '#2563EB',
     githubRepo: 'apache/apisix-ingress-controller',
     githubBranch: 'master',
-    downloadPath: 'apisix/ingress-controller/2.2.0/apache-apisix-ingress-controller-2.2.0-src',
+    downloadPath: 'apisix/ingress-controller/2.3.0/apache-apisix-ingress-controller-2.3.0-src',
     dockerhubPath: 'apisix-ingress-controller',
-    version: '2.2.0',
-    releaseDate: '2026-08-18',
+    version: '2.3.0',
+    releaseDate: '2026-12-22',
     firstDocPath: '/overview',
   },
   {

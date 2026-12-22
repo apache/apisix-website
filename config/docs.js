@@ -17,8 +17,8 @@ module.exports = [
     shape: 'hexagon',
     color: '#2563EB',
     githubRepo: 'apache/apisix-ingress-controller',
-    version: '2.2.0',
-    releaseDate: '2026-08-18',
+    version: '2.3.0',
+    releaseDate: '2026-12-22',
     firstDocPath: '/overview',
   },
   {
