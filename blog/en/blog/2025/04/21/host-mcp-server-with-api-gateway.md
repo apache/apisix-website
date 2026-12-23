@@ -31,6 +31,8 @@ In contemporary API infrastructure, HTTP protocols and streaming communications 
 
 To bridge these services with modern API architectures, this article discusses the `mcp-bridge` prototype. It converts stdio-based MCP services into HTTP SSE streaming interfaces and lets API gateway policies handle routing and traffic management around that traffic.
 
+If your backend serves a REST API, follow the [OpenAPI to MCP example with a Python client](/learning-center/mcp-protocol-ai-gateway/#openapi-to-mcp-with-an-api-gateway) to expose an operation as a tool. The example uses Streamable HTTP and works without a stdio server.
+
 ## Model Context Protocol (MCP) Overview
 
 MCP is an open protocol that standardizes how AI applications provide context information to large language models (LLMs). It allows developers to switch between different LLM providers while ensuring data security and facilitating integration with local or remote data sources. Supporting a client-server architecture, MCP servers expose specific functionalities that are accessible to clients via these servers.
