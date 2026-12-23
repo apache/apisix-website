@@ -45,8 +45,8 @@ const jsonLd = [{
   headline: post.title,
   description: post.description,
   ...(post.dateStr ? { datePublished: post.dateStr } : {}),
+  author: post.authors?.length ? post.authors.map((name) => ({ '@type': 'Person', name })) : post.author ? { '@type': 'Person', name: post.author } : { '@type': 'Organization', name: 'Apache APISIX' },
   image,
-  author: post.author ? { '@type': 'Person', name: post.author } : { '@type': 'Organization', name: 'Apache APISIX' },
   publisher: { '@type': 'Organization', name: 'Apache APISIX', url: SITE },
   mainEntityOfPage: `${SITE}${locale === 'zh' ? '/zh' : ''}${path}`,
 }, ...jsonLdExtra];
