@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const downloads = require('../../../config/downloads.js');
+const schemaOrgPlugin = require('../../../config/schema-org.js');
 const pluginGroups = require('../../../website/static/data/plugins.json');
 const apisixRelease = downloads.find((project) => project.githubRepo === 'apache/apisix');
 const pluginCount = pluginGroups.reduce((total, group) => total + group.plugins.length, 0);
@@ -370,6 +371,69 @@ test('final overlay retains Docusaurus-owned routes', async ({ page }) => {
   for (const route of ['/team/', '/contribute/', '/search/']) {
     await page.goto(route, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#__docusaurus')).toHaveCount(1);
+    const ldBlocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const docusaurusSchemas = ldBlocks.flatMap((raw) => JSON.parse(raw));
+    const org = docusaurusSchemas.find((item) => item['@type'] === 'Organization');
+    expect(org?.sameAs).toEqual([
+      'https://github.com/apache/apisix',
+      'https://www.wikidata.org/wiki/Q89693754',
+      'https://projects.apache.org/project.html?apisix',
+      'https://twitter.com/ApacheAPISIX',
+      'https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g',
+    ]);
+    expect(org?.parentOrganization).toEqual({
+      '@type': 'Organization',
+      name: 'The Apache Software Foundation',
+      url: 'https://www.apache.org/',
+    });
     await expectNoPageOverflow(page);
+  }
+});
+
+test('homepage and downloads emit valid Organization, SoftwareApplication, and SoftwareSourceCode JSON-LD across locales and match Docusaurus schema-org', async ({ page }) => {
+  const expectedSameAs = [
+    'https://github.com/apache/apisix',
+    'https://www.wikidata.org/wiki/Q89693754',
+    'https://projects.apache.org/project.html?apisix',
+    'https://twitter.com/ApacheAPISIX',
+    'https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g',
+  ];
+  const expectedAsfOrg = {
+    '@type': 'Organization',
+    name: 'The Apache Software Foundation',
+    url: 'https://www.apache.org/',
+  };
+  const docusaurusHeadSchemas = JSON.parse(
+    schemaOrgPlugin().injectHtmlTags().headTags[0].innerHTML,
+  );
+
+  for (const route of ['/', '/downloads/', '/zh/', '/zh/downloads/']) {
+    await page.goto(route);
+    const schemas = JSON.parse(
+      await page.locator('script[type="application/ld+json"]').textContent(),
+    );
+    const website = schemas.find((item) => item['@type'] === 'WebSite');
+    const org = schemas.find((item) => item['@type'] === 'Organization');
+    const app = schemas.find((item) => item['@type'] === 'SoftwareApplication');
+    const source = schemas.find((item) => item['@type'] === 'SoftwareSourceCode');
+
+    expect([website, org]).toEqual(docusaurusHeadSchemas);
+    expect(org?.sameAs).toEqual(expectedSameAs);
+    expect(org?.parentOrganization).toEqual(expectedAsfOrg);
+
+    expect(app?.['@id']).toBe('https://apisix.apache.org/#software');
+    expect(app?.sameAs).toEqual(expectedSameAs);
+    expect(app?.author).toEqual(expectedAsfOrg);
+    expect(app).not.toHaveProperty('codeRepository');
+
+    expect(source).toEqual({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareSourceCode',
+      name: 'Apache APISIX',
+      codeRepository: 'https://github.com/apache/apisix',
+      license: 'https://www.apache.org/licenses/LICENSE-2.0',
+      sameAs: expectedSameAs,
+      targetProduct: { '@id': 'https://apisix.apache.org/#software' },
+    });
   }
 });

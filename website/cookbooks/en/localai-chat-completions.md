@@ -19,7 +19,7 @@ reviewed_at: "2026-08-28"
 evidence_url: https://github.com/apache/apisix/blob/0796d9c2cbedb1f8bf8194292ff526599f4fde20/apisix/plugins/ai-providers/openai-compatible.lua
 ---
 
-This guide creates one public Chat Completions Route. Clients authenticate to APISIX with an OpenAI-style bearer token; APISIX removes that token and sends a separate LocalAI credential upstream.
+This guide creates one public Chat Completions Route on the [APISIX AI Gateway](/ai-gateway/) for a private LocalAI endpoint. Clients authenticate to APISIX with an OpenAI-style bearer token; APISIX removes that token and sends a separate LocalAI credential upstream.
 
 ## Before you start
 

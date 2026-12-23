@@ -1,5 +1,5 @@
 ---
-title: "ARM Server Benchmark: GCP vs AWS vs Azure vs OCI"
+title: "API Gateway Benchmarks on ARM in Four Clouds"
 authors:
   - name: "Shirui Zhao"
     title: "Author"
@@ -26,7 +26,7 @@ tags: [Ecosystem]
 image: https://static.apiseven.com/2022/10/18/634e6963ea45f.png
 ---
 
-> This article uses  Apache APISIX to compare the performance of AWS, Google, Azure, and Oracle ARM-based servers in network IO-intensive scenarios.
+> This August 2022 benchmark compared API gateway throughput and latency on one CPU core across AWS, Google Cloud, Azure, and Oracle Cloud. Each ARM instance ran Apache APISIX with one upstream, first as a reverse proxy and then with rate limiting and Prometheus metrics enabled.
 
 <!--truncate-->
 
@@ -81,7 +81,13 @@ After introducing the above four servers, we will reflect the overall performanc
 
 We use Apache APISIX to bind a single CPU on AWS c7g.large, GCP t2a-standard-2, Azure D2ps v5 (although the name includes D2ps, but it is a dual-core CPU belonging to the Dpsv5 series), and OCI A1 to conduct stress testing and analyze the performance of the server through QPS and response latency.
 
-We use [Apache APISIX’s official open-source performance benchmark](https://github.com/apache/apisix/blob/master/benchmark/run.sh) for testing.
+### How can I repeat the comparison on my own hardware?
+
+Use the [APISIX benchmark guide](/docs/apisix/benchmark/) to check the workload and units before comparing results. Its reverse proxy test uses a 1 KB response and reports latency in microseconds. The charts below describe the four instances tested in 2022.
+
+1. Use an isolated test environment. Record the APISIX release, instance type, CPU allocation, client location, response size and connection settings. Include the load generator version and the target request rate.
+2. Send the same request directly to the upstream and through a single APISIX route. Keep the offered load fixed and record successful requests per second, latency percentiles and errors for each path.
+3. Enable [limit-count](/docs/apisix/plugins/limit-count/) and [Prometheus](/docs/apisix/plugins/prometheus/) on that route. Report rate-limited requests separately. A quick rejection can lower the measured latency even when successful requests take longer.
 
 ### Test Cases
 

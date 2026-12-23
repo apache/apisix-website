@@ -14,17 +14,36 @@ CheckSpelling on
 
 Options -Indexes
 
+<IfModule mod_mime.c>
+    AddType text/markdown .md
+    AddCharset UTF-8 .md
+</IfModule>
+
 <IfModule mod_headers.c>
     Header set Access-Control-Allow-Origin: https://apisix.apache.org
     Header set Access-Control-Allow-Methods "*"
     Header set Access-Control-Allow-Headers "*"
     Header set Content-Security-Policy "frame-src 'self' https://www.google.com https://app.netlify.com"
+    Header merge Vary Accept
 </IfModule>
+
+# Agent content negotiation: serve `<page>/index.md` when the client explicitly
+# requests `Accept: text/markdown` (with non-zero q, and without preferring
+# `text/html` ahead of a lower-q `text/markdown`) and a twin exists on disk.
+RewriteCond %{REQUEST_URI} !\.md$ [NC]
+RewriteCond %{REQUEST_URI} !^(?:/zh)?/docs/ingress-controller/FAQ/?$ [NC]
+RewriteCond %{HTTP_ACCEPT} (?:^|,)\s*text/markdown(?:\s*(?:;|,|$)) [NC]
+RewriteCond %{HTTP_ACCEPT} !(?:^|,)\s*text/markdown(?:\s*;\s*[^,;]*)*?\s*;\s*q=0(?:\.0*)?\s*(?:;|,|$) [NC]
+RewriteCond %{HTTP_ACCEPT} !^(?=.*(?:^|,)\s*text/html(?:\s*;\s*(?!q\s*=)[^,;]*)*(?:\s*;\s*q=1(?:\.0*)?(?:\s*;\s*(?!q\s*=)[^,;]*)*)?\s*(?:,|$))(?=.*(?:^|,)\s*text/markdown(?:\s*;\s*[^,;]*)*?\s*;\s*q=0(?:\.[0-9]*)?\s*(?:;|,|$)) [NC]
+RewriteCond %{HTTP_ACCEPT} !^(?:(?=.*(?:^|,)\s*text/html(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.9)(?=.*(?:^|,)\s*text/markdown(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.[0-8])|(?=.*(?:^|,)\s*text/html(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.8)(?=.*(?:^|,)\s*text/markdown(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.[0-7])|(?=.*(?:^|,)\s*text/html(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.7)(?=.*(?:^|,)\s*text/markdown(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.[0-6])|(?=.*(?:^|,)\s*text/html(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.6)(?=.*(?:^|,)\s*text/markdown(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.[0-5])|(?=.*(?:^|,)\s*text/html(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.5)(?=.*(?:^|,)\s*text/markdown(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.[0-4])|(?=.*(?:^|,)\s*text/html(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.4)(?=.*(?:^|,)\s*text/markdown(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.[0-3])|(?=.*(?:^|,)\s*text/html(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.3)(?=.*(?:^|,)\s*text/markdown(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.[0-2])|(?=.*(?:^|,)\s*text/html(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.2)(?=.*(?:^|,)\s*text/markdown(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.[0-1])|(?=.*(?:^|,)\s*text/html(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.1)(?=.*(?:^|,)\s*text/markdown(?:\s*;\s*[^,;]*)*?\s*;\s*q=0\.0)) [NC]
+RewriteCond %{DOCUMENT_ROOT}/$1/index.md -f
+RewriteRule ^([^/].*?)/?$ /$1/index.md [L]
 
 <IfModule mod_expires.c>
     ExpiresActive on
 
     ExpiresByType text/html            		"access plus 1 hour"
+    ExpiresByType text/markdown        		"access plus 1 hour"
     ExpiresByType image/png            		"access plus 1 hour"
     ExpiresByType image/jpg            		"access plus 1 hour"
     ExpiresByType image/jpeg           		"access plus 1 hour"
@@ -60,6 +79,10 @@ RedirectMatch 301 "^(/zh)?/docs/ingress-controller/[01]\.\d+\.\d+/aeps/?$" "$1/d
 RedirectMatch 301 "^(/zh)?/docs/ingress-controller/[01]\.\d+\.\d+/plugins/?$" "$1/docs/ingress-controller/overview/"
 RedirectMatch 301 "^(/zh)?/docs/docker/(?:apisix-(?:dashboard-)?)?\d+\.\d+(?:\.\d+)?/?$" "$1/docs/docker/build/"
 RedirectMatch 301 "^(/zh)?/docs/go-plugin-runner/\d+\.\d+(?:\.\d+)?/?$" "$1/docs/go-plugin-runner/getting-started/"
+
+# apache/apisix#7087 renamed the installation guide. Preserve the locale and
+# the two historical versions seen in broken links.
+RedirectMatch 301 "^(/zh)?/docs/apisix/(3\.1[34]/)?how-to-build(?:\.md)?/?$" "$1/docs/apisix/$2installation-guide/"
 
 # Confirmed moved or malformed current-document URLs from the GSC exports.
 RedirectMatch 301 "^(/zh)?/docs/ingress-controller/reference/api-reference/?$" "$1/docs/ingress-controller/reference/apisix-ingress-controller/api-reference/"

@@ -17,5 +17,6 @@ Sitemap: https://apisix.apache.org/sitemap.xml
 Sitemap: https://apisix.apache.org/zh/sitemap.xml
 
 # AI search engine crawlers — explicitly allowed
-# llms.txt for AI-friendly documentation index
+# llms.txt for concise AI documentation entrypoint; llms-full.txt for complete Markdown index
 # See https://apisix.apache.org/llms.txt
+# See https://apisix.apache.org/llms-full.txt

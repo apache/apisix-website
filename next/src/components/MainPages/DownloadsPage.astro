@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getDownloads, getRepoInfo } from '../../lib/site-data';
-import { t, type Locale } from '../../lib/site';
+import { APISIX_SAME_AS, APISIX_SOFTWARE_ID, APISIX_SOURCE_CODE_JSONLD, t, type Locale } from '../../lib/site';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -23,14 +23,16 @@ const description = t(
 const softwareSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
+  '@id': APISIX_SOFTWARE_ID,
   name: 'Apache APISIX',
   applicationCategory: 'DeveloperApplication',
   operatingSystem: 'Linux, macOS, Docker, Kubernetes',
   license: 'https://www.apache.org/licenses/LICENSE-2.0',
   url: 'https://apisix.apache.org/downloads/',
+  sameAs: APISIX_SAME_AS,
   author: {
     '@type': 'Organization',
-    name: 'Apache Software Foundation',
+    name: 'The Apache Software Foundation',
     url: 'https://www.apache.org/',
   },
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -41,7 +43,7 @@ const softwareSchema = {
   description={description}
   locale={locale}
   path="/downloads/"
-  jsonLd={[softwareSchema]}
+  jsonLd={[softwareSchema, APISIX_SOURCE_CODE_JSONLD]}
 >
   <header class="page-head">
     <div class="container">

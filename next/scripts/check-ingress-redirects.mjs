@@ -142,6 +142,27 @@ const directRedirects = [
   ],
 ];
 
+for (const locale of ['', '/zh']) {
+  for (const version of ['', '3.13/', '3.14/']) {
+    const base = `${locale}/docs/apisix/${version}`;
+    for (const suffix of ['', '/', '.md', '.md/']) {
+      directRedirects.push([`${base}how-to-build${suffix}`, `${base}installation-guide/`]);
+    }
+  }
+}
+
+for (const slug of [
+  'how-to-build/child/',
+  'how-to-build-extra/',
+  'how-to-buildXmd/',
+  '3.9/how-to-build/',
+  '3.12/how-to-build/',
+  '3X13/how-to-build/',
+  '3.15/how-to-build/',
+]) {
+  assert.equal(firstRedirect(`/docs/apisix/${slug}`), null, `Unexpected redirect for ${slug}`);
+}
+
 for (const [source, expectedDestination] of directRedirects) {
   const redirect = firstRedirect(source);
   assert(redirect, `${source} should match a redirect`);

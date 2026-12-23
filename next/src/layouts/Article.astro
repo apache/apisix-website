@@ -38,29 +38,36 @@ const headings = post.mod.getHeadings().filter((h) => h.depth === 2 || h.depth =
 const showToc = headings.length >= 3;
 const backHref = backUrl ?? `${tagBase ?? (locale === 'zh' ? '/zh/blog' : '/blog')}/`;
 
+const image = post.image?.startsWith('/') ? new URL(post.image, SITE).href : post.image;
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': schemaType,
   headline: post.title,
   description: post.description,
   ...(post.dateStr ? { datePublished: post.dateStr } : {}),
-  image: post.image,
   author: post.authors?.length ? post.authors.map((name) => ({ '@type': 'Person', name })) : post.author ? { '@type': 'Person', name: post.author } : { '@type': 'Organization', name: 'Apache APISIX' },
+  image,
   publisher: { '@type': 'Organization', name: 'Apache APISIX', url: SITE },
   mainEntityOfPage: `${SITE}${locale === 'zh' ? '/zh' : ''}${path}`,
 }, ...jsonLdExtra];
+const isEnglishFallback = locale === 'zh'
+  && Boolean(canonicalOverride?.startsWith(`${SITE}/`) && !canonicalOverride.startsWith(`${SITE}/zh/`));
+const markdownUrl = isEnglishFallback
+  ? `${canonicalOverride}index.md`
+  : `${SITE}${locale === 'zh' ? '/zh' : ''}${path}index.md`;
 ---
 <Base
   title={post.title}
   description={post.description}
   locale={locale}
   path={path}
-  image={post.image}
+  image={image}
   jsonLd={jsonLd}
   ogType="article"
   hasAlternate={Boolean(alternatePaths)}
   alternatePaths={alternatePaths}
   canonicalOverride={canonicalOverride}
+  markdownUrl={markdownUrl}
   languageSwitchPath={languageSwitchPath}
 >
   <div class={`container article-wrap${showToc || (tagBase && post.tags.length) ? ' with-rails' : ''}`}>
@@ -102,7 +109,7 @@ const jsonLd = [{
       </header>
       {post.image && (
         <figure class="article-hero">
-          <img src={post.image} alt="" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720" />
+          <img src={post.image} alt={post.mod.frontmatter.imageAlt ?? ''} loading="eager" fetchpriority="high" decoding="async" width="1280" height="720" />
         </figure>
       )}
       <Content />

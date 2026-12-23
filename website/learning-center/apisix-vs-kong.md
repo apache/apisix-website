@@ -1,9 +1,10 @@
 ---
-title: "Apache APISIX vs Kong: Architecture, Features, and Tradeoffs"
+title: "APISIX vs Kong: Architecture & Tradeoffs"
 description: "Compare Apache APISIX and Kong across deployment topology, configuration, plugins, Kubernetes integration, performance testing, and migration tradeoffs."
 slug: apisix-vs-kong
 date: 2026-04-14
 tags: [comparison, apisix, kong, api-gateway]
+related: [open-source-api-gateway-comparison, kubernetes-api-gateway, apisix-vs-nginx]
 hide_table_of_contents: false
 faq:
   - q: "Does Apache APISIX always require etcd?"

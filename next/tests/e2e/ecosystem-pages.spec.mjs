@@ -1,17 +1,22 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
 const pages = [
   '/integrations/',
+  '/integrations/grafana/',
   '/integrations/localai/',
   '/integrations/redis/',
   '/cookbooks/',
+  '/cookbooks/ai-gateway-grafana/',
   '/cookbooks/localai-chat-completions/',
   '/cookbooks/redis-ai-cache/',
   '/cookbooks/redis-shared-token-quota/',
   '/zh/integrations/',
+  '/zh/integrations/grafana/',
   '/zh/integrations/localai/',
   '/zh/integrations/redis/',
   '/zh/cookbooks/',
+  '/zh/cookbooks/ai-gateway-grafana/',
   '/zh/cookbooks/localai-chat-completions/',
   '/zh/cookbooks/redis-ai-cache/',
   '/zh/cookbooks/redis-shared-token-quota/',
@@ -68,25 +73,27 @@ test('header navigation reaches an Integration and its Cookbook', async ({ page 
 test('catalogs derive their cards and metadata from Markdown', async ({ page }) => {
   await page.goto('/integrations/');
   await expect(page.getByRole('heading', { level: 1, name: 'Connect APISIX to your stack' })).toBeVisible();
-  await expect(page.getByTestId('ecosystem-card')).toHaveCount(2);
+  await expect(page.getByTestId('ecosystem-card')).toHaveCount(3);
+  await expect(page.locator('[data-resource="grafana"]')).toHaveAttribute('href', '/integrations/grafana/');
   await expect(page.locator('[data-resource="localai"]')).toContainText('Validation in progress');
   await expect(page.locator('[data-resource="localai"]')).toHaveAttribute('href', '/integrations/localai/');
   await expect(page.locator('[data-resource="redis"]')).toContainText('Validation in progress');
   await expect(page.locator('[data-resource="redis"]')).toHaveAttribute('href', '/integrations/redis/');
   await expect(page.locator('[data-resource="redis"] img')).toHaveCount(0);
   const integrationSchema = await jsonLd(page);
-  expect(integrationSchema.find((item) => item['@type'] === 'CollectionPage').mainEntity.numberOfItems).toBe(2);
+  expect(integrationSchema.find((item) => item['@type'] === 'CollectionPage').mainEntity.numberOfItems).toBe(3);
   await expectNoPageOverflow(page);
 
   await page.goto('/zh/cookbooks/');
   await expect(page.getByRole('heading', { level: 1, name: 'Apache APISIX 实践指南' })).toBeVisible();
-  await expect(page.getByTestId('ecosystem-card')).toHaveCount(3);
+  await expect(page.getByTestId('ecosystem-card')).toHaveCount(4);
   await expect(page.locator('[data-resource="localai-chat-completions"]')).toContainText('通过 APISIX 代理 LocalAI Chat Completions');
   await expect(page.locator('[data-resource="redis-ai-cache"]')).toContainText('使用 Redis 缓存 LLM 响应：精确匹配与语义匹配');
   const cookbookSchema = await jsonLd(page);
   const cookbookList = cookbookSchema.find((item) => item['@type'] === 'CollectionPage').mainEntity;
-  expect(cookbookList.numberOfItems).toBe(3);
+  expect(cookbookList.numberOfItems).toBe(4);
   expect(cookbookList.itemListElement.map((item) => item.url)).toEqual(expect.arrayContaining([
+    'https://apisix.apache.org/zh/cookbooks/ai-gateway-grafana/',
     'https://apisix.apache.org/zh/cookbooks/localai-chat-completions/',
     'https://apisix.apache.org/zh/cookbooks/redis-ai-cache/',
     'https://apisix.apache.org/zh/cookbooks/redis-shared-token-quota/',
@@ -189,3 +196,51 @@ test('Redis detail pages expose translations, relationships, and source-review b
     .toHaveAttribute('href', 'https://apisix.apache.org/zh/cookbooks/redis-shared-token-quota/');
   await expectNoPageOverflow(page);
 });
+
+test('the downloadable dashboard uses the selected Prometheus data source and links back to the cookbook', async () => {
+  const file = new URL('../../../examples/ai-gateway-grafana/dashboard.json', import.meta.url);
+  const dashboard = JSON.parse(await readFile(file, 'utf8'));
+  expect(dashboard.__inputs).toContainEqual(expect.objectContaining({ name: 'DS_PROMETHEUS', pluginId: 'prometheus' }));
+  expect(dashboard.links.map((link) => link.url)).toContain('https://apisix.apache.org/cookbooks/ai-gateway-grafana/');
+  const source = { type: 'prometheus', uid: '${DS_PROMETHEUS}' };
+  expect(dashboard.templating.list).toContainEqual(expect.objectContaining({
+    name: 'route_id', datasource: source, multi: true, includeAll: true, allValue: '.+',
+  }));
+  const panels = dashboard.panels.filter((panel) => panel.type !== 'row');
+  expect(panels).toHaveLength(12);
+  for (const panel of panels) {
+    expect(panel.datasource).toEqual(source);
+    expect(panel.targets.length).toBeGreaterThan(0);
+    for (const target of panel.targets) {
+      expect(target.datasource ?? panel.datasource).toEqual(source);
+      const selectors = [...target.expr.matchAll(/(apisix_\w+)\{([^}]+)\}/g)];
+      expect(selectors.length).toBeGreaterThan(0);
+      for (const [, metric, labels] of selectors) {
+        const key = metric === 'apisix_http_status' ? 'route' : 'route_id';
+        expect(labels.split(',')).toContain(key + '=~"$route_id"');
+      }
+    }
+  }
+});
+
+for (const prefix of ['', '/zh']) {
+  test(`AI Gateway links to the Grafana dashboard and scrape instructions in ${prefix || '/'}`, async ({ page }) => {
+    const guide = `${prefix}/cookbooks/ai-gateway-grafana/`;
+    const setup = `${prefix}/integrations/grafana/`;
+    await page.goto(`${prefix}/ai-gateway/`);
+    await page.locator(`main a[href="${guide}"]`).click();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://apisix.apache.org${guide}`);
+    await expect(page.locator('article a[href$="/dashboard.json"]')).toHaveAttribute('href',
+      'https://raw.githubusercontent.com/apache/apisix-website/master/examples/ai-gateway-grafana/dashboard.json');
+    const preview = page.locator('article img[src="/img/ai-gateway/grafana-dashboard.png"]');
+    await preview.scrollIntoViewIfNeeded();
+    await expect.poll(() => preview.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+    await expect(page.locator('article')).toContainText('apisix_llm_latency_count{type="ttft",request_type="ai_stream"}');
+    await expectNoPageOverflow(page);
+    await page.locator(`article ol a[href="${setup}"]`).click();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://apisix.apache.org${setup}`);
+    await expect(page.locator('article pre')).toContainText('metrics_path: /apisix/prometheus/metrics');
+    await expect(page.locator(`article .resource-links a[href="${guide}"]`)).toBeVisible();
+    await expectNoPageOverflow(page);
+  });
+}

@@ -1,9 +1,10 @@
 ---
-title: "Apache APISIX vs Traefik: Architecture, Routing, and Kubernetes"
+title: "APISIX vs Traefik: Routing & Kubernetes"
 description: "Compare Apache APISIX and Traefik Proxy across configuration, service discovery, Kubernetes, Gateway API, extensibility, TLS, and performance testing."
 slug: apisix-vs-traefik
 date: 2026-06-24
 tags: [comparison, apisix, traefik, api-gateway]
+related: [kubernetes-api-gateway, open-source-api-gateway-comparison, apisix-vs-nginx]
 hide_table_of_contents: false
 faq:
   - q: "Can Apache APISIX read Docker labels the way Traefik does?"

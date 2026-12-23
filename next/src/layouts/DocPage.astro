@@ -51,6 +51,7 @@ const canonicalOverride = locale === 'zh'
     : entry.hasTranslation ? rawCanonical : `${SITE}${path}`
   : rawCanonical;
 const hasAlternate = entry.hasTranslation && !canonicalOverride;
+const markdownUrl = `${SITE}${locale === 'zh' && entry.hasTranslation ? '/zh' : ''}${path}index.md`;
 ---
 <Base
   title={entry.title}
@@ -59,6 +60,7 @@ const hasAlternate = entry.hasTranslation && !canonicalOverride;
   path={path}
   jsonLd={jsonLd}
   canonicalOverride={canonicalOverride}
+  markdownUrl={markdownUrl}
   hasAlternate={hasAlternate}
   search
 >

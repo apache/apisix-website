@@ -1,9 +1,10 @@
 ---
-title: "Apache APISIX vs Apigee: Gateway vs API Management Platform"
+title: "APISIX vs Apigee: Gateway vs Full APIM"
 description: "Compare the Apache APISIX gateway with Google Cloud’s Apigee API gateway and management platform across scope, cost, deployment, and portability."
 slug: apisix-vs-apigee
 date: 2026-06-24
 tags: [comparison, apisix, apigee, api-gateway]
+related: [api-gateway-vs-api-management, apisix-vs-aws-api-gateway, apisix-vs-kong]
 hide_table_of_contents: false
 faq:
   - q: "Is Apache APISIX a full API management platform like Apigee?"

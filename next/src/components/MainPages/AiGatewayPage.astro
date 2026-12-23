@@ -98,6 +98,10 @@ const capabilities = [
   {
     need: t(locale, 'Connect to model providers', '连接模型提供商'),
     plugin: 'ai-proxy',
+    cookbook: {
+      slug: 'localai-chat-completions',
+      label: t(locale, 'Proxy LocalAI chat completions', '代理 LocalAI 聊天补全请求'),
+    },
     description: t(locale, 'Proxy requests to documented providers and OpenAI-compatible endpoints.', '代理请求到文档列出的提供商及 OpenAI 兼容端点。'),
   },
   {
@@ -108,6 +112,10 @@ const capabilities = [
   {
     need: t(locale, 'Control token consumption', '控制 token 消耗'),
     plugin: 'ai-rate-limiting',
+    cookbook: {
+      slug: 'redis-shared-token-quota',
+      label: t(locale, 'Share a token quota with Redis', '用 Redis 共享 token 配额'),
+    },
     description: t(locale, 'Count provider-reported token usage and reject subsequent requests after the configured quota is consumed.', '记录提供商返回的 token 用量，并在配置额度耗尽后拒绝后续请求。'),
   },
   {
@@ -123,6 +131,10 @@ const capabilities = [
   {
     need: t(locale, 'Cache completed responses', '缓存完整响应'),
     plugin: 'ai-cache',
+    cookbook: {
+      slug: 'redis-ai-cache',
+      label: t(locale, 'Cache LLM responses with Redis', '用 Redis 缓存 LLM 响应'),
+    },
     description: t(locale, 'Pair with ai-proxy or ai-proxy-multi for Redis-backed exact and optional semantic caching.', '与 ai-proxy 或 ai-proxy-multi 配合，实现 Redis 支持的精确缓存和可选语义缓存。'),
   },
   {
@@ -254,7 +266,14 @@ const description = t(
           <tbody>
             {capabilities.map((capability) => (
               <tr>
-                <td>{capability.need}</td>
+                <td>
+                  {capability.need}
+                  {capability.cookbook && (
+                    <a class="cookbook-link" href={`${p}/cookbooks/${capability.cookbook.slug}/`}>
+                      {capability.cookbook.label}
+                    </a>
+                  )}
+                </td>
                 <td><a href={`${p}/docs/apisix/plugins/${capability.plugin}/`}><code>{capability.plugin}</code></a></td>
                 <td>{capability.description}</td>
               </tr>
@@ -332,6 +351,9 @@ const description = t(
         </a>
         <a class="text-link" href={`${p}/docs/apisix/plugins/ai-proxy/`}>
           {t(locale, 'Explore the AI proxy plugin docs', '查看 AI 代理插件文档')} <span aria-hidden="true">→</span>
+        </a>
+        <a class="text-link" href={`${p}/cookbooks/ai-gateway-grafana/`}>
+          {t(locale, 'Monitor AI Gateway routes with Grafana', '用 Grafana 监控 AI 网关路由')} <span aria-hidden="true">→</span>
         </a>
       </div>
       <img
@@ -433,6 +455,7 @@ const description = t(
   .capability-table th { background: #f7f7f8; color: var(--color-text); font-size: .82rem; }
   .capability-table td { color: var(--color-text-soft); font-size: .9rem; }
   .capability-table tr:last-child td { border-bottom: 0; }
+  .cookbook-link { display: block; margin-top: .35rem; }
   .capability-table code { white-space: nowrap; color: var(--color-primary-dark); }
   .architecture-section { padding: 4.25rem 0; background: #fff; }
   .architecture-image { display: block; width: 100%; height: auto; margin: 0 auto; }

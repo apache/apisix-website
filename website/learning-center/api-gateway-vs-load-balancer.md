@@ -1,9 +1,10 @@
 ---
-title: "API Gateway vs Load Balancer: Key Differences Explained"
+title: "API Gateway vs Load Balancer Differences"
 description: "Understand the differences between an API gateway and a load balancer. Learn when to use each, how they complement each other, and where they overlap."
 slug: api-gateway-vs-load-balancer
 date: 2026-04-14
 tags: [api-gateway, load-balancer, architecture]
+related: [what-is-an-api-gateway, api-gateway-for-microservices, apisix-vs-nginx]
 hide_table_of_contents: false
 faq:
   - q: "Does upstream load balancing make an API gateway highly available?"

@@ -1,9 +1,10 @@
 ---
-title: "Apache APISIX vs NGINX: API Gateway vs Reverse Proxy"
+title: "APISIX vs NGINX: API Gateway vs Proxy"
 description: "Compare Apache APISIX and NGINX as API gateways. APISIX is built on NGINX but adds dynamic config, 100+ plugins, and an Admin API; NGINX Plus too."
 slug: apisix-vs-nginx
 date: 2026-06-24
 tags: [comparison, apisix, nginx, api-gateway]
+related: [kubernetes-api-gateway, api-gateway-vs-load-balancer, open-source-api-gateway-comparison]
 hide_table_of_contents: false
 faq:
   - q: "Isn't Apache APISIX just NGINX with extra steps?"

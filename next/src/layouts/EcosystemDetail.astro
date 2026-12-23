@@ -98,6 +98,7 @@ const breadcrumbSchema = {
   locale={locale}
   path={path}
   ogType="article"
+  markdownUrl={`${SITE}${p}${path}index.md`}
   jsonLd={[articleSchema, breadcrumbSchema]}
 >
   <header class="resource-head">
