@@ -1,8 +1,9 @@
 ---
 import Base from './Base.astro';
+import CodeCopy from '../components/CodeCopy.astro';
 import SidebarNodes from '../components/SidebarNodes.astro';
 import { SITE, type Locale } from '../lib/site';
-import type { DocEntry, SidebarNode, VersionEntry } from '../lib/content';
+import { hasCodeBlocks, type DocEntry, type SidebarNode, type VersionEntry } from '../lib/content';
 
 interface Props {
   entry: DocEntry;
@@ -25,6 +26,7 @@ const {
 } = Astro.props;
 const active = Astro.props.activeId ?? entry.id;
 const { Content } = entry.mod;
+const hasCode = await hasCodeBlocks(entry.mod);
 
 const jsonLd = [{
   '@context': 'https://schema.org',
@@ -142,4 +144,5 @@ const markdownUrl = `${SITE}${locale === 'zh' && entry.hasTranslation ? '/zh' : 
       update();
     });
   </script>
+  {hasCode && <CodeCopy />}
 </Base>

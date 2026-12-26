@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import CodeCopy from '../components/CodeCopy.astro';
 import {
   localize,
   verificationLabels,
@@ -25,6 +26,8 @@ interface Props {
   protocols?: string[];
   difficulty?: string;
   duration?: string;
+  /** Render the progressive-enhancement copy script for pages with code blocks. */
+  codeCopy?: boolean;
 }
 
 const {
@@ -45,6 +48,7 @@ const {
   protocols = [],
   difficulty,
   duration,
+  codeCopy = false,
 } = Astro.props;
 const p = localePrefix(locale);
 const hubPath = kind === 'integration' ? '/integrations/' : '/cookbooks/';
@@ -152,6 +156,7 @@ const breadcrumbSchema = {
       <slot />
     </article>
   </div>
+  {codeCopy && <CodeCopy />}
 </Base>
 
 <style>

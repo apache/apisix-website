@@ -9,6 +9,7 @@ import {
   type CookbookEntry,
   type IntegrationEntry,
 } from '../lib/ecosystem';
+import { hasCodeBlocks } from '../lib/content';
 import { localePrefix, t, type Locale } from '../lib/site';
 
 interface Props {
@@ -19,6 +20,7 @@ interface Props {
 const { locale, resource } = Astro.props;
 const p = localePrefix(locale);
 const Content = resource.mod.Content;
+const hasCode = await hasCodeBlocks(resource.mod);
 const title = resource.kind === 'integration' ? resource.name : resource.title;
 const category = resource.kind === 'integration'
   ? localize(locale, integrationCategoryLabels[resource.category])
@@ -50,6 +52,7 @@ const linkedIntegrations = resource.kind === 'cookbook'
   protocols={resource.kind === 'integration' ? resource.protocols : undefined}
   difficulty={resource.kind === 'cookbook' ? resource.difficulty : undefined}
   duration={resource.kind === 'cookbook' ? resource.duration : undefined}
+  codeCopy={hasCode}
 >
   <Content />
 

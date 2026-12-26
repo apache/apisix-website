@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CodeCopy from '../CodeCopy.astro';
 import { getDownloads, getRepoInfo } from '../../lib/site-data';
 import { APISIX_SAME_AS, APISIX_SOFTWARE_ID, APISIX_SOURCE_CODE_JSONLD, t, type Locale } from '../../lib/site';
 
@@ -175,6 +176,7 @@ pgpv apache-apisix-********.asc apache-apisix-********</code></pre>
       </div>
     </section>
   </div>
+  <CodeCopy />
 </Base>
 
 <style>
@@ -280,6 +282,7 @@ pgpv apache-apisix-********.asc apache-apisix-********</code></pre>
     font-size: .78rem;
     line-height: 1.65;
   }
+
   @media (max-width: 820px) {
     .section-title { grid-template-columns: 1fr; gap: .65rem; }
     .project-card { grid-template-columns: 1fr; gap: 1.5rem; }
