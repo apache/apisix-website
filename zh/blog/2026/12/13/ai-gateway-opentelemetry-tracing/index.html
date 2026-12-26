@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>用 OpenTelemetry 追踪 AI 网关的聊天请求 | Apache APISIX</title><meta name="description" content="用 Prometheus 找出 AI 网关中延迟升高的路由，再用 OpenTelemetry 和 Jaeger 追踪经过 APISIX 的聊天请求。"><meta name="robots" content="index,follow"><link rel="canonical" href="https://apisix.apache.org/zh/blog/2026/12/13/ai-gateway-opentelemetry-tracing/"><link rel="alternate" hreflang="en" href="https://apisix.apache.org/blog/2026/12/13/ai-gateway-opentelemetry-tracing/"><link rel="alternate" hreflang="zh" href="https://apisix.apache.org/zh/blog/2026/12/13/ai-gateway-opentelemetry-tracing/"><link rel="alternate" hreflang="x-default" href="https://apisix.apache.org/blog/2026/12/13/ai-gateway-opentelemetry-tracing/"><link rel="alternate" type="text/markdown" href="https://apisix.apache.org/zh/blog/2026/12/13/ai-gateway-opentelemetry-tracing/index.md"><link rel="icon" href="https://static.apiseven.com/202202/favicon.png"><link rel="sitemap" type="application/xml" href="/zh/sitemap.xml"><meta property="og:type" content="article"><meta property="og:title" content="用 OpenTelemetry 追踪 AI 网关的聊天请求 | Apache APISIX"><meta property="og:description" content="用 Prometheus 找出 AI 网关中延迟升高的路由，再用 OpenTelemetry 和 Jaeger 追踪经过 APISIX 的聊天请求。"><meta property="og:url" content="https://apisix.apache.org/zh/blog/2026/12/13/ai-gateway-opentelemetry-tracing/"><meta property="og:site_name" content="Apache APISIX"><meta property="og:image" content="https://apisix.apache.org/img/ai-gateway/jaeger-chat.png"><meta name="twitter:image" content="https://apisix.apache.org/img/ai-gateway/jaeger-chat.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apacheapisix"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"BlogPosting","headline":"用 OpenTelemetry 追踪 AI 网关的聊天请求","description":"用 Prometheus 找出 AI 网关中延迟升高的路由，再用 OpenTelemetry 和 Jaeger 追踪经过 APISIX 的聊天请求。","datePublished":"2026-12-13","image":"https://apisix.apache.org/img/ai-gateway/jaeger-chat.png","author":{"@type":"Organization","name":"Apache APISIX"},"publisher":{"@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org"},"mainEntityOfPage":"https://apisix.apache.org/zh/blog/2026/12/13/ai-gateway-opentelemetry-tracing/"}]</script><script data-analytics="matomo">/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+</script><link rel="stylesheet" href="/_astro/Base.C-NMf9YB.css"></head> <body> <div class="announcement" data-astro-cid-3ef6ksr2>
+🤔 Introducing APISIX AI Gateway<span class="ann-detail" data-astro-cid-3ef6ksr2> – Built for LLMs and AI workloads</span>. <a href="/zh/ai-gateway/" data-astro-cid-3ef6ksr2>Learn More</a> </div> <header class="site-header" data-astro-cid-3ef6ksr2> <div class="container" data-astro-cid-3ef6ksr2> <a class="brand" href="/zh/" data-astro-cid-3ef6ksr2> <img src="/img/logo2.svg" alt="" width="36" height="30" data-astro-cid-3ef6ksr2> <span data-astro-cid-3ef6ksr2>Apache APISIX®</span> </a> <nav class="main-nav" aria-label="Main navigation" data-astro-cid-3ef6ksr2> <details class="nav-drop" data-astro-cid-3ef6ksr2> <summary data-astro-cid-3ef6ksr2>文档 ▾</summary> <div class="menu" data-astro-cid-3ef6ksr2> <a href="/zh/docs/apisix/getting-started/README/" data-astro-cid-3ef6ksr2>Apache APISIX®</a><a href="/zh/docs/ingress-controller/overview/" data-astro-cid-3ef6ksr2>Apache APISIX® Ingress Controller</a><a href="/zh/docs/helm-chart/apisix/" data-astro-cid-3ef6ksr2>Apache APISIX® Helm Charts</a><a href="/zh/docs/docker/build/" data-astro-cid-3ef6ksr2>Apache APISIX® Docker</a><a href="/zh/docs/java-plugin-runner/development/" data-astro-cid-3ef6ksr2>Apache APISIX® Java Plugin Runner</a><a href="/zh/docs/go-plugin-runner/getting-started/" data-astro-cid-3ef6ksr2>Apache APISIX® Go Plugin Runner</a><a href="/zh/docs/python-plugin-runner/getting-started/" data-astro-cid-3ef6ksr2>Apache APISIX® Python Plugin Runner</a><a href="/zh/docs/general/join/" data-astro-cid-3ef6ksr2>General</a> </div> </details><a href="/zh/learning-center/" data-astro-cid-3ef6ksr2>学习中心</a><a href="/zh/comparisons/" data-astro-cid-3ef6ksr2>对比</a><a href="/zh/ai-gateway/" data-astro-cid-3ef6ksr2>AI Gateway</a><a href="/zh/blog/" data-astro-cid-3ef6ksr2>博客</a><details class="nav-drop" data-astro-cid-3ef6ksr2> <summary data-astro-cid-3ef6ksr2>生态 ▾</summary> <div class="menu" data-astro-cid-3ef6ksr2> <a href="/zh/integrations/" data-astro-cid-3ef6ksr2>集成</a><a href="/zh/cookbooks/" data-astro-cid-3ef6ksr2>Cookbook</a><a href="/zh/plugins/" data-astro-cid-3ef6ksr2>插件中心</a> </div> </details><a href="/zh/downloads/" data-astro-cid-3ef6ksr2>下载</a><a href="/zh/team/" data-astro-cid-3ef6ksr2>团队</a> <a href="https://github.com/apache/apisix" title="GitHub" data-astro-cid-3ef6ksr2>GitHub</a> <a href="/blog/2026/12/13/ai-gateway-opentelemetry-tracing/" title="English" data-astro-cid-3ef6ksr2>EN</a>   </nav> <details class="mobile-toggle" data-astro-cid-3ef6ksr2> <summary aria-label="Menu" data-astro-cid-3ef6ksr2>☰</summary> <div class="menu" data-astro-cid-3ef6ksr2> <details class="mobile-nav-group" data-astro-cid-3ef6ksr2> <summary data-astro-cid-3ef6ksr2>文档</summary> <div data-astro-cid-3ef6ksr2> <a class="mobile-subnav" href="/zh/docs/" data-astro-cid-3ef6ksr2>文档</a> <a class="mobile-subnav" href="/zh/docs/apisix/getting-started/README/" data-astro-cid-3ef6ksr2>Apache APISIX®</a><a class="mobile-subnav" href="/zh/docs/ingress-controller/overview/" data-astro-cid-3ef6ksr2>Apache APISIX® Ingress Controller</a><a class="mobile-subnav" href="/zh/docs/helm-chart/apisix/" data-astro-cid-3ef6ksr2>Apache APISIX® Helm Charts</a><a class="mobile-subnav" href="/zh/docs/docker/build/" data-astro-cid-3ef6ksr2>Apache APISIX® Docker</a><a class="mobile-subnav" href="/zh/docs/java-plugin-runner/development/" data-astro-cid-3ef6ksr2>Apache APISIX® Java Plugin Runner</a><a class="mobile-subnav" href="/zh/docs/go-plugin-runner/getting-started/" data-astro-cid-3ef6ksr2>Apache APISIX® Go Plugin Runner</a><a class="mobile-subnav" href="/zh/docs/python-plugin-runner/getting-started/" data-astro-cid-3ef6ksr2>Apache APISIX® Python Plugin Runner</a><a class="mobile-subnav" href="/zh/docs/general/join/" data-astro-cid-3ef6ksr2>General</a> </div> </details><a href="/zh/learning-center/" data-astro-cid-3ef6ksr2>学习中心</a><a href="/zh/comparisons/" data-astro-cid-3ef6ksr2>对比</a><a href="/zh/ai-gateway/" data-astro-cid-3ef6ksr2>AI Gateway</a><a href="/zh/blog/" data-astro-cid-3ef6ksr2>博客</a><details class="mobile-nav-group" data-astro-cid-3ef6ksr2> <summary data-astro-cid-3ef6ksr2>生态</summary> <div data-astro-cid-3ef6ksr2>  <a class="mobile-subnav" href="/zh/integrations/" data-astro-cid-3ef6ksr2>集成</a><a class="mobile-subnav" href="/zh/cookbooks/" data-astro-cid-3ef6ksr2>Cookbook</a><a class="mobile-subnav" href="/zh/plugins/" data-astro-cid-3ef6ksr2>插件中心</a> </div> </details><a href="/zh/downloads/" data-astro-cid-3ef6ksr2>下载</a><a href="/zh/team/" data-astro-cid-3ef6ksr2>团队</a> <a href="https://github.com/apache/apisix" data-astro-cid-3ef6ksr2>GitHub</a> <a href="/blog/2026/12/13/ai-gateway-opentelemetry-tracing/" data-astro-cid-3ef6ksr2>English</a> </div> </details> </div> </header> <main>  <div class="container article-wrap with-rails"> <aside class="article-side">  <p class="side-title">标签</p> <div class="tag-row"> <a class="tag" href="/zh/blog/tags/ecosystem/">Ecosystem</a> </div>  <a class="cta-link side-back" href="/zh/blog/">← 所有文章</a> </aside> <article class="prose"> <header class="article-header"> <h1>用 OpenTelemetry 追踪 AI 网关的聊天请求</h1> <p class="article-meta"> <time datetime="2026-12-13">2026年12月13日</time>  · 约 5 分钟 </p> <div class="tag-row header-tags"> <a class="tag" href="/zh/blog/tags/ecosystem/">Ecosystem</a> </div> <details class="toc-inline"> <summary>本页目录</summary> <ul> <li class><a href="#哪条聊天路由变慢了">哪条聊天路由变慢了？</a></li><li class><a href="#如何在聊天路由上启用追踪">如何在聊天路由上启用追踪？</a></li><li class><a href="#如何在-jaeger-中找到一次请求">如何在 Jaeger 中找到一次请求？</a></li><li class><a href="#如何在-prometheus-核对这条路由">如何在 Prometheus 核对这条路由？</a></li><li class><a href="#指标与追踪记录对不上怎么办">指标与追踪记录对不上怎么办？</a></li> </ul> </details> </header> <figure class="article-hero"> <img src="/img/ai-gateway/jaeger-chat.png" alt="Jaeger 中的网关 span 显示路由为 chat，服务 ID 为 local-ai，上游返回 HTTP 200" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720"> </figure> <p>聊天响应变慢时，先用 Prometheus 找出 AI 网关中延迟升高的路由和时间段，再到 Jaeger 查找这条路由的 OpenTelemetry span。要追踪一次新的请求，可以在调用 Apache APISIX 时指定 Trace ID。单凭 p95 曲线无法反推出具体是哪次请求慢。</p>
+<!--truncate-->
+<h2 id="哪条聊天路由变慢了">哪条聊天路由变慢了？</h2>
+<p>对于非流式请求，在 Prometheus 中用下面的 PromQL 查询 <a href="/zh/docs/apisix/plugins/prometheus/">APISIX 指标</a>。将 <code>apisix-ai</code> 换成对应网关集群的抓取任务名。如果刚搭好实验环境，还没有流量，可以先完成后面两节。</p>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>histogram_quantile(0.95,</span></span>
+<span class="line"><span>  sum by (le, route_id, service_id) (</span></span>
+<span class="line"><span>    rate(apisix_llm_latency_bucket{</span></span>
+<span class="line"><span>      job="apisix-ai", type="total", request_type="ai_chat"</span></span>
+<span class="line"><span>    }[5m])</span></span>
+<span class="line"><span>  )</span></span>
+<span class="line"><span>)</span></span></code></pre>
+<p>查询按路由和服务分组，估算过去 5 分钟内收到上游完整响应所需时间的第 95 百分位数，单位为毫秒。分析时，选择流量稳定且经过多次抓取的时间段。一次请求足以验证追踪链路，但样本太少，无法据此判断尾延迟。</p>
+<p>假设路由 <code>chat</code> 和服务 <code>local-ai</code> 对应的曲线升高了。在 Jaeger 选择网关的服务名，设置相同的时间范围，在 <strong>Tags</strong> 中输入 <code>apisix.route_id=chat</code>，查看耗时较长的 span 及其响应状态码。如果当时没有采样，可在下文配置了 <code>always_on</code> 的隔离路由上复现请求，查看新生成的追踪记录。</p>
+<h2 id="如何在聊天路由上启用追踪">如何在聊天路由上启用追踪？</h2>
+<p>在隔离网络中使用<a href="/zh/docs/apisix/deployment-modes/">文件驱动的 APISIX 独立模式</a>。在 <code>conf/config.yaml</code> 中将 <code>deployment.role</code> 设为 <code>data_plane</code>，将 <code>deployment.role_data_plane.config_provider</code> 设为 <code>yaml</code>。本例使用兼容 OpenAI 接口的本地模型和提供 OTLP/HTTP 接收端的 <a href="https://www.jaegertracing.io/docs/1.76/getting-started/">Jaeger</a>。实验环境未配置鉴权，请勿对公网开放。</p>
+<ol>
+<li>在 <code>conf/config.yaml</code> 的完整 <code>plugins</code> 列表中加入默认未加载的 <a href="/zh/docs/apisix/plugins/opentelemetry/"><code>opentelemetry</code></a>。保留 <a href="/zh/docs/apisix/plugins/ai-proxy/"><code>ai-proxy</code></a>、<code>prometheus</code> 及其他已有插件。</li>
+<li>让 Prometheus 通过名为 <code>apisix-ai</code> 的任务抓取 <code>/apisix/prometheus/metrics</code>。指标端点默认监听 <code>127.0.0.1:9091</code>。跨容器抓取时，将 <code>plugin_attr.prometheus.export_addr.ip</code> 设为可达的内网地址，只允许抓取端访问。修改静态配置后，重新加载 APISIX，确认目标的 <code>up{job="apisix-ai"}</code> 值为 1。</li>
+<li>在隔离环境中使用下面的 <code>conf/apisix.yaml</code>。将 <code>jaeger:4318</code> 和模型接口换成 APISIX 能访问的地址。这里的 <code>host.docker.internal</code> 指向在 19782 端口提供模型服务的宿主机。如果模型别名不同，需同时修改路由和后面的请求体。保留最后一行的 <code>#END</code>。</li>
+</ol>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">plugin_metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">opentelemetry</span></span>
+<span class="line"><span style="color:#7EE787">    resource</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      service.name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-ai</span></span>
+<span class="line"><span style="color:#7EE787">    collector</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      address</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"jaeger:4318"</span></span>
+<span class="line"><span style="color:#7EE787">    batch_span_processor</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      max_export_batch_size</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">1</span></span>
+<span class="line"><span style="color:#7EE787">services</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">local-ai</span></span>
+<span class="line"><span style="color:#7EE787">    name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">local-inference</span></span>
+<span class="line"><span style="color:#7EE787">    plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      prometheus</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        prefer_name</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">false</span></span>
+<span class="line"><span style="color:#7EE787">routes</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">chat</span></span>
+<span class="line"><span style="color:#7EE787">    name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">chat-completions</span></span>
+<span class="line"><span style="color:#7EE787">    uri</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/v1/chat/completions</span></span>
+<span class="line"><span style="color:#7EE787">    methods</span><span style="color:#E6EDF3">: [</span><span style="color:#A5D6FF">POST</span><span style="color:#E6EDF3">]</span></span>
+<span class="line"><span style="color:#7EE787">    service_id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">local-ai</span></span>
+<span class="line"><span style="color:#7EE787">    plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      opentelemetry</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        sampler</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">always_on</span></span>
+<span class="line"><span style="color:#7EE787">      ai-proxy</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        provider</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">openai</span></span>
+<span class="line"><span style="color:#7EE787">        auth</span><span style="color:#E6EDF3">: {}</span></span>
+<span class="line"><span style="color:#7EE787">        options</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          model</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">smollm2-135m</span></span>
+<span class="line"><span style="color:#7EE787">        override</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          endpoint</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http://host.docker.internal:19782/v1/chat/completions</span></span>
+<span class="line"><span style="color:#8B949E">#END</span></span></code></pre>
+<p>插件元数据中的 <code>apisix-ai</code> 是网关在 Jaeger 中的服务名。路由绑定的 APISIX 服务 ID 是 <code>local-ai</code>。设置 <code>prefer_name: false</code> 时，HTTP 和 LLM 指标都使用 ID。改成 <code>true</code> 后，LLM 直方图的 <code>route_id</code> 和 <code>service_id</code> 标签也可能显示名称。在 Jaeger 中仍要用实际的路由 ID。</p>
+<h2 id="如何在-jaeger-中找到一次请求">如何在 Jaeger 中找到一次请求？</h2>
+<p>用 curl 和 OpenSSL 运行以下命令，按需修改本地网关端口。每次执行都会生成新的 <a href="https://www.w3.org/TR/trace-context/#traceparent-header">W3C Trace ID 和父 span ID</a>。复制终端输出的 32 位十六进制 Trace ID。</p>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#E6EDF3">trace_id</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">$(</span><span style="color:#FFA657">openssl</span><span style="color:#A5D6FF"> rand</span><span style="color:#79C0FF"> -hex</span><span style="color:#79C0FF"> 16</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#E6EDF3">parent_id</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">$(</span><span style="color:#FFA657">openssl</span><span style="color:#A5D6FF"> rand</span><span style="color:#79C0FF"> -hex</span><span style="color:#79C0FF"> 8</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#79C0FF">printf</span><span style="color:#A5D6FF"> 'Trace ID: %s\n'</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$trace_id</span><span style="color:#A5D6FF">"</span></span>
+<span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -sS</span><span style="color:#79C0FF"> --max-time</span><span style="color:#79C0FF"> 60</span><span style="color:#79C0FF"> -i</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "traceparent: 00-${</span><span style="color:#E6EDF3">trace_id</span><span style="color:#A5D6FF">}-${</span><span style="color:#E6EDF3">parent_id</span><span style="color:#A5D6FF">}-01"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> 'Content-Type: application/json'</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  --data</span><span style="color:#A5D6FF"> '{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "model": "smollm2-135m",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "messages": [{"role": "user", "content": "Name a fruit."}],</span></span>
+<span class="line"><span style="color:#A5D6FF">    "max_tokens": 16,</span></span>
+<span class="line"><span style="color:#A5D6FF">    "temperature": 0</span></span>
+<span class="line"><span style="color:#A5D6FF">  }'</span><span style="color:#A5D6FF"> http://127.0.0.1:9080/v1/chat/completions</span></span></code></pre>
+<p>确认收到 HTTP 200 和聊天回复。等几秒钟，让 APISIX 导出 span，然后把 Trace ID 粘贴到 Jaeger 的 <strong>Lookup by Trace ID</strong> 搜索框中。点击 <strong>POST /v1/chat/completions</strong>，展开 <strong>Tags</strong>。</p>
+<p><a href="/img/ai-gateway/jaeger-chat.png">查看路由 <code>chat</code>、服务 ID <code>local-ai</code> 的 Jaeger 追踪原图</a></p>
+<p>这次请求记录了一个网关服务端 span。curl 只传入父 span ID，没有导出客户端 span，因此 Jaeger 可能会提示父 span ID 无效。为客户端接入追踪后，可以同时导出父 span。</p>
+<h2 id="如何在-prometheus-核对这条路由">如何在 Prometheus 核对这条路由？</h2>
+<p>分别执行下面两条查询，等两者都返回样本后记下结果。使用新的 Trace ID 再发一次请求，等待 APISIX 刷新指标、Prometheus 再次抓取，然后重新查询。APISIX 默认每 15 秒刷新一次指标。本例将刷新间隔设为 1 秒，Prometheus 每 5 秒抓取一次。</p>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>sum by (route, service, code, response_source) (</span></span>
+<span class="line"><span>  apisix_http_status{job="apisix-ai", request_type="ai_chat",</span></span>
+<span class="line"><span>    route="chat", service="local-ai"}</span></span>
+<span class="line"><span>)</span></span></code></pre>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>sum(apisix_llm_latency_count{job="apisix-ai", request_type="ai_chat",</span></span>
+<span class="line"><span>  route_id="chat", service_id="local-ai", type="total"})</span></span></code></pre>
+<p>在没有其他流量或重启的情况下，我们看到来源为 <code>upstream</code> 的 HTTP 200 计数和完整响应延迟样本数都从 2 增至 3。计数的变化可以验证指标采集是否生效，Trace ID 则用来定位这一次调用。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>HTTP 指标标签</th><th>LLM 延迟标签</th><th>Jaeger span 属性</th><th>示例值</th></tr></thead><tbody><tr><td><code>route</code></td><td><code>route_id</code></td><td><code>apisix.route_id</code></td><td><code>chat</code></td></tr><tr><td><code>service</code></td><td><code>service_id</code></td><td><code>apisix.service_id</code></td><td><code>local-ai</code></td></tr><tr><td><code>code</code></td><td>—</td><td><code>http.response.status_code</code></td><td><code>200</code></td></tr><tr><td><code>response_source</code></td><td>—</td><td><code>apisix.response_source</code></td><td><code>upstream</code></td></tr></tbody></table>
+<h2 id="指标与追踪记录对不上怎么办">指标与追踪记录对不上怎么办？</h2>
+<ul>
+<li><strong>查不到追踪记录。</strong> 等待导出后重试。确认 APISIX 能访问 4318 端口的 OTLP/HTTP 接收端，并检查插件元数据。路由采样器默认是 <code>always_off</code>。</li>
+<li><strong>有错误响应，却没有延迟样本。</strong> 查看 HTTP 状态码计数。<a href="https://github.com/apache/apisix/blob/07446140f87b475330ab86f280b94eaf2aeda020/apisix/plugins/prometheus/exporter.lua#L876-L900">LLM 延迟直方图</a>会排除状态码大于或等于 400 的响应。</li>
+<li><strong>网关 span 耗时长，看不到模型内部耗时。</strong> 网关 span 记录的是请求经过 APISIX 的耗时。要区分排队和推理耗时，还需为模型服务接入追踪。对于流式聊天，将直方图查询改为 <code>request_type="ai_stream"</code> 和 <code>type="ttft"</code>，即可查看收到首个响应数据块所需的时间。</li>
+</ul>
+<p>测试结束后，恢复原有的采样和批量导出设置。不要把 Trace ID 放进 <a href="https://prometheus.io/docs/practices/naming/#labels">Prometheus 标签</a>，否则每次请求都可能产生新的时间序列。<a href="https://github.com/apache/apisix/blob/07446140f87b475330ab86f280b94eaf2aeda020/apisix/plugins/opentelemetry.lua#L397-L425">网关 span</a> 的 <code>http.target</code> 可能包含查询参数，避免在 URL 中传递敏感信息。</p>
+<p>本例使用 <a href="https://github.com/apache/apisix/commit/03647e53db3c5eb66b67f0ff3c7f076a40ee0aad">APISIX 提交 03647e53</a>、Prometheus 3.5.0 和 Jaeger 1.76.0 验证。该提交的 OpenTelemetry 插件和 Prometheus 指标导出代码与 APISIX 3.21.0 的对应文件一致。</p>  <footer class="article-footer"> <a class="cta-link" href="/zh/blog/">
+← 所有文章 </a> </footer> <nav class="post-nav" aria-label="更多文章"> <span></span> <a class="post-nav-card older" href="/zh/blog/2026/12/05/post-quantum-cryptography-in-apache-apisix/"> <span class="post-nav-label">较早文章 →</span> <span class="post-nav-title">API 网关抗量子 TLS：X25519MLKEM768 实践</span> </a> </nav> </article> <nav class="toc" aria-label="本页目录"> <p class="side-title">本页目录</p> <ul> <li class><a href="#哪条聊天路由变慢了">哪条聊天路由变慢了？</a></li><li class><a href="#如何在聊天路由上启用追踪">如何在聊天路由上启用追踪？</a></li><li class><a href="#如何在-jaeger-中找到一次请求">如何在 Jaeger 中找到一次请求？</a></li><li class><a href="#如何在-prometheus-核对这条路由">如何在 Prometheus 核对这条路由？</a></li><li class><a href="#指标与追踪记录对不上怎么办">指标与追踪记录对不上怎么办？</a></li> </ul> </nav> </div> <div class="container"> <section class="related-posts" aria-label="相关文章"> <h2>相关文章</h2> <div class="post-list"> <a class="post-card" href="/zh/blog/2026/12/05/post-quantum-cryptography-in-apache-apisix/"> <div class="cover cover-fallback" aria-hidden="true"> <img src="/img/logo2.svg" alt="" width="64" height="64" loading="lazy"> <span>Ecosystem</span> </div> <div class="body"> <h3>API 网关抗量子 TLS：X25519MLKEM768 实践</h3> <p class="desc">Apache APISIX 3.20.0+ 内置 OpenSSL 3.5.9，默认开启抗量子 TLS 1.3（X25519MLKEM768），详解验证。</p> <p class="meta">2026年12月5日 · 温铭</p> </div> </a><a class="post-card" href="/zh/blog/2026/08/28/debugging-apisix-throughput-regression/"> <div class="cover cover-fallback" aria-hidden="true"> <img src="/img/logo2.svg" alt="" width="64" height="64" loading="lazy"> <span>Ecosystem</span> </div> <div class="body"> <h3>火焰图没撒谎，却没直接指出瓶颈：一次 APISIX 吞吐回退排查</h3> <p class="desc">一次 APISIX 吞吐回退排查中，火焰图中最宽的热点无法解释全部回退。本文结合 CPU 采样、调用栈、LuaJIT 编译事件、每请求调用次数和配对 A/B 实验，说明如何识别被公共路径放大、却容易被热点排序忽略的性能成本。</p> <p class="meta">2026年8月28日 · Xin Rong</p> </div> </a><a class="post-card" href="/zh/blog/2026/07/10/manage-apache-apisix-with-ai-agents/"> <div class="cover cover-fallback" aria-hidden="true"> <img src="/img/logo2.svg" alt="" width="64" height="64" loading="lazy"> <span>Ecosystem</span> </div> <div class="body"> <h3>用 AI 编码 Agent 管理 Apache APISIX</h3> <p class="desc">通过开源的 Agent Skills，从你的 AI 编码 Agent 管理 Apache APISIX——描述你想要的结果，Agent 就会执行真实的网关命令。</p> <p class="meta">2026年7月10日 · Ming Wen</p> </div> </a> </div> </section> </div> </main> <footer class="site-footer"> <div class="container"> <div class="footer-cols"> <div> <p class="footer-title">ASF</p> <ul> <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li> </ul> </div><div> <p class="footer-title">Community</p> <ul> <li><a href="https://github.com/apache/apisix">GitHub</a></li><li><a href="https://apisix.apache.org/docs/general/join/#join-the-slack-channel">Slack</a></li><li><a href="https://twitter.com/ApacheAPISIX">Twitter</a></li><li><a href="https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g">YouTube</a></li> </ul> </div><div> <p class="footer-title">Resources</p> <ul> <li><a href="/zh/blog/">Blog</a></li><li><a href="/zh/learning-center/">Learning Center</a></li><li><a href="/zh/comparisons/">Comparisons</a></li><li><a href="/zh/integrations/">Integrations</a></li><li><a href="/zh/cookbooks/">Cookbooks</a></li><li><a href="/zh/docs/general/events/">Events</a></li><li><a href="/zh/blog/tags/case-studies/">Case Studies</a></li> </ul> </div><div> <p class="footer-title">More</p> <ul> <li><a href="/zh/plugins/">Plugin Hub</a></li><li><a href="/zh/downloads/">Downloads</a></li><li><a href="/zh/team/">Team</a></li><li><a href="/zh/contribute/">Contribute</a></li> </ul> </div> </div> <p class="footer-legal">Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation.</p> </div> </footer> </body></html>
