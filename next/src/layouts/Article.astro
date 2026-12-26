@@ -1,8 +1,9 @@
 ---
 import Base from './Base.astro';
+import CodeCopy from '../components/CodeCopy.astro';
 import PostCard from '../components/PostCard.astro';
 import type { Post } from '../lib/content';
-import { readingMinutes } from '../lib/content';
+import { hasCodeBlocks, readingMinutes } from '../lib/content';
 import { SITE, t, type Locale } from '../lib/site';
 import { tagSlug } from '../lib/content';
 
@@ -33,6 +34,7 @@ const {
   related = [], newer, older, alternatePaths, canonicalOverride, languageSwitchPath,
 } = Astro.props;
 const { Content } = post.mod;
+const hasCode = await hasCodeBlocks(post.mod);
 const minutes = readingMinutes(post.mod);
 const headings = post.mod.getHeadings().filter((h) => h.depth === 2 || h.depth === 3);
 const showToc = headings.length >= 3;
@@ -157,4 +159,5 @@ const markdownUrl = isEnglishFallback
       </section>
     </div>
   )}
+  {hasCode && <CodeCopy />}
 </Base>

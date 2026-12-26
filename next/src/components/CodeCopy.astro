@@ -1,0 +1,101 @@
+---
+// Progressive enhancement for rendered code blocks. Included only by
+// layouts/pages that can render code so JS-free pages stay JS-free.
+---
+<script>
+  const zh = document.documentElement.lang.toLowerCase().startsWith('zh');
+  const text = {
+    aria: zh ? '复制代码' : 'Copy code',
+    tooltip: zh ? '复制' : 'Copy',
+    copied: zh ? '已复制' : 'Copied',
+    failed: zh ? '复制失败' : 'Copy failed',
+  };
+
+  const COPY_ICON = '<svg class="code-copy-icon code-copy-icon--copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  const CHECK_ICON = '<svg class="code-copy-icon code-copy-icon--check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>';
+
+  async function copyText(value: string): Promise<boolean> {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value);
+        return true;
+      }
+    } catch {
+      // Fall through to the DOM copy fallback.
+    }
+    const restoreFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    try {
+      const helper = document.createElement('textarea');
+      helper.value = value;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.top = '-9999px';
+      helper.style.opacity = '0';
+      try {
+        document.body.appendChild(helper);
+        helper.select();
+        return document.execCommand('copy');
+      } finally {
+        helper.remove();
+        restoreFocus?.focus({ preventScroll: true });
+      }
+    } catch {
+      return false;
+    }
+  }
+
+  const blocks = Array.from(document.querySelectorAll<HTMLElement>('main pre > code'))
+    .map((code) => code.parentElement)
+    .filter((pre): pre is HTMLPreElement => (
+      pre instanceof HTMLPreElement
+      && !pre.closest('#api-reference-container, #api-reference-openapi')
+      && !pre.parentElement?.classList.contains('code-block')
+    ));
+
+  for (const pre of blocks) {
+    const code = pre.querySelector('code');
+    if (!code) continue;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block';
+    pre.parentNode?.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'code-copy';
+    button.dataset.state = 'idle';
+    button.dataset.tooltip = text.tooltip;
+    button.setAttribute('aria-label', text.aria);
+    button.innerHTML = `${COPY_ICON}${CHECK_ICON}<span class="code-copy-label" aria-hidden="true"></span>`;
+
+    const status = document.createElement('span');
+    status.className = 'code-copy-status visually-hidden';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+
+    const label = button.querySelector<HTMLElement>('.code-copy-label')!;
+    let resetTimer = 0;
+
+    const showResult = (state: 'copied' | 'error', message: string) => {
+      window.clearTimeout(resetTimer);
+      button.dataset.state = state;
+      label.textContent = message;
+      status.textContent = message;
+      resetTimer = window.setTimeout(() => {
+        button.dataset.state = 'idle';
+        label.textContent = '';
+        status.textContent = '';
+      }, 2000);
+    };
+
+    button.addEventListener('click', async () => {
+      let value = code.textContent ?? '';
+      if (value.endsWith('\n')) value = value.slice(0, -1);
+      const copied = await copyText(value);
+      showResult(copied ? 'copied' : 'error', copied ? text.copied : text.failed);
+    });
+
+    wrapper.append(button, status);
+  }
+</script>

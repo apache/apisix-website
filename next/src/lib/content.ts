@@ -6,6 +6,7 @@ export interface MdModule {
   Content: any;
   getHeadings: () => { depth: number; slug: string; text: string }[];
   rawContent?: () => string;
+  compiledContent?: () => Promise<string>;
 }
 
 /**
@@ -19,6 +20,26 @@ export function humanDate(date: Date, locale: Locale): string {
   const m = date.getUTCMonth();
   const d = date.getUTCDate();
   return locale === 'zh' ? `${y}年${m + 1}月${d}日` : `${MONTHS[m]} ${d}, ${y}`;
+}
+
+/**
+ * True when the rendered markdown contains at least one code block. Prefer
+ * the compiled HTML so indented lists, blockquotes and frontmatter whitespace
+ * are classified exactly as the page renders them; fall back to the raw
+ * source when compiled content is unavailable.
+ */
+export async function hasCodeBlocks(mod: MdModule): Promise<boolean> {
+  if (mod.compiledContent) {
+    try {
+      return /<pre[\s>]/i.test(await mod.compiledContent());
+    } catch {
+      // Fall back to source scanning below.
+    }
+  }
+  const raw = mod.rawContent?.() ?? '';
+  return /^[ \t]*(?:>[ \t]*)*(?:```|~~~)/m.test(raw)
+    || /<pre[\s>]/i.test(raw)
+    || /^(?: {4}|\t)[^\r\n]*\S/m.test(raw);
 }
 
 /** Estimated reading time: ~200 latin words or ~400 CJK chars per minute. */
