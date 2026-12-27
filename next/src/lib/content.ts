@@ -71,7 +71,7 @@ export interface Post {
   tags: string[];
   image?: string;
   author?: string;
-  authors?: string[];
+  authors?: { name: string; title?: string }[];
   /** Stable source identity used to pair real EN/ZH blog translations. */
   translationKey?: string;
   mod: MdModule;
@@ -146,7 +146,7 @@ function blogPost(path: string, mod: MdModule, locale: Locale): Post | null {
   // normalizeUrl collapses it; see the 2021-06-03 firsthand-experience post).
   const slug = (fmSlug ?? name).replace(/^\/+/, '');
   const urlPath = slug.includes('/') ? slug : `${y}/${mo}/${d}/${slug}`;
-  const authors = authorNames(mod.frontmatter);
+  const authors = authorList(mod.frontmatter);
   return {
     url: `${localePrefix(locale)}/blog/${urlPath}/`,
     slug: urlPath,
@@ -157,7 +157,7 @@ function blogPost(path: string, mod: MdModule, locale: Locale): Post | null {
     dateHuman: humanDate(new Date(`${y}-${mo}-${d}T00:00:00Z`), locale),
     tags: toTags(mod.frontmatter),
     image: mod.frontmatter.image,
-    author: authors.length ? authors.join(', ') : undefined,
+    author: authors.length ? authors.map((a) => a.name).join(', ') : undefined,
     authors,
     translationKey: String(
       mod.frontmatter.translationKey
@@ -168,12 +168,14 @@ function blogPost(path: string, mod: MdModule, locale: Locale): Post | null {
   };
 }
 
-function authorNames(fm: any): string[] {
-  if (fm.author) return [String(fm.author)];
+function authorList(fm: any): { name: string; title?: string }[] {
+  if (fm.author) return [{ name: String(fm.author) }];
   if (!Array.isArray(fm.authors)) return [];
   return fm.authors
-    .map((a: any) => (typeof a === 'string' ? a : a?.name))
-    .filter(Boolean);
+    .map((a: any) => (typeof a === 'string'
+      ? { name: a }
+      : { name: a?.name, title: a?.title ? String(a.title) : undefined }))
+    .filter((a: any) => a.name);
 }
 
 function flatPost(path: string, mod: MdModule, urlBase: string, locale: Locale): Post {
