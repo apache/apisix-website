@@ -94,6 +94,9 @@ function navigation($, base, paths, zh) {
 // Keep historical fragments reachable alongside the current heading IDs.
 const ingressReference = '/docs/ingress-controller/reference/apisix-ingress-controller/';
 const movedPages = {
+  '/docs/apisix/getting-started': '/docs/apisix/getting-started/README/',
+  '/docs/ingress-controller/getting-started/':
+    '/docs/ingress-controller/getting-started/get-apisix-ingress-controller/',
   '/docs/ingress-controller/reference/example/': ingressReference + 'examples/',
   '/docs/ingress-controller/reference/api-reference/': ingressReference + 'api-reference/',
   '/docs/ingress-controller/reference/configuration-file/':

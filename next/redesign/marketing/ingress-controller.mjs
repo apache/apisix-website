@@ -1,6 +1,7 @@
 import { icon, artwork, capability, finish } from './components.mjs';
 
 export default function page({ counts, t, prefix }) {
+  const releaseUrl = `https://github.com/apache/apisix-ingress-controller/releases/tag/${counts.ingress}`;
   const title = t(
     'Kubernetes Ingress Controller and Gateway API | Apache APISIX',
     'Kubernetes Ingress Controller | Apache APISIX',
@@ -79,8 +80,7 @@ export default function page({ counts, t, prefix }) {
           ><span
             >${t('Gateway API route types', '类 Gateway API 路由')}${icon('arrow', 15)}</span
           ></a
-        ><a
-          href="https://github.com/apache/apisix-ingress-controller/releases/tag/${counts.ingress}"
+        ><a href="${releaseUrl}"
           ><b>v${counts.ingress}</b
           ><span>${t('Controller release', '控制器版本说明')}${icon('arrow', 15)}</span></a
         ><a href="https://www.apache.org/licenses/LICENSE-2.0"
@@ -292,8 +292,7 @@ export default function page({ counts, t, prefix }) {
                 '在控制器 2.3.0 中，可通过 GatewayProxy 的 DataPlaneAvailable 条件查看同步异常。如果能确定哪项资源导致拒绝，控制器会在对应资源上标记 SyncFailed。',
               )}
             </p>
-            <a
-              href="https://github.com/apache/apisix-ingress-controller/releases/tag/${counts.ingress}"
+            <a href="${releaseUrl}"
               >${t('Read the 2.3.0 release notes', '查看 2.3.0 版本说明')}${icon('arrow', 17)}</a
             >
           </article>
@@ -383,7 +382,7 @@ export default function page({ counts, t, prefix }) {
             'Controller 2.3.0 reports data plane availability on GatewayProxy. A rejected resource gets a SyncFailed reason when the controller can attribute the failure.',
             '控制器 2.3.0 在 GatewayProxy 上报告数据面可用性。同步失败且能确定具体资源时，对应资源会显示 SyncFailed。',
           ),
-          'https://github.com/apache/apisix-ingress-controller/releases/tag/${counts.ingress}',
+          releaseUrl,
           t('Learn more', '深入了解'),
         )}
       </div>

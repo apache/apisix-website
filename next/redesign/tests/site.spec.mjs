@@ -125,7 +125,10 @@ for (const prefix of ['', '/zh']) {
       await expect(page).toHaveURL((url) => url.pathname === prefix + '/docs/apisix/control-api/');
       const reference = page.locator('#api-reference-container');
       await expect(reference).toBeVisible({ timeout: 16000 });
-      await expect(reference).toContainText('/v1/schema');
+      await expect(page.locator('h1:visible')).toHaveCount(1);
+      await expect(
+        reference.getByText('/v1/schema', { exact: true }).filter({ visible: true }).first(),
+      ).toBeVisible();
       await open('/plugins/#AI');
       await expect(page.locator('#categories')).toHaveValue('AI');
       await open('/docs/ingress-controller/overview/');

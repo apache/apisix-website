@@ -69,6 +69,20 @@ for (const prefix of ['', '/zh']) {
     const path = prefix + route;
     const $ = page('out', path);
     assert.equal($('h1').length, 1, path);
+    for (const href of tags($, 'a[href]', 'href')) {
+      assert.doesNotMatch(href, /\$(?:\{|%7b)/i, path + ' unresolved link');
+    }
+    if (route === '/ingress-controller/') {
+      const release = $('#cap-kube-sync a').attr('href');
+      assert.match(
+        release,
+        /^https:\/\/github\.com\/apache\/apisix-ingress-controller\/releases\/tag\/\d+\.\d+\.\d+$/,
+      );
+      assert.ok(
+        read('out' + path + 'index.md').includes('](' + release + ')'),
+        path + ' release link',
+      );
+    }
     assert.equal($('link[rel=canonical]').attr('href'), site + path, path);
     assert.equal($('script[data-analytics=matomo]').length, 1, path);
     const schema = JSON.parse($('script[type="application/ld+json"]').text());
