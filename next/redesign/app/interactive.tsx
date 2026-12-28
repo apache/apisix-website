@@ -1,0 +1,473 @@
+'use client';
+
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useSidebar } from 'fumadocs-ui/layouts/docs/slots/sidebar';
+import { RootProvider } from 'fumadocs-ui/provider/next';
+import { SearchDocs } from './search';
+import { useSearchContext } from 'fumadocs-ui/contexts/search';
+import {
+  Search,
+  ChevronDown,
+  ArrowUpRight,
+  X,
+  Copy,
+  Check,
+  FileText,
+  LayoutGrid,
+  Rows3,
+  Link2,
+  ArrowUp,
+} from 'lucide-react';
+
+import type { Entry, Group } from './content';
+
+const cn = {
+  'Search(search trigger)': '搜索文档',
+  'Search(search dialog)': '搜索',
+  'Open Search(search trigger)(aria-label)': '搜索文档',
+  'Close Search(search dialog)(aria-label)': '关闭搜索',
+  'On this page(table of contents)': '本页目录',
+  'Previous Page(pagination)': '上一篇',
+  'Next Page(pagination)': '下一篇',
+  'Light(theme switcher)(aria-label)': '浅色',
+  'Dark(theme switcher)(aria-label)': '深色',
+  'System(theme switcher)(aria-label)': '跟随系统',
+  'Toggle Theme(theme switcher)(aria-label)': '切换主题',
+  'No results found(search dialog)': '没有匹配项',
+  'Search failed(search dialog)': '无法完成搜索',
+  'Open Sidebar(sidebar)(aria-label)': '展开导航',
+  'Close Sidebar(sidebar)(aria-label)': '关闭导航',
+  'Open Sidebar(aria-label)': '展开导航',
+  'Close Sidebar(aria-label)': '关闭导航',
+  'Collapse Sidebar(sidebar)(aria-label)': '折叠导航',
+  'Show Sidebar(sidebar)': '展开导航',
+  'Hide Sidebar(sidebar)': '隐藏导航',
+  'Skip to Content(skip link)': '跳到正文',
+};
+
+function watchHash(listener: () => void) {
+  window.addEventListener('hashchange', listener);
+  return () => window.removeEventListener('hashchange', listener);
+}
+function useHash() {
+  return useSyncExternalStore(
+    watchHash,
+    () => location.hash,
+    () => '',
+  );
+}
+function CategoryLink({ href, onClick, ...props }: React.ComponentProps<'a'>) {
+  const { setOpen } = useSidebar();
+  const hash = useHash();
+  const active = href?.endsWith(hash || '#plugin-catalog');
+  return (
+    <a
+      {...props}
+      href={href}
+      data-active={active}
+      aria-current={active ? 'location' : undefined}
+      onClick={(e) => {
+        onClick?.(e);
+        setOpen(false);
+      }}
+    />
+  );
+}
+
+// Fumadocs tree paths omit the final slash. Next treats versioned slugs as files.
+function DocsLink({
+  href = '',
+  prefetch: _prefetch,
+  ...props
+}: React.ComponentProps<'a'> & { prefetch?: boolean }) {
+  if (href.includes('/plugins/#')) return <CategoryLink href={href} {...props} />;
+  if (href.includes('/docs/') && /[.]\d+\/?$/.test(href))
+    return <a href={href.replace(/\/?$/, '/')} {...props} />;
+  return <a href={href} {...props} />;
+}
+function normalize(s: string) {
+  return s
+    .toLowerCase()
+    .replace(/[-/_\s]+/g, ' ')
+    .trim();
+}
+export function Providers({ zh, children }: { zh: boolean; children: React.ReactNode }) {
+  return (
+    <RootProvider
+      components={{ Link: DocsLink }}
+      theme={{ defaultTheme: 'light', enableSystem: true }}
+      i18n={{ locale: zh ? 'zh' : 'en', translations: zh ? cn : undefined }}
+      search={{ SearchDialog: SearchDocs }}
+    >
+      {children}
+    </RootProvider>
+  );
+}
+export function SearchButton({ zh }: { zh: boolean }) {
+  const { setOpenSearch } = useSearchContext();
+  return (
+    <button className="big-search" onClick={() => setOpenSearch(true)}>
+      <Search size={18} />
+      {zh ? '搜索指南、插件和配置项' : 'Search guides, plugins and settings'}
+      <kbd>⌘ K</kbd>
+    </button>
+  );
+}
+export function Versions({ items, zh }: { items: Entry[]; zh: boolean }) {
+  return (
+    <label className="versions">
+      <span>{zh ? '版本' : 'Version'}</span>
+      <select
+        aria-label={zh ? '文档版本' : 'Documentation version'}
+        defaultValue="0"
+        onChange={(e) => {
+          const i = Number(e.target.value);
+          if (i) location.assign(items[i].url);
+        }}
+      >
+        {items.map((entry, i) => (
+          <option value={i} key={i}>
+            {entry.title.replace(/^APISIX /, '')}
+          </option>
+        ))}
+      </select>
+      <ChevronDown size={13} />
+    </label>
+  );
+}
+export function ArticleTools({ markdown, zh }: { markdown: string; zh: boolean }) {
+  const [copied, setCopied] = useState(false);
+  const [linked, setLinked] = useState(false);
+  useEffect(() => {
+    const article = document.querySelector('.reader')!;
+    for (const el of article.querySelectorAll<HTMLButtonElement>('.rd-tools button'))
+      el.hidden = false;
+    async function copy(e: Event) {
+      const target = (e.target as Element).closest<HTMLAnchorElement>('a.heading-link');
+      if (
+        target &&
+        navigator.clipboard &&
+        !(e as MouseEvent).metaKey &&
+        !(e as MouseEvent).ctrlKey
+      ) {
+        try {
+          await navigator.clipboard.writeText(target.href);
+          target.dataset.copied = zh ? '已复制' : 'Copied';
+          setTimeout(() => delete target.dataset.copied, 1500);
+        } catch {
+          /* the anchor remains available */
+        }
+        return;
+      }
+      const button = (e.target as Element).closest<HTMLButtonElement>('.rd-tools button');
+      const block = button?.closest('.rd-snippet')?.querySelector('pre');
+      if (!button || !block) return;
+      try {
+        await navigator.clipboard.writeText(block.textContent || '');
+        button.textContent = zh ? '已复制' : 'Copied';
+      } catch {
+        window.getSelection()?.selectAllChildren(block);
+        button.textContent = zh ? '已选中' : 'Selected';
+      }
+      setTimeout(() => {
+        button.textContent = zh ? '复制' : 'Copy';
+      }, 1500);
+    }
+    article.addEventListener('click', copy);
+    return () => article.removeEventListener('click', copy);
+  }, [zh]);
+  async function copyPage() {
+    try {
+      const r = await fetch(markdown);
+      if (!r.ok) throw new Error(String(r.status));
+      await navigator.clipboard.writeText(await r.text());
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1700);
+    } catch {
+      location.assign(markdown);
+    }
+  }
+  return (
+    <div className="article-tools">
+      <button onClick={copyPage}>
+        {copied ? <Check size={14} /> : <Copy size={14} />}
+        {copied ? (zh ? '已复制' : 'Copied') : zh ? '复制本页' : 'Copy page'}
+      </button>
+      <a href={markdown}>
+        <FileText size={14} />
+        Markdown
+      </a>
+      <button
+        aria-label={zh ? '复制链接' : 'Copy link'}
+        title={zh ? '复制链接' : 'Copy link'}
+        onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(location.href);
+            setLinked(true);
+            setTimeout(() => setLinked(false), 1500);
+          } catch {
+            window.prompt(zh ? '复制链接' : 'Copy link', location.href);
+          }
+        }}
+      >
+        {linked ? <Check size={15} /> : <Link2 size={15} />}
+      </button>
+    </div>
+  );
+}
+export function PluginBrowser({
+  groups,
+  zh,
+  aliases,
+}: {
+  groups: Group[];
+  zh: boolean;
+  aliases: Record<string, string>;
+}) {
+  const [compact, setCompact] = useState(false);
+  const [previous, remember] = useState('');
+  useEffect(() => {
+    if (history.state?.catalogQuery) remember(history.state.catalogQuery);
+  }, []);
+  const [query, setQuery] = useState('');
+  const hash = useHash();
+  const selected =
+    groups.find(
+      (g) => hash === '#' + encodeURIComponent(g.id) || hash === '#' + encodeURIComponent(g.anchor),
+    )?.id ?? '';
+  useEffect(() => {
+    if (hash) window.scrollTo(0, 0);
+  }, [hash]);
+  const q = normalize(query);
+  const visible = groups
+    .filter((g) => !selected || selected === g.id)
+    .map((g) => ({
+      ...g,
+      plugins: g.plugins.filter((p) =>
+        normalize(
+          p.name + ' ' + p.description + ' ' + g.title + ' ' + (aliases[p.name] || ''),
+        ).includes(q),
+      ),
+    }));
+  const count = visible.reduce((n, g) => n + g.plugins.length, 0);
+  return (
+    <div id="plugin-catalog" className={compact ? 'compact' : undefined}>
+      <div className="hub-controls">
+        <label>
+          <Search size={17} />
+          <input
+            id="filter"
+            type="search"
+            aria-label={zh ? '搜索插件' : 'Search plugins'}
+            placeholder={zh ? '搜索插件名称或功能' : 'Search by plugin name or capability'}
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              remember('');
+            }}
+          />
+          <span id="count" aria-live="polite">
+            {count}
+          </span>
+        </label>
+        <select
+          id="categories"
+          value={selected}
+          aria-label={zh ? '插件分类' : 'Plugin categories'}
+          onChange={(e) => {
+            location.hash = e.target.value || 'plugin-catalog';
+          }}
+        >
+          <option value="">{zh ? '全部分类' : 'All categories'}</option>
+          {groups.map((g) => (
+            <option key={g.id} value={g.id}>
+              {g.title}
+            </option>
+          ))}
+        </select>
+        <div className="views">
+          <button
+            onClick={() => setCompact(false)}
+            aria-pressed={!compact}
+            aria-label={zh ? '网格视图' : 'Grid view'}
+          >
+            <LayoutGrid size={16} />
+          </button>
+          <button
+            onClick={() => setCompact(true)}
+            aria-pressed={compact}
+            aria-label={zh ? '列表视图' : 'List view'}
+          >
+            <Rows3 size={17} />
+          </button>
+        </div>
+        {query && (
+          <button
+            id="clear"
+            aria-label={zh ? '清除搜索' : 'Clear search'}
+            onClick={() => setQuery('')}
+          >
+            <X size={16} />
+            {zh ? '清除' : 'Clear'}
+          </button>
+        )}
+      </div>
+      {previous && !query && (
+        <button
+          className="restore-filter"
+          onClick={() => {
+            setQuery(previous);
+            remember('');
+          }}
+        >
+          <Search size={14} />
+          {zh ? '恢复上次搜索' : 'Restore search'} “{previous}”
+        </button>
+      )}
+      {!count && (
+        <p className="empty">
+          {zh ? '没有找到匹配的插件。' : 'No matching plugins.'}{' '}
+          <button
+            onClick={() => {
+              setQuery('');
+              location.hash = 'plugin-catalog';
+            }}
+          >
+            {zh ? '查看全部插件' : 'Show all plugins'}
+          </button>
+          <a href={(zh ? '/zh' : '') + '/docs/?q=' + encodeURIComponent(query)}>
+            {zh ? '搜索全部文档' : 'Search all docs'} <ArrowUpRight size={15} />
+          </a>
+        </p>
+      )}
+      {visible.map((group) => (
+        <section
+          key={group.id}
+          id={group.id}
+          data-testid="plugin-group"
+          className="plugin-group"
+          hidden={!group.plugins.length}
+        >
+          <h2 id={group.anchor}>
+            {group.title} <small>{group.plugins.length}</small>
+          </h2>
+          <div className="plugin-grid">
+            {group.plugins.map((p) => (
+              <a
+                className="plugin-card"
+                href={p.url}
+                onClick={() =>
+                  history.replaceState({ ...history.state, catalogQuery: query }, '', location.href)
+                }
+                data-plugin={p.name}
+                data-testid="plugin-card"
+                key={p.name}
+              >
+                <div>
+                  {p.icon.includes('#') ? (
+                    <svg aria-hidden="true">
+                      <use href={p.icon} />
+                    </svg>
+                  ) : (
+                    <img src={p.icon} width={26} height={26} alt="" />
+                  )}
+                  <ArrowUpRight size={16} />
+                </div>
+                <h3>{p.name}</h3>
+                <p>{p.description}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+export function TaskBrowser({
+  title,
+  groups,
+}: {
+  title: string;
+  groups: { name: string; body: React.ReactNode }[];
+}) {
+  const [current, setCurrent] = useState<number>();
+  useEffect(() => setCurrent(0), []);
+  return (
+    <section className="task-browser" id="tasks">
+      <div>
+        <h2>{title}</h2>
+        <div role="tablist" aria-label={title} hidden={current == null}>
+          {groups.map(({ name }, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={'topic-' + i}
+              key={name}
+              aria-controls={'task-' + i}
+              aria-selected={i === current}
+              tabIndex={i === current ? 0 : -1}
+              onKeyDown={(e) => {
+                const step = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+                if (!step) return;
+                e.preventDefault();
+                const index = (i + groups.length + step) % groups.length;
+                document.getElementById('topic-' + index)?.focus();
+                setCurrent(index);
+              }}
+              onClick={() => setCurrent(i)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+      {groups.map(({ name, body }, i) => (
+        <div
+          key={name}
+          role="tabpanel"
+          aria-label={name}
+          id={'task-' + i}
+          hidden={current != null && current !== i}
+        >
+          {current == null && <h3>{name}</h3>}
+          {body}
+        </div>
+      ))}
+    </section>
+  );
+}
+
+export function Progress({ zh }: { zh: boolean }) {
+  const [position, setPosition] = useState(0);
+  const [showTop, setShowTop] = useState(false);
+  useEffect(() => {
+    function update() {
+      const range = document.documentElement.scrollHeight - innerHeight;
+      setShowTop(scrollY > Math.min(600, innerHeight * 0.65));
+      setPosition(range > 0 ? Math.min(100, Math.round((scrollY / range) * 100)) : 0);
+    }
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+  return (
+    <>
+      <div
+        className="reading-progress"
+        aria-hidden
+        style={{ transform: 'scaleX(' + position / 100 + ')' }}
+      />
+      {showTop && (
+        <button
+          className="to-top"
+          aria-label={zh ? '返回顶部' : 'Back to top'}
+          onClick={() => window.scrollTo({ top: 0 })}
+        >
+          <ArrowUp size={16} />
+          <span>{zh ? '返回顶部' : 'Back to top'}</span>
+        </button>
+      )}
+    </>
+  );
+}

@@ -1,0 +1,126 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { load } from 'cheerio';
+
+const ALIASES = {
+  'limit-req':
+    '限流 限速 请求限速 rate limit rate limiting ratelimit throttling requests per second rps qps',
+  'limit-count': '限流 配额 rate limit rate limiting ratelimit quota fixed window sliding window',
+  'limit-conn': '并发限流 限流 concurrency limit rate limit',
+  'ai-rate-limiting': 'AI 限流 token quota',
+  'ai-proxy': 'AI 网关 AI gateway 大模型 LLM OpenAI',
+  'ai-proxy-multi': 'AI 负载均衡 多模型 model fallback provider failover',
+  'openid-connect': '单点登录 身份认证 鉴权 OIDC SSO OAuth2 OAuth 2.0',
+  'key-auth': 'API key authentication 密钥认证 认证 鉴权 API 密钥',
+  'jwt-auth': 'JWT JSON web token authentication 身份认证 鉴权',
+  'basic-auth': 'basic authentication 密码认证 用户名密码',
+  'cas-auth': 'CAS SSO 单点登录',
+  'saml-auth': 'SAML SSO 单点登录',
+  'forward-auth': 'external authentication 外部认证 外部鉴权',
+  'authz-keycloak': '授权 鉴权 authorization',
+  cors: '跨域 CORS cross origin resource sharing',
+  'api-breaker': '熔断 circuit breaker',
+  'data-mask': '数据脱敏 sensitive data masking',
+  'proxy-cache': '缓存 response cache',
+  'proxy-buffering': 'SSE streaming 流式响应',
+  'proxy-rewrite': '路径重写 请求头重写 URL rewrite',
+  'proxy-mirror': '流量镜像 traffic mirroring',
+  'traffic-split': '灰度发布 流量切分 canary release traffic splitting',
+  'ip-restriction': 'IP 白名单 IP 黑名单 allowlist denylist',
+  'ai-cache': 'AI 缓存 LLM cache',
+  'ai-rag': '检索增强生成 知识库 retrieval augmented generation',
+  'ai-prompt-guard': '提示词过滤 prompt guardrails',
+  'ai-lakera-guard': '提示词注入 prompt injection',
+  'openapi-to-mcp': 'MCP server Model Context Protocol',
+  prometheus: '指标 监控 metrics monitoring',
+  opentelemetry: 'OTel OTLP tracing 链路追踪',
+  zipkin: 'tracing 链路追踪',
+  skywalking: 'tracing 链路追踪',
+  'ingress-controller/concepts/gateway-api': 'Kubernetes Gateway API HTTPRoute HTTP Route',
+  'ingress-controller/getting-started/configure-routes': 'HTTPRoute 配置路由 Ingress ApisixRoute',
+  'ingress-controller/overview': 'Ingress Controller Kubernetes K8s 入口控制器',
+  plugins: 'Plugin hub 插件中心 插件 plugin catalog',
+  'apisix/admin-api': 'Admin API 管理 API 管理接口',
+  'apisix/getting-started/README': '入门 快速入门 快速开始 安装 quick start quickstart',
+  'apisix/getting-started/rate-limiting': '限流 限速 rate limit',
+  'apisix/getting-started/configure-routes': '创建路由 create route',
+};
+const QUICK = [
+  'apisix/getting-started/README',
+  'ingress-controller/overview',
+  'ai-proxy',
+  'apisix/getting-started/configure-routes',
+  'limit-req',
+  'apisix/admin-api',
+  'ingress-controller/install',
+  'ingress-controller/concepts/gateway-api',
+  'ingress-controller/getting-started/configure-routes',
+  'apisix/deployment-modes',
+  'apisix/installation-guide',
+  'key-auth',
+  'ai-proxy-multi',
+  'openid-connect',
+];
+
+// Keep snippets short and omit code blocks from the on-demand search payload.
+function sections(html) {
+  if (!html) return [];
+  const $ = load(html);
+  $('.rd-snippet').remove();
+  const result = [];
+  $(':is(h2,h3,h4,h5,h6)[id], p, td:first-child, li:not(:has(p))').each((_, node) => {
+    const title = $(node).text().replace(/\s+/g, ' ').trim();
+    if (/^h\d$/.test(node.tagName)) {
+      result.push([title, node.attribs.id, '']);
+    } else if (result.length && title) {
+      const last = result.at(-1);
+      last[2] = (last[2] + ' ' + title).trim().slice(0, 170);
+    }
+  });
+  return result;
+}
+
+const read = (name) => JSON.parse(readFileSync('generated/' + name + '.json', 'utf8'));
+const write = (name, data) => writeFileSync('generated/' + name + '.json', JSON.stringify(data));
+mkdirSync('generated/search', { recursive: true });
+const pages = read('pages');
+for (const lang of ['en', 'zh']) {
+  const prefix = lang === 'zh' ? '/zh' : '';
+  const hub = read(prefix + '/plugins/index');
+  const plugins = new Map(hub.groups.flatMap((group) => group.plugins.map((p) => [p.url, p])));
+  if (lang === 'en') {
+    write(
+      'plugin-aliases',
+      Object.fromEntries([...plugins.values()].map((p) => [p.name, ALIASES[p.name]])),
+    );
+  }
+  const rows = [...pages.filter((p) => p.lang === lang), hub].map(({ path }) => {
+    const doc = read(path + 'index');
+    const plugin = plugins.get(path);
+    const key =
+      plugin?.name ||
+      path
+        .slice(prefix.length)
+        .replace(/^\/(docs\/)?/, '')
+        .replace(/\/$/, '');
+    const scope =
+      plugin || path === hub.path
+        ? 'plugin'
+        : path.includes('/ingress-controller/')
+          ? 'ingress'
+          : 'apisix';
+    return {
+      path,
+      scope,
+      title: plugin?.name ?? doc.title,
+      desc: plugin?.description ?? doc.description,
+      headings: sections(doc.html),
+      aliases: ALIASES[key] ?? '',
+      rank: QUICK.includes(key) ? QUICK.indexOf(key) : QUICK.length,
+    };
+  });
+  rows.sort((a, b) => a.rank - b.rank);
+  write(
+    'search/' + lang,
+    rows.map(({ rank, ...row }) => row),
+  );
+}
