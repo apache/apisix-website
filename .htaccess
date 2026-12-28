@@ -320,7 +320,17 @@ RedirectMatch 301 "^(/zh)?/docs/dashboard(/.*)?$" "$1/docs/apisix/dashboard/"
 # to the real entry pages instead
 RedirectMatch 301 "^(/zh)?/docs/apisix/$" "$1/docs/apisix/getting-started/README/"
 RedirectMatch 301 "^(/zh)?/docs/apisix/plugins/$" "$1/plugins/"
-RedirectMatch 301 "^(/zh)?/docs/apisix/(3\.\d+)/getting-started/$" "$1/docs/apisix/$2/getting-started/README/"
+# Supported APISIX version roots (/docs/apisix/3.16/, /docs/apisix/next/, ...) and
+# versioned getting-started directories have no index.html and would 403 via
+# Options -Indexes (rendered as /404.html). Redirect only when that version's
+# landing document exists on disk so unsupported versions still return 404.
+RewriteCond %{DOCUMENT_ROOT}/$1docs/apisix/$2/index.html !-f
+RewriteCond %{DOCUMENT_ROOT}/$1docs/apisix/$2/getting-started/README/index.html -f
+RewriteRule ^((?:zh/)?)docs/apisix/([0-9]+\.[0-9]+(?:\.[0-9]+)?|next)/?$ /$1docs/apisix/$2/getting-started/README/ [R=301,L]
+
+RewriteCond %{DOCUMENT_ROOT}/$1docs/apisix/$2/getting-started/index.html !-f
+RewriteCond %{DOCUMENT_ROOT}/$1docs/apisix/$2/getting-started/README/index.html -f
+RewriteRule ^((?:zh/)?)docs/apisix/([0-9]+\.[0-9]+(?:\.[0-9]+)?|next)/getting-started/?$ /$1docs/apisix/$2/getting-started/README/ [R=301,L]
 RedirectMatch 301 "^(/zh)?/docs/ingress-controller/$" "$1/docs/ingress-controller/overview/"
 RedirectMatch 301 "^(/zh)?/docs/ingress-controller/(?:next/)?getting-started/$" "$1/docs/ingress-controller/getting-started/get-apisix-ingress-controller/"
 
