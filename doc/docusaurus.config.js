@@ -1,5 +1,7 @@
 const fs = require('fs');
 const path = require('path');
+const github = require('prism-react-renderer/themes/github');
+const dracula = require('prism-react-renderer/themes/dracula');
 const { ssrTemplate, matomoRouteTracking } = require('../config/ssrTemplate');
 
 /**
@@ -262,14 +264,33 @@ module.exports = {
     hideableSidebar: true,
     announcementBar: {
       id: 'query',
-      backgroundColor: '#e8433e',
+      backgroundColor: '#bf3430',
       textColor: 'white',
       content:
         '\u{1F914} Introducing APISIX AI Gateway – Built for LLMs and AI workloads. <a target="_blank" rel="noopener noreferrer" href="/ai-gateway/"> Learn More</a>',
     },
     prism: {
-      theme: require('prism-react-renderer/themes/github'),
-      darkTheme: require('prism-react-renderer/themes/dracula'),
+      theme: {
+        ...github,
+        styles: [
+          ...github.styles,
+          { types: ['comment', 'prolog', 'doctype', 'cdata'], style: { color: '#606a79' } },
+          { types: ['string', 'attr-value'], style: { color: '#be1056' } },
+          {
+            types: [
+              'entity', 'url', 'symbol', 'number', 'boolean', 'variable',
+              'constant', 'property', 'regex', 'inserted',
+            ],
+            style: { color: '#006f70' },
+          },
+          { types: ['atrule', 'attr-name'], style: { color: '#006b94' } },
+          { types: ['function', 'deleted'], style: { color: '#b82c3b' } },
+        ],
+      },
+      darkTheme: {
+        ...dracula,
+        styles: [...dracula.styles, { types: ['comment'], style: { color: '#a8b5d8' } }],
+      },
       defaultLanguage: 'bash',
     },
     algolia: {

@@ -1,12 +1,12 @@
 /* stylelint-disable custom-property-pattern */
 
 @import "./rc-image";
+@import "../../../shared/docusaurus-colors";
 
 :root {
   --ifm-color-primary-lightest: rgb(228 222 222);
   --ifm-color-primary-lighter: #d0312d;
   --ifm-color-primary-light: #f8f8fa;
-  --ifm-color-primary: #e8433e;
   --ifm-color-dark: #000;
   --ifm-color-primary-dark: #a5a0a0;
   --ifm-color-primary-darker: #9a2521;
@@ -14,7 +14,6 @@
   --color-title: #101827;
   --color-github-button: #101827;
   --color-github-button-hover: #000;
-  --color-primary: #e8433e;
   --color-subtitle: #000;
   --color-secondary: #4b5563;
   --color-secondary-bg: #f3f4f6;

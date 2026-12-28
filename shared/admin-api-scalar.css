@@ -11,8 +11,12 @@
 .light-mode {
   --scalar-color-1: #1e293b;
   --scalar-color-2: #536277;
-  --scalar-color-3: #64748b;
+  --scalar-color-3: #58687e;
   --scalar-color-accent: #cc3935;
+  --scalar-color-green: #08704d;
+  --scalar-color-orange: #a54808;
+  --scalar-color-yellow: #805d00;
+  --scalar-color-red: #be2e31;
   --scalar-background-1: #fff;
   --scalar-background-2: #f8fafc;
   --scalar-background-3: #f1f5f9;

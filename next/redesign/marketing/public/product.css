@@ -214,7 +214,7 @@
   letter-spacing: -0.055em;
   color: white;
   font-weight: 760;
-  background: linear-gradient(146deg, #ff7154, #f32f20 59%, #dc170b);
+  background: linear-gradient(146deg, #db362a, var(--red) 59%, #bd2016);
   border-radius: 2.1cqw;
   box-shadow:
     inset 0 1px #ff998b,

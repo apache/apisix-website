@@ -7,6 +7,41 @@ const series = createRequire(import.meta.url)('../../../config/apisix-versions.j
 const plugins =
   'repos/apache/apisix/contents/docs/en/latest/plugins/ai-proxy.md?ref=release/' + series;
 
+// Sample solid surfaces in the rendered page. Let the browser composite CSS
+// colours (including translucent placeholders and Display P3 syntax colours).
+async function expectReadable(locator, pseudo = null) {
+  await expect(locator).toBeVisible();
+  const ratio = await locator.evaluate((el, pseudo) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    const ctx = canvas.getContext('2d');
+    function luminance() {
+      const [r, g, b, alpha] = ctx.getImageData(0, 0, 1, 1).data;
+      if (alpha !== 255) throw new Error('Expected an opaque background');
+      const linear = (v) => {
+        const c = v / 255;
+        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+    }
+    const text = getComputedStyle(el, pseudo);
+    for (let node = el; node; node = node.parentElement) {
+      const background = getComputedStyle(node).backgroundColor;
+      if (background === 'rgba(0, 0, 0, 0)') continue;
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, 1, 1);
+      break;
+    }
+    const bg = luminance();
+    ctx.globalAlpha = Number(text.opacity);
+    ctx.fillStyle = text.color;
+    ctx.fillRect(0, 0, 1, 1);
+    const fg = luminance();
+    return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+  }, pseudo);
+  expect(ratio, String(locator) + (pseudo || '')).toBeGreaterThanOrEqual(4.5);
+}
+
 for (const prefix of ['', '/zh']) {
   const zh = Boolean(prefix);
   test(
@@ -38,6 +73,7 @@ for (const prefix of ['', '/zh']) {
         ).toBeLessThanOrEqual(1);
       }
       await open('/');
+      await expectReadable(page.locator('.btn.red').first());
       await page.locator('[data-panel="mode-2"]').click();
       await expect(page.locator('#mode-2')).toBeVisible();
       await page.locator('button[data-search]').click();
@@ -56,6 +92,7 @@ for (const prefix of ['', '/zh']) {
         ['ingress-controller', 'status'],
       ]) {
         await open('/' + route + '/');
+        await expectReadable(page.locator('.btn.red').first());
         const button = page.locator('[data-view="' + action + '"]');
         await button.click();
         await expect(
@@ -65,20 +102,14 @@ for (const prefix of ['', '/zh']) {
 
       await open('/docs/apisix/getting-started/README/');
       const output = page.locator('.reader pre .line span').filter({ hasText: 'Server: APISIX/' });
-      await expect(output).toBeVisible();
-      const contrast = await output.evaluate((text) => {
-        const luminance = (color) => {
-          const [r, g, b] = color.match(/[\d.]+/g).map((value) => {
-            const c = Number(value) / 255;
-            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-          });
-          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-        };
-        const fg = luminance(getComputedStyle(text).color);
-        const bg = luminance(getComputedStyle(text.closest('pre')).backgroundColor);
-        return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
-      });
-      expect(contrast, 'Plain text on the code block background').toBeGreaterThanOrEqual(4.5);
+      await expectReadable(output);
+      if (isMobile) {
+        await expect(page.locator('[data-toc-popover] > header')).toHaveCSS(
+          'background-color',
+          'rgb(255, 255, 255)',
+        );
+        await expect(page.locator('.reader .heading-link').first()).toHaveCSS('opacity', '1');
+      }
 
       await open('/docs/');
       const md = await request.get(prefix + '/docs/', { headers: { Accept: 'text/markdown' } });
@@ -108,6 +139,8 @@ for (const prefix of ['', '/zh']) {
       await expect(
         page.locator('[data-plugin="' + plugin.replace(/\.md$/, '') + '"]'),
       ).toBeVisible();
+      await expectReadable(page.locator('#filter'), '::placeholder');
+      if (!isMobile) await expectReadable(page.locator('.category-count:visible').first());
       await page.locator('#filter').fill('AI proxy');
       await page.locator('[data-plugin="ai-proxy"]').click();
       await expect(page).toHaveURL(prefix + '/docs/apisix/plugins/ai-proxy/');
@@ -127,12 +160,15 @@ for (const prefix of ['', '/zh']) {
           .click();
         await page.locator('.doc-links a[href="' + prefix + '/plugins/"]:visible').click();
         await expect(page).toHaveURL(prefix + '/plugins/');
-      } else {
         await page
-          .locator('#nd-sidebar button[aria-label="' + (zh ? '切换主题' : 'Toggle Theme') + '"]')
+          .getByRole('button', { name: zh ? '展开导航' : 'Open Sidebar', exact: true })
           .click();
-        await expect(page.locator('html')).toHaveClass(/dark/);
       }
+      await page
+        .getByRole('button', { name: zh ? '切换主题' : 'Toggle Theme', exact: true })
+        .filter({ visible: true })
+        .click();
+      await expect(page.locator('html')).toHaveClass(/dark/);
       await open('/docs/?q=rate%20limit');
       await expect(option).toContainText('limit-req');
       await dialog.locator('input').fill('GET /v1/schema');
@@ -148,10 +184,23 @@ for (const prefix of ['', '/zh']) {
       ).toBeVisible();
       await open('/plugins/#AI');
       await expect(page.locator('#categories')).toHaveValue('AI');
+      await expect(page.locator('html')).toHaveClass(/dark/);
+      await expectReadable(page.locator('#filter'), '::placeholder');
+      await open('/docs/apisix/getting-started/README/');
+      await expect(page.locator('html')).toHaveClass(/dark/);
+      await expectReadable(output);
       await open('/docs/ingress-controller/overview/');
       await expect(page.locator('.docs-legal')).toContainText('Apache Software Foundation');
       await open('/docs/apisix/admin-api/');
       await expect(reference).toBeVisible({ timeout: 16000 });
+      await expectReadable(
+        reference.locator('.endpoint-method:visible').filter({ hasText: /patch/i }).first(),
+      );
+      await open('/downloads/');
+      await expectReadable(page.locator('.announcement'));
+      const downloads = page.locator('.download-menu summary');
+      await expect(downloads.first()).toBeVisible();
+      for (const button of await downloads.all()) await expectReadable(button);
       expect(errors).toEqual([]);
     },
   );

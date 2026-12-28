@@ -167,6 +167,10 @@ select {
   outline: none;
   color: var(--text);
 }
+.hub-controls input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
 .hub-controls label svg {
   flex: none;
 }
@@ -220,9 +224,6 @@ select {
   font-size: 13.5px;
   gap: 9px;
   font-weight: 520;
-}
-.reading-bar span {
-  opacity: 0.6;
 }
 .reading-bar .open-api {
   margin-left: auto;
@@ -646,7 +647,6 @@ body {
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: inherit;
-  opacity: 0.88;
 }
 #nd-page {
   padding-top: clamp(32px, 3.6vw, 64px);
@@ -1103,6 +1103,7 @@ body {
   content: '#';
 }
 .reader :is(h2, h3, h4):hover .heading-link,
+.reader .heading-link[data-copied],
 .reader .heading-link:focus-visible {
   opacity: 1;
 }
@@ -1174,6 +1175,9 @@ body {
 }
 .reader .table-scroll {
   scrollbar-width: thin;
+}
+[data-toc-popover] > header {
+  background-color: var(--paper);
 }
 #nd-toc {
   font-size: 13.5px;
@@ -1396,7 +1400,7 @@ body {
     font-size: 15.5px;
   }
   .reader .heading-link {
-    opacity: 0.55;
+    opacity: 1;
   }
   .reader h2 {
     font-size: 1.44em;

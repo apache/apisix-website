@@ -363,7 +363,7 @@ kbd {
   width: fit-content;
 }
 .red {
-  background: #e52b21;
+  background: var(--red);
   color: white;
   box-shadow:
     0 2px 4px #c51b0e12,
