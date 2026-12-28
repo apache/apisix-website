@@ -7,7 +7,6 @@
 
 :root {
   --collapse-button-bg-color-dark: #2e333a;
-  --text-color-primary:#e8433e;
 }
 
 @media (min-width: 997px) {
@@ -138,5 +137,5 @@
 
 .sidebarVersionSwitch div:hover{
   cursor: pointer;
-  color: var(--text-color-primary);
+  color: var(--color-primary);
 }
