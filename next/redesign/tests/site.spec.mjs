@@ -63,6 +63,23 @@ for (const prefix of ['', '/zh']) {
         ).toBeVisible();
       }
 
+      await open('/docs/apisix/getting-started/README/');
+      const output = page.locator('.reader pre .line span').filter({ hasText: 'Server: APISIX/' });
+      await expect(output).toBeVisible();
+      const contrast = await output.evaluate((text) => {
+        const luminance = (color) => {
+          const [r, g, b] = color.match(/[\d.]+/g).map((value) => {
+            const c = Number(value) / 255;
+            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+          });
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const fg = luminance(getComputedStyle(text).color);
+        const bg = luminance(getComputedStyle(text.closest('pre')).backgroundColor);
+        return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+      });
+      expect(contrast, 'Plain text on the code block background').toBeGreaterThanOrEqual(4.5);
+
       await open('/docs/');
       const md = await request.get(prefix + '/docs/', { headers: { Accept: 'text/markdown' } });
       expect(md.headers()['content-type']).toMatch(/^text\/markdown/);

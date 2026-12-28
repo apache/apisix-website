@@ -332,6 +332,7 @@ select {
   overflow: auto;
 }
 .reader pre code {
+  color: inherit;
   font: inherit;
   font-family: ui-monospace, Menlo, monospace;
   display: block;
