@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
+import { load } from 'cheerio';
 import { createRequire } from 'node:module';
 
 const series = createRequire(import.meta.url)('../../../config/apisix-versions.js').versions.at(-1);
@@ -26,7 +27,9 @@ for (const prefix of ['', '/zh']) {
       async function open(path) {
         const response = await page.goto(prefix + path, { waitUntil: 'domcontentloaded' });
         expect(response.status(), path).toBe(200);
-        await expect(page.locator('h1')).toHaveCount(1);
+        // Scalar keeps the server-rendered fallback in a hidden subtree.
+        expect(load(await response.text())('h1'), path).toHaveLength(1);
+        await expect(page.locator('h1:visible')).toHaveCount(1, { timeout: 16000 });
         await expect(page.locator('head link[rel="canonical"]')).toHaveCount(1);
         await page.evaluate(() => document.fonts.ready);
         expect(
@@ -118,14 +121,17 @@ for (const prefix of ['', '/zh']) {
       await dialog.locator('input').fill('GET /v1/schema');
       await expect(option).toContainText('Control API');
       await page.keyboard.press('Enter');
-      await expect(page).toHaveURL(prefix + '/docs/apisix/control-api/');
-      await expect(page.locator('#api-reference-container')).toHaveCount(1);
+      // Scalar can append its own introduction fragment once the explorer is ready.
+      await expect(page).toHaveURL((url) => url.pathname === prefix + '/docs/apisix/control-api/');
+      const reference = page.locator('#api-reference-container');
+      await expect(reference).toBeVisible({ timeout: 16000 });
+      await expect(reference).toContainText('/v1/schema');
       await open('/plugins/#AI');
       await expect(page.locator('#categories')).toHaveValue('AI');
       await open('/docs/ingress-controller/overview/');
       await expect(page.locator('.docs-legal')).toContainText('Apache Software Foundation');
       await open('/docs/apisix/admin-api/');
-      await expect(page.locator('#api-reference-container')).toHaveCount(1);
+      await expect(reference).toBeVisible({ timeout: 16000 });
       expect(errors).toEqual([]);
     },
   );

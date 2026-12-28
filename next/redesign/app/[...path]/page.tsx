@@ -184,23 +184,21 @@ export default async function Content({ params }: Params) {
   const showToc = toc.length > 0;
   const description = descriptions(doc.path, doc.description);
   const schema = isHome
-    ? doc.schema.map((node) => {
-        const page = node as Record<string, unknown>;
-        return page['@type'] === 'CollectionPage'
-          ? {
-              '@type': 'CollectionPage',
-              '@context': 'https://schema.org',
-              name: doc.title,
-              description,
-              url: doc.canonical,
-              hasPart: links.map(({ name, url }) => ({
-                '@type': 'WebPage',
-                name,
-                url: 'https://apisix.apache.org' + url,
-              })),
-            }
-          : node;
-      })
+    ? [
+        ...doc.schema.filter((node) => node['@type'] !== 'CollectionPage'),
+        {
+          '@type': 'CollectionPage',
+          '@context': 'https://schema.org',
+          name: zh ? 'Apache APISIX 文档' : 'APISIX Documentation',
+          description,
+          url: doc.canonical,
+          hasPart: links.map(({ name, url }) => ({
+            '@type': 'WebPage',
+            name,
+            url: 'https://apisix.apache.org' + url,
+          })),
+        },
+      ]
     : doc.schema;
   return (
     <DocsLayout

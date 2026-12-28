@@ -17,7 +17,7 @@ type Page = {
   metaTitle: string;
   canonical: string;
   alternates: { lang: string; url: string }[];
-  schema: unknown[];
+  schema: Record<string, unknown>[];
   html: string;
   toc: TOCItemType[];
   tree: Root;

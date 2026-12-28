@@ -73,6 +73,19 @@ for (const prefix of ['', '/zh']) {
     assert.equal($('script[data-analytics=matomo]').length, 1, path);
     const schema = JSON.parse($('script[type="application/ld+json"]').text());
     assert.ok(schema.length, path + ' schema');
+    if (route === '/docs/') {
+      const groups = schema.filter((entry) => entry['@type'] === 'CollectionPage');
+      assert.equal(groups.length, 1, path + ' schema');
+      assert.deepEqual(
+        groups[0].hasPart.map((entry) => entry.url),
+        [
+          site + prefix + '/docs/apisix/getting-started/README/',
+          site + prefix + '/docs/ingress-controller/overview/',
+          site + prefix + '/plugins/',
+        ],
+        path + ' primary navigation',
+      );
+    }
     if (prefix && route === comparison) {
       const article = schema.find((entry) => entry['@type'] === 'TechArticle');
       assert.equal(article.inLanguage, 'zh');
