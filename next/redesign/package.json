@@ -5,8 +5,10 @@
   "scripts": {
     "prepare:docs": "node scripts/content.mjs && node scripts/search.mjs",
     "build": "npm run prepare:docs && next build --webpack && node scripts/publish.mjs",
-    "check": "tsc --noEmit",
-    "format:check": "prettier --check app scripts"
+    "check": "tsc --noEmit && node ../scripts/check-documentation-ownership-signals.mjs redesign/out && node scripts/check.mjs",
+    "format:check": "prettier --check app scripts marketing tests *.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test": "playwright test --config playwright.config.mjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "4.3.5",
@@ -25,8 +27,9 @@
     "typescript": "5.9.3"
   },
   "devDependencies": {
-    "playwright": "1.66.1",
-    "prettier": "3.6.2"
+    "negotiator": "1.0.0",
+    "prettier": "3.6.2",
+    "sirv": "3.0.2"
   },
   "prettier": {
     "singleQuote": true,

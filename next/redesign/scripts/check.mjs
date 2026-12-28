@@ -1,0 +1,87 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { load } from 'cheerio';
+
+const site = 'https://apisix.apache.org';
+const read = (file) => readFileSync(file, 'utf8');
+const page = (where, path) => load(read(where + path + 'index.html'));
+const entries = JSON.parse(read('generated/pages.json'));
+let snippets = 0;
+const tags = ($, selector, attr) =>
+  $(selector)
+    .map((_, node) => $(node).attr(attr))
+    .get()
+    .sort();
+
+for (const { path } of entries) {
+  const before = page('../dist', path);
+  const after = page('out', path);
+  for (const [selector, attr] of [
+    ['link[rel=canonical]', 'href'],
+    ['link[hreflang]', 'href'],
+    ['meta[name=robots]', 'content'],
+    ['link[rel=sitemap]', 'href'],
+  ]) {
+    assert.deepEqual(
+      tags(after, selector, attr),
+      tags(before, selector, attr),
+      path + ' ' + selector,
+    );
+  }
+  if (!before('article.docs-content').length) continue;
+  const original = before('article.docs-content pre')
+    .toArray()
+    .map((el) => before(el).text());
+  const rendered = after('article.docs-content pre,.reader pre')
+    .toArray()
+    .map((el) => after(el).text());
+  assert.deepEqual(rendered, original, path + ' code blocks');
+  snippets += original.length;
+  const ids = new Set(tags(after, '[id]', 'id'));
+  for (const id of tags(before, 'article.docs-content :is(h1,h2,h3,h4,h5,h6)[id]', 'id')) {
+    assert.ok(ids.has(id), path + '#' + id);
+  }
+  const markdown = after('link[type="text/markdown"]').attr('href');
+  assert.ok(markdown && existsSync('out' + new URL(markdown, site).pathname), path + ' Markdown');
+  if (before('#api-reference-container').length)
+    assert.equal(after('#api-reference-container').length, 1, path);
+}
+
+const catalog = read('out/llms-full.txt');
+for (const prefix of ['', '/zh']) {
+  const xml = read('out' + prefix + '/sitemap.xml');
+  const comparison = prefix ? '/comparisons/apisix-vs-kong/' : '/learning-center/apisix-vs-kong/';
+  for (const route of [
+    '/',
+    '/docs/',
+    '/plugins/',
+    '/ai-gateway/',
+    '/api-gateway/',
+    '/ingress-controller/',
+    comparison,
+  ]) {
+    const path = prefix + route;
+    const $ = page('out', path);
+    assert.equal($('h1').length, 1, path);
+    assert.equal($('link[rel=canonical]').attr('href'), site + path, path);
+    assert.equal($('script[data-analytics=matomo]').length, 1, path);
+    assert.ok(JSON.parse($('script[type="application/ld+json"]').text()).length, path + ' schema');
+    assert.equal(xml.split('<loc>' + site + path + '</loc>').length, 2, path + ' sitemap');
+    assert.equal(
+      catalog.split('](' + site + path + 'index.md)').length,
+      2,
+      path + ' Markdown index',
+    );
+    assert.ok(read('out' + path + 'index.md').startsWith('# '), path);
+  }
+  const hub = prefix + '/plugins/';
+  const links = ($) => tags($, '[data-plugin]', 'href');
+  assert.deepEqual(links(page('out', hub)), links(page('../dist', hub)), hub + ' catalog');
+}
+console.log(
+  'Verified',
+  entries.length,
+  'documentation pages,',
+  snippets,
+  'code blocks and both sets of landing pages.',
+);

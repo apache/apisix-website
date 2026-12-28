@@ -1,4 +1,5 @@
-import { cpSync, readFileSync, writeFileSync } from 'node:fs';
+import { buildMarketing } from '../marketing/build.mjs';
+import { existsSync, cpSync, readFileSync, writeFileSync } from 'node:fs';
 import { load } from 'cheerio';
 
 const site = 'https://apisix.apache.org';
@@ -6,6 +7,7 @@ const site = 'https://apisix.apache.org';
 // Next produces a fresh export on every build. Fill in untouched routes, static
 // files and Markdown twins from the source build without modifying it.
 cpSync('../dist', 'out', { recursive: true, force: false });
+if (existsSync('../dist/404.html')) cpSync('../dist/404.html', 'out/404.html');
 cpSync('generated/search', 'out/search', { recursive: true });
 cpSync('generated/assets', 'out/assets', { recursive: true });
 
@@ -35,3 +37,49 @@ for (const prefix of ['', '/zh']) {
   });
   writeFileSync('out' + path + 'index.md', lines.join('\n\n') + '\n');
 }
+
+// Extend the existing discovery files only for the landing pages owned here.
+// Upstream article canonicals (including translations) stay with Astro.
+const landings = [...buildMarketing(), '/docs/', '/plugins/', '/zh/docs/', '/zh/plugins/'];
+const full = 'out/llms-full.txt';
+const curated = 'out/llms.txt';
+const original = readFileSync(full, 'utf8');
+const additions = [];
+for (const prefix of ['', '/zh']) {
+  const sitemap = 'out' + prefix + '/sitemap.xml';
+  let xml = readFileSync(sitemap, 'utf8');
+  for (const path of landings.filter((url) => url.startsWith('/zh/') === Boolean(prefix))) {
+    const url = site + path;
+    if (!xml.includes('<loc>' + url + '</loc>')) {
+      xml = xml.replace('</urlset>', '<url><loc>' + url + '</loc></url></urlset>');
+    }
+    if (!original.includes('](' + url + 'index.md)')) {
+      const heading = readFileSync('out' + path + 'index.md', 'utf8')
+        .split('\n')[0]
+        .replace(/^# /, '');
+      additions.push('- [' + heading + '](' + url + 'index.md)');
+    }
+  }
+  writeFileSync(sitemap, xml);
+}
+writeFileSync(
+  full,
+  original.replace('## Documentation\n', '## Documentation\n\n' + additions.join('\n') + '\n'),
+);
+const overview = readFileSync(curated, 'utf8')
+  .replace('](' + site + '/plugins/)', '](' + site + '/plugins/index.md)')
+  .replace(
+    /Full deduplicated catalog of \d+ English and \d+ translated Chinese Markdown pages/,
+    'Full catalog of English and Chinese Markdown pages',
+  );
+writeFileSync(
+  curated,
+  overview.replace(
+    '## Core Documentation',
+    '## Product guides\n\n' +
+      additions
+        .filter((line) => !line.includes(site + '/zh/') && !line.includes('/plugins/index.md'))
+        .join('\n') +
+      '\n\n## Core Documentation',
+  ),
+);

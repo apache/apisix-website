@@ -25,7 +25,16 @@ import {
 } from 'lucide-react';
 import { Home, shortcuts } from '../home';
 import aliases from '../../generated/plugin-aliases.json';
-import { readPage, urls, start, ingress, pluginCount, type Params, type Entry } from '../content';
+import {
+  legal,
+  readPage,
+  urls,
+  start,
+  ingress,
+  pluginCount,
+  type Params,
+  type Entry,
+} from '../content';
 import { Progress, ArticleTools, PluginBrowser, Versions } from '../interactive';
 
 export const dynamicParams = false;
@@ -51,6 +60,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const description = descriptions(doc.path, doc.description);
   return {
     title: doc.metaTitle,
+    robots: doc.robots,
     description,
     icons: { icon: '/assets/apisix.svg' },
     alternates: {
@@ -251,6 +261,7 @@ export default async function Content({ params }: Params) {
           items: { previous: neighbors(doc.prev), next: neighbors(doc.next) },
         }}
       >
+        <link rel="sitemap" type="application/xml" href={lang + '/sitemap.xml'} />
         <link rel="canonical" href={doc.canonical} />
         <script
           type="application/ld+json"
@@ -314,6 +325,16 @@ export default async function Content({ params }: Params) {
             </DocsBody>
           </>
         )}
+        <footer className="docs-legal">
+          <nav aria-label="Apache Software Foundation">
+            {legal(lang).links.map(({ title, url }) => (
+              <a key={url} href={url}>
+                {title}
+              </a>
+            ))}
+          </nav>
+          <p>{legal(lang).text}</p>
+        </footer>
       </DocsPage>
     </DocsLayout>
   );

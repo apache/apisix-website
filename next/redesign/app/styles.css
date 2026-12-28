@@ -104,15 +104,6 @@ select {
   font-size: 13px;
   border-bottom: 1px solid var(--border);
 }
-.versions select {
-  color: var(--text);
-  appearance: none;
-  background: none;
-  margin-left: auto;
-  max-width: 76%;
-  font-weight: 600;
-  padding: 5px 17px 5px 0;
-}
 .versions svg {
   position: absolute;
   right: 5px;
@@ -598,6 +589,19 @@ body {
   border: 0;
 }
 .versions select {
+  position: absolute;
+  inset: 0 0 9px;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.versions:focus-within span:last-of-type {
+  outline: 2px solid var(--red);
+}
+.versions span:last-of-type {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--text);
   background: var(--paper);
   padding: 5px 26px 5px 10px;
   max-width: 64%;
@@ -1498,4 +1502,21 @@ body {
 }
 .empty a {
   margin-left: 16px;
+}
+.docs-legal {
+  margin-top: 32px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.docs-legal nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-bottom: 8px;
+}
+.docs-legal a:hover {
+  text-decoration: underline;
 }

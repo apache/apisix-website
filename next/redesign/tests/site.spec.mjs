@@ -1,0 +1,122 @@
+import { execFileSync } from 'node:child_process';
+import { expect, test } from '@playwright/test';
+import { createRequire } from 'node:module';
+
+const series = createRequire(import.meta.url)('../../../config/apisix-versions.js').versions.at(-1);
+const plugins =
+  'repos/apache/apisix/contents/docs/en/latest/plugins/ai-proxy.md?ref=release/' + series;
+
+for (const prefix of ['', '/zh']) {
+  const zh = Boolean(prefix);
+  test(
+    (zh ? 'Chinese' : 'English') + ' product discovery, documentation and Plugin Hub',
+    async ({ page, request, isMobile }) => {
+      const errors = [];
+      page.on('pageerror', (err) => errors.push(err.message));
+      const plugin = execFileSync('gh', ['api', plugins, '--jq', '.name'], {
+        encoding: 'utf8',
+        timeout: 20000,
+      }).trim();
+      expect(plugin).toBe('ai-proxy.md');
+      async function open(path) {
+        const response = await page.goto(prefix + path, { waitUntil: 'domcontentloaded' });
+        expect(response.status(), path).toBe(200);
+        await expect(page.locator('h1')).toHaveCount(1);
+        await expect(page.locator('head link[rel="canonical"]')).toHaveCount(1);
+        await page.evaluate(() => document.fonts.ready);
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+          path,
+        ).toBeLessThanOrEqual(1);
+      }
+      await open('/');
+      await page.locator('[data-panel="mode-2"]').click();
+      await expect(page.locator('#mode-2')).toBeVisible();
+      await page.locator('button[data-search]').click();
+      const query = page.locator('dialog[open] input');
+      const result = page.locator('dialog .results a').first();
+      await query.fill('Kong');
+      const comparison = zh ? '/comparisons/apisix-vs-kong/' : '/learning-center/apisix-vs-kong/';
+      await expect(result).toHaveAttribute('href', prefix + comparison);
+      await result.click();
+      await expect(page).toHaveURL(prefix + comparison);
+      await page.locator('[data-view="file"]').click();
+      await expect(page.locator('#mode-file')).toBeVisible();
+      for (const [route, action] of [
+        ['ai-gateway', 'tools'],
+        ['api-gateway', 'keys'],
+        ['ingress-controller', 'status'],
+      ]) {
+        await open('/' + route + '/');
+        const button = page.locator('[data-view="' + action + '"]');
+        await button.click();
+        await expect(
+          page.locator('#' + (await button.getAttribute('aria-controls'))),
+        ).toBeVisible();
+      }
+
+      await open('/docs/');
+      const md = await request.get(prefix + '/docs/', { headers: { Accept: 'text/markdown' } });
+      expect(md.headers()['content-type']).toMatch(/^text\/markdown/);
+      expect(await md.text()).toContain(prefix + '/docs/ingress-controller/overview/');
+      await page.getByRole('tab', { name: zh ? 'AI 网关' : 'AI Gateway' }).click();
+      await expect(page.locator('.tasks:visible a[href*="ai-proxy/"]')).toBeVisible();
+      expect(
+        await page.evaluate(() =>
+          performance.getEntriesByType('resource').some((r) => r.name.includes('/search/')),
+        ),
+      ).toBe(false);
+      await page.locator('.big-search').click();
+      const dialog = page.getByRole('dialog');
+      const option = dialog.locator('[role="option"][aria-selected="true"]');
+      await dialog.locator('input').fill('HTTPRoute');
+      await expect(option).toContainText(/HTTPRoute/i);
+      await dialog.getByRole('button', { name: zh ? '插件' : 'Plugins', exact: true }).click();
+      await dialog.locator('input').fill('OIDC');
+      await expect(option).toContainText('openid-connect');
+      await dialog.locator('input').fill(zh ? '限流' : 'rate limit');
+      await expect(option).toContainText('limit-req');
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(prefix + '/docs/apisix/plugins/limit-req/');
+      await page.locator('.reading-bar a[href$="/plugins/"]').click();
+      await expect(page).toHaveURL(prefix + '/plugins/');
+      await expect(
+        page.locator('[data-plugin="' + plugin.replace(/\.md$/, '') + '"]'),
+      ).toBeVisible();
+      await page.locator('#filter').fill('AI proxy');
+      await page.locator('[data-plugin="ai-proxy"]').click();
+      await expect(page).toHaveURL(prefix + '/docs/apisix/plugins/ai-proxy/');
+      await expect(page.locator('.reader pre').first()).toBeVisible();
+      const href = await page.locator('.article-tools a').getAttribute('href');
+      expect(await (await request.get(href)).text()).toContain('ai-proxy');
+      await page
+        .locator('.article-tools')
+        .getByRole('button', { name: zh ? '复制本页' : 'Copy page', exact: true })
+        .click();
+      await expect
+        .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+        .toContain('ai-proxy');
+      if (isMobile) {
+        await page
+          .getByRole('button', { name: zh ? '展开导航' : 'Open Sidebar', exact: true })
+          .click();
+        await page.locator('.doc-links a[href="' + prefix + '/plugins/"]:visible').click();
+        await expect(page).toHaveURL(prefix + '/plugins/');
+      } else {
+        await page
+          .locator('#nd-sidebar button[aria-label="' + (zh ? '切换主题' : 'Toggle Theme') + '"]')
+          .click();
+        await expect(page.locator('html')).toHaveClass(/dark/);
+      }
+      await open('/docs/?q=rate%20limit');
+      await expect(option).toContainText('limit-req');
+      await open('/plugins/#AI');
+      await expect(page.locator('#categories')).toHaveValue('AI');
+      await open('/docs/ingress-controller/overview/');
+      await expect(page.locator('.docs-legal')).toContainText('Apache Software Foundation');
+      await open('/docs/apisix/admin-api/');
+      await expect(page.locator('#api-reference-container')).toHaveCount(1);
+      expect(errors).toEqual([]);
+    },
+  );
+}

@@ -1,0 +1,833 @@
+import { icon, artwork } from './components.mjs';
+
+export default function page({ counts, t, prefix, comparison }) {
+  const title = t(
+    'Apache APISIX - Open Source API Gateway & AI Gateway',
+    '开源 API 网关与 AI 网关，统一管理服务与模型流量 | Apache APISIX',
+  );
+  const description = t(
+    'Route, secure and monitor APIs and LLM traffic with Apache APISIX, an open source API gateway and AI gateway with 100+ plugins and Kubernetes support.',
+    'Apache APISIX 是开源 API 网关与 AI 网关，支持动态路由、身份认证、负载均衡、模型代理和令牌配额，可在 Kubernetes 上部署。',
+  );
+  const content = /* HTML */ `<section class="hero wrap" id="overview">
+      <div class="intro">
+        <p class="asf-badge">
+          <span class="pulse"></span>${t(
+            'Apache Software Foundation top-level project',
+            'Apache 软件基金会顶级项目',
+          )}
+        </p>
+        <h1>
+          ${t(
+            'The open-source <em>API Gateway</em> &amp; <em>AI Gateway</em>',
+            '开源 API 网关<br/>与 <em>AI 网关</em>',
+          )}
+        </h1>
+        <p class="lead">
+          ${t(
+            'Apache APISIX routes, secures and monitors traffic between your applications, backend services and AI models.',
+            'Apache APISIX 统一管理应用、后端服务和 AI 模型之间的流量，支持动态路由、身份认证与可观测性。',
+          )}
+        </p>
+        <div class="buttons">
+          <a class="btn red" href="${prefix}/docs/apisix/getting-started/README/"
+            >${t('Get started', '快速开始')}${icon('arrow', 18)}</a
+          >
+          <a class="btn line" href="${prefix}/plugins/"
+            >${icon('plugin', 19)}${t('Browse 100+ plugins', '浏览 100+ 插件')}</a
+          >
+        </div>
+      </div>
+      <div class="art">${artwork('engine', t)}</div>
+    </section>
+
+    <section class="stack">
+      <div class="wrap">
+        <div class="caption">${t('Works with your stack', '集成你的技术栈')}</div>
+        <div class="brands">
+          <a href="${prefix}/docs/apisix/discovery/kubernetes/" title="Kubernetes">
+            <img alt="" height="32" src="/img/integrations/kubernetes.svg" width="32" />
+            <span>Kubernetes</span> </a
+          ><a href="${prefix}/docs/apisix/plugins/prometheus/" title="Prometheus">
+            <img alt="" height="32" src="/img/integrations/icon-prometheus.svg" width="32" />
+            <span>Prometheus</span> </a
+          ><a href="${prefix}/docs/apisix/plugins/prometheus/" title="Grafana">
+            <img alt="" height="32" src="/img/integrations/grafana.svg" width="32" />
+            <span>Grafana</span> </a
+          ><a href="${prefix}/docs/apisix/plugins/kafka-logger/" title="Apache Kafka">
+            <img alt="" height="32" src="/img/integrations/icon-kafka-logger.svg" width="32" />
+            <span>Apache Kafka</span> </a
+          ><a href="${prefix}/integrations/redis/" title="Redis">
+            <img alt="" height="32" src="/img/integrations/redis.svg" width="32" />
+            <span>Redis</span> </a
+          ><a href="${prefix}/docs/apisix/plugins/opentelemetry/" title="OpenTelemetry">
+            <img alt="" height="32" src="/img/integrations/opentelemetry.svg" width="32" />
+            <span>OpenTelemetry</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="workloads">
+      <span class="kicker">${t('Use cases', '使用场景')}</span>
+      <h2 id="${t('what-are-you-routing', '你要转发哪种请求')}">
+        ${t('What are you routing?', '你要转发哪种请求？')}
+      </h2>
+      <p class="sub">
+        ${t(
+          ' High-performance traffic management for APIs, microservices, and LLM workloads — dynamic routing, load balancing, authentication, and observability. ',
+          ' 面向 API、微服务与 LLM 工作负载的高性能流量管理——动态路由、负载均衡、身份认证与可观测性。 ',
+        )}
+      </p>
+      <div class="switcher">
+        <button aria-controls="mode-0" aria-pressed="true" data-panel="mode-0">
+          ${icon('routes', 19)}API Gateway</button
+        ><button aria-controls="mode-1" aria-pressed="false" data-panel="mode-1">
+          ${icon('ai', 19)}AI Gateway</button
+        ><button aria-controls="mode-2" aria-pressed="false" data-panel="mode-2">
+          ${icon('layers', 19)}Kubernetes Ingress
+        </button>
+      </div>
+      <div class="example" id="mode-0">
+        <div>
+          <h3>${t('Route a request to a service', '转发到后端服务')}</h3>
+          <p>
+            ${t(
+              'Match a path, choose an upstream and distribute requests across instances. Update routes without restarting APISIX.',
+              '匹配请求路径、指定上游并在实例之间分发请求。路由可动态更新。',
+            )}
+          </p>
+          <a
+            class="more"
+            href="${t(
+              '/docs/apisix/getting-started/README/#configure-your-first-route',
+              '/zh/docs/apisix/getting-started/configure-routes/',
+            )}"
+            >${t('Create your first route', '配置第一条路由')}${icon('arrow', 16)}</a
+          >
+        </div>
+        <div class="code">
+          <div>
+            ${icon('term', 16)} Route · JSON<button data-copy type="button">
+              ${icon('copy', 15)}<span>${t('Copy', '复制')}</span>
+            </button>
+          </div>
+          <pre><code>{
+  <span class="field">"uri"</span>: <span class="value">"/get"</span>,
+  <span class="field">"upstream"</span>: {
+    <span class="field">"type"</span>: <span class="value">"roundrobin"</span>,
+    <span class="field">"nodes"</span>: {
+      <span class="field">"httpbin.org:80"</span>: 1
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+      <div class="example" hidden id="mode-1">
+        <div>
+          <h3>${t('Set a token budget', '设置模型令牌配额')}</h3>
+          <p>
+            ${t(
+              'Limit token use on a model route. APISIX counts the usage reported by the model provider and can reject subsequent requests.',
+              '按模型返回的用量计数，达到配额后拒绝后续请求。',
+            )}
+          </p>
+          <a class="more" href="${prefix}/ai-gateway/"
+            >${t('Explore AI Gateway', '了解 AI 网关')}${icon('arrow', 16)}</a
+          >
+        </div>
+        <div class="code">
+          <div>
+            ${icon('term', 16)} Plugin excerpt · JSON<button data-copy type="button">
+              ${icon('copy', 15)}<span>${t('Copy', '复制')}</span>
+            </button>
+          </div>
+          <pre><code>{
+  <span class="field">"ai-rate-limiting"</span>: {
+    <span class="field">"limit"</span>: 1000,
+    <span class="field">"time_window"</span>: 60,
+    <span class="field">"limit_strategy"</span>: <span class="value">"total_tokens"</span>,
+    <span class="field">"rejected_code"</span>: 429
+  }
+}</code></pre>
+        </div>
+      </div>
+      <div class="example" hidden id="mode-2">
+        <div>
+          <h3>${t('Route traffic with HTTPRoute', '通过 HTTPRoute 转发流量')}</h3>
+          <p>
+            ${t(
+              'Define the path and backend in a Kubernetes resource. The Ingress Controller translates those rules for APISIX.',
+              '由 Ingress Controller 将 Kubernetes 的路径和后端规则转换为网关配置。',
+            )}
+          </p>
+          <a class="more" href="${prefix}/ingress-controller/"
+            >${t('Explore Ingress Controller', '了解 Ingress Controller')}${icon('arrow', 16)}</a
+          >
+        </div>
+        <div class="code">
+          <div>
+            ${icon('term', 16)} HTTPRoute · rules excerpt<button data-copy type="button">
+              ${icon('copy', 15)}<span>${t('Copy', '复制')}</span>
+            </button>
+          </div>
+          <pre><code>rules:
+  - matches:
+      - path:
+          type: PathPrefix
+          value: /get
+    backendRefs:
+      - name: httpbin
+        port: 80</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <h2 class="visually-hidden" id="${t('get-started-with-apache-apisix', '快速开始')}">
+        ${t('Get started with Apache APISIX', '快速开始')}
+      </h2>
+      <div class="container grid-3 pathways">
+        <a class="card" href="${prefix}/docs/apisix/getting-started/README/"
+          >${icon('term', 24)}
+          <h3>${t('Get started', '快速开始')}</h3>
+          <p>
+            ${t(
+              'Install APISIX and configure your first route in minutes.',
+              '几分钟内安装 APISIX 并配置你的第一条路由。',
+            )}
+          </p>
+          <p class="card-link">${t('Read the docs →', '阅读文档 →')}</p></a
+        ><a
+          class="card"
+          href="${t('/learning-center/what-is-an-api-gateway/', '/zh/learning-center/')}"
+          >${icon('book', 24)}
+          <h3>${t('Understand API gateways', '学习核心概念')}</h3>
+          <p>
+            ${t(
+              'Learn how an API gateway routes, secures, and observes traffic, and where Apache APISIX fits.',
+              'API 网关、AI 网关、限流限速、mTLS、Kubernetes 等。',
+            )}
+          </p>
+          <p class="card-link">${t('Read the API gateway guide →', '进入学习中心 →')}</p></a
+        ><a class="card" href="${prefix}/blog/"
+          >${icon('people', 24)}
+          <h3>${t('Case studies', '用户案例')}</h3>
+          <p>
+            ${t(
+              'See how teams run Apache APISIX in production at scale.',
+              '看看各团队如何在生产环境大规模运行 Apache APISIX。',
+            )}
+          </p>
+          <p class="card-link">${t('Read case studies →', '阅读用户案例 →')}</p></a
+        >
+      </div>
+    </section>
+
+    <section class="section alt ai-gateway" id="ai-gateway">
+      <div class="container">
+        <p class="badge">AI Gateway</p>
+        <h2
+          id="${t('the-same-gateway-now-for-your-llm-traffic', '同一个网关-现在服务你的-llm-流量')}"
+        >
+          ${t('The same gateway, now for your LLM traffic', '用同一个网关管理 API 和大模型流量')}
+        </h2>
+        <p class="sub">
+          ${t(
+            'Route requests to OpenAI, Anthropic and OpenAI-compatible endpoints. Reuse your API authentication and monitoring for model traffic.',
+            '接入 OpenAI、Anthropic 和兼容 OpenAI 的模型服务，沿用现有 API 的认证与监控体系。',
+          )}
+        </p>
+        <p class="chip-row">
+          <span class="flow-step"
+            ><span class="chip flow">${t('AI apps &amp; agents', 'AI 应用与智能体')}</span
+            ><span class="arrow">→</span></span
+          >
+          <span class="flow-step"
+            ><span class="chip flow strong">Apache APISIX</span><span class="arrow">→</span></span
+          >
+          <span class="chip">OpenAI</span><span class="chip">Anthropic</span
+          ><span class="chip">AWS Bedrock</span><span class="chip">DeepSeek</span
+          ><span class="chip">Ollama</span><span class="chip">+ more</span>
+        </p>
+        <div class="grid-3">
+          <a class="card" href="${prefix}/docs/apisix/plugins/ai-proxy/"
+            >${icon('ai', 24)}
+            <h3>${t('Multi-LLM proxy', '多模型接入')}</h3>
+            <p>
+              ${t(
+                'Connect cloud and self-hosted models through one gateway.',
+                '通过一个网关连接云端和自托管模型。',
+              )}
+            </p></a
+          ><a class="card" href="${prefix}/docs/apisix/plugins/ai-proxy-multi/"
+            >${icon('routes', 24)}
+            <h3>${t('LLM load balancing', '模型负载均衡')}</h3>
+            <p>
+              ${t(
+                'Distribute traffic across providers and models for throughput and resilience.',
+                '在多个提供商和模型之间分配请求。',
+              )}
+            </p></a
+          ><a class="card" href="${prefix}/docs/apisix/plugins/ai-proxy-multi/"
+            >${icon('layers', 24)}
+            <h3>${t('Retry &amp; fallback', '重试与切换')}</h3>
+            <p>
+              ${t(
+                'Choose which upstream failures trigger a retry or a switch to a backup model.',
+                '指定哪些上游故障会触发重试或切换到备用模型。',
+              )}
+            </p></a
+          ><a class="card" href="${prefix}/docs/apisix/plugins/ai-rate-limiting/"
+            >${icon('shield', 24)}
+            <h3>${t('Token rate limiting', '令牌限流')}</h3>
+            <p>
+              ${t(
+                'Set a token allowance for each consumer and track provider-reported usage.',
+                '按调用方设置令牌额度，根据模型返回的用量计数。',
+              )}
+            </p></a
+          ><a class="card" href="${prefix}/docs/apisix/plugins/ai-prompt-guard/"
+            >${icon('plugin', 24)}
+            <h3>${t('Prompt security', '提示词防护')}</h3>
+            <p>
+              ${t(
+                'Guardrails, content moderation, and prompt decoration before requests reach the model.',
+                '在请求抵达模型之前检查提示词并审核内容。',
+              )}
+            </p></a
+          ><a class="card" href="${prefix}/docs/apisix/plugins/ai-prompt-template/"
+            >${icon('cube', 24)}
+            <h3>${t('Prompt transformation', '提示词模板')}</h3>
+            <p>
+              ${t(
+                'Apply predefined prompt templates before requests reach the configured LLM provider.',
+                '自动为模型请求应用预设的提示词模板。',
+              )}
+            </p></a
+          >
+        </div>
+        <p style="margin-top:2rem">
+          <a class="cta-link" href="${prefix}/ai-gateway/"
+            >${t('Explore the AI Gateway →', '了解 AI 网关 →')}</a
+          >
+        </p>
+      </div>
+    </section>
+
+    <section class="section arch" id="architecture">
+      <div class="container">
+        <p class="kicker">${t('Architecture', '架构')}</p>
+        <h2 id="${t('dynamic-by-design-built-on-nginx-and-etcd', '为动态而生-基于-nginx-与-etcd')}">
+          ${t('Dynamic by design, built on NGINX and etcd', '为动态而生，基于 NGINX 与 etcd')}
+        </h2>
+        <p class="sub">
+          ${t(
+            'APISIX applies plugins as requests arrive. With etcd, route updates reach the cluster while it serves traffic.',
+            'APISIX 在处理请求时执行插件策略。通过 etcd，集群中的网关节点可在线同步路由变更。',
+          )}
+        </p>
+        <figure class="arch-visual reveal">
+          <img
+            alt="${t('Apache APISIX architecture diagram', 'Apache APISIX 架构图')}"
+            height="738"
+            loading="lazy"
+            src="/img/architecture.svg"
+            width="1200"
+          />
+          <figcaption>
+            ${t(
+              'NGINX handles connections while APISIX updates routes and reloads plugins as traffic flows.',
+              'NGINX 负责连接处理，APISIX 支持在线更新路由和热加载插件。',
+            )}
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="why-apisix">
+      <div class="container">
+        <h2
+          id="${t('building-for-large-scale-high-value-systems', '适用于超大规模-复杂的业务系统')}"
+        >
+          ${t('Building for large-scale, high value systems', '适用于超大规模、复杂的业务系统')}
+        </h2>
+        <p class="sub">
+          ${t(
+            'Apache APISIX is an open-source API gateway for routing, securing, and managing traffic to APIs and microservices at scale.',
+            'Apache APISIX 是云原生开源 API 网关，可用于大规模 API 和微服务流量的路由、安全与流量管理。',
+          )}
+        </p>
+        <div class="why-block">
+          <p class="badge solid">${t('Why APISIX API Gateway?', '为什么选择 APISIX API 网关？')}</p>
+          <h3 class="feature-headline">
+            ${t(
+              'Give teams a shared place to manage API traffic.',
+              '让不同团队在同一个网关上管理 API 流量。',
+            )}
+          </h3>
+          <p class="feature-lead">
+            ${t(
+              'Apache APISIX provides 100+ open-source plugins and gateway-level capabilities for traffic management, security, observability, and protocol handling.',
+              'Apache APISIX 提供 100+ 开源插件，以及面向流量管理、安全、可观测性和协议处理的网关能力。',
+            )}
+          </p>
+          <p>
+            ${t(' Evaluating open-source options?   ', ' 正在评估开源方案？   ')}<a
+              class="cta-link"
+              href="${t(
+                '/learning-center/open-source-api-gateway-comparison/',
+                '/zh/comparisons/',
+              )}"
+              >${t(
+                ' Compare API gateway architectures, extensibility, Kubernetes support, and operations → ',
+                ' 查看 API 网关对比与选型内容 → ',
+              )}</a
+            >
+          </p>
+        </div>
+        <div class="measures">
+          <ul class="stat-row" role="list">
+            <li class="stat">
+              <strong>${counts.plugins}</strong><span>${t('open-source plugins', '开源插件')}</span>
+            </li>
+            <li class="stat">
+              <strong>${counts.ai}</strong><span>${t('AI plugins', 'AI 插件')}</span>
+            </li>
+            <li class="stat">
+              <strong>3</strong><span>${t('deployment modes', '部署模式')}</span>
+            </li>
+            <li class="stat">
+              <strong>Apache 2.0</strong><span>${t('licensed', '开源协议')}</span>
+            </li>
+          </ul>
+          <p>
+            ${t(
+              'Compare throughput and latency with the same hardware, plugins and traffic profile. ',
+              '在相同的硬件、插件和流量条件下比较吞吐量与延迟。 ',
+            )}<a href="${comparison}#how-to-compare-performance"
+              >${t('APISIX vs Kong performance testing ↗', 'APISIX 与 Kong 性能测试方法 ↗')}</a
+            >
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt integrations">
+      <div class="container">
+        <h2 id="${t('integrates-with-your-stack', '与你的技术栈无缝集成')}">
+          ${t('Integrates with your stack', '与你的技术栈无缝集成')}
+        </h2>
+        <p class="sub">
+          ${t(
+            'Connect APISIX to your observability, security, service discovery, and AI tools through 100+ plugins.',
+            '通过 100+ 插件，将 APISIX 接入你的可观测、安全、服务发现与 AI 工具。',
+          )}
+        </p>
+        <div class="chip-row logos">
+          <a class="chip" href="${prefix}/docs/apisix/plugins/prometheus/" title="Prometheus">
+            <img
+              alt=""
+              height="30"
+              loading="lazy"
+              src="/img/integrations/icon-prometheus.svg"
+              width="30"
+            />
+            <span>Prometheus</span> </a
+          ><a class="chip" href="${prefix}/docs/apisix/plugins/prometheus/" title="Grafana">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/grafana.svg" width="30" />
+            <span>Grafana</span> </a
+          ><a class="chip" href="${prefix}/docs/apisix/plugins/datadog/" title="Datadog">
+            <img
+              alt=""
+              height="30"
+              loading="lazy"
+              src="/img/integrations/icon-datadog.svg"
+              width="30"
+            />
+            <span>Datadog</span> </a
+          ><a
+            class="chip"
+            href="${prefix}/docs/apisix/plugins/opentelemetry/"
+            title="OpenTelemetry"
+          >
+            <img
+              alt=""
+              height="30"
+              loading="lazy"
+              src="/img/integrations/opentelemetry.svg"
+              width="30"
+            />
+            <span>OpenTelemetry</span> </a
+          ><a
+            class="chip"
+            href="${prefix}/docs/apisix/plugins/skywalking/"
+            title="Apache SkyWalking"
+          >
+            <img
+              alt=""
+              height="30"
+              loading="lazy"
+              src="/img/integrations/icon-skywalking.svg"
+              width="30"
+            />
+            <span>Apache SkyWalking</span> </a
+          ><a class="chip" href="${prefix}/docs/apisix/plugins/zipkin/" title="Zipkin">
+            <img
+              alt=""
+              height="30"
+              loading="lazy"
+              src="/img/integrations/icon-zipkin.svg"
+              width="30"
+            />
+            <span>Zipkin</span> </a
+          ><a
+            class="chip"
+            href="${prefix}/docs/apisix/plugins/elasticsearch-logger/"
+            title="Elasticsearch"
+          >
+            <img
+              alt=""
+              height="30"
+              loading="lazy"
+              src="/img/integrations/elasticsearch.svg"
+              width="30"
+            />
+            <span>Elasticsearch</span> </a
+          ><a
+            class="chip"
+            href="${prefix}/docs/apisix/plugins/clickhouse-logger/"
+            title="ClickHouse"
+          >
+            <img
+              alt=""
+              height="30"
+              loading="lazy"
+              src="/img/integrations/clickhouse.svg"
+              width="30"
+            />
+            <span>ClickHouse</span> </a
+          ><a
+            class="chip"
+            href="${prefix}/docs/apisix/plugins/google-cloud-logging/"
+            title="Google Cloud"
+          >
+            <img
+              alt=""
+              height="30"
+              loading="lazy"
+              src="/img/integrations/icon-google-cloud-logging.svg"
+              width="30"
+            />
+            <span>Google Cloud</span> </a
+          ><a class="chip" href="${prefix}/docs/apisix/plugins/kafka-logger/" title="Apache Kafka">
+            <img
+              alt=""
+              height="30"
+              loading="lazy"
+              src="/img/integrations/icon-kafka-logger.svg"
+              width="30"
+            />
+            <span>Apache Kafka</span> </a
+          ><a class="chip" href="${prefix}/docs/apisix/plugins/grpc-transcode/" title="gRPC">
+            <img
+              alt=""
+              height="30"
+              loading="lazy"
+              src="/img/integrations/icon-grpc-transcode.svg"
+              width="30"
+            />
+            <span>gRPC</span> </a
+          ><a class="chip" href="${prefix}/docs/apisix/discovery/kubernetes/" title="Kubernetes">
+            <img
+              alt=""
+              height="30"
+              loading="lazy"
+              src="/img/integrations/kubernetes.svg"
+              width="30"
+            />
+            <span>Kubernetes</span> </a
+          ><a class="chip" href="${prefix}/docs/apisix/discovery/consul/" title="Consul">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/consul.svg" width="30" />
+            <span>Consul</span> </a
+          ><a class="chip" href="${prefix}/docs/apisix/architecture-design/apisix/" title="NGINX">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/nginx.svg" width="30" />
+            <span>NGINX</span> </a
+          ><a class="chip" href="${prefix}/integrations/redis/" title="Redis">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/redis.svg" width="30" />
+            <span>Redis</span> </a
+          ><a
+            class="chip"
+            href="${prefix}/docs/apisix/plugins/openid-connect/"
+            title="OpenID Connect"
+          >
+            <img
+              alt=""
+              height="30"
+              loading="lazy"
+              src="/img/integrations/icon-openid-connect.svg"
+              width="30"
+            />
+            <span>OpenID Connect</span> </a
+          ><a class="chip" href="${prefix}/docs/apisix/plugins/authz-keycloak/" title="Keycloak">
+            <img
+              alt=""
+              height="30"
+              loading="lazy"
+              src="/img/integrations/icon-authz-keycloak.svg"
+              width="30"
+            />
+            <span>Keycloak</span> </a
+          ><a class="chip" href="${prefix}/docs/apisix/plugins/authz-casbin/" title="Casbin">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/casbin.png" width="30" />
+            <span>Casbin</span> </a
+          ><a class="chip" href="${prefix}/docs/apisix/terminology/secret/" title="HashiCorp Vault">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/vault.svg" width="30" />
+            <span>HashiCorp Vault</span> </a
+          ><a class="chip" href="${prefix}/docs/apisix/plugins/ai-proxy/" title="OpenAI">
+            <span>OpenAI</span> </a
+          ><a class="chip" href="${prefix}/docs/apisix/plugins/ai-proxy/" title="Anthropic">
+            <span>Anthropic</span> </a
+          ><a class="chip" href="${prefix}/docs/apisix/plugins/ai-proxy/" title="AWS Bedrock">
+            <span>AWS Bedrock</span> </a
+          ><a class="chip" href="${prefix}/docs/apisix/plugins/ai-proxy/" title="DeepSeek">
+            <span>DeepSeek</span> </a
+          ><a class="chip" href="${prefix}/docs/apisix/plugins/ai-proxy/" title="Ollama">
+            <span>Ollama</span>
+          </a>
+        </div>
+        <p style="margin-top:2rem">
+          <a class="cta-link" href="${prefix}/integrations/"
+            >${t('Explore integrations →', '浏览集成 →')}</a
+          >
+        </p>
+      </div>
+    </section>
+
+    <section class="section pillar-section">
+      <div class="container pillar">
+        <div class="pillar-text">
+          <p class="kicker">${t('Performance', '性能')}</p>
+          <h2 id="${t('ultimate-performance', '极致的性能体验')}">
+            ${t('Match routes quickly', '快速匹配路由')}
+          </h2>
+          <p class="sub">
+            ${t(
+              'APISIX uses a radix tree to match requests to routes. An etcd watch keeps routing rules in sync across gateway nodes.',
+              'APISIX 使用基数树匹配路由，通过监听 etcd 变更在网关节点之间同步规则。',
+            )}
+          </p>
+        </div>
+        <div class="pillar-visual reveal">
+          <img
+            alt=""
+            height="746"
+            loading="lazy"
+            src="/img/infographs/performance.svg"
+            width="603"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="section pillar-section">
+      <div class="container pillar flip">
+        <div class="pillar-text">
+          <p class="kicker">${t('Security', '安全')}</p>
+          <h2 id="${t('shield-against-the-malicious', '阻拦恶意程序')}">
+            ${t('Control access to each API', '按 API 控制访问权限')}
+          </h2>
+          <p class="sub">
+            ${t(
+              'Authenticate callers with API keys, JWTs or OpenID Connect. Use Keycloak for authorization and configure CORS for browser access.',
+              '通过 API 密钥、JWT 或 OpenID Connect 验证调用方身份，使用 Keycloak 管理授权，并为浏览器访问配置 CORS。',
+            )}
+          </p>
+        </div>
+        <div class="pillar-visual reveal">
+          <img alt="" height="787" loading="lazy" src="/img/infographs/security.svg" width="1783" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section pillar-section">
+      <div class="container pillar">
+        <div class="pillar-text">
+          <p class="kicker">${t('Scalability and availability', '高可用与可扩展性')}</p>
+          <h2 id="${t('scales-with-your-users', '与用户一起扩容')}">
+            ${t('Scales with your users', '按业务需求扩展')}
+          </h2>
+          <p class="sub">
+            ${t(
+              'Extend APISIX with custom plugins, match requests with your own routing logic and choose how to balance traffic across service instances.',
+              '用自定义插件扩展网关能力，通过路由规则筛选请求，并选择适合服务的负载均衡算法。',
+            )}
+          </p>
+        </div>
+        <div class="pillar-visual reveal">
+          <img alt="" height="779" loading="lazy" src="/img/infographs/scale.svg" width="998" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section pillar-section">
+      <div class="container pillar flip">
+        <div class="pillar-text">
+          <p class="kicker">${t('Fully dynamic', '完全动态')}</p>
+          <h2 id="${t('save-dev-time-design-what-matters', '热更新-节省开发时间')}">
+            ${t('Update routing rules as traffic flows', '热更新，节省开发时间')}
+          </h2>
+          <p class="sub">
+            ${t(
+              'Adjust traffic weights and reload plugins while APISIX serves requests. Health checks and circuit breakers help protect upstream services.',
+              '在线调整流量权重、热加载插件。使用健康检查和服务熔断保护后端服务。',
+            )}
+          </p>
+        </div>
+        <div class="pillar-visual reveal">
+          <img alt="" height="640" loading="lazy" src="/img/infographs/dynamic.svg" width="1057" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section pillar-section">
+      <div class="container pillar">
+        <div class="pillar-text">
+          <p class="kicker">${t('Multi-platform and protocol', '多平台、多协议')}</p>
+          <h2 id="${t('create-once-run-anywhere', '一次创建-随处运行')}">
+            ${t('Create once, run anywhere', '一次创建，随处运行')}
+          </h2>
+          <p class="sub">
+            ${t(
+              'Apache APISIX can run on bare metal or Kubernetes, giving teams deployment flexibility across infrastructure environments. It supports HTTP-to-gRPC transcoding, WebSocket, gRPC, Dubbo, MQTT proxy, and ARM64.',
+              'Apache APISIX 可运行于裸机和 Kubernetes，为团队在不同基础设施环境中部署网关提供灵活性。它支持 HTTP 到 gRPC 转换、WebSocket、gRPC、Dubbo、MQTT 代理和 ARM64。',
+            )}
+          </p>
+        </div>
+        <div class="pillar-visual reveal">
+          <img
+            alt=""
+            height="244"
+            loading="lazy"
+            src="/img/infographs/multiplatform.svg"
+            width="543"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section stories">
+      <span class="kicker">${t('Case studies', '用户案例')}</span>
+      <h2 id="apisix-in-production">${t('APISIX in production', 'APISIX 生产实践')}</h2>
+      <div>
+        <a href="/blog/2025/05/07/apisix-gateway-practice-in-tencent-timi/"
+          ><strong>Tencent Games</strong
+          ><span>${t('How TiMi Studio Group manages game traffic', '腾讯天美的游戏网关实践')}</span
+          >${icon('corner', 18)}</a
+        ><a href="/blog/2025/04/27/apisix-honor-gateway-practice-in-massive-business/"
+          ><strong>HONOR</strong
+          ><span
+            >${t(
+              'Running a gateway for large-scale mobile services',
+              '荣耀的海量业务网关实践',
+            )}</span
+          >${icon('corner', 18)}</a
+        ><a href="/blog/2023/06/02/lenovo-uses-apisix/"
+          ><strong>Lenovo</strong
+          ><span>${t('How Lenovo uses Apache APISIX', '联想如何使用 APISIX')}</span>${icon(
+            'corner',
+            18,
+          )}</a
+        >
+      </div>
+    </section>
+
+    <section class="wrap section questions" id="common-questions">
+      <div>
+        <span class="kicker">FAQ</span>
+        <h2 id="${t('frequently-asked-questions', '常见问题')}">
+          ${t('Frequently asked questions', '常见问题')}
+        </h2>
+      </div>
+      <div class="answers">
+        <details>
+          <summary>
+            ${t('What is Apache APISIX?', 'Apache APISIX 是什么？')}${icon('chevron', 18)}
+          </summary>
+          <p>
+            ${t(
+              'Apache APISIX is an open source API gateway. It matches incoming requests to routes, applies configured plugins and forwards traffic to upstream services. See the ',
+              'Apache APISIX 是开源 API 网关。它根据路由匹配请求、执行配置的插件并将流量转发到上游服务。参阅',
+            )}<a href="${prefix}/docs/apisix/architecture-design/apisix/"
+              >${t('request lifecycle', '网关架构')}</a
+            >${t('.', '。')}
+          </p>
+        </details>
+        <details>
+          <summary>
+            ${t(
+              'Can the same gateway handle APIs and LLMs?',
+              '能否同时代理普通 API 和模型请求？',
+            )}${icon('chevron', 18)}
+          </summary>
+          <p>
+            ${t(
+              'Yes. Use regular routes for your services and ',
+              '可以。业务服务通过常规路由访问，模型请求使用 ',
+            )}<a href="${prefix}/ai-gateway/">${t('AI Gateway plugins', 'AI 网关插件')}</a>${t(
+              ' for model requests. Configure provider access, routing and token limits per use case.',
+              '配置供应商、路由和令牌限额。',
+            )}
+          </p>
+        </details>
+        <details>
+          <summary>
+            ${t('Does APISIX require etcd?', 'APISIX 必须使用 etcd 吗？')}${icon('chevron', 18)}
+          </summary>
+          <p>
+            ${t(
+              'Traditional and decoupled deployments use etcd. In ',
+              '传统模式和控制面与数据面分离的部署使用 etcd。',
+            )}<a href="${prefix}/docs/apisix/deployment-modes/"
+              >${t('standalone mode', '独立模式')}</a
+            >${t(
+              ', APISIX loads routes from local YAML or JSON files.',
+              '可以从本地配置文件读取路由，无需运行 etcd 集群。',
+            )}
+          </p>
+        </details>
+        <details>
+          <summary>
+            ${t('How can I try APISIX locally?', '如何在本地试用？')}${icon('chevron', 18)}
+          </summary>
+          <p>
+            ${t('Follow the ', '在隔离环境按')}<a
+              href="${prefix}/docs/apisix/getting-started/README/"
+              >${t('Docker quickstart', '快速入门')}</a
+            >${t(
+              ' in an isolated environment. Create a route through the Admin API on port 9180 and send a request through port 9080.',
+              '启动网关，确认管理接口可用，再创建路由并发送请求。',
+            )}
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section alt endcta">
+      <div class="container" style="text-align:center">
+        <div aria-hidden="true" class="rocket">🚀</div>
+        <h2 id="${t('try-apache-apisix-today', '即刻体验-apache-apisix')}">
+          ${t('Try ', '即刻体验 ')}<span class="brand-mark">Apache APISIX</span>${t(
+            ' today.',
+            '。',
+          )}
+        </h2>
+        <p style="margin-top:1.25rem">
+          <a class="btn red" href="${prefix}/docs/apisix/getting-started/README/"
+            >${t('Getting Started', '快速开始')}${icon('arrow', 18)}</a
+          >
+        </p>
+      </div>
+    </section>`;
+  return { title, description, content };
+}

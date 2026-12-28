@@ -147,5 +147,48 @@
     "ext-plugin-post-req": "在内置 Lua 插件执行后、转发上游前调用外部插件。",
     "ext-plugin-post-resp": "在收到上游响应后调用外部插件。",
     "ocsp-stapling": "为 TLS 证书动态配置 OCSP 装订。"
+  },
+  "anchors": {
+    "plugins/grpc-transcode": {
+      "启用插件": "在-http-和-grpc-请求之间转换"
+    },
+    "plugin-develop": {
+      "extra-phase": "apisix-的自定义阶段",
+      "register-custom-variable": "注册自定义变量"
+    },
+    "FAQ": {
+      "如何构建-APISIX-Runtime-环境？": "如何构建-apisix-runtime-环境",
+      "如何构建-APISIX-runtime-环境？": "如何构建-apisix-runtime-环境",
+      "如何构建-apisix-Runtime-环境": "如何构建-apisix-runtime-环境"
+    },
+    "discovery": {
+      "当前支持的注册中心": "摘要"
+    },
+    "batch-processor": {
+      "configuration": "配置"
+    },
+    "stream-proxy": {
+      "accept-tls-over-tcp-connection": "接收基于-tcp-的-tls-连接"
+    },
+    "mtls": {
+      "protect-route": "保护路由"
+    },
+    "tutorials/keycloak-oidc": {
+      "implement-password-grant": "实施-password-grant",
+      "refresh-token": "刷新令牌",
+      "implement-authorization-code-grant": "实现-authorization-code-grant",
+      "implement-client-credentials-grant": "实现-client-credential-grant",
+      "obtain-the-oidc-configuration": "获取-oidc-配置"
+    },
+    "deployment-modes": {
+      "standalone-mode": "standalone"
+    },
+    "plugins/proxy-cache": {
+      "static-configuration": "静态配置",
+      "static-configurations": "静态配置"
+    },
+    "terminology/plugin": {
+      "plugins-execution-lifecycle": "插件执行生命周期"
+    }
   }
 }

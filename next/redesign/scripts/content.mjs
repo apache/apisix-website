@@ -27,6 +27,7 @@ function metadata($, path) {
     title: label(heading),
     h1Id: heading.attr('id'),
     description: $('head meta[name="description"]').attr('content'),
+    robots: $('head meta[name=robots]').attr('content'),
     metaTitle: $('head title').text(),
     canonical,
     markdownUrl: markdown ? new URL(markdown, site).pathname : path + 'index.md',
@@ -36,10 +37,6 @@ function metadata($, path) {
         url: $(a).attr('href'),
       }))
       .get(),
-    languages: [
-      { lang: 'en', url: zh ? path.slice(3) : path },
-      { lang: 'zh', url: zh ? path : '/zh' + path },
-    ],
     schema: JSON.parse($('head script[type="application/ld+json"]').text()),
   };
 }
@@ -72,7 +69,7 @@ function navigation($, base, paths, zh) {
         }
         const anchor = $(li).children('a');
         const url = anchor.attr('href');
-        if (!paths.has(url) || url.endsWith('/internal/plugin-runner/')) return [];
+        if (!paths.has(url)) return [];
         const entries = [page(url, label(anchor))];
         const extra = extras[url.slice(base.length)];
         if (
@@ -93,11 +90,64 @@ function navigation($, base, paths, zh) {
   return { tree, links };
 }
 
+// Older upstream guides still link to renamed pages and translated sections.
+// Keep historical fragments reachable alongside the current heading IDs.
+const ingressReference = '/docs/ingress-controller/reference/apisix-ingress-controller/';
+const movedPages = {
+  '/docs/ingress-controller/reference/example/': ingressReference + 'examples/',
+  '/docs/ingress-controller/reference/api-reference/': ingressReference + 'api-reference/',
+  '/docs/ingress-controller/reference/configuration-file/':
+    ingressReference + 'configuration-file/',
+  '/docs/dashboard/USER_GUIDE': '/docs/apisix/dashboard/',
+  '/hub/openid-connect': '/docs/apisix/plugins/openid-connect/',
+  '/zh/docs/apisix/CHANGELOG/': 'https://github.com/apache/apisix/blob/master/CHANGELOG.md',
+};
+const movedSections = {
+  '/zh/docs/apisix/admin-api/#global-rule': '/zh/docs/apisix/admin-api/#global-rules',
+  '/docs/apisix/deployment-modes/#api-driven-experimental':
+    '/docs/apisix/deployment-modes/#api-driven',
+};
+
+function restoreLinks($, content, path) {
+  const aliases = chinese.anchors[path.replace(/^\/zh\/docs\/apisix\/(.*)\/$/, '$1')];
+  for (const [old, current] of Object.entries(aliases ?? {})) {
+    if (!content.find(`[id="${old}"]`).length) {
+      content.find(`[id="${current}"]`).first().before($('<span></span>').attr('id', old));
+    }
+  }
+  if (
+    path.endsWith('/reference/apisix-ingress-controller/configuration-file/') &&
+    !content.find('#listener-port-matching').length
+  ) {
+    content
+      .find('pre .line')
+      .filter((_, line) => $(line).text().startsWith('listener_port_match_mode:'))
+      .first()
+      .attr('id', 'listener-port-matching');
+  }
+  content.find('a[href]').each((_, link) => {
+    const raw = $(link).attr('href');
+    const local = raw.startsWith(site + '/docs/') ? raw.slice(site.length) : raw;
+    const [page] = local.split('#');
+    const href =
+      movedSections[local] ??
+      (movedPages[page] ? movedPages[page] + local.slice(page.length) : local);
+    if (raw !== href) $(link).attr('href', href);
+  });
+  content
+    .find('img[src="../../assets/images/dashboard-settings-btn-icon.png"]')
+    .attr(
+      'src',
+      'https://raw.githubusercontent.com/apache/apisix/master/docs/assets/images/dashboard-settings-btn-icon.png',
+    );
+}
+
 function article($, doc) {
   const content = $('article.docs-content');
   if (!content.length) throw new Error(`Missing documentation on ${doc.path}`);
   const zh = doc.lang === 'zh';
   content.find('h1').remove();
+  restoreLinks($, content, doc.path);
   content.find('pre').each((_, el) => {
     const block = $(el);
     const title = block.prev('.code-title');
@@ -148,8 +198,6 @@ function article($, doc) {
     });
   }
   doc.html = content.html();
-  content.find('.rd-snippet, .docs-meta, code').remove();
-  return label(content);
 }
 
 function plugins($, doc, out) {
@@ -212,24 +260,37 @@ export function buildContent(source = join(root, '../dist'), out = join(root, 'g
   function read(path) {
     return load(readFileSync(join(source, path, 'index.html'), 'utf8'));
   }
-  function save(doc, text) {
+  function save(doc) {
     write(join(out, doc.path, 'index.json'), doc);
-    const { path, title, description, lang } = doc;
-    pages.push({ path, title, description, lang, text });
+    pages.push({ path: doc.path, lang: doc.lang });
   }
   pluginIcons(source, out);
   for (const prefix of ['', '/zh']) {
     const home = prefix + '/docs/';
     const hub = prefix + '/plugins/';
     const catalog = read(hub);
+    write(join(out, prefix, 'legal.json'), {
+      text: label(catalog('.footer-legal')),
+      links: catalog('footer.site-footer ul')
+        .first()
+        .find('a')
+        .map((_, a) => ({
+          title: label(catalog(a)),
+          url: catalog(a).attr('href'),
+        }))
+        .get(),
+    });
     const doc = metadata(catalog, hub);
     plugins(catalog, doc, out);
     write(join(out, hub, 'index.json'), doc);
     const landing = metadata(read(home), home);
-    save(
-      { ...landing, html: '', toc: [], tree: { name: landing.title, children: [] }, versions: [] },
-      landing.description,
-    );
+    save({
+      ...landing,
+      html: '',
+      toc: [],
+      tree: { name: landing.title, children: [] },
+      versions: [],
+    });
     for (const project of Object.keys(projects)) {
       const base = home + project + '/';
       const paths = new Set(
@@ -250,10 +311,15 @@ export function buildContent(source = join(root, '../dist'), out = join(root, 'g
           page.next = nav.links[i + 1];
         }
         page.versions = $('.version-picker a[href]')
-          .map((_, a) => ({ title: label($(a)), url: $(a).attr('href') }))
+          .map((i, a) => {
+            const url = $(a).attr('href');
+            // The archive and unreleased docs are built separately by Docusaurus.
+            return { title: label($(a)), url: i === 0 ? url : new URL(url, site).href };
+          })
           .get();
         if ($('#api-reference-container').length) page.openApiUrl = site + path;
-        save(page, article($, page));
+        article($, page);
+        save(page);
       }
     }
   }

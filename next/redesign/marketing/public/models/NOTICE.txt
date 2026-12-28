@@ -1,0 +1,4 @@
+The five model provider SVG logos are distributed under the MIT license
+in LICENSE.txt, from the LiteLLM dashboard's model provider assets.
+https://github.com/BerriAI/litellm/tree/main/ui/litellm-dashboard/public/assets/logos
+The trademarks belong to their respective owners.

@@ -117,6 +117,7 @@ export function Versions({ items, zh }: { items: Entry[]; zh: boolean }) {
   return (
     <label className="versions">
       <span>{zh ? '版本' : 'Version'}</span>
+      <span>{items[0].title.replace(/^APISIX /, '')}</span>
       <select
         aria-label={zh ? '文档版本' : 'Documentation version'}
         defaultValue="0"
