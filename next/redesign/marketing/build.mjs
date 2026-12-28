@@ -55,6 +55,12 @@ function addMetadata($, { en, zh, path, lang, title, description, render }) {
   $('meta[name="description"],meta[property="og:description"]').attr('content', description);
   $('meta[property="og:title"]').attr('content', title);
   $('meta[property="og:url"]').attr('content', url);
+  if (render !== ai) {
+    $('meta[property="og:image"],meta[name="twitter:image"]').attr(
+      'content',
+      site + '/img/apache-apisix.png',
+    );
+  }
   $('link[rel="canonical"]').attr('href', url);
   $('link[rel="alternate"]').remove();
   for (const [locale, target] of Object.entries({ en, zh, 'x-default': en })) {
@@ -69,6 +75,8 @@ function addMetadata($, { en, zh, path, lang, title, description, render }) {
     const article = JSON.parse(astro(en)('head script[type="application/ld+json"]').text()).find(
       (entry) => entry['@type'] === 'TechArticle',
     );
+    // The publication date belongs to the existing English article.
+    if (lang === 'zh') delete article.datePublished;
     entries.push({ ...article, ...common, headline: title, mainEntityOfPage: url });
     $('meta[property="og:type"]').attr('content', 'article');
   } else if (render !== home) {

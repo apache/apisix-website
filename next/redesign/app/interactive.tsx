@@ -74,16 +74,15 @@ function CategoryLink({ href, onClick, ...props }: React.ComponentProps<'a'>) {
   );
 }
 
-// Fumadocs tree paths omit the final slash. Next treats versioned slugs as files.
+// Restore the canonical directory URL on links from the Fumadocs tree.
 function DocsLink({
   href = '',
   prefetch: _prefetch,
   ...props
 }: React.ComponentProps<'a'> & { prefetch?: boolean }) {
   if (href.includes('/plugins/#')) return <CategoryLink href={href} {...props} />;
-  if (href.includes('/docs/') && /[.]\d+\/?$/.test(href))
-    return <a href={href.replace(/\/?$/, '/')} {...props} />;
-  return <a href={href} {...props} />;
+  const directory = /^\/(zh\/)?docs\/[^?#]*[^/?#]$/.test(href);
+  return <a href={directory ? href + '/' : href} {...props} />;
 }
 function normalize(s: string) {
   return s

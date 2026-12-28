@@ -113,8 +113,11 @@ for (const lang of ['en', 'zh']) {
       scope,
       title: plugin?.name ?? doc.title,
       desc: plugin?.description ?? doc.description,
-      headings: sections(doc.html),
-      aliases: ALIASES[key] ?? '',
+      // Scalar hides the fallback Markdown. Search its terms but open the visible explorer.
+      headings: doc.openApiUrl ? [] : sections(doc.html),
+      aliases: doc.openApiUrl
+        ? [ALIASES[key], ...doc.toc.map(({ title }) => title)].filter(Boolean).join(' ')
+        : (ALIASES[key] ?? ''),
       rank: QUICK.includes(key) ? QUICK.indexOf(key) : QUICK.length,
     };
   });

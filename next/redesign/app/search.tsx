@@ -181,9 +181,10 @@ export function SearchDocs(props: SharedProps) {
               : BookOpen;
         return {
           id: url,
-          type: 'page' as const,
-          url,
-          content: (
+          // Some search results use the original Astro renderer, which has no Next payload.
+          type: 'action' as const,
+          onSelect: () => window.location.assign(url),
+          node: (
             <>
               <Icon size={17} aria-hidden />
               <span className="hit-copy">
@@ -253,7 +254,7 @@ export function SearchDocs(props: SharedProps) {
           items={results}
           Item={({ item, onClick }) => (
             <SearchDialogListItem item={item} onClick={onClick} className="lookup-hit">
-              {item.type === 'page' && item.content}
+              {item.type === 'action' && item.node}
             </SearchDialogListItem>
           )}
           Empty={() => (

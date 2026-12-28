@@ -50,6 +50,12 @@ for (const { path } of entries) {
 const catalog = read('out/llms-full.txt');
 for (const prefix of ['', '/zh']) {
   const xml = read('out' + prefix + '/sitemap.xml');
+  const index = JSON.parse(read('out/search/' + (prefix ? 'zh' : 'en') + '.json'));
+  for (const api of ['admin-api', 'control-api']) {
+    const path = prefix + '/docs/apisix/' + api + '/';
+    const result = index.find((entry) => entry.path === path);
+    assert.deepEqual(result.headings, [], path + ' must not link to hidden fallback headings');
+  }
   const comparison = prefix ? '/comparisons/apisix-vs-kong/' : '/learning-center/apisix-vs-kong/';
   for (const route of [
     '/',
@@ -65,7 +71,18 @@ for (const prefix of ['', '/zh']) {
     assert.equal($('h1').length, 1, path);
     assert.equal($('link[rel=canonical]').attr('href'), site + path, path);
     assert.equal($('script[data-analytics=matomo]').length, 1, path);
-    assert.ok(JSON.parse($('script[type="application/ld+json"]').text()).length, path + ' schema');
+    const schema = JSON.parse($('script[type="application/ld+json"]').text());
+    assert.ok(schema.length, path + ' schema');
+    if (prefix && route === comparison) {
+      const article = schema.find((entry) => entry['@type'] === 'TechArticle');
+      assert.equal(article.inLanguage, 'zh');
+      assert.equal(article.datePublished, undefined);
+    }
+    if (['/api-gateway/', '/ingress-controller/', comparison].includes(route)) {
+      for (const tag of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+        assert.equal($(tag).attr('content'), site + '/img/apache-apisix.png', path + ' ' + tag);
+      }
+    }
     assert.equal(xml.split('<loc>' + site + path + '</loc>').length, 2, path + ' sitemap');
     assert.equal(
       catalog.split('](' + site + path + 'index.md)').length,

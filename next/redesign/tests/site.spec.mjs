@@ -10,9 +10,14 @@ for (const prefix of ['', '/zh']) {
   const zh = Boolean(prefix);
   test(
     (zh ? 'Chinese' : 'English') + ' product discovery, documentation and Plugin Hub',
-    async ({ page, request, isMobile }) => {
+    async ({ page, request, isMobile, baseURL }) => {
       const errors = [];
       page.on('pageerror', (err) => errors.push(err.message));
+      page.on('response', (response) => {
+        const url = new URL(response.url());
+        if (url.origin === baseURL && response.status() >= 400)
+          errors.push(response.status() + ' ' + url.pathname);
+      });
       const plugin = execFileSync('gh', ['api', plugins, '--jq', '.name'], {
         encoding: 'utf8',
         timeout: 20000,
@@ -110,6 +115,11 @@ for (const prefix of ['', '/zh']) {
       }
       await open('/docs/?q=rate%20limit');
       await expect(option).toContainText('limit-req');
+      await dialog.locator('input').fill('GET /v1/schema');
+      await expect(option).toContainText('Control API');
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(prefix + '/docs/apisix/control-api/');
+      await expect(page.locator('#api-reference-container')).toHaveCount(1);
       await open('/plugins/#AI');
       await expect(page.locator('#categories')).toHaveValue('AI');
       await open('/docs/ingress-controller/overview/');
