@@ -1,4 +1,4 @@
-import { icon, artwork } from './components.mjs';
+import { icon } from './components.mjs';
 
 export default function page({ counts, t, prefix, comparison }) {
   const title = t(
@@ -38,7 +38,68 @@ export default function page({ counts, t, prefix, comparison }) {
           >
         </div>
       </div>
-      <div class="art">${artwork('engine', t)}</div>
+      <figure class="topology">
+        <div class="network" role="img" aria-labelledby="deployment-flow">
+          <p class="sr" id="deployment-flow">
+            ${t(
+              'In a decoupled deployment, the APISIX control plane accepts configuration through the Admin API and stores it in etcd. Data plane nodes watch for changes and update routes without restarting. They apply plugins to requests from clients and AI agents, forward traffic to services and AI models, and provide metrics and traces.',
+              '在分离部署模式下，APISIX 控制面通过 Admin API 将配置写入 etcd。数据面节点监听配置变更，无需重启即可更新路由。节点对客户端和智能体的请求执行插件策略，将请求转发给后端服务和 AI 模型，并提供监控指标和链路追踪数据。',
+            )}
+          </p>
+          <div class="peers sources">
+            <span>${icon('apps', 21)}${t('Clients', '客户端')}</span>
+            <span>${icon('agents', 21)}${t('AI agents', '智能体')}</span>
+          </div>
+
+          <div class="plane dataplane">
+            <strong>
+              <img src="/assets/apisix.svg" width="25" height="22" alt="" />
+              APISIX ${t('data plane', '数据面')}
+            </strong>
+            <div class="core">${t('Dynamic routing · Load balancing', '动态路由 · 负载均衡')}</div>
+            <b>${t('100+ plugins', '100+ 插件')}</b>
+            <div class="plugin-grid">
+              <span>${icon('auth', 18)}${t('Authentication', '身份认证')}</span>
+              <span>${icon('quota', 18)}${t('Rate limiting', '请求限流')}</span>
+              <span>${icon('ai', 18)}${t('AI proxy', '模型代理')}</span>
+              <span>${icon('layers', 18)}${t('Token quotas', 'Token 配额')}</span>
+            </div>
+            <div class="runtime">NGINX + LuaJIT</div>
+          </div>
+          <div class="peers targets">
+            <span>${icon('cube', 21)}${t('Services', '后端服务')}</span>
+            <span>${icon('model', 21)}${t('AI models', 'AI 模型')}</span>
+          </div>
+
+          <div class="operators">${icon('terminal', 21)}CLI &amp; CI/CD</div>
+          <div class="plane controlplane">
+            <strong>${t('Control plane', '控制面')}</strong>
+            <div>Admin API</div>
+            <div>${icon('database', 18)}${t('etcd cluster', 'etcd 集群')}</div>
+          </div>
+          <span class="config-flow">${t('Config sync', '配置同步')}</span>
+
+          <div class="plane telemetry">
+            <strong>${t('Observability', '可观测性')}</strong>
+            ${[
+              ['icon-prometheus', 'Prometheus'],
+              ['opentelemetry', 'OpenTelemetry'],
+              ['grafana', 'Grafana'],
+            ]
+              .map(
+                ([id, name]) =>
+                  `<span><img src="/img/integrations/${id}.svg" width="20" height="20" alt="" />${name}</span>`,
+              )
+              .join('')}
+          </div>
+          <span class="signals">${t('Telemetry', '观测数据')}</span>
+        </div>
+        <figcaption>
+          <a href="${prefix}/docs/apisix/deployment-modes/#decoupled"
+            >${t('Decoupled deployment', '控制面与数据面分离部署')}${icon('arrow', 16)}</a
+          >
+        </figcaption>
+      </figure>
     </section>
 
     <section class="stack">

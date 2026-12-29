@@ -69,22 +69,8 @@ export function icon(name, size) {
   </svg>`;
 }
 
-// Keep the diagrams inline for the page's animation and reduced-motion controls.
-export function artwork(name, t) {
-  const svg = readFileSync(new URL(`media/${name}.svg`, import.meta.url), 'utf8');
-  if (name !== 'engine') return svg;
-  return t(
-    svg,
-    svg
-      .replace(
-        'Apps and Agents connect through APISIX to Services and AI models',
-        '应用与智能体通过 APISIX 访问后端服务和 AI 模型',
-      )
-      .replace('>Apps<', '>应用<')
-      .replace('>Agents<', '>智能体<')
-      .replace('>Services<', '>后端服务<')
-      .replace('>AI models<', '>AI 模型<'),
-  );
+export function artwork(name) {
+  return readFileSync(new URL(`media/${name}.svg`, import.meta.url), 'utf8');
 }
 
 export function capability(image, title, summary, description, href, label) {

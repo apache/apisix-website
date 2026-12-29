@@ -56,10 +56,338 @@ main .container {
 .hero .btn {
   padding-inline: 20px;
 }
-.hero .art {
-  margin-left: -4%;
-  width: 111%;
+/* Decoupled deployment. Solid lines carry requests, dashed lines carry
+   configuration and telemetry between the two columns. */
+.topology {
+  container-type: inline-size;
+  margin: 0;
+  color: #242b36;
+  font-weight: 550;
+  text-align: center;
+  line-height: 1.3;
 }
+.network {
+  --config: #255db0;
+  --observe: #15705f;
+  --traffic: #d32c22;
+  display: grid;
+  grid-template-columns: 1.65fr 16% 1fr;
+  grid-template-rows: 46px 44px 172px 24px 62px 48px 46px;
+  font-size: clamp(14px, 2.45cqw, 16px);
+  position: relative;
+}
+.network::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  z-index: -1;
+  background: radial-gradient(#ccd2db 0.85px, transparent 1px) center / 15px 15px;
+  mask-image: radial-gradient(ellipse, black 42%, transparent 74%);
+}
+.network
+  :where(.peers span, .operators, .controlplane div, .plugin-grid span, .telemetry span, strong),
+.topology a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+.peers,
+.plugin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.peers {
+  grid-column: 1;
+}
+.targets {
+  grid-row: 7;
+}
+.operators {
+  grid-area: 1 / 3;
+}
+.peers span,
+.operators,
+.controlplane div {
+  position: relative;
+  border-radius: 9px;
+  border: 1px solid #d2d7de;
+  background: #fff;
+  box-shadow: 0 2px 3px #12254009;
+}
+.peers span::after,
+.operators::after,
+.controlplane div + div::before {
+  content: '';
+  position: absolute;
+  height: 44px;
+  top: 100%;
+  width: 10px;
+  background: currentColor;
+  color: var(--traffic);
+  clip-path: polygon(
+    42% 0,
+    58% 0,
+    58% calc(100% - 7px),
+    100% calc(100% - 7px),
+    50% 100%,
+    0 calc(100% - 7px),
+    42% calc(100% - 7px)
+  );
+}
+.targets span::after {
+  height: 39px;
+  top: auto;
+  bottom: 100%;
+}
+.operators::after,
+.controlplane div + div::before {
+  color: var(--config);
+}
+.controlplane div + div::before {
+  top: auto;
+  bottom: 100%;
+  height: 25px;
+}
+.plane {
+  border-radius: 13px;
+  padding: 0 14px;
+  border: 1px solid;
+}
+.plane strong {
+  height: 48px;
+  font-size: 1.12em;
+  letter-spacing: -0.025em;
+}
+.dataplane {
+  grid-area: 3 / 1 / 6;
+  border-color: #ec8e83;
+  background: #fff6f4;
+  box-shadow:
+    0 4px #ffe5df,
+    0 5px #ee9c94,
+    0 9px #fff0ec,
+    0 10px #efafa6;
+}
+.dataplane strong {
+  font-size: 1.3em;
+}
+.core {
+  font-size: max(14px, 0.96em);
+}
+.dataplane b {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-block: 17px 12px;
+  font-size: max(14px, 0.9em);
+  color: #aa2e24;
+}
+.dataplane b::before,
+.dataplane b::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid #efc9c5;
+}
+.plugin-grid {
+  gap: 6px;
+}
+.plugin-grid span {
+  border-radius: 6px;
+  background: white;
+  border: 1px solid #f2d4cf;
+  height: 36px;
+  font-size: max(14px, 0.92em);
+}
+.plugin-grid .ico {
+  color: var(--red);
+}
+.runtime {
+  background: #ffe4de;
+  margin-top: 14px;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: max(14px, 0.9em);
+}
+.controlplane {
+  grid-area: 3 / 3;
+  background: #f3f7ff;
+  color: var(--config);
+  border-color: #aac3ee;
+}
+.controlplane div {
+  height: 40px;
+  border-color: #c3d5ef;
+  color: var(--ink);
+}
+.controlplane div + div {
+  margin-top: 25px;
+}
+.telemetry {
+  grid-area: 5 / 3 / 8;
+  border-color: #a2cec4;
+  background: #f3faf8;
+}
+.telemetry strong {
+  color: var(--observe);
+}
+.telemetry span {
+  height: 31px;
+  justify-content: start;
+  margin-left: 5%;
+  font-size: max(14px, 0.94em);
+}
+.config-flow,
+.signals {
+  align-self: end;
+  position: relative;
+  padding-bottom: 7px;
+  font-size: clamp(13px, 2.1cqw, 14px);
+  background: white;
+}
+.config-flow {
+  color: var(--config);
+  grid-area: 3 / 2;
+  margin-bottom: 34px;
+}
+.signals {
+  color: var(--observe);
+  grid-area: 5 / 2;
+  margin-bottom: 17px;
+}
+.config-flow::before,
+.signals::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  border-bottom: 1.6px dashed;
+}
+.config-flow::after,
+.signals::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 10px;
+  bottom: -4px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.config-flow::after {
+  left: 0;
+  transform: rotate(180deg);
+}
+.signals::after {
+  right: 0;
+}
+.topology a {
+  margin: 18px auto 0;
+  width: fit-content;
+  font-size: 14px;
+  color: #505966;
+}
+.topology a:hover {
+  color: var(--red);
+}
+@container (max-width: 585px) {
+  .plane {
+    padding-inline: 8px;
+  }
+  .telemetry span {
+    margin-left: 0;
+  }
+}
+
+@container (max-width: 540px) {
+  .network {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 42px 32px auto 42px 42px 40px auto;
+    column-gap: 10px;
+    font-size: 14px;
+  }
+  .operators {
+    display: none;
+  }
+  .peers,
+  .dataplane {
+    grid-column: 1 / -1;
+  }
+  .dataplane {
+    grid-row: 3;
+    padding-bottom: 12px;
+  }
+  .peers span::after {
+    height: 32px;
+  }
+  .targets {
+    grid-row: 5;
+    padding-inline: 22px;
+  }
+  .controlplane,
+  .telemetry {
+    grid-area: 7 / 1;
+    padding-bottom: 10px;
+  }
+  .telemetry {
+    grid-column: 2;
+  }
+  .config-flow,
+  .signals {
+    grid-area: 4 / 1 / 7;
+    margin: 10px 0 0 10px;
+    align-self: stretch;
+    display: grid;
+    align-items: end;
+    background: transparent;
+  }
+  .signals {
+    grid-column: 2;
+    margin-inline: 0 10px;
+  }
+  .config-flow::before,
+  .signals::before {
+    inset: 0 auto 0 0;
+    border: none;
+    border-left: 1.6px dashed;
+  }
+  .signals::before {
+    left: auto;
+    right: 0;
+  }
+  .config-flow::after {
+    top: 0;
+    left: -3px;
+    transform: rotate(-90deg);
+  }
+  .signals::after {
+    bottom: 0;
+    right: -3px;
+    transform: rotate(90deg);
+  }
+}
+@container (max-width: 320px) {
+  .telemetry img,
+  .plugin-grid .ico,
+  .targets .ico {
+    display: none;
+  }
+  .telemetry span {
+    justify-content: center;
+  }
+  .network {
+    column-gap: 6px;
+  }
+  .controlplane .ico {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .page-home .hero {
+    gap: 36px;
+    padding-bottom: 30px;
+  }
+}
+
 .hero:lang(zh) h1 {
   font-size: clamp(46px, 4.6vw, 70px);
   line-height: 1.21;
@@ -530,14 +858,7 @@ main .definition-layout {
 .page-ai .example .more {
   font-size: 15px;
 }
-.night .hero .art {
-  width: 108%;
-}
 @media (max-width: 1200px) {
-  .hero .art {
-    width: 106%;
-    margin-left: -3%;
-  }
   .hero h1,
   .night .hero h1 {
     font-size: 5vw;
@@ -597,10 +918,6 @@ main .definition-layout {
   .page-home .ai-gateway .grid-3 {
     grid-template-columns: 1fr 1fr;
   }
-  .hero .art,
-  .night .hero .art {
-    width: 112%;
-  }
   .card h3 {
     font-size: 20px;
   }
@@ -613,11 +930,6 @@ main .definition-layout {
   .hero,
   .night .hero {
     padding-block: 40px 18px;
-  }
-  .hero .art,
-  .night .hero .art {
-    width: min(106%, 500px);
-    margin-left: 0;
   }
   .hero h1,
   .night .hero h1 {
@@ -645,9 +957,6 @@ main .definition-layout {
   .night .intro .buttons .btn {
     font-size: 14px;
     padding-inline: 14px;
-  }
-  .engine text {
-    font-size: 20px;
   }
   .stack {
     padding: 22px 0 30px;

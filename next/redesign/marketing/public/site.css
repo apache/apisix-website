@@ -396,16 +396,6 @@ kbd {
   color: var(--ink);
   background: #fafafa;
 }
-.art {
-  width: 113%;
-  margin-left: -5%;
-  pointer-events: none;
-}
-.engine {
-  display: block;
-  width: 100%;
-  overflow: visible;
-}
 .stack {
   padding: 28px 0 46px;
   border-block: 1px solid var(--rule);
@@ -667,9 +657,6 @@ dialog::backdrop {
   .hero h1 {
     font-size: 5.5vw;
   }
-  .art {
-    width: 108%;
-  }
 }
 @media (max-width: 1000px) {
   :root {
@@ -797,11 +784,6 @@ dialog::backdrop {
   }
   .release {
     font-size: 12px;
-  }
-  .art {
-    width: min(105%, 530px);
-    justify-self: center;
-    margin: 0;
   }
   .intro p {
     font-size: 17px;

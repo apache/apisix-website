@@ -17,13 +17,6 @@
     if (!toggle.contains(e.target) && (!nav.contains(e.target) || e.target.closest('a')))
       setNav(false);
   });
-  const engine = one('.engine');
-  if (engine) {
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => (motion.matches ? engine.pauseAnimations() : engine.unpauseAnimations());
-    update();
-    motion.addEventListener('change', update);
-  }
   const dialog = one('dialog');
   const query = one('dialog input');
   const results = one('.results');

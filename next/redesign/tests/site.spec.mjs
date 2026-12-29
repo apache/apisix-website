@@ -74,6 +74,21 @@ for (const prefix of ['', '/zh']) {
       }
       await open('/');
       await expectReadable(page.locator('.btn.red').first());
+      const diagram = page.locator('.topology [role="img"]');
+      await expect(diagram).toHaveAccessibleName(
+        zh ? /控制面.*Admin API.*etcd.*数据面/ : /control plane.*Admin API.*etcd.*Data plane/,
+      );
+      await expect(diagram.locator('.dataplane')).toContainText(zh ? '模型代理' : 'AI proxy');
+      await expect(diagram.locator('.controlplane')).toContainText(/Admin API.*etcd/s);
+      await expect(diagram.locator('.telemetry')).toContainText('Prometheus');
+      const markdown = await request.get(prefix + '/index.md');
+      expect(await markdown.text()).toContain(
+        await diagram.locator('#deployment-flow').innerText(),
+      );
+      await page.locator('.topology a').click();
+      await expect(page).toHaveURL(prefix + '/docs/apisix/deployment-modes/#decoupled');
+      await expect(page.locator('h2#decoupled')).toBeInViewport();
+      await open('/');
       await page.locator('[data-panel="mode-2"]').click();
       await expect(page.locator('#mode-2')).toBeVisible();
       await page.locator('button[data-search]').click();

@@ -106,7 +106,7 @@
     <text class="card-title" x="896" y="216.2" text-anchor="middle" fill="#175ba1">Dashboard</text>
     <text class="card-sub" x="896" y="240.9" text-anchor="middle" fill="#3d6c9e">Configure routes and plugins</text>
     <rect class="chip blue-line" x="796.5" y="272.5" width="199" height="45" rx="10" />
-    <text class="chip-label" x="896" y="301.4" text-anchor="middle">Manager API</text>
+    <text class="chip-label" x="896" y="301.4" text-anchor="middle">Admin API</text>
     <rect class="blue-line" x="644.5" y="178.5" width="503" height="153" rx="16" />
   </g>
 
