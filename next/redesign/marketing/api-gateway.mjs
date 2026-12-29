@@ -405,6 +405,48 @@ export default function page({ counts, t, prefix }) {
             </p></a
           >
         </div>
+        <section class="deployment-notes" id="resilience">
+          <h3>${t('How APISIX handles outages', '依赖服务中断时的网关行为')}</h3>
+          <ul>
+            <li>
+              <strong>${t('Control plane', '控制面不可用')}</strong>
+              <p>
+                ${t(
+                  'In decoupled mode, data planes keep serving loaded routes if the control plane goes offline. Changes through the Admin API must wait for recovery.',
+                  '分离模式下，数据面继续按已加载的路由处理请求。控制面恢复后，才能通过 Admin API 发布变更。',
+                )}
+              </p>
+              <a href="${prefix}/docs/apisix/deployment-modes/#decoupled"
+                >${t('Separate the two planes', '配置控制面与数据面分离')}</a
+              >
+            </li>
+            <li>
+              <strong>${t('etcd connectivity', 'etcd 连接中断')}</strong>
+              <p>
+                ${t(
+                  'Running instances keep their in-memory routes and retry the connection. Updates pause. A cold start needs etcd by default, so restore connectivity before restarting.',
+                  '运行中的实例保留内存里的路由并重试连接，配置同步暂停。冷启动默认需要读取 etcd，建议恢复连接后再重启实例。',
+                )}
+              </p>
+              <a
+                href="https://github.com/apache/apisix/blob/9c5ca93c1d332f305a55df654754cbef151fbbfb/apisix/core/config_etcd.lua#L1209-L1250"
+                >${t('See how APISIX loads routes', '查看启动时加载配置的源码')}</a
+              >
+            </li>
+            <li>
+              <strong>${t('Redis rate limits', 'Redis 限流计数失败')}</strong>
+              <p>
+                ${t(
+                  'If Redis counters fail, limit-count returns HTTP 500 by default. Set allow_degradation to true only for routes that can accept requests without this limit.',
+                  'Redis 计数失败时，limit-count 默认返回 HTTP 500。对允许临时跳过这项限流的路由，可设置 allow_degradation 为 true。',
+                )}
+              </p>
+              <a href="${prefix}/docs/apisix/plugins/limit-count/"
+                >${t('Configure limit-count', '配置 limit-count')}</a
+              >
+            </li>
+          </ul>
+        </section>
         <aside class="fieldnote" id="customer">
           <div class="proof-title">
             ${icon('productLayers', 29)}<b>${t('HONOR', '荣耀 HONOR')}</b>
@@ -416,7 +458,7 @@ export default function page({ counts, t, prefix }) {
                 '2024 年第四季度，荣耀基于 APISIX 定制的网关在单个生产集群达到每秒 100 万次查询。',
               )}
             </p>
-            <a href="/blog/2025/04/27/apisix-honor-gateway-practice-in-massive-business/"
+            <a href="${prefix}/blog/2025/04/27/apisix-honor-gateway-practice-in-massive-business/"
               >${t('Read the 2025 case study', '阅读 2025 年客户案例')}${icon('arrow', 16)}</a
             >
           </div>

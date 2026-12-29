@@ -548,6 +548,30 @@ body {
 .side-links {
   padding: 11px 2px 2px;
 }
+.site-trigger,
+.site-menu a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+}
+.site-trigger:hover,
+.site-trigger[aria-expanded='true'] {
+  color: var(--red);
+}
+.site-menu {
+  background: var(--paper);
+  color: var(--color-fd-foreground);
+}
+.site-menu a {
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 7px;
+}
+.site-menu a:is(:hover, :focus-visible) {
+  color: var(--red);
+  background: var(--tint);
+}
 .docs-root,
 .doc-links a {
   display: flex;

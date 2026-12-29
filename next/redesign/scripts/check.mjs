@@ -132,6 +132,18 @@ for (const prefix of ['', '/zh']) {
     for (const href of tags($, 'a[href]', 'href')) {
       assert.doesNotMatch(href, /\$(?:\{|%7b)/i, path + ' unresolved link');
     }
+    if (prefix) {
+      for (const href of tags(
+        $,
+        'main a[href^="/blog/"], main a[href^="/learning-center/"]',
+        'href',
+      )) {
+        const translated = prefix + new URL(href, site).pathname;
+        if (!existsSync('out' + translated + 'index.html')) continue;
+        const canonical = page('out', translated)('link[rel=canonical]').attr('href');
+        assert.notEqual(canonical, site + translated, path + ' use the translation: ' + translated);
+      }
+    }
     for (const href of tags($, 'main a[href*="/docs/"]', 'href')) {
       const target = new URL(href, site + path);
       if (target.origin !== site) continue;

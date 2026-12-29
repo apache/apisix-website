@@ -125,17 +125,17 @@
 .face span {
   position: absolute;
   top: calc(100% + 1.85cqw);
-  font-size: 2.04cqw;
+  font-size: max(12px, 2.04cqw);
   font-weight: 570;
   letter-spacing: -0.02em;
   white-space: nowrap;
   line-height: 1.3;
 }
 .lhs {
-  left: 11.83%;
+  left: max(11.83%, 42px);
 }
 .rhs {
-  left: 88.17%;
+  left: min(88.17%, 100% - 42px);
 }
 .hi {
   top: 20.28%;
@@ -241,7 +241,7 @@
   border: 1px solid #e3e5e9;
   color: #333840;
   font-weight: 550;
-  font-size: 2.04cqw;
+  font-size: max(12px, 2.04cqw);
   letter-spacing: -0.02em;
 }
 .policies svg {
@@ -797,6 +797,23 @@ details[open] > summary .cap-title svg,
 .inside .kicker {
   font-size: 11px;
 }
+#plugin-reference {
+  margin-block: clamp(44px, 6vw, 88px) 28px;
+}
+#plugin-reference h2 {
+  font-size: clamp(25px, 3vw, 38px);
+  margin-bottom: 24px;
+}
+#features a[href='#plugin-reference'],
+.capability-table a {
+  color: var(--red);
+  font-weight: 550;
+}
+#features a[href='#plugin-reference']:hover,
+.capability-table a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .capability-table-wrap {
   border-radius: 9px;
   border: 1px solid var(--rule);
@@ -805,7 +822,7 @@ details[open] > summary .cap-title svg,
 .capability-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.55;
   text-align: left;
 }
@@ -821,12 +838,17 @@ details[open] > summary .cap-title svg,
 .capability-table th {
   background: #f1f2f5;
 }
+.capability-table td:first-child {
+  font-weight: 620;
+  color: var(--ink);
+}
 .capability-table code {
-  font: 13px var(--mono);
-  overflow-wrap: anywhere;
+  font: 14px var(--mono);
+  white-space: nowrap;
 }
 .capability-table .cookbook-link {
-  font-size: 13px;
+  display: inline-block;
+  font-size: 14px;
 }
 .finish {
   isolation: isolate;
@@ -1060,18 +1082,19 @@ details[open] > summary .cap-title svg,
   }
   .policies > div,
   .face span {
-    font-size: 2.45cqw;
+    font-size: max(12px, 2.45cqw);
   }
   .policies > div {
     padding-inline: 1.05cqw;
     gap: 0.95cqw;
+    line-height: 1.25;
   }
   .face span {
     font-weight: 600;
-    top: calc(100% + 2.65cqw);
+    top: calc(100% + 2cqw);
   }
   .processor {
-    width: 34%;
+    width: max(34%, 132px);
   }
   .plate {
     font-size: 4cqw;
@@ -1080,16 +1103,16 @@ details[open] > summary .cap-title svg,
     width: 4.5cqw;
   }
   .tile {
-    width: 11.5cqw;
-    height: 11.5cqw;
+    width: 10.5cqw;
+    height: 10.5cqw;
   }
   .tile svg {
     width: 6cqw;
     height: 6cqw;
   }
   .tile.cloud {
-    width: 13cqw;
-    height: 13cqw;
+    width: 12cqw;
+    height: 12cqw;
     gap: 0.4cqw;
   }
   .tile.cloud img {

@@ -523,7 +523,7 @@ export default function page({ t, prefix }) {
               '2024 年第四季度，荣耀基于 APISIX 定制的网关在单个生产集群达到每秒 100 万次查询。',
             )}
           </p>
-          <a href="/blog/2025/04/27/apisix-honor-gateway-practice-in-massive-business/"
+          <a href="${prefix}/blog/2025/04/27/apisix-honor-gateway-practice-in-massive-business/"
             >${t('Read the HONOR case study', '阅读荣耀实践案例')}${icon('corner', 15)}</a
           >
         </div>
@@ -715,9 +715,12 @@ export default function page({ t, prefix }) {
     <div class="wrap related" id="related-articles">
       <a href="${prefix}/comparisons/">${t('All comparisons', '全部对比')}${icon('arrow', 15)}</a
       ><a href="/learning-center/open-source-api-gateway-comparison/"
-        >${t('Open source gateways', '开源网关选型')}${icon('arrow', 15)}</a
-      ><a href="/learning-center/apisix-vs-nginx/">APISIX vs NGINX${icon('arrow', 15)}</a
-      ><a href="/learning-center/apisix-vs-envoy/">APISIX vs Envoy${icon('arrow', 15)}</a>
+        >${t('Open source gateways', '开源网关选型（英文）')}${icon('arrow', 15)}</a
+      ><a href="/learning-center/apisix-vs-nginx/"
+        >APISIX vs NGINX${t('', '（英文）')}${icon('arrow', 15)}</a
+      ><a href="/learning-center/apisix-vs-envoy/"
+        >APISIX vs Envoy${t('', '（英文）')}${icon('arrow', 15)}</a
+      >
     </div>
 
     ${finish(

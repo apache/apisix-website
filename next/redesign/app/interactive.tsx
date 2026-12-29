@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react';
 import { useSidebar } from 'fumadocs-ui/layouts/docs/slots/sidebar';
+import { Popover, PopoverContent, PopoverTrigger } from 'fumadocs-ui/components/ui/popover';
 import { FrameworkProvider } from 'fumadocs-core/framework';
 import { RootProvider } from 'fumadocs-ui/provider/base';
 import { useParams, usePathname, useRouter } from 'next/navigation';
@@ -10,6 +11,14 @@ import { SearchDocs } from './search';
 import { useSearchContext } from 'fumadocs-ui/contexts/search';
 import {
   Globe,
+  House,
+  Layers,
+  Sparkles,
+  Network,
+  ArrowLeftRight,
+  Download,
+  Newspaper,
+  ChevronUp,
   Search,
   ChevronDown,
   ArrowUpRight,
@@ -102,6 +111,35 @@ function filteredLink(href: string, query: string) {
   if (!query) return href;
   const [path, hash] = href.split('#');
   return path + '?' + new URLSearchParams({ filter: query }) + (hash ? '#' + hash : '');
+}
+
+export function SiteMenu({ zh }: { zh: boolean }) {
+  const label = zh ? '官网导航' : 'Website';
+  const links = [
+    ['/', zh ? '项目首页' : 'Home', House],
+    ['/api-gateway/', zh ? 'API 网关' : 'API Gateway', Layers],
+    ['/ai-gateway/', zh ? 'AI 网关' : 'AI Gateway', Sparkles],
+    ['/ingress-controller/', 'Ingress Controller', Network],
+    ['/comparisons/', zh ? '产品对比' : 'Comparisons', ArrowLeftRight],
+    ['/downloads/', zh ? '下载' : 'Downloads', Download],
+    ['/blog/', zh ? '博客' : 'Blog', Newspaper],
+  ] as const;
+  return (
+    <Popover>
+      <PopoverTrigger className="site-trigger">
+        <House size={15} /> {label} <ChevronUp size={14} />
+      </PopoverTrigger>
+      <PopoverContent align="start" className="site-menu" aria-label={label}>
+        <nav aria-label={label}>
+          {links.map(([path, name, Icon]) => (
+            <a key={path} href={(zh ? '/zh' : '') + path}>
+              <Icon size={16} /> {name}
+            </a>
+          ))}
+        </nav>
+      </PopoverContent>
+    </Popover>
+  );
 }
 
 export function LanguageLink({

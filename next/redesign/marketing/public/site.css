@@ -164,8 +164,7 @@ em {
 .brands a,
 .code > div,
 .code button,
-.searchbox,
-.results a,
+.lookup-input,
 .dark > .wrap {
   display: flex;
   align-items: center;
@@ -239,9 +238,7 @@ em {
   color: var(--ink);
   border-radius: 7px;
 }
-.menu > div > a:hover,
-.results a:hover,
-.results a:focus-visible {
+.menu > div > a:hover {
   background: #f8f8f8;
   color: var(--red);
 }
@@ -259,7 +256,10 @@ em {
   font-size: 13px;
   font-weight: 480;
 }
-.search:hover {
+.search:disabled {
+  cursor: wait;
+}
+.search:enabled:hover {
   border-color: #bbc1c7;
 }
 kbd {
@@ -584,50 +584,42 @@ pre code {
   padding: 24px 0 4px;
   font-size: 12px;
 }
-dialog {
-  margin: 12vh auto 0;
-  max-width: min(590px, 92vw);
-  width: 100%;
-  border: none;
+dialog.lookup {
+  --color-fd-background: white;
+  --color-fd-foreground: var(--ink);
+  --border: var(--rule);
+  --soft: var(--wash);
+  --tint: #fff0ed;
+  margin: 0 auto;
+  width: 96vw;
   padding: 0;
-  border-radius: 15px;
-  color: var(--ink);
-  box-shadow: 0 15px 60px #16192122;
 }
-dialog::backdrop {
-  background: #11151f60;
-  backdrop-filter: blur(3px);
-}
-.searchbox {
-  gap: 14px;
-  padding: 20px;
+.lookup-input {
   border-bottom: 1px solid var(--rule);
 }
-.searchbox input {
+.lookup-input input {
   border: none;
-  outline: none;
   flex: 1;
   min-width: 0;
 }
-.searchbox button {
-  display: flex;
+.lookup-input button {
+  padding: 1px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
 }
 .results {
-  padding: 8px;
-  max-height: 60vh;
   overflow: auto;
 }
-.results a {
-  border-radius: 8px;
-  padding: 11px 14px;
-  justify-content: space-between;
-  gap: 18px;
+.results a:hover {
+  color: inherit;
 }
-.results small {
-  color: var(--muted);
+.results a::after {
+  content: '↵';
+  visibility: hidden;
+  color: var(--red);
 }
-.results p {
-  padding: 20px;
+.results a[aria-selected='true']::after {
+  visibility: visible;
 }
 @media (min-width: 1001px) and (max-width: 1240px) {
   .wrap {
@@ -938,12 +930,6 @@ body:lang(zh) p {
 }
 .line:not(.btn):hover {
   background: transparent;
-}
-.results a {
-  overflow-wrap: anywhere;
-}
-.results small {
-  white-space: nowrap;
 }
 .announcement {
   background: #191c22;

@@ -16,91 +16,8 @@ import {
   type SharedProps,
 } from 'fumadocs-ui/components/dialog/search';
 import { Blocks, BookOpen, CornerDownLeft, Hash, Network, X } from 'lucide-react';
+import { norm, search, searchLabels, type Entry } from '../marketing/public/search.js';
 import './search.css';
-
-type Scope = 'apisix' | 'plugin' | 'ingress';
-type Entry = {
-  path: string;
-  title: string;
-  desc: string;
-  aliases: string;
-  scope: Scope | 'resource';
-  project?: string;
-  headings: [title: string, id: string, summary: string][];
-};
-function norm(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/[-/_\s]+/g, ' ')
-    .trim();
-}
-
-// Prefer a page over its subsections for a direct lookup. Otherwise link to the
-// best matching heading within each page, so long reference pages get one hit.
-function lookup(row: Entry, q: string, terms: string[]) {
-  // Abbreviations such as SSO must not match unrelated words such as processor.
-  const short = terms
-    .filter((term) => /^[a-z]{2,4}$/.test(term))
-    .map((term) => new RegExp('(^|[^a-z0-9])' + term + '($|[^a-z0-9])'));
-  const every = (text: string) =>
-    terms.every((term) => text.includes(term)) && short.every((term) => term.test(text));
-  const title = norm(row.title);
-  const alias = norm(row.aliases);
-  const slug = norm(row.path.split('/docs/').pop()!);
-  const known = (' ' + alias + ' ').includes(' ' + q + ' ');
-  const direct =
-    title === q
-      ? 0
-      : title.startsWith(q) || known
-        ? 1
-        : title.includes(q) && every(title)
-          ? 3
-          : slug.endsWith(q) && every(slug)
-            ? 4
-            : 10;
-  let best = { score: direct, heading: '', url: row.path, summary: row.desc };
-  if (known && title !== q) {
-    const exact = row.headings.find(([name]) => norm(name) === q);
-    if (exact)
-      return {
-        score: 1,
-        heading: exact[0],
-        url: row.path + '#' + encodeURIComponent(exact[1]),
-        summary: exact[2] || row.desc,
-      };
-  }
-  if (direct < 10) return best;
-  const context = title + ' ' + slug + ' ' + alias;
-  for (const [heading, id, text] of row.headings) {
-    const name = norm(heading);
-    const label = context + ' ' + name;
-    const score =
-      name === q
-        ? 2
-        : name.startsWith(q)
-          ? 3
-          : name.includes(q) && every(name)
-            ? 4
-            : every(label) && !every(context)
-              ? 5
-              : every(label + ' ' + norm(text)) && !every(context)
-                ? 8
-                : 10;
-    if (score < best.score) {
-      best = {
-        score,
-        heading,
-        url: row.path + '#' + encodeURIComponent(id),
-        summary: text || row.desc,
-      };
-      if (score === 2) break;
-    }
-  }
-  if (best.score > 6 && every(context + ' ' + norm(row.desc))) {
-    return { score: 6, heading: '', url: row.path, summary: row.desc };
-  }
-  return best;
-}
 
 function highlight(text: string, pattern: RegExp | null) {
   if (!pattern) return text;
@@ -110,9 +27,10 @@ function highlight(text: string, pattern: RegExp | null) {
 export function SearchDocs(props: SharedProps) {
   const { locale } = useI18n();
   const zh = locale === 'zh';
+  const labels = searchLabels(zh);
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
-  const [scope, setScope] = useState<Scope | 'all'>('all');
+  const [scope, setScope] = useState<keyof typeof labels>('all');
   const [items, setItems] = useState<Entry[]>();
   const [failed, setFailed] = useState(false);
   useEffect(() => {
@@ -145,68 +63,45 @@ export function SearchDocs(props: SharedProps) {
     url.searchParams.delete('q');
     history.replaceState(history.state, '', url);
   }, []);
-  const labels = {
-    all: zh ? '全部' : 'All',
-    apisix: 'APISIX',
-    ingress: 'Ingress',
-    plugin: zh ? '插件' : 'Plugins',
-  };
   const q = norm(query);
   const results = useMemo(() => {
     if (!items) return [];
-    const terms = q.split(' ');
-    const pattern = q
-      ? new RegExp(
-          '(' +
-            terms
-              .slice(0, 8)
-              .map((term) => term.replace(/[.*+?^$()|[\]\\]/g, '\\$&'))
-              .join('|') +
-            ')',
-          'gi',
-        )
-      : null;
-    const subset = items.filter((row) => scope === 'all' || row.scope === scope);
-    return (q ? subset : subset.slice(0, 5))
-      .map((row) => ({ row, ...lookup(row, q, terms) }))
-      .filter((hit) => hit.score < 10)
-      .sort((a, b) => a.score - b.score)
-      .slice(0, 16)
-      .map(({ row, heading, url, summary }) => {
-        const Icon = heading
-          ? Hash
-          : row.scope === 'plugin'
-            ? Blocks
-            : row.scope === 'ingress'
-              ? Network
-              : BookOpen;
-        return {
-          id: url,
-          // Some search results use the original Astro renderer, which has no Next payload.
-          type: 'action' as const,
-          onSelect: () => window.location.assign(url),
-          node: (
-            <>
-              <Icon size={17} aria-hidden />
-              <span className="hit-copy">
-                <span className="hit-title">
-                  {highlight(heading || row.title, pattern)}{' '}
-                  <small>
-                    ·{' '}
-                    {heading
-                      ? row.title
-                      : row.scope === 'resource'
-                        ? row.project
-                        : labels[row.scope]}
-                  </small>
-                </span>
-                <span className="hit-summary">{highlight(summary, pattern)}</span>
+    const { hits, pattern } = search(items, q, scope);
+    return hits.map(({ row, heading, url, summary }) => {
+      const Icon = heading
+        ? Hash
+        : row.scope === 'plugin'
+          ? Blocks
+          : row.scope === 'ingress'
+            ? Network
+            : BookOpen;
+      return {
+        id: url,
+        // Some search results use the original Astro renderer, which has no Next payload.
+        type: 'action' as const,
+        onSelect: () => window.location.assign(url),
+        node: (
+          <>
+            <Icon size={17} aria-hidden />
+            <span className="hit-copy">
+              <span className="hit-title">
+                {highlight(heading || row.title, pattern)}{' '}
+                <small>
+                  ·{' '}
+                  {heading
+                    ? row.title
+                    : row.scope === 'resource' || row.scope === 'site'
+                      ? row.project
+                      : labels[row.scope]}
+                </small>
               </span>
-              <CornerDownLeft size={15} aria-hidden />
-            </>
-          ),
-        };
-      });
+              <span className="hit-summary">{highlight(summary, pattern)}</span>
+            </span>
+            <CornerDownLeft size={15} aria-hidden />
+          </>
+        ),
+      };
+    });
   }, [items, q, scope, zh]);
 
   return (

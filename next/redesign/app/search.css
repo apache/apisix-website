@@ -1,8 +1,10 @@
-.lookup-mask {
+.lookup-mask,
+dialog.lookup::backdrop {
   background: rgb(15 24 43 / 0.34);
   backdrop-filter: blur(4px);
 }
-#fd-search-dialog-content.lookup {
+#fd-search-dialog-content.lookup,
+dialog.lookup {
   top: clamp(14px, 12dvh, 120px);
   max-width: 670px;
   background: var(--color-fd-background);
@@ -57,7 +59,7 @@
   margin-left: auto;
   padding-right: 5px;
 }
-.lookup #fd-search-list {
+.lookup :is(#fd-search-list, .results) {
   max-height: min(52dvh, 445px);
   padding: 6px;
   overscroll-behavior: contain;
@@ -144,7 +146,8 @@
   margin-left: 10px;
 }
 @media (max-height: 615px), (max-width: 620px) {
-  #fd-search-dialog-content.lookup {
+  #fd-search-dialog-content.lookup,
+  dialog.lookup {
     top: 10px;
   }
   .lookup .lookup-input {
@@ -170,7 +173,7 @@
     padding: 10px 9px;
     gap: 10px;
   }
-  .lookup #fd-search-list {
+  .lookup :is(#fd-search-list, .results) {
     max-height: min(52dvh, calc(100dvh - 148px));
   }
   .hit-summary {

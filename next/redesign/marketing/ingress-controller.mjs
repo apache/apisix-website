@@ -29,7 +29,7 @@ export default function page({ counts, t, prefix }) {
             <a
               class="btn red"
               href="${prefix}/docs/ingress-controller/getting-started/get-apisix-ingress-controller/"
-              >${t('Install controller', '安装控制器（英文）')}${icon('arrow', 18)}</a
+              >${t('Install controller', '安装控制器')}${icon('arrow', 18)}</a
             ><a class="btn line" href="#why-apisix"
               >${t('Compare routes', '切换路由方式')}${icon('down', 17)}</a
             >
@@ -418,8 +418,8 @@ export default function page({ counts, t, prefix }) {
             /><span><b>${t('Configuration sync', '配置同步')}</b>${icon('arrow', 18)}</span>
             <p>
               ${t(
-                'The controller sends translated routes to the APISIX Admin API. APISIX stores the configuration in etcd.',
-                '控制器将路由规则转换为网关配置，通过 APISIX Admin API 存入 etcd。',
+                'In Admin API mode, the controller sends translated routes to APISIX, which stores them in etcd.',
+                '在 Admin API 模式下，控制器将路由转换为网关配置，交给 APISIX 存入 etcd。',
               )}
             </p></a
           ><a href="${prefix}/docs/ingress-controller/getting-started/configure-routes/"
@@ -438,6 +438,57 @@ export default function page({ counts, t, prefix }) {
             </p></a
           >
         </div>
+        <section class="deployment-notes" id="gitops">
+          <h3>${t('Release a route with GitOps', 'GitOps 发布与回滚')}</h3>
+          <ol>
+            <li>
+              <strong>${t('Review the change', '审核发布')}</strong>
+              <p>
+                ${t(
+                  'With both Services ready, change the HTTPRoute backend for /orders from orders-v1 to orders-v2. Review and merge the manifest change.',
+                  '确认两个 Service 都已就绪，在 HTTPRoute 中把 /orders 的后端从 orders-v1 改为 orders-v2。评审后合并变更。',
+                )}
+              </p>
+              <a href="${prefix}/docs/ingress-controller/getting-started/configure-routes/"
+                >${t('See an HTTPRoute manifest', '查看 HTTPRoute 清单示例')}</a
+              >
+            </li>
+            <li>
+              <strong>${t('Sync the route', '同步路由')}</strong>
+              <p>
+                ${t(
+                  'Sync the merged revision to Kubernetes with Argo CD. APISIX Ingress Controller watches the HTTPRoute and updates the gateway.',
+                  '用 Argo CD 把合并后的版本同步到 Kubernetes。APISIX Ingress Controller 监听 HTTPRoute 变更并更新网关配置。',
+                )}
+              </p>
+              <a href="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/"
+                >${t('Set up Argo CD auto-sync', '设置 Argo CD 自动同步')}</a
+              >
+            </li>
+            <li>
+              <strong>${t('Verify live traffic', '验证请求')}</strong>
+              <p>
+                ${t(
+                  'Check GatewayProxy status for sync errors. Send GET /orders through APISIX and confirm the request appears in the orders-v2 logs.',
+                  '检查 GatewayProxy 状态，确认没有同步错误。通过 APISIX 发送 GET /orders，在 orders-v2 的日志中找到这次请求。',
+                )}
+              </p>
+              <a href="#case-status">${t('Trace a failed sync', '定位同步失败')}</a>
+            </li>
+            <li>
+              <strong>${t('Roll back', '回滚复验')}</strong>
+              <p>
+                ${t(
+                  'If the check fails, revert the route change in Git. Merge and sync the revert, then repeat the request and check the orders-v1 logs.',
+                  '如果验证失败，在 Git 中撤销路由变更。合并并同步回滚提交后，再发一次请求，确认 orders-v1 已收到请求。',
+                )}
+              </p>
+              <a href="https://git-scm.com/docs/git-revert"
+                >${t('Use git revert', '使用 git revert')}</a
+              >
+            </li>
+          </ol>
+        </section>
         <aside class="fieldnote" id="customer">
           <div class="proof-title">${icon('productLayers', 29)}<b>Unity Group</b></div>
           <div>
@@ -448,7 +499,10 @@ export default function page({ counts, t, prefix }) {
               )}
             </p>
             <a href="/blog/2023/04/07/apisix-unity-group-q&amp;a/"
-              >${t('Read the 2023 case study', '阅读 2023 年客户案例')}${icon('arrow', 16)}</a
+              >${t('Read the 2023 case study', '阅读 2023 年客户案例（英文）')}${icon(
+                'arrow',
+                16,
+              )}</a
             >
           </div>
         </aside>

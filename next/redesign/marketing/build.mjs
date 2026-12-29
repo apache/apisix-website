@@ -1,6 +1,6 @@
 // Render the opt-in product site with the same canonical origin, analytics,
 // organization schema, legal footer and assets as the existing Astro build.
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { load } from 'cheerio';
 import { buildResources } from './resources.mjs';
@@ -19,7 +19,14 @@ const comparison = {
   zh: '/zh/comparisons/apisix-vs-kong/',
 };
 const pages = [
-  { en: '/', render: home, style: 'landing', classes: 'page-home', label: 'Apache APISIX' },
+  {
+    en: '/',
+    render: home,
+    style: 'landing',
+    classes: 'page-home',
+    label: 'Apache APISIX',
+    aliases: 'Home 首页 项目首页',
+  },
   {
     en: '/api-gateway/',
     render: api,
@@ -191,6 +198,11 @@ export function buildMarketing() {
     ingress: generated('docs/ingress-controller/overview').versions[0].title.replace(/^v/, ''),
   };
   cpSync(join(import.meta.dirname, 'public'), join(out, 'marketing'), { recursive: true });
+  // Keep a single stylesheet request on static pages while sharing the Fumadocs dialog styles.
+  appendFileSync(
+    join(out, 'marketing/site.css'),
+    readFileSync(join(import.meta.dirname, '../app/search.css')),
+  );
   for (const lang of ['en', 'zh']) {
     const prefix = lang === 'zh' ? '/zh' : '';
     const t = (en, zh) => (lang === 'zh' ? zh : en);
@@ -221,15 +233,8 @@ export function buildMarketing() {
       markdown,
     });
     paths.push(prefix + '/downloads/');
-    const docs = JSON.parse(readFileSync(join(out, 'search', lang + '.json'), 'utf8'));
-    const compact = docs.map(({ title, path, scope, desc, aliases, project }) => [
-      title,
-      path,
-      scope === 'plugin' ? t('Plugins', '插件') : project || 'APISIX',
-      desc?.slice(0, 120),
-      aliases,
-    ]);
-    const rows = [...products, ...compact, ...resources];
+    // Fumadocs already publishes the complete section index at /search/{lang}.json.
+    const rows = [...products, ...resources];
     writeFileSync(join(out, 'marketing', 'search-' + lang + '.json'), JSON.stringify(rows));
   }
   return paths;

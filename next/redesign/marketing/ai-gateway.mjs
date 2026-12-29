@@ -9,6 +9,70 @@ export default function page({ counts, t, prefix }) {
     'Route LLM traffic and expose APIs as MCP tools with Apache APISIX AI Gateway. Reuse API authentication and monitoring, filter prompts and set token quotas.',
     'Apache APISIX 开源 AI 网关统一管理业务 API、大模型和 MCP 工具。复用认证与监控，按需组合模型路由、令牌配额、提示词防护和响应缓存。',
   );
+  const plugins = [
+    [
+      t('Connect a model', '接入模型'),
+      'ai-proxy',
+      t(
+        'Proxy requests to OpenAI, Anthropic or an OpenAI-compatible endpoint.',
+        '代理发往 OpenAI、Anthropic 或兼容 OpenAI 接口的请求。',
+      ),
+      'localai-chat-completions',
+      t('Try LocalAI', '接入 LocalAI'),
+    ],
+    [
+      t('Route across models', '在多个模型间路由'),
+      'ai-proxy-multi',
+      t(
+        'Balance requests across instances or select a model by prompt similarity.',
+        '在多个实例间分配请求，或按提示词相似度选择模型。',
+      ),
+    ],
+    [
+      t('Set a token budget', '限制令牌用量'),
+      'ai-rate-limiting',
+      t(
+        'Count tokens reported by the provider and reject new requests once the quota is spent.',
+        '按提供商返回的令牌用量计数，额度用尽后拒绝后续请求。',
+      ),
+      'redis-shared-token-quota',
+      t('Share a quota with Redis', '用 Redis 共享配额'),
+    ],
+    [
+      t('Add retrieval context', '补充检索上下文'),
+      'ai-rag',
+      t(
+        'Enrich Azure OpenAI requests with results from Azure AI Search.',
+        '将 Azure AI Search 的检索结果加入 Azure OpenAI 请求。',
+      ),
+    ],
+    [
+      t('Filter prompts', '过滤提示词'),
+      'ai-prompt-guard',
+      t(
+        'Allow or block prompts that match a regular expression.',
+        '用正则表达式匹配提示词，放行或拦截请求。',
+      ),
+    ],
+    [
+      t('Reuse responses', '复用模型响应'),
+      'ai-cache',
+      t(
+        'Cache responses in Redis for exact matches or enable semantic matching.',
+        '用 Redis 缓存模型响应，按精确匹配或语义匹配复用。',
+      ),
+      'redis-ai-cache',
+      t('Configure caching', '配置缓存'),
+    ],
+    [
+      t('Scan requests and responses', '审核请求与响应'),
+      'ai-lakera-guard',
+      t(
+        'Check prompts and model output with the Lakera Guard v2 API.',
+        '通过 Lakera Guard v2 API 检查提示词和模型输出。',
+      ),
+    ],
+  ];
   const content = /* HTML */ `<section class="opening">
       <div class="wrap front">
         <div class="position">
@@ -249,7 +313,7 @@ export default function page({ counts, t, prefix }) {
                 '在 Prometheus 中查看 HTTP 延迟、令牌用量和流式请求的首令牌耗时。发现某条路由变慢时，可在 Jaeger 检查采样请求。',
               )}
             </p>
-            <a href="/blog/2026/12/13/ai-gateway-opentelemetry-tracing/"
+            <a href="${prefix}/blog/2026/12/13/ai-gateway-opentelemetry-tracing/"
               >${t('Follow the tracing example ', '查看链路追踪示例 ')}${icon('arrow', 17)}</a
             >
           </article>
@@ -304,8 +368,8 @@ export default function page({ counts, t, prefix }) {
         <h2>${t('Choose what each route needs.', '每条路由，按需组合。')}</h2>
         <p>
           ${t(
-            'Combine model routing, security and observability on the same route. Explore a capability to see how it works.',
-            '模型路由、安全策略和可观测性可以在同一条路由上组合。展开任一能力即可了解实现方式。',
+            'Combine model routing, security and observability on the same route. Explore a capability or <a href="#plugin-reference">choose a plugin by task</a>.',
+            '模型路由、安全策略和可观测性可以在同一条路由上组合。展开查看实现方式，或<a href="#plugin-reference">按需求选择插件</a>。',
           )}
         </p>
       </div>
@@ -417,6 +481,43 @@ export default function page({ counts, t, prefix }) {
           t('Token observability', 'Token 可观测性'),
         )}
       </div>
+      <section id="plugin-reference">
+        <h2 id="${t('reliability-control-and-visibility-at-the-gateway', '在网关层获得可靠性-控制力与可见性')}">
+          ${t('Which AI plugin do I need?', '按需求选择 AI 插件')}
+        </h2>
+        <div class="capability-table-wrap">
+          <table class="capability-table">
+            <thead>
+              <tr>
+                <th scope="col">${t('Task', '需求')}</th>
+                <th scope="col">${t('APISIX plugin', 'APISIX 插件')}</th>
+                <th scope="col">${t('How it works', '工作方式')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${plugins
+                .map(
+                  ([task, plugin, action, recipe, label]) =>
+                    /* HTML */ `<tr>
+                      <td>${task}</td>
+                      <td>
+                        <a href="${prefix}/docs/apisix/plugins/${plugin}/"
+                          ><code>${plugin}</code></a
+                        >
+                      </td>
+                      <td>
+                        ${action}
+                        ${recipe
+                          ? `<a class="cookbook-link" href="${prefix}/cookbooks/${recipe}/">${label}</a>`
+                          : ''}
+                      </td>
+                    </tr>`,
+                )
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      </section>
       <a class="more" href="${prefix}/plugins/#AI"
         >${t('Explore all 13 AI and MCP plugins', '查看全部 13 个 AI 与 MCP 插件')}${icon('arrow', 18)}</a
       >
@@ -566,6 +667,39 @@ export default function page({ counts, t, prefix }) {
                   >${t(' for a quota across nodes.', ' 配置 Redis 后可以跨节点共享计数。')}
                 </p>
               </details>
+              <details>
+                <summary>
+                  ${t('What happens to token limits if Redis goes offline?', 'Redis 不可用时，令牌限额还生效吗？')}${icon('chevron', 18)}
+                </summary>
+                <p>
+                  <a href="${prefix}/docs/apisix/plugins/ai-rate-limiting/">ai-rate-limiting</a>${t(
+                    ' blocks requests by default if it cannot reach the Redis counter. Setting allow_degradation to true lets requests through without enforcing that quota until Redis recovers.',
+                    ' 使用 Redis 计数时，若 Redis 不可用，默认会阻止请求。将 allow_degradation 设为 true 后，网关会在 Redis 恢复前放行请求，期间跳过这项配额检查。',
+                  )}
+                </p>
+              </details>
+              <details>
+                <summary>
+                  ${t('How do I limit the duration of an LLM stream?', '如何限制模型流式响应的总时长？')}${icon('chevron', 18)}
+                </summary>
+                <p>
+                  ${t('In ', '在 ')}<a href="${prefix}/docs/apisix/plugins/ai-proxy/">ai-proxy</a>${t(
+                    ', timeout applies to each connection, send or read operation. Set max_stream_duration_ms to cap the entire stream. If APISIX closes it before the final event, treat the response as incomplete.',
+                    ' 中，timeout 分别作用于连接、发送和读取操作。用 max_stream_duration_ms 限制流式响应的总时长。若连接在结束事件到达前关闭，客户端应将响应视为不完整。',
+                  )}
+                </p>
+              </details>
+              <details>
+                <summary>
+                  ${t('Can I track token usage without logging prompts?', '能否只统计令牌用量，不记录提示词？')}${icon('chevron', 18)}
+                </summary>
+                <p>
+                  ${t('In ', '在 ')}<a href="${prefix}/docs/apisix/plugins/ai-proxy/">ai-proxy</a>${t(
+                    ', enable logging.summaries for model, duration and token counts. Keep logging.payloads off to omit request and response bodies from the plugin’s access log fields. Review error logs and other loggers separately.',
+                    ' 中开启 logging.summaries，记录模型、耗时和令牌用量。保持 logging.payloads 关闭，插件写入访问日志的字段就不包含请求和响应正文。错误日志与其他日志插件需单独检查。',
+                  )}
+                </p>
+              </details>
             </div>
           </div>
           <div class="references" id="reference">
@@ -683,154 +817,6 @@ export default function page({ counts, t, prefix }) {
                 </div>
               </div>
             </details>
-            <details class="resource" id="plugin-reference">
-              <summary>
-                <h2
-                  id="${t(
-                    'reliability-control-and-visibility-at-the-gateway',
-                    '在网关层获得可靠性-控制力与可见性',
-                  )}"
-                >
-                  ${t(
-                    'Reliability, control, and visibility at the gateway',
-                    '在网关层获得可靠性、控制力与可见性',
-                  )}
-                </h2>
-                ${icon('plus', 19)}
-              </summary>
-              <div class="inside">
-                <p class="kicker">${t('Built for production AI traffic', '为生产级 AI 流量而生')}</p>
-                <p class="lead">
-                  ${t(
-                    'Use Apache APISIX as an open-source AI and LLM gateway for multi-provider proxying, load balancing, retries, token limits, prompt controls, RAG, and gateway-level observability.',
-                    '使用 Apache APISIX 构建开源 AI 与 LLM 网关，提供多提供商代理、负载均衡、重试、token 限制、提示词控制、RAG 和网关层可观测能力。',
-                  )}
-                </p>
-                <div class="capability-table-wrap">
-                  <table class="capability-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">${t('Requirement', '需求')}</th>
-                        <th scope="col">${t('APISIX plugin', 'APISIX 插件')}</th>
-                        <th scope="col">${t('What it configures', '配置内容')}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>
-                          ${t(' Connect to model providers ', ' 连接模型提供商 ')}<a
-                            class="cookbook-link"
-                            href="${prefix}/cookbooks/localai-chat-completions/"
-                            >${t(' Proxy LocalAI chat completions ', ' 代理 LocalAI 聊天补全请求 ')}</a
-                          >
-                        </td>
-                        <td>
-                          <a href="${prefix}/docs/apisix/plugins/ai-proxy/"><code>ai-proxy</code></a>
-                        </td>
-                        <td>
-                          ${t(
-                            'Connect to OpenAI, Anthropic and OpenAI-compatible endpoints.',
-                            '接入 OpenAI、Anthropic 和兼容 OpenAI 的服务。',
-                          )}
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>${t(' Route across model instances  ', ' 在模型实例间路由  ')}</td>
-                        <td>
-                          <a href="${prefix}/docs/apisix/plugins/ai-proxy-multi/"
-                            ><code>ai-proxy-multi</code></a
-                          >
-                        </td>
-                        <td>
-                          ${t(
-                            'Choose a load balancing or semantic routing algorithm to match your retry and health check requirements.',
-                            '按重试和健康检查需求选择相应的负载均衡或语义路由算法。',
-                          )}
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>
-                          ${t(' Control token consumption ', ' 控制 token 消耗 ')}<a
-                            class="cookbook-link"
-                            href="${prefix}/cookbooks/redis-shared-token-quota/"
-                            >${t(' Share a token quota with Redis ', ' 用 Redis 共享 token 配额 ')}</a
-                          >
-                        </td>
-                        <td>
-                          <a href="${prefix}/docs/apisix/plugins/ai-rate-limiting/"
-                            ><code>ai-rate-limiting</code></a
-                          >
-                        </td>
-                        <td>
-                          ${t(
-                            'Count provider-reported token usage and reject subsequent requests after the configured quota is consumed.',
-                            '记录提供商返回的 token 用量，并在配置额度耗尽后拒绝后续请求。',
-                          )}
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>${t(' Add retrieval context  ', ' 增加检索上下文  ')}</td>
-                        <td>
-                          <a href="${prefix}/docs/apisix/plugins/ai-rag/"><code>ai-rag</code></a>
-                        </td>
-                        <td>
-                          ${t(
-                            'Add context from Azure AI Search to requests for Azure OpenAI.',
-                            '为 Azure OpenAI 请求补充 Azure AI Search 检索到的上下文。',
-                          )}
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>${t(' Check prompt patterns  ', ' 检查提示词规则  ')}</td>
-                        <td>
-                          <a href="${prefix}/docs/apisix/plugins/ai-prompt-guard/"
-                            ><code>ai-prompt-guard</code></a
-                          >
-                        </td>
-                        <td>
-                          ${t(
-                            'Allow or deny requests using configured regular-expression patterns.',
-                            '使用已配置的正则表达式规则允许或拒绝请求。',
-                          )}
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>
-                          ${t(' Cache completed responses ', ' 缓存完整响应 ')}<a
-                            class="cookbook-link"
-                            href="${prefix}/cookbooks/redis-ai-cache/"
-                            >${t(' Cache LLM responses with Redis ', ' 用 Redis 缓存 LLM 响应 ')}</a
-                          >
-                        </td>
-                        <td>
-                          <a href="${prefix}/docs/apisix/plugins/ai-cache/"><code>ai-cache</code></a>
-                        </td>
-                        <td>
-                          ${t(
-                            'Pair with ai-proxy or ai-proxy-multi for Redis-backed exact and optional semantic caching.',
-                            '与 ai-proxy 或 ai-proxy-multi 配合，实现 Redis 支持的精确缓存和可选语义缓存。',
-                          )}
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>${t(' Inspect prompts and responses  ', ' 检查提示词与模型响应  ')}</td>
-                        <td>
-                          <a href="${prefix}/docs/apisix/plugins/ai-lakera-guard/"
-                            ><code>ai-lakera-guard</code></a
-                          >
-                        </td>
-                        <td>
-                          ${t(
-                            'Pair with ai-proxy or ai-proxy-multi to scan requests and responses through the Lakera Guard v2 API.',
-                            '与 ai-proxy 或 ai-proxy-multi 配合，通过 Lakera Guard v2 API 检查请求和响应。',
-                          )}
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </details>
             <details class="resource" id="architecture">
               <summary>
                 <h2 id="${t('a-control-point-between-applications-and-models', '连接应用与模型的统一控制点')}">
@@ -889,7 +875,7 @@ export default function page({ counts, t, prefix }) {
                       >${t(' What is an AI gateway? ', ' 什么是 AI 网关？ ')}<span aria-hidden="true">→</span>
                     </a>
                     <a class="text-link" href="/learning-center/mcp-protocol-ai-gateway/"
-                      >${t(' Read the AI Gateway learning guide ', ' 阅读 AI 网关学习指南 ')}<span
+                      >${t(' Read the AI Gateway learning guide ', ' 阅读 AI 网关学习指南（英文） ')}<span
                         aria-hidden="true"
                         >→</span
                       >

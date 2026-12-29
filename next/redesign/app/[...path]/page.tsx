@@ -37,7 +37,14 @@ import {
   type Params,
   type Entry,
 } from '../content';
-import { LanguageLink, Progress, ArticleTools, PluginBrowser, Versions } from '../interactive';
+import {
+  LanguageLink,
+  SiteMenu,
+  Progress,
+  ArticleTools,
+  PluginBrowser,
+  Versions,
+} from '../interactive';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -246,10 +253,7 @@ export default async function Content({ params }: Params) {
         prefetch: false,
         footer: (
           <div className="side-links">
-            <a href={lang + '/'}>
-              <House size={15} />
-              {zh ? '项目首页' : 'Website'}
-            </a>
+            <SiteMenu zh={zh} />
             <LanguageLink href={docHref(opposite)} zh={zh} sections={sectionLinks(doc, opposite)} />
           </div>
         ),

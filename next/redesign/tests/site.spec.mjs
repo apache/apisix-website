@@ -7,6 +7,29 @@ const series = createRequire(import.meta.url)('../../../config/apisix-versions.j
 const plugins =
   'repos/apache/apisix/contents/docs/en/latest/plugins/ai-proxy.md?ref=release/' + series;
 
+async function checkDiagram(page, isMobile) {
+  const size = page.viewportSize();
+  for (const width of isMobile ? [320, size.width] : [960, size.width]) {
+    await page.setViewportSize({ ...size, width });
+    const labels = page.locator(
+      '.fabric :is(.face span, .policies span, .plate, .source, .controller, .config-flow, .request-flow), .tower a span',
+    );
+    const sizes = await labels.evaluateAll((nodes) =>
+      nodes.map((node) => parseFloat(getComputedStyle(node).fontSize)),
+    );
+    expect(sizes.length).toBeGreaterThanOrEqual(4);
+    expect(Math.min(...sizes), page.url() + ' at ' + width).toBeGreaterThanOrEqual(12);
+    const clipped = await page
+      .locator('.policies > div, .cluster .source, .tower a')
+      .evaluateAll((items) =>
+        items
+          .filter((item) => item.scrollWidth > item.clientWidth + 1)
+          .map((item) => item.textContent),
+      );
+    expect(clipped).toEqual([]);
+  }
+}
+
 // Sample solid surfaces in the rendered page. Let the browser composite CSS
 // colours (including translucent placeholders and Display P3 syntax colours).
 async function expectReadable(locator, pseudo = null) {
@@ -182,12 +205,55 @@ for (const prefix of ['', '/zh']) {
       await result.click();
       await expect(page.locator('.post-card').first()).toBeVisible();
       await open('/');
+      expect(
+        await page.evaluate(() =>
+          performance
+            .getEntriesByType('resource')
+            .some((entry) => /\/(marketing\/search|search\/)/.test(entry.name)),
+        ),
+      ).toBe(false);
       await page.locator('button[data-search]').click();
+      await page.locator('button[data-scope="ingress"]').click();
+      await query.fill('HTTPRoute');
+      await expect(result).toHaveAttribute('aria-selected', 'true');
+      await page.keyboard.press('ArrowDown');
+      await expect(page.locator('dialog .results a').nth(1)).toHaveAttribute(
+        'aria-selected',
+        'true',
+      );
+      await page.keyboard.press('ArrowUp');
+      await expect(result).toHaveAttribute('aria-selected', 'true');
+      await query.fill('HTTPRoute filters');
+      const id = 'how-do-httproute-filters-interact-with-pluginconfig-crds';
+      const faq = prefix + '/docs/ingress-controller/FAQ/index.html#' + id;
+      await expect(result).toHaveAttribute('href', faq);
+      await expect(result.locator('.hit-title mark')).toHaveText(['HTTPRoute', 'filters']);
+      await expect(result.locator('.hit-summary')).toHaveText(/\S+/);
+      await page.keyboard.press('Enter');
+      await expect(page).toHaveURL(faq);
+      await expect(page.locator('#' + id)).toBeInViewport();
+      await open('/');
+      await page.locator('button[data-search]').click();
+      for (const [label, path] of [
+        [zh ? '项目首页' : 'Home', '/'],
+        [zh ? '文档' : 'Docs', '/docs/'],
+        [zh ? '对比' : 'Compare', '/comparisons/'],
+        [zh ? '产品对比' : 'Comparisons', '/comparisons/'],
+      ]) {
+        await query.fill(label);
+        await expect(result).toHaveAttribute('href', prefix + path);
+      }
       await query.fill('Kong');
       const comparison = zh ? '/comparisons/apisix-vs-kong/' : '/learning-center/apisix-vs-kong/';
       await expect(result).toHaveAttribute('href', prefix + comparison);
       await result.click();
       await expect(page).toHaveURL(prefix + comparison);
+      await checkDiagram(page, isMobile);
+      const honor = '/blog/2025/04/27/apisix-honor-gateway-practice-in-massive-business/';
+      await expect(page.locator('main a[href$="' + honor + '"]')).toHaveAttribute(
+        'href',
+        prefix + honor,
+      );
       await page.locator('[data-view="file"]').click();
       await expect(page.locator('#mode-file')).toBeVisible();
       for (const [route, action] of [
@@ -196,6 +262,7 @@ for (const prefix of ['', '/zh']) {
         ['ingress-controller', 'status'],
       ]) {
         await open('/' + route + '/');
+        await checkDiagram(page, isMobile);
         await expectReadable(page.locator('.btn.red').first());
         const button = page.locator('[data-view="' + action + '"]');
         await button.click();
@@ -203,6 +270,35 @@ for (const prefix of ['', '/zh']) {
           page.locator('#' + (await button.getAttribute('aria-controls'))),
         ).toBeVisible();
       }
+
+      const steps = page.locator('#gitops ol li');
+      await expect(steps).toHaveCount(4);
+      await expect(steps.nth(1)).toContainText('Argo CD');
+      await expect(steps.last()).toContainText('git revert');
+      await page.locator('[data-view="formats"]').click();
+      await steps.nth(2).locator('a').click();
+      await expect(page.locator('#case-status')).toBeInViewport();
+      await open('/api-gateway/#resilience');
+      await expect(page.locator('#resilience')).toContainText(zh ? '冷启动' : 'cold start');
+      await expect(page.locator('#resilience')).toContainText(/HTTP 500.*allow_degradation/s);
+      await expect(page.locator('main a[href$="' + honor + '"]')).toHaveAttribute(
+        'href',
+        prefix + honor,
+      );
+      await open('/ai-gateway/');
+      await page.locator('[data-view="monitor"]').click();
+      const trace = '/blog/2026/12/13/ai-gateway-opentelemetry-tracing/';
+      await expect(page.locator('#case-monitor a')).toHaveAttribute('href', prefix + trace);
+      const table = page.locator('#plugin-reference table');
+      await expect(table).toBeVisible();
+      await expect(table.locator('tbody tr')).toHaveCount(7);
+      await page.locator('a[href="#plugin-reference"]').click();
+      await expect(table).toBeInViewport();
+      await table.getByRole('link', { name: 'ai-rate-limiting' }).click();
+      await expect(page).toHaveURL(prefix + '/docs/apisix/plugins/ai-rate-limiting/');
+      await expect(page.locator('main h1')).toContainText('ai-rate-limiting');
+      await open('/ai-gateway/#mode-1');
+      await expect(page.locator('#mode-1 pre')).toBeVisible();
 
       await open('/docs/apisix/getting-started/README/');
       const output = page.locator('.reader pre .line span').filter({ hasText: 'Server: APISIX/' });
@@ -233,9 +329,10 @@ for (const prefix of ['', '/zh']) {
       await expect(option).toContainText(/HTTPRoute/i);
       await dialog.locator('input').fill('HTTPRoute filters');
       await expect(option).toContainText('HTTPRoute filters');
+      await expect(option.locator('.hit-title mark')).toHaveText(['HTTPRoute', 'filters']);
+      await expect(option.locator('.hit-summary')).toHaveText(/\S+/);
       await page.keyboard.press('Enter');
-      const id = 'how-do-httproute-filters-interact-with-pluginconfig-crds';
-      await expect(page).toHaveURL(prefix + '/docs/ingress-controller/FAQ/index.html#' + id);
+      await expect(page).toHaveURL(faq);
       await expect(page.locator('#' + id)).toBeInViewport();
       await open('/docs/');
       await page.locator('.big-search').click();
@@ -281,6 +378,27 @@ for (const prefix of ['', '/zh']) {
         .filter({ visible: true })
         .click();
       await expect(page.locator('html')).toHaveClass(/dark/);
+      const trigger = page.locator('.site-trigger:visible');
+      await trigger.click();
+      const menu = page.locator('.site-menu');
+      await expect(menu).toBeVisible();
+      await expectReadable(menu.locator('a').first());
+      expect(await menu.locator('a').evaluateAll((links) => links.map((a) => a.pathname))).toEqual(
+        [
+          '/',
+          '/api-gateway/',
+          '/ai-gateway/',
+          '/ingress-controller/',
+          '/comparisons/',
+          '/downloads/',
+          '/blog/',
+        ].map((path) => prefix + path),
+      );
+      await page.keyboard.press('Escape');
+      await expect(menu).not.toBeVisible();
+      await trigger.click();
+      await menu.locator('a[href$="/downloads/"]').click();
+      await expect(page).toHaveURL(prefix + '/downloads/');
       await open('/docs/?q=rate%20limit');
       await expect(option).toContainText('limit-req');
       await dialog.locator('input').fill('GET /v1/schema');

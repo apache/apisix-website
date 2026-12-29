@@ -56,7 +56,9 @@ npm test
   in the input tree. The sidebar focuses on APISIX and Ingress Controller.
 - Search indexes are generated per language. `scripts/search.mjs` maps common
   queries to plugin names and article sections. `scripts/zh.json` contains
-  localized labels, summaries and legacy anchors.
+  localized labels, summaries and legacy anchors. Both dialogs use
+  `marketing/public/search.js` for ranking and matching. The main site loads
+  the documentation and site indexes when the search dialog opens.
 
 This build adds a second rendering step and a browser runtime for the docs.
 It keeps review and rollback separate from the production publishing process.

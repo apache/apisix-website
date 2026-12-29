@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { searchLabels } from './public/search.js';
 const paths = {
   arrow: 'M4 12h16m-6-6 6 6-6 6',
   corner: 'M5 19 19 5M6 5h13v13',
@@ -142,7 +143,13 @@ export function navigation({ t, prefix, en, zh }) {
           </details>
         </nav>
         <div class="tools">
-          <button aria-label="${t('Search', '搜索')}" class="search" data-search>
+          <button
+            aria-label="${t('Search', '搜索')}"
+            aria-haspopup="dialog"
+            class="search"
+            data-search
+            disabled
+          >
             ${icon('search', 17)}<span>${t('Search', '搜索')}</span><kbd>⌘ K</kbd>
           </button>
           <details class="menu lang">
@@ -171,17 +178,41 @@ export function navigation({ t, prefix, en, zh }) {
         </div>
       </div>
     </header>
-    <dialog aria-label="${t('Site search', '站内搜索')}">
-      <div class="searchbox">
+    <dialog class="lookup" aria-label="${t('Site search', '站内搜索')}">
+      <div class="lookup-input">
         ${icon('search', 21)}
         <input
           aria-label="${t('Search pages', '搜索页面')}"
+          role="combobox"
+          aria-controls="site-search-list"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          maxlength="120"
           autocomplete="off"
           placeholder="${t('Search guides, plugins and comparisons', '搜索文档、插件与对比文章')}"
           type="search"
-        /><button aria-label="${t('Close', '关闭')}">${icon('close', 18)}</button>
+        /><button aria-label="${t('Close', '关闭')}">Esc</button>
       </div>
-      <div class="results"></div>
+      <div class="lookup-scopes" role="group" aria-label="${t('Search scope', '搜索范围')}">
+        ${Object.entries(searchLabels(!!prefix))
+          .map(
+            ([scope, label]) =>
+              `<button data-scope="${scope}" aria-pressed="${scope === 'all'}">${label}</button>`,
+          )
+          .join('')}
+        <span aria-live="polite"></span>
+      </div>
+      <div
+        class="results"
+        id="site-search-list"
+        role="listbox"
+        aria-label="${t('Search results', '搜索结果')}"
+      ></div>
+      <div role="status" class="lookup-empty" hidden></div>
+      <div class="lookup-footer">
+        <kbd>↑</kbd><kbd>↓</kbd>${t('Navigate', '选择')} <kbd>↵</kbd>${t('Open', '打开')}
+        <kbd>Esc</kbd>${t('Close', '关闭')}
+      </div>
     </dialog>`;
 }
 

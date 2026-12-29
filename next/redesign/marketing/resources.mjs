@@ -189,7 +189,12 @@ export function buildResources({
           if (prefix)
             $('.post-card[href^="/learning-center/"]').each((_, el) => {
               const a = $(el).attr('lang', 'en');
-              rows.push([a.find('h3').text(), a.attr('href'), '对比 · EN']);
+              rows.push([
+                a.find('h3').text(),
+                a.attr('href'),
+                '对比 · EN',
+                a.find('.desc').text().trim().slice(0, 170),
+              ]);
             });
         }
         discovery($, { t, prefix, section, comparison });
@@ -204,12 +209,13 @@ export function buildResources({
               .append(icon('download', 15)),
           );
       }
+      const summary = $('meta[name=description]').attr('content')?.slice(0, 170);
       if (path === prefix + '/blog/tags/case-studies/') {
         rows.push([
           t('Case studies', '用户案例'),
           path,
           t('Blog', '博客'),
-          '',
+          summary,
           t('用户案例', 'Case studies'),
         ]);
       } else if (path === base || $('main article').length) {
@@ -221,6 +227,8 @@ export function buildResources({
             : section === 'learning-center'
               ? t('Learning Center', '学习中心')
               : t('Resources', '资源'),
+          summary,
+          path === base && section === 'comparisons' ? 'Compare 产品对比' : '',
         ]);
       }
       frame($, { prefix, t, path, en: prefix ? target : path, zh: prefix ? path : target });
