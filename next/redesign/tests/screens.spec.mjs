@@ -17,6 +17,7 @@ test('use the plugin catalog and comparison on narrow and wide screens', async (
       ]
     : [
         [1024, 540],
+        [1440, 540],
         [1280, 720],
         [1920, 1080],
         [2560, 1440],

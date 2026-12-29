@@ -10,6 +10,9 @@ main .container {
   min-width: 0;
 }
 @media (min-width: 761px) and (max-height: 639px) {
+  .page-home .hero {
+    padding-top: 16px;
+  }
   .page-home .hero .intro {
     align-self: start;
     padding-top: 20px;

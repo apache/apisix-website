@@ -57,6 +57,15 @@ test('find releases, guides and contributors from the main site', async ({ page,
     await page.locator('.quick-links a[href$="/plugins/"]').click();
     await expect(page.locator('#filter')).toBeVisible();
 
+    await open('/ai-gateway/');
+    const guide = prefix + '/cookbooks/redis-shared-token-quota/';
+    await page.locator('.cookbook-link[href="' + guide + '"]').click();
+    await expect(page).toHaveURL(guide);
+    const title = await page.locator('main h1').innerText();
+    await page.locator('[data-search]').click();
+    await page.locator('dialog input').fill(title);
+    await expect(page.locator('dialog .results a').first()).toHaveAttribute('href', guide);
+
     await open('/blog/');
     await page.locator('.quick-links a').first().click();
     await expect(page.locator('.post-list a').first()).toBeVisible();
