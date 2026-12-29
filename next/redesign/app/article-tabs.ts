@@ -1,7 +1,8 @@
 // Enhance the static Markdown in place so examples remain readable without JS.
-export function enableTabs(article: Element, zh: boolean) {
+export function enableTabs(article: Element, zh: boolean, onSelect: (panel: HTMLElement) => void) {
   const controller = new AbortController();
   const options = { signal: controller.signal };
+  const choices = new Map<string, (() => void)[]>();
   article.querySelectorAll<HTMLElement>('.doc-tabs').forEach((group, index) => {
     const panels = Array.from(group.querySelectorAll<HTMLElement>(':scope > .doc-panel'));
     if (
@@ -26,7 +27,25 @@ export function enableTabs(article: Element, zh: boolean) {
       panel.setAttribute('aria-labelledby', button.id);
       button.setAttribute('aria-controls', panel.id);
       list.append(button);
-      button.addEventListener('click', () => select(i), options);
+      // Only peers declaring the same upstream groupId and value participate.
+      const { group: id } = group.dataset;
+      const { value } = panel.dataset;
+      const key = id && value && id + ':' + value;
+      const peers = (key && choices.get(key)) || [];
+      peers.push(() => select(i));
+      if (key) choices.set(key, peers);
+      button.addEventListener(
+        'click',
+        () => {
+          // Earlier steps can change height. Keep the active method under the pointer.
+          const top = button.getBoundingClientRect().top;
+          peers.forEach((activate) => activate());
+          onSelect(panel);
+          const delta = button.getBoundingClientRect().top - top;
+          if (delta) window.scrollBy({ top: delta, behavior: 'instant' });
+        },
+        options,
+      );
       button.addEventListener(
         'keydown',
         (event) => {
@@ -36,7 +55,7 @@ export function enableTabs(article: Element, zh: boolean) {
           if (next === undefined) return;
           event.preventDefault();
           const target = (next + panels.length) % panels.length;
-          select(target);
+          buttons[target].click();
           buttons[target].focus();
         },
         options,
@@ -73,6 +92,20 @@ export function enableTabs(article: Element, zh: boolean) {
     options,
   );
   return () => controller.abort();
+}
+
+// Keep the original hash available for repeat TOC clicks and search. When
+// sharing, prefer the selected panel if the URL has no visible target.
+export function articleLink(active: HTMLElement | null) {
+  const url = new URL(location.href);
+  const target = document.getElementById(decodeFragment(url.hash));
+  if (active && !active.closest('[hidden]') && (!target || target.closest('[hidden]'))) {
+    const heading = Array.from(
+      active.querySelectorAll('h2[id], h3[id], h4[id], h5[id], h6[id]'),
+    ).find((el) => !el.closest('[hidden]'));
+    url.hash = heading?.id || active.id;
+  }
+  return url.href;
 }
 
 export function revealFragment() {

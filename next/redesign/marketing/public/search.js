@@ -7,15 +7,43 @@
  * @property {string} aliases
  * @property {'apisix' | 'plugin' | 'ingress' | 'resource' | 'site'} scope
  * @property {string} [project]
- * @property {[string, string, string][]} [headings]
+ * @property {[string, string, string, string[]?][]} [headings]
  */
 export function searchLabels(zh) {
   return {
-    all: zh ? '全部' : 'All',
+    all: zh ? '全站' : 'Full site',
     apisix: 'APISIX',
     ingress: 'Ingress',
     plugin: zh ? '插件' : 'Plugins',
   };
+}
+
+/** @returns {Promise<Entry[]>} */
+export async function loadIndex(locale, site, signal) {
+  const path = site ? '/marketing/search-' : '/search/';
+  const response = await fetch(path + locale + '.json', { signal });
+  if (!response.ok) throw new Error(String(response.status));
+  const rows = await response.json();
+  if (!site) return rows;
+  return rows.map(([title, path, project, desc, aliases]) => ({
+    title,
+    path,
+    project,
+    desc: desc || '',
+    aliases: aliases || '',
+    scope: 'site',
+  }));
+}
+
+// Keep search terms on the originating history entry, out of shared URLs.
+export function rememberSearch(query, scope, selected) {
+  history.replaceState({ ...history.state, apisixSearch: { query, scope, selected } }, '');
+}
+
+export function takeSearch() {
+  const saved = history.state?.apisixSearch;
+  if (saved) history.replaceState({ ...history.state, apisixSearch: null }, '');
+  return saved;
 }
 
 export function norm(value) {
@@ -55,10 +83,22 @@ function lookup(row, q, every) {
         summary: exact[2] || row.desc,
       };
   }
-  if (direct < 10) return best;
+  if (direct === 0) return best;
   const context = title + ' ' + slug + ' ' + alias;
   const pageMatches = every(context);
-  for (const [heading, id, text] of row.headings ?? []) {
+  const fieldQuery = q.startsWith(title + ' ') ? q.slice(title.length + 1) : q;
+  for (const [heading, id, text, fields] of row.headings ?? []) {
+    const field = fields?.find((key) => norm(key) === fieldQuery);
+    if (field) {
+      return {
+        score: Math.min(direct, 2),
+        field,
+        heading: '',
+        url: row.path + '#' + encodeURIComponent(id),
+        summary: field + ' · ' + heading,
+      };
+    }
+    if (direct < 10) continue;
     const name = norm(heading);
     const label = context + ' ' + name;
     const score =
@@ -120,6 +160,7 @@ export function search(items, q, scope) {
     .map((row) => ({ row, ...lookup(row, q, every) }))
     .filter((hit) => hit.score < 10)
     .sort((a, b) => a.score - b.score)
-    .slice(0, 16);
+    // Never hide an exact result for a field shared by many plugins.
+    .filter((hit, i) => i < 16 || hit.field);
   return { hits, pattern };
 }

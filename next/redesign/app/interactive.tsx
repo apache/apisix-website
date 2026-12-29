@@ -1,12 +1,19 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { useSidebar } from 'fumadocs-ui/layouts/docs/slots/sidebar';
 import { Popover, PopoverContent, PopoverTrigger } from 'fumadocs-ui/components/ui/popover';
 import { FrameworkProvider } from 'fumadocs-core/framework';
 import { RootProvider } from 'fumadocs-ui/provider/base';
 import { useParams, usePathname, useRouter } from 'next/navigation';
-import { docHref } from './doc-href.mjs';
+import { docHref } from '../../src/lib/doc-href.mjs';
 import { SearchDocs } from './search';
 import { useSearchContext } from 'fumadocs-ui/contexts/search';
 import {
@@ -32,7 +39,7 @@ import {
   ArrowUp,
 } from 'lucide-react';
 
-import { enableTabs, decodeFragment } from './article-tabs';
+import { articleLink, enableTabs, decodeFragment } from './article-tabs';
 import type { Entry, Group } from './content';
 
 const cn = {
@@ -291,9 +298,12 @@ export function ArticleTools({ markdown, zh }: { markdown: string; zh: boolean }
   const [copied, setCopied] = useState(false);
   const [manual, setManual] = useState<string>();
   const [linked, setLinked] = useState(false);
+  const selectedPanel = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const article = document.querySelector('.reader')!;
-    const disposeTabs = enableTabs(article, zh);
+    const disposeTabs = enableTabs(article, zh, (panel) => {
+      selectedPanel.current = panel;
+    });
     for (const el of article.querySelectorAll<HTMLButtonElement>('.rd-tools button'))
       el.hidden = false;
     async function copy(e: Event) {
@@ -362,12 +372,13 @@ export function ArticleTools({ markdown, zh }: { markdown: string; zh: boolean }
           aria-label={zh ? '复制链接' : 'Copy link'}
           title={zh ? '复制链接' : 'Copy link'}
           onClick={async () => {
+            const href = articleLink(selectedPanel.current);
             try {
-              await navigator.clipboard.writeText(location.href);
+              await navigator.clipboard.writeText(href);
               setLinked(true);
               setTimeout(() => setLinked(false), 1500);
             } catch {
-              window.prompt(zh ? '复制链接' : 'Copy link', location.href);
+              window.prompt(zh ? '复制链接' : 'Copy link', href);
             }
           }}
         >

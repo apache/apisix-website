@@ -1,8 +1,5 @@
-import { execFileSync } from 'node:child_process';
-import { createRequire } from 'node:module';
 import { expect, test } from '@playwright/test';
-
-const series = createRequire(import.meta.url)('../../../config/apisix-versions.js').versions.at(-1);
+import { readSource } from './upstream.mjs';
 
 test('read examples, switch languages and return to the same plugin selection', async ({
   page,
@@ -10,17 +7,7 @@ test('read examples, switch languages and return to the same plugin selection', 
   browserName,
   context,
 }) => {
-  const source = execFileSync(
-    'gh',
-    [
-      'api',
-      'repos/apache/apisix/contents/docs/en/latest/plugins/ai-proxy-multi.md?ref=release/' + series,
-      '--jq',
-      '.content',
-    ],
-    { encoding: 'utf8', timeout: 20000 },
-  );
-  expect(Buffer.from(source, 'base64').toString()).toContain('<TabItem value="gateway-api">');
+  expect(readSource('plugins/ai-proxy-multi.md')).toContain('<TabItem value="gateway-api">');
   const open = (path) => page.goto(path, { waitUntil: 'domcontentloaded' });
   async function sidebar() {
     if (isMobile) await page.getByRole('button', { name: /^(Open Sidebar|展开导航)$/ }).click();

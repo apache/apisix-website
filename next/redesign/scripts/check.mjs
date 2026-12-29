@@ -39,6 +39,9 @@ for (const { path } of entries) {
     .toArray()
     .map((el) => after(el).text());
   assert.deepEqual(rendered, original, path + ' code blocks');
+  after('.reader p').each((_, node) => {
+    assert.doesNotMatch(after(node).text(), /^\s*:{3,}(?:\w+|\s|$)/, path + ' raw admonition');
+  });
   snippets += original.length;
   const ids = new Set(tags(after, '[id]', 'id'));
   anchors.set(path, ids);

@@ -1,13 +1,14 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { load } from 'cheerio';
-import { docHref } from '../app/doc-href.mjs';
+import { docHref } from '../../src/lib/doc-href.mjs';
 
 const ALIASES = {
   'limit-req':
-    '限流 限速 请求限速 rate limit rate limiting ratelimit throttling requests per second rps qps',
-  'limit-count': '限流 配额 rate limit rate limiting ratelimit quota fixed window sliding window',
+    '限流 限速 请求限速 速率限制 rate limit rate limiting ratelimit throttling requests per second rps qps',
+  'limit-count':
+    '限流 限速 速率限制 配额 rate limit rate limiting ratelimit quota fixed window sliding window',
   'limit-conn': '并发限流 限流 concurrency limit rate limit',
-  'ai-rate-limiting': 'AI 限流 token quota',
+  'ai-rate-limiting': 'AI 限流 速率限制 token quota',
   'ai-proxy': 'AI 网关 AI gateway 大模型 LLM OpenAI',
   'ai-proxy-multi': 'AI 负载均衡 多模型 model fallback provider failover',
   'openid-connect': '单点登录 身份认证 鉴权 OIDC SSO OAuth2 OAuth 2.0',
@@ -46,7 +47,7 @@ const ALIASES = {
   'ingress-controller/FAQ': '常见问题',
   'ingress-controller/getting-started/get-apisix-ingress-controller': '快速入门 快速开始',
   'ingress-controller/getting-started/load-balancing': '负载均衡 轮询',
-  'ingress-controller/getting-started/rate-limiting': '限流 限速 请求限流',
+  'ingress-controller/getting-started/rate-limiting': '限流 限速 请求限流 速率限制',
   'ingress-controller/getting-started/key-authentication': '密钥认证 身份认证 鉴权 key-auth',
   'ingress-controller/reference/apisix-ingress-controller/annotation': '注解 注解参考',
   'ingress-controller/reference/apisix-ingress-controller/api-reference':
@@ -61,7 +62,7 @@ const ALIASES = {
   plugins: 'Plugin hub 插件中心 插件 plugin catalog',
   'apisix/admin-api': 'Admin API 管理 API 管理接口',
   'apisix/getting-started/README': '入门 快速入门 快速开始 安装 quick start quickstart',
-  'apisix/getting-started/rate-limiting': '限流 限速 rate limit',
+  'apisix/getting-started/rate-limiting': '限流 限速 速率限制 rate limit',
   'apisix/getting-started/configure-routes': '创建路由 create route',
 };
 const QUICK = [
@@ -93,6 +94,10 @@ function sections(html) {
       result.push([title, node.attribs.id, '']);
     } else if (result.length && title) {
       const last = result.at(-1);
+      // Parameter names must remain searchable even after the snippet is full.
+      if (node.tagName === 'td' && /^[a-z][\w.\[\]-]*$/i.test(title)) {
+        (last[3] ??= []).push(title);
+      }
       last[2] = (last[2] + ' ' + title).trim().slice(0, 170);
     }
   });

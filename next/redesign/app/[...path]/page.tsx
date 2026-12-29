@@ -24,7 +24,7 @@ import {
   ScrollText,
 } from 'lucide-react';
 import { Home, shortcuts } from '../home';
-import { docHref } from '../doc-href.mjs';
+import { docHref } from '../../../src/lib/doc-href.mjs';
 import aliases from '../../generated/plugin-aliases.json';
 import {
   legal,
@@ -79,7 +79,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     openGraph: {
       title: doc.metaTitle,
       description,
-      url: 'https://apisix.apache.org' + doc.path,
+      url: 'https://apisix.apache.org' + docHref(doc.path),
       siteName: 'Apache APISIX',
       type: doc.html ? 'article' : 'website',
       images: ['https://apisix.apache.org/img/apache-apisix.png'],
@@ -195,7 +195,9 @@ export default async function Content({ params }: Params) {
           ],
         }
       : doc.tree;
-  const toc = doc.toc?.filter((item) => item.depth <= (doc.toc.length > 35 ? 2 : 3)) || [];
+  // Deep field definitions should not crowd resource headings out of the outline.
+  const outline = doc.toc?.filter((item) => item.depth <= 3) || [];
+  const toc = outline.length > 35 ? outline.filter((item) => item.depth <= 2) : outline;
   const showToc = toc.length > 0;
   const description = descriptions(doc.path, doc.description);
   const schema = isHome
@@ -332,7 +334,7 @@ export default async function Content({ params }: Params) {
             </div>
             <DocsTitle id={doc.h1Id || undefined}>{doc.title}</DocsTitle>
             <ArticleTools markdown={doc.markdownUrl || path + 'index.md'} zh={zh} />
-            {zh && doc.canonical === 'https://apisix.apache.org' + opposite && (
+            {zh && doc.canonical === 'https://apisix.apache.org' + docHref(opposite) && (
               <div className="translation-note">
                 <Globe size={15} />
                 本页正文沿用英文版。

@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { decodeHTML } from 'entities';
 import { parse } from 'ultrahtml';
 import { querySelector } from 'ultrahtml/selector';
+import { docHref } from '../src/lib/doc-href.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const args = process.argv.slice(2);
@@ -202,14 +203,14 @@ for (const [dir, urlPrefixes, enCompanionDir] of COLLECTIONS) {
       if (!url) continue;
       matched = true;
       const prose = body
-        .replace(/^<div class="doc-(?:tabs|panel)"(?: data-default)?>$|^<\/div><!-- doc-tab -->$/gm, '')
+        .replace(/^<div class="doc-(?:tabs|panel)"(?: data-(?:group|value)="[^"]*")?(?: data-default)?>$|^<\/div><!-- doc-tab -->$/gm, '')
         .replace(/^\s*<!--[\s\S]*?-->\s*/, '').trim();
       const doc = [
         `# ${title}`,
         '',
         fm.description ? `> ${fm.description}` : null,
         fm.description ? '' : null,
-        `Source: ${new URL(url, SITE).href}`,
+        `Source: ${new URL(docHref(url), SITE).href}`,
         '',
         prose,
         '',

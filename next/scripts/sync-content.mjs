@@ -48,31 +48,69 @@ function convertTabs(src) {
     }
     if (tag === 'Tabs') {
       const labels = new Map();
+      const id = attrs.match(/\bgroupId=['"]([\w-]+)['"]/)?.[1];
       for (const [, label, value] of attrs.matchAll(/label:\s*['"]([^'"]+)['"],\s*value:\s*['"]([^'"]+)['"]/g)) {
         labels.set(value, label);
       }
       groups.push({ labels, selected: attrs.match(/defaultValue=['"]([^'"]+)/)?.[1] });
-      return '\n\n<div class="doc-tabs">\n\n';
+      return `\n\n<div class="doc-tabs"${id ? ` data-group="${id}"` : ''}>\n\n`;
     }
     const group = groups.at(-1);
     const value = attrs.match(/value=['"]([^'"]+)/)?.[1] ?? '';
     const label = attrs.match(/label=['"]([^'"]+)/)?.[1] ?? group?.labels.get(value) ?? value;
     const selected = group?.selected === value || /\sdefault\b/.test(attrs);
-    return `\n\n<div class="doc-panel"${selected ? ' data-default' : ''}>\n\n**${label}**\n\n`;
+    const key = /^[\w -]+$/.test(value) ? ` data-value="${value}"` : '';
+    return `\n\n<div class="doc-panel"${key}${selected ? ' data-default' : ''}>\n\n**${label}**\n\n`;
   });
+}
+
+// Only normalize prose. In particular, an import in a fenced example is
+// part of the program, even when it looks exactly like an MDX import.
+function normalizeMarkdown(src) {
+  const lines = src.split('\n');
+  const containers = [];
+  let fence;
+  for (const [i, line] of lines.entries()) {
+    const marker = line.match(/^[ \t]*(`{3,}|~{3,})(.*)$/);
+    if (fence) {
+      if (marker && marker[1].startsWith(fence) && !marker[2].trim()) fence = undefined;
+      continue;
+    }
+    if (marker) {
+      fence = marker[1];
+    } else if (/^import\s/.test(line)) {
+      stats.importsStripped += 1;
+      lines[i] = '';
+    } else if (/^[ \t]*:::/.test(line)) {
+      // Preserve indentation inside lists. A title without a type is a note.
+      const directive = line.match(/^([ \t]*)(:{3,})(\w+)?(?:[ \t]+(.+?))?[ \t]*$/);
+      if (!directive) continue;
+      const [, indent, colons, type, title] = directive;
+      if (type || title) {
+        containers.push({ start: i, width: colons.length });
+        lines[i] = indent + colons + (type || 'note') + (title ? `[${title}]` : '');
+      } else if (containers.length) {
+        // remark-directive needs the outer fence to be longer than its children.
+        const { start, width } = containers.pop();
+        lines[start] = lines[start].replace(/:{3,}/, ':'.repeat(width));
+        lines[i] = indent + ':'.repeat(width);
+        const parent = containers.at(-1);
+        if (parent) parent.width = Math.max(parent.width, width + 1);
+      }
+    } else {
+      lines[i] = line
+        .replace(/`(\[[^\]`]+\]\((?:[\w./-]+\.md(?:#[\w-]+)?|#[\w-]+)\))`/g, '$1')
+        .replace(/(\*\*[^*]+：\*\*)(?=\p{Script=Han})/gu, '$1 ');
+    }
+  }
+  return lines.join('\n');
 }
 
 function transform(src, {
   docBase, blogBase, ghProject, ghRef = 'master', relPath = '',
 } = {}) {
-  let out = src;
+  let out = convertTabs(normalizeMarkdown(src));
   let canonicalUrl = null;
-  // MDX imports cannot exist in plain markdown.
-  out = out.replace(/^import\s+.*(from\s+.*)?;?\s*$/gm, () => {
-    stats.importsStripped += 1;
-    return '';
-  });
-  out = convertTabs(out);
   // Upstream docs embed MDX <head> blocks carrying a cross-site canonical
   // (e.g. plugin pages -> docs.api7.ai/hub/*). Docusaurus hoists them into
   // the page head; we lift the URL into frontmatter for the layout to emit.
@@ -87,8 +125,6 @@ function transform(src, {
   if (canonicalUrl) {
     out = out.replace(/^---\n/, `---\ncanonical: "${canonicalUrl}"\n`);
   }
-  // Docusaurus admonition custom titles -> directive labels.
-  out = out.replace(/^:::(\w+)[ \t]+(.+)$/gm, ':::$1[$2]');
   // Docusaurus code-block titles -> a static caption div above the fence.
   // Covers all observed meta spellings:
   //   ```yaml title="x"   |   ``` yaml title="x"   |   ```shell {title="x"}
@@ -104,8 +140,8 @@ function transform(src, {
   if (ghProject) {
     // ../assets/... and ../../docs/assets/... image refs -> raw GitHub (same
     // origin the current site ultimately serves many of these from).
-    out = out.replace(/\((\.\.\/)+(?:docs\/)?assets\/([^)\s]+)(\s+"[^"]*")?\)/g,
-      `(https://raw.githubusercontent.com/apache/${ghProject}/${ghRef}/docs/assets/$2$3)`);
+    const assets = `https://raw.githubusercontent.com/apache/${ghProject}/${ghRef}/docs/assets/`;
+    out = out.replace(/(\(|<img\s+[^>]*?\bsrc=["'])(?:\.\.\/)+(?:docs\/)?assets\//g, `$1${assets}`);
   }
   if (docBase) {
     // Relative .md links -> absolute pretty URLs (mirrors current site
@@ -210,7 +246,13 @@ for (const { key, repo } of PROJECTS) {
       ghProject: repo,
     });
     const cfg = path.join(src, 'config.json');
-    if (fs.existsSync(cfg)) fs.copyFileSync(cfg, path.join(outDir, 'config.json'));
+    if (fs.existsSync(cfg)) {
+      const config = JSON.parse(fs.readFileSync(cfg, 'utf8'));
+      if (key === 'apisix') {
+        config.versions = require(path.join(WEBSITE_REPO, 'config/apisix-versions.js')).versions;
+      }
+      fs.writeFileSync(path.join(outDir, 'config.json'), JSON.stringify(config));
+    }
     if (key === 'apisix' && loc === 'en') {
       ['admin-api', 'control-api'].forEach((apiId) => {
         const spec = path.join(src, `${apiId}.json`);

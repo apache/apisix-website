@@ -39,6 +39,7 @@ dialog.lookup {
   font-size: 12px;
 }
 .lookup .lookup-scopes {
+  flex-wrap: wrap;
   padding: 10px 14px;
   gap: 4px;
 }
@@ -167,7 +168,7 @@ dialog.lookup {
     gap: 1px;
   }
   .lookup-scopes button {
-    padding: 7px 9px;
+    padding: 7px clamp(4px, 1.7vw, 9px);
   }
   .lookup .lookup-hit {
     padding: 10px 9px;

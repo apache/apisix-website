@@ -1126,7 +1126,7 @@ body {
 .reader .heading-link::before {
   content: '#';
 }
-.reader :is(h2, h3, h4):hover .heading-link,
+.reader :is(h2, h3, h4, h5, h6):hover .heading-link,
 .reader .heading-link[data-copied],
 .reader .heading-link:focus-visible {
   opacity: 1;
@@ -1200,12 +1200,96 @@ body {
 .reader .table-scroll {
   scrollbar-width: thin;
 }
+.reader .table-shell--attributes {
+  container-type: inline-size;
+}
+.reader .table-shell--attributes,
+.reader .table-shell--attributes .table-scroll,
+.reader .docs-table--attributes {
+  overflow: visible;
+}
+.reader .docs-table--attributes {
+  display: table;
+  width: 100%;
+  table-layout: auto;
+}
+.docs-table--attributes :is(th, td) {
+  min-width: 0;
+  padding: 9px 7px;
+}
+.docs-table--attributes th {
+  position: sticky;
+  top: var(--fd-docs-row-3);
+  z-index: 1;
+  font-size: 13px;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+.docs-table--attributes th.docs-table__col--type {
+  min-width: 4.25rem;
+}
+.docs-table--attributes th:first-child {
+  width: 18%;
+}
+.docs-table--attributes th:last-child {
+  width: 40%;
+}
+@container (max-width: 42rem) {
+  .reader .docs-table--attributes {
+    background: transparent;
+    border: 0;
+  }
+  .reader .docs-table--attributes,
+  .docs-table--attributes tbody {
+    display: block;
+  }
+  .docs-table--attributes thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .docs-table--attributes tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+  }
+  .docs-table--attributes td {
+    padding: 8px 12px;
+    border: none;
+  }
+  .docs-table--attributes td:first-child,
+  .docs-table--attributes td:last-child {
+    grid-column: 1 / -1;
+  }
+  .docs-table--attributes td:first-child {
+    position: sticky;
+    top: var(--fd-docs-row-3);
+    background: var(--canvas);
+    border-radius: 9px 9px 0 0;
+    font-weight: 650;
+  }
+  .docs-table--attributes td:empty {
+    display: none;
+  }
+  .docs-table--attributes td:not(:first-child)::before {
+    display: block;
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 550;
+  }
+}
 [data-toc-popover] > header {
   background-color: var(--paper);
 }
 #nd-toc {
   font-size: 13.5px;
   padding-top: clamp(32px, 3.6vw, 64px);
+  padding-bottom: 76px;
 }
 #nd-toc a {
   line-height: 1.55;
@@ -1216,7 +1300,7 @@ body {
 }
 .to-top {
   position: fixed;
-  z-index: 12;
+  z-index: 9;
   bottom: 22px;
   right: 22px;
   display: flex;

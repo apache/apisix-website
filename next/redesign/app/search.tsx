@@ -13,10 +13,19 @@ import {
   SearchDialogFooter,
   SearchDialogList,
   SearchDialogListItem,
+  useSearch,
   type SharedProps,
 } from 'fumadocs-ui/components/dialog/search';
 import { Blocks, BookOpen, CornerDownLeft, Hash, Network, X } from 'lucide-react';
-import { norm, search, searchLabels, type Entry } from '../marketing/public/search.js';
+import {
+  loadIndex,
+  norm,
+  rememberSearch,
+  search,
+  searchLabels,
+  takeSearch,
+  type Entry,
+} from '../marketing/public/search.js';
 import { revealFragment } from './article-tabs';
 import './search.css';
 
@@ -25,49 +34,75 @@ function highlight(text: string, pattern: RegExp | null) {
   return text.split(pattern).map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part));
 }
 
+// The dialog initially selects the first hit. Re-select the opened result on Back.
+function RestoreSelection({ id }: { id: string }) {
+  const { setActive } = useSearch();
+  useEffect(() => setActive(id), [id, setActive]);
+  return null;
+}
+
 export function SearchDocs(props: SharedProps) {
   const { locale } = useI18n();
   const zh = locale === 'zh';
-  const labels = searchLabels(zh);
+  const labels = { docs: zh ? '文档' : 'Docs', ...searchLabels(zh) };
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
-  const [scope, setScope] = useState<keyof typeof labels>('all');
-  const [items, setItems] = useState<Entry[]>();
+  const [scope, setScope] = useState<keyof typeof labels>('docs');
+  const [selected, setSelected] = useState('');
+  const [docs, setDocs] = useState<Entry[]>();
+  const [site, setSite] = useState<Entry[]>();
   const [failed, setFailed] = useState(false);
+  const fullSite = scope === 'all';
+  const items = useMemo(
+    () => (fullSite ? site && docs && [...site, ...docs] : docs),
+    [fullSite, docs, site],
+  );
   useEffect(() => {
     if (!props.open) {
       setQuery('');
-      setScope('all');
+      setScope('docs');
+      setSelected('');
       setFailed(false);
       return;
     }
     if (items || failed) return;
     const controller = new AbortController();
-    fetch('/search/' + locale + '.json', { signal: controller.signal })
-      .then((r) => {
-        if (!r.ok) throw new Error(String(r.status));
-        return r.json();
-      })
-      .then(setItems)
+    const loadSite = fullSite && docs !== undefined;
+    loadIndex(locale, loadSite, controller.signal)
+      .then(loadSite ? setSite : setDocs)
       .catch(() => {
         if (!controller.signal.aborted) setFailed(true);
       });
     return () => controller.abort();
-  }, [props.open, locale, items, failed]);
+  }, [props.open, locale, items, docs, fullSite, failed]);
 
   useEffect(() => {
-    // Marketing pages link into this dialog using the same search query.
-    const url = new URL(location.href);
-    if (!url.searchParams.has('q')) return;
-    setQuery(url.searchParams.get('q')!.slice(0, 120));
-    props.onOpenChange(true);
-    url.searchParams.delete('q');
-    history.replaceState(history.state, '', url);
+    function restore() {
+      const saved = takeSearch();
+      const url = new URL(location.href);
+      if (url.searchParams.has('q')) {
+        setQuery(url.searchParams.get('q')!.slice(0, 120));
+        url.searchParams.delete('q');
+        history.replaceState(history.state, '', url);
+      } else if (saved) {
+        setQuery(saved.query);
+        setScope(saved.scope);
+        setSelected(saved.selected);
+      } else return;
+      props.onOpenChange(true);
+    }
+    restore();
+    window.addEventListener('pageshow', restore);
+    window.addEventListener('popstate', restore);
+    return () => {
+      window.removeEventListener('pageshow', restore);
+      window.removeEventListener('popstate', restore);
+    };
   }, []);
   const q = norm(query);
   const results = useMemo(() => {
     if (!items) return [];
-    const { hits, pattern } = search(items, q, scope);
+    const { hits, pattern } = search(items, q, scope === 'docs' ? 'all' : scope);
     return hits.map(({ row, heading, url, summary }) => {
       const Icon = heading
         ? Hash
@@ -81,9 +116,12 @@ export function SearchDocs(props: SharedProps) {
         // Some search results use the original Astro renderer, which has no Next payload.
         type: 'action' as const,
         onSelect: () => {
-          if (location.hash && new URL(url, location.href).href === location.href)
+          if (new URL(url, location.href).href === location.href)
             requestAnimationFrame(revealFragment);
-          else window.location.assign(url);
+          else {
+            rememberSearch(query, scope, url);
+            window.location.assign(url);
+          }
         },
         node: (
           <>
@@ -107,10 +145,18 @@ export function SearchDocs(props: SharedProps) {
         ),
       };
     });
-  }, [items, q, scope, zh]);
+  }, [items, q, query, scope, zh]);
 
   return (
-    <SearchDialog {...props} search={query} onSearchChange={setQuery} isLoading={!items && !failed}>
+    <SearchDialog
+      {...props}
+      search={query}
+      onSearchChange={(value) => {
+        setSelected('');
+        setQuery(value);
+      }}
+      isLoading={!items && !failed}
+    >
       <SearchDialogOverlay className="lookup-mask" />
       <SearchDialogContent
         className="lookup"
@@ -125,7 +171,15 @@ export function SearchDocs(props: SharedProps) {
           <SearchDialogInput
             ref={input}
             maxLength={120}
-            placeholder={zh ? '搜索文档、插件或配置项' : 'Search docs, plugins or settings'}
+            placeholder={
+              fullSite
+                ? zh
+                  ? '搜索整个网站'
+                  : 'Search the entire site'
+                : zh
+                  ? '搜索文档、插件或配置项'
+                  : 'Search docs, plugins or settings'
+            }
           />
           {query && (
             <button
@@ -147,6 +201,8 @@ export function SearchDocs(props: SharedProps) {
               type="button"
               aria-pressed={scope === key}
               onClick={() => {
+                setFailed(false);
+                setSelected('');
                 setScope(key);
                 input.current?.focus();
               }}
@@ -180,14 +236,14 @@ export function SearchDocs(props: SharedProps) {
               ) : (
                 <>
                   {zh ? '没有找到结果，试试其他关键词。' : 'No matches. Try another keyword.'}
-                  {scope !== 'all' && (
+                  {!fullSite && (
                     <button
                       onClick={() => {
                         setScope('all');
                         input.current?.focus();
                       }}
                     >
-                      {zh ? '搜索全部文档' : 'Search all docs'}
+                      {zh ? '搜索全站' : 'Search full site'}
                     </button>
                   )}
                 </>
@@ -195,6 +251,9 @@ export function SearchDocs(props: SharedProps) {
             </div>
           )}
         />
+        {selected && results.some((item) => item.id === selected) && (
+          <RestoreSelection id={selected} />
+        )}
         <SearchDialogFooter className="lookup-footer">
           <kbd>↑</kbd>
           <kbd>↓</kbd>

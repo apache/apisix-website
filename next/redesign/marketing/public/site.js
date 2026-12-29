@@ -109,12 +109,6 @@
     }
   }
 
-  async function fetchIndex(path) {
-    const response = await fetch(path);
-    if (!response.ok) throw new Error(String(response.status));
-    return response.json();
-  }
-
   async function startSearch(nextScope) {
     scope = nextScope;
     for (const btn of scopes) btn.setAttribute('aria-pressed', String(btn.dataset.scope === scope));
@@ -123,20 +117,12 @@
     loading = true;
     find();
     try {
-      const [matcher, site, docs] = await Promise.all([
-        import('./search.js'),
-        fetchIndex('/marketing/search-' + locale + '.json'),
-        fetchIndex('/search/' + locale + '.json'),
+      const matcher = await import('./search.js');
+      const [site, docs] = await Promise.all([
+        matcher.loadIndex(locale, true),
+        matcher.loadIndex(locale, false),
       ]);
-      const items = site.map(([title, path, project, desc, aliases]) => ({
-        title,
-        path,
-        project,
-        desc: desc || '',
-        aliases: aliases || '',
-        scope: 'site',
-      }));
-      index = { ...matcher, items: [...items, ...docs], labels: matcher.searchLabels(cn) };
+      index = { ...matcher, items: [...site, ...docs], labels: matcher.searchLabels(cn) };
     } catch {
       index = undefined;
     }
@@ -154,11 +140,30 @@
   const searchButton = one('[data-search]');
   searchButton.onclick = openSearch;
   searchButton.disabled = false;
+  async function restoreSearch() {
+    if (!history.state?.apisixSearch) return;
+    const { takeSearch } = await import('./search.js');
+    const saved = takeSearch();
+    if (!saved) return;
+    dialog.showModal();
+    query.value = saved.query;
+    await startSearch(saved.scope);
+    const selected = Array.from(results.children).find((a) => a.href === saved.selected);
+    if (selected) {
+      select(selected);
+      selected.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  window.addEventListener('pageshow', restoreSearch);
+  window.addEventListener('popstate', restoreSearch);
   scopes.forEach((btn) => (btn.onclick = () => startSearch(btn.dataset.scope)));
   query.oninput = find;
   one('dialog .lookup-input button').onclick = () => dialog.close();
   dialog.addEventListener('click', (e) => {
-    if (e.target === dialog || e.target.closest('a')) dialog.close();
+    const hit = e.target.closest('a');
+    if (hit && index && hit.href !== location.href && !e.ctrlKey && !e.metaKey && !e.shiftKey)
+      index.rememberSearch(query.value, scope, hit.href);
+    if (e.target === dialog || hit) dialog.close();
   });
   document.addEventListener('keydown', (e) => {
     if (e.isComposing || e.keyCode === 229) return;

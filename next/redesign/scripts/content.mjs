@@ -75,7 +75,7 @@ function navigation($, base, paths, zh, pluginNames) {
           return entries.length ? [{ type: 'folder', name, children: entries }] : [];
         }
         const anchor = $(li).children('a');
-        const url = anchor.attr('href');
+        const url = anchor.attr('href')?.replace(/\/index\.html$/, '/');
         if (!paths.has(url)) return [];
         const entries = [page(url, pluginNames.get(url) ?? label(anchor))];
         const extra = extras[url.slice(base.length)];
@@ -155,12 +155,6 @@ function restoreLinks($, content, path, localize) {
     const target = path.startsWith('/zh/') ? localize(href) : href;
     if (raw !== target) $(link).attr('href', target);
   });
-  content
-    .find('img[src="../../assets/images/dashboard-settings-btn-icon.png"]')
-    .attr(
-      'src',
-      'https://raw.githubusercontent.com/apache/apisix/master/docs/assets/images/dashboard-settings-btn-icon.png',
-    );
 }
 
 function article($, doc, localize) {
@@ -196,18 +190,24 @@ function article($, doc, localize) {
       'aria-label': $(el).parent().attr('data-table-label') || doc.title,
     });
   });
+  content.find('.docs-table--attributes').each((_, table) => {
+    const headings = $(table).find('thead th');
+    $(table)
+      .find('tbody td')
+      .each((_, cell) => {
+        $(cell).attr('data-label', label(headings.eq($(cell).index())));
+      });
+  });
   doc.toc = content
     .find('h2[id], h3[id], h4[id], h5[id], h6[id]')
     .map((_, el) => {
       const title = label($(el));
       const url = '#' + $(el).attr('id');
       const depth = Number(el.tagName[1]);
-      if (depth <= 4 && !$(el).find('a').length) {
-        const note = zh ? '复制本节链接' : 'Copy section link';
-        $(el).append(
-          $('<a class="heading-link"></a>').attr({ href: url, title: note, 'aria-label': note }),
-        );
-      }
+      const note = zh ? '复制本节链接' : 'Copy section link';
+      $(el).append(
+        $('<a class="heading-link"></a>').attr({ href: url, title: note, 'aria-label': note }),
+      );
       return { title, url, depth };
     })
     .get();
