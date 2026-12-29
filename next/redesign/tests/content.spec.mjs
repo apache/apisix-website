@@ -38,6 +38,11 @@ test('copy complete examples and follow canonical links and version choices', as
         .poll(() => page.evaluate(() => navigator.clipboard.readText()))
         .toContain('Source: ' + canonical);
     }
+    if (!prefix) {
+      if (isMobile) await page.getByRole('button', { name: 'Open Sidebar' }).click();
+      await page.locator('.versions select:visible').selectOption({ index: 1 });
+      await page.waitForURL('**/docs/ingress-controller/next/overview/', { waitUntil: 'commit' });
+    }
     await page.goto(prefix + '/docs/apisix/getting-started/README/');
     if (isMobile) await page.getByRole('button', { name: /^(Open Sidebar|展开导航)$/ }).click();
     const picker = page.locator('.versions select:visible');

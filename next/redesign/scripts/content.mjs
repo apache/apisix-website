@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
+import { docHref } from '../../src/lib/doc-href.mjs';
 import { sectionAliases, translatedId } from './sections.mjs';
 import chinese from './zh.json' with { type: 'json' };
 
@@ -384,8 +385,8 @@ export function buildContent(source = join(root, '../dist'), out = join(root, 'g
             // Prefer the same article in assembled archives. Release-only previews
             // explicitly label the official site when no local archive is present.
             const version = url.slice(base.length).split('/')[0];
-            const article = base + version + '/' + path.slice(base.length);
-            if (i === 0) return { title: label($(a)), url: path };
+            if (i === 0) return { title: label($(a)), url: docHref(path) };
+            const article = docHref(base + version + '/' + path.slice(base.length));
             const landing = local(url) ? url : new URL(url, site).href;
             return { title: label($(a)), url: local(article) ? article : landing };
           })
