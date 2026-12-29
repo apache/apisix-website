@@ -161,6 +161,14 @@ export function LanguageLink({
       lang={zh ? 'en' : 'zh-CN'}
       onClick={(event) => {
         if (category) return;
+        // A linked heading near the footer may never reach the top of the viewport.
+        const target = id && document.getElementById(hash);
+        if (window.scrollY > 0 && target && target.offsetHeight) {
+          const top = target.getBoundingClientRect().top;
+          const remaining =
+            document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+          if (top >= remaining && top < window.innerHeight) return;
+        }
         const current =
           window.scrollY > 0 &&
           Array.from(document.querySelectorAll<HTMLElement>('.reader :is(h2,h3,h4)[id]')).findLast(

@@ -154,6 +154,19 @@ test('read examples, switch languages and return to the same plugin selection', 
   await expect(page.locator('#install-apisix')).toBeInViewport();
   await expect(page.getByRole('tab', { name: 'DEB', exact: true })).toBeVisible();
 
+  for (const [path, section, translated] of [
+    ['mtls', 'See Also', '相关文档'],
+    ['getting-started/load-balancing', 'What’s Next', '下一步'],
+  ]) {
+    await open('/docs/apisix/' + path + '/');
+    if (isMobile) await page.locator('[data-toc-popover] button').click();
+    await page.getByRole('link', { name: section, exact: true }).click();
+    await expect(page.locator('.reader :target')).toBeInViewport();
+    await language();
+    await expect(page).toHaveURL('/zh/docs/apisix/' + path + '/#' + encodeURIComponent(translated));
+    await expect(page.locator('#' + translated)).toBeInViewport();
+  }
+
   await open('/docs/apisix/plugins/ai-proxy-multi/');
   await group.getByRole('tab', { name: 'Ingress Controller', exact: true }).click();
   const nested = group.locator('.doc-tabs').first();
