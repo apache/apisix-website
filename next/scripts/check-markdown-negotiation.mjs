@@ -15,10 +15,11 @@ assert.match(htaccess, /ExpiresByType\s+text\/markdown\s+"access plus 1 hour"/);
 // Parse the actual RewriteCond + RewriteRule block from `.htaccess` so any
 // regex edit or condition removal is exercised directly by this test.
 const lines = htaccess.split('\n').map((line) => line.trim());
-const ruleLineRegex = /^RewriteRule\s+(\S+)\s+\/\$1\/index\.md\s+\[L\]$/;
+const ruleLineRegex = /^RewriteRule\s+(\S+)\s+(\/\$1\/?index\.md)\s+\[L\]$/;
 const ruleIndex = lines.findIndex((line) => ruleLineRegex.test(line));
 assert.notEqual(ruleIndex, -1, 'Missing RewriteRule for index.md negotiation');
-const rulePattern = new RegExp(lines[ruleIndex].match(ruleLineRegex)[1]);
+const [, pattern, substitution] = lines[ruleIndex].match(ruleLineRegex);
+const rulePattern = new RegExp(pattern);
 
 const condLines = [];
 for (let i = ruleIndex - 1; i >= 0 && lines[i].startsWith('RewriteCond '); i -= 1) {
@@ -43,7 +44,7 @@ const parsedConds = condLines.map((line) => {
 function evaluateMarkdownRewrite({ requestUri, accept = '', existingFiles }) {
   const ruleMatch = requestUri.replace(/^\//, '').match(rulePattern);
   if (!ruleMatch) return null;
-  const captured = ruleMatch[1];
+  const captured = ruleMatch[1] ?? '';
 
   for (const cond of parsedConds) {
     if (cond.pattern === '-f') {
@@ -65,10 +66,13 @@ function evaluateMarkdownRewrite({ requestUri, accept = '', existingFiles }) {
     if (cond.negated ? matched : !matched) return null;
   }
 
-  return `/${captured}/index.md`;
+  return substitution.replace('$1', captured);
 }
 
+const pages = ['/', '/zh/', '/docs/apisix/installation-guide/'];
 const existingFiles = new Set([
+  '/index.md',
+  '/zh/index.md',
   '/docs/apisix/installation-guide/index.md',
   '/zh/docs/apisix/installation-guide/index.md',
   '/learning-center/what-is-an-api-gateway/index.md',
@@ -87,15 +91,13 @@ for (const accept of [
   'text/markdown;charset=utf-8;q=0.8, text/html;q=0.5',
   'application/json;q=0.5, TEXT/MARKDOWN;q=1.0',
 ]) {
-  assert.equal(
-    evaluateMarkdownRewrite({
-      requestUri: '/docs/apisix/installation-guide/',
-      accept,
-      existingFiles,
-    }),
-    '/docs/apisix/installation-guide/index.md',
-    `Expected Markdown rewrite for Accept: ${accept}`,
-  );
+  for (const requestUri of pages) {
+    assert.equal(
+      evaluateMarkdownRewrite({ requestUri, accept, existingFiles }),
+      requestUri + 'index.md',
+      `Expected Markdown rewrite at ${requestUri} for Accept: ${accept}`,
+    );
+  }
 }
 
 // 2. Standard browsers, q=0 opt-outs, subtype mismatches, and HTML higher-q preference keep HTML.
@@ -115,21 +117,25 @@ for (const accept of [
   'text/html;q=0.9, text/markdown;q=0.8',
   'text/markdown;q=0.5, text/html;q=0.9',
 ]) {
-  assert.equal(
-    evaluateMarkdownRewrite({
-      requestUri: '/docs/apisix/installation-guide/',
-      accept,
-      existingFiles,
-    }),
-    null,
-    `Expected HTML pass-through for Accept: ${accept}`,
-  );
+  for (const requestUri of pages) {
+    assert.equal(
+      evaluateMarkdownRewrite({ requestUri, accept, existingFiles }),
+      null,
+      `Expected HTML pass-through at ${requestUri} for Accept: ${accept}`,
+    );
+  }
 }
 
 // 3. Direct `.md` requests, landing pages without `index.md`, untranslated `/zh/`
 //    fallback pages, retired 301 aliases (`/docs/ingress-controller/FAQ/`), and
 //    leading-slash anomalies do not rewrite.
+assert.equal(
+  evaluateMarkdownRewrite({ requestUri: '/', accept: 'text/markdown', existingFiles: new Set() }),
+  null,
+);
 for (const requestUri of [
+  '/index.md',
+  '/zh/index.md',
   '/docs/apisix/installation-guide/index.md',
   '/ai-gateway/',
   '/zh/docs/apisix/deployment-modes/',

@@ -13,6 +13,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decodeHTML } from 'entities';
+import { parse } from 'ultrahtml';
+import { querySelector } from 'ultrahtml/selector';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const args = process.argv.slice(2);
@@ -140,6 +142,42 @@ const written = new Map();
 let skipped = 0;
 let skippedFallbackZh = 0;
 
+// The homepages are Astro components, so use their rendered copy and links
+// instead of maintaining a separate translation or including the site chrome.
+function homeMarkdown(node) {
+  if (!node.name) return decodeHTML(node.value || '').replace(/\s+/g, ' ');
+  if (node.attributes['aria-hidden'] === 'true' || node.attributes.class === 'card-link'
+      || ['script', 'style', 'svg'].includes(node.name)) return '';
+  const separated = node.name === 'li' || ['chip-row', 'flow-step'].includes(node.attributes.class);
+  const body = node.children.map(homeMarkdown).join(separated ? ' ' : '').trim();
+  if (!body) return '';
+  if (node.name === 'a' && node.attributes.class !== 'card') {
+    return `[${body}](${new URL(node.attributes.href, SITE).href}) `;
+  }
+  if (/^h[1-3]$/.test(node.name)) {
+    // Card links wrap a heading and its supporting paragraphs.
+    const href = node.parent.attributes.href;
+    const label = href ? `[${body}](${new URL(href, SITE).href})` : body;
+    return `${'#'.repeat(Number(node.name[1]))} ${label}\n\n`;
+  }
+  if (node.name === 'li') return `- ${body}\n`;
+  return ['a', 'p', 'div', 'section', 'ul', 'figcaption'].includes(node.name) ? `${body}\n\n` : body;
+}
+
+const homes = [
+  { url: '/', title: 'Apache APISIX' },
+  { url: '/zh/', title: 'Apache APISIX 中文首页' },
+];
+for (const { url, title } of homes) {
+  const html = fs.readFileSync(path.join(dist, url, 'index.html'), 'utf8');
+  const main = querySelector(parse(html), 'main');
+  const heading = homeMarkdown(querySelector(main, 'h1'));
+  const body = homeMarkdown(main).replace(heading, '').replace(/ +/g, ' ').replace(/^ /gm, '').trim();
+  const doc = `${heading}Source: ${SITE}${url}\n\n${body}\n`;
+  fs.writeFileSync(path.join(dist, url, 'index.md'), doc);
+  written.set(url, { url, title });
+}
+
 for (const [dir, urlPrefixes, enCompanionDir] of COLLECTIONS) {
   const collectionRoot = path.join(content, dir);
   for (const file of walk(collectionRoot)) {
@@ -171,7 +209,7 @@ for (const [dir, urlPrefixes, enCompanionDir] of COLLECTIONS) {
         '',
         fm.description ? `> ${fm.description}` : null,
         fm.description ? '' : null,
-        `Source: ${SITE}${url}`,
+        `Source: ${new URL(url, SITE).href}`,
         '',
         prose,
         '',
@@ -185,7 +223,7 @@ for (const [dir, urlPrefixes, enCompanionDir] of COLLECTIONS) {
 
 const pages = [...written.values()].sort((a, b) => a.url.localeCompare(b.url));
 const section = (label, items) => (items.length
-  ? [`## ${label}`, '', ...items.map((p) => `- [${p.title}](${SITE}${p.url}index.md)${p.description ? ` — ${p.description}` : ''}`), '']
+  ? [`## ${label}`, '', ...items.map((p) => `- [${p.title}](${new URL(p.url, SITE).href}index.md)${p.description ? ` — ${p.description}` : ''}`), '']
   : []);
 
 const isZh = (p) => p.url.startsWith('/zh/');
@@ -221,8 +259,9 @@ const llmsConcise = [
   '',
   '> Apache APISIX is a dynamic, real-time, high-performance open-source API gateway and AI gateway under the Apache Software Foundation, providing load balancing, authentication, rate limiting, observability, MCP/LLM traffic governance, and 100+ plugins.',
   '',
-  'Agents and crawlers can fetch clean Markdown for any documentation, learning-center, integration, cookbook, article, or blog detail page either by appending `index.md` to its canonical URL or by sending `Accept: text/markdown`.',
+  'Fetch a homepage or content page as Markdown by appending `index.md` to its canonical URL or by sending `Accept: text/markdown`.',
   '',
+  ...section('Home', homes),
   ...(curatedWithTwins ? [curatedWithTwins, ''] : []),
   '## Full Documentation & Content Index',
   '',
@@ -234,6 +273,7 @@ const llmsFull = [
   '',
   '> Complete deduplicated catalog of agent-readable Markdown twins (`<page>/index.md`) published on apisix.apache.org. For a concise curated entrypoint, start with https://apisix.apache.org/llms.txt.',
   '',
+  ...section('Home', homes),
   ...section('Documentation', group(en, '/docs/')),
   ...section('Learning center', group(en, '/learning-center/')),
   ...section('Integrations', group(en, '/integrations/')),
@@ -264,7 +304,7 @@ if (!conciseText.includes(`${SITE}/llms-full.txt`)) {
   process.exit(1);
 }
 for (const m of conciseText.matchAll(/\]\(https:\/\/apisix\.apache\.org(\/[^)#\s]*)\)/g)) {
-  const linkPath = m[1];
+  const linkPath = decodeURI(m[1]);
   if (linkPath === '/llms-full.txt') continue;
   if (linkPath.endsWith('/index.md')) {
     if (!fs.existsSync(path.join(dist, linkPath))) {
@@ -286,7 +326,7 @@ for (const m of conciseText.matchAll(/\]\(https:\/\/apisix\.apache\.org(\/[^)#\s
 
 // Validate complete /llms-full.txt uniqueness and parity with dist/.
 const fullText = fs.readFileSync(path.join(dist, 'llms-full.txt'), 'utf8');
-const indexedUrls = [...fullText.matchAll(/\]\(https:\/\/apisix\.apache\.org([^)]*?)index\.md\)/g)].map((m) => m[1]);
+const indexedUrls = [...fullText.matchAll(/\]\(https:\/\/apisix\.apache\.org([^\s)]*?)index\.md\)/g)].map((m) => decodeURI(m[1]));
 const indexed = new Set(indexedUrls);
 if (indexedUrls.length !== indexed.size) {
   const seen = new Set();
@@ -327,7 +367,7 @@ const brokenMarkdownAlternates = [];
     for (const m of mdTagMatches) {
       const hrefMatch = m[0].match(/\bhref=["']([^"']+)["']/i);
       if (!hrefMatch) continue;
-      const decodedHref = decodeHTML(hrefMatch[1]);
+      const decodedHref = decodeURI(decodeHTML(hrefMatch[1]));
       const mdPath = decodedHref.startsWith(SITE) ? decodedHref.slice(SITE.length) : decodedHref;
       if (!fs.existsSync(path.join(dist, mdPath))) {
         brokenMarkdownAlternates.push(`${url} -> ${decodedHref}`);

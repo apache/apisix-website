@@ -67,7 +67,7 @@ const markdownUrl = isEnglishFallback
   hasAlternate={Boolean(alternatePaths)}
   alternatePaths={alternatePaths}
   canonicalOverride={canonicalOverride}
-  markdownUrl={markdownUrl}
+  markdownUrl={new URL(markdownUrl).href}
   languageSwitchPath={languageSwitchPath}
 >
   <div class={`container article-wrap${showToc || (tagBase && post.tags.length) ? ' with-rails' : ''}`}>
