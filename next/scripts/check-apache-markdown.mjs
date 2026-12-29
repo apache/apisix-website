@@ -27,7 +27,7 @@ async function representation(url, accept, extension) {
   const response = await client.get(url + query, { headers: { Accept: accept } });
   expect(response.status(), url).toBe(200);
   expect(response.headers()['content-type'].split(';')[0]).toBe(extension === 'md' ? 'text/markdown' : 'text/html');
-  expect(response.headers().vary).toMatch(/\bAccept\b/i);
+  expect(response.headers().vary).toMatch(/(?:^|,)\s*Accept\s*(?:,|$)/i);
   const file = url.endsWith('/') ? url + 'index.' + extension : url;
   expect(await response.text()).toBe(fs.readFileSync(path.join(dist, file), 'utf8'));
 }

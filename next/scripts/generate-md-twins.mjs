@@ -260,7 +260,7 @@ const llmsConcise = [
   '',
   '> Apache APISIX is a dynamic, real-time, high-performance open-source API gateway and AI gateway under the Apache Software Foundation, providing load balancing, authentication, rate limiting, observability, MCP/LLM traffic governance, and 100+ plugins.',
   '',
-  'Fetch a homepage or content page as Markdown by appending `index.md` to its canonical URL or by sending `Accept: text/markdown`.',
+  'Use the page’s `text/markdown` alternate link or the Markdown URLs in `llms-full.txt`. Directory URLs with a Markdown version also support `Accept: text/markdown`.',
   '',
   ...section('Home', homes),
   ...(curatedWithTwins ? [curatedWithTwins, ''] : []),

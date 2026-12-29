@@ -1,5 +1,9 @@
 // Enhance the static Markdown in place so examples remain readable without JS.
-export function enableTabs(article: Element, zh: boolean, onSelect: (panel: HTMLElement) => void) {
+export function enableTabs(
+  article: Element,
+  zh: boolean,
+  onSelect: (panel: HTMLElement | null) => void,
+) {
   const controller = new AbortController();
   const options = { signal: controller.signal };
   const choices = new Map<string, (() => void)[]>();
@@ -78,8 +82,12 @@ export function enableTabs(article: Element, zh: boolean, onSelect: (panel: HTML
     );
     controller.signal.addEventListener('abort', () => list.remove());
   });
-  revealFragment();
-  window.addEventListener('hashchange', revealFragment, options);
+  function followLink() {
+    onSelect(null);
+    revealFragment();
+  }
+  followLink();
+  window.addEventListener('hashchange', followLink, options);
   // Switching tabs can hide the current fragment. Reusing its link fires no hashchange.
   document.addEventListener(
     'click',
@@ -87,7 +95,7 @@ export function enableTabs(article: Element, zh: boolean, onSelect: (panel: HTML
       if (!location.hash || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
         return;
       const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
-      if (link?.href === location.href) revealFragment();
+      if (link?.href === location.href) followLink();
     },
     options,
   );
@@ -95,11 +103,15 @@ export function enableTabs(article: Element, zh: boolean, onSelect: (panel: HTML
 }
 
 // Keep the original hash available for repeat TOC clicks and search. When
-// sharing, prefer the selected panel if the URL has no visible target.
+// sharing, keep a precise section inside the selected panel, or link to the panel itself.
 export function articleLink(active: HTMLElement | null) {
   const url = new URL(location.href);
   const target = document.getElementById(decodeFragment(url.hash));
-  if (active && !active.closest('[hidden]') && (!target || target.closest('[hidden]'))) {
+  if (
+    active &&
+    !active.closest('[hidden]') &&
+    (!active.contains(target) || target?.closest('[hidden]'))
+  ) {
     const heading = Array.from(
       active.querySelectorAll('h2[id], h3[id], h4[id], h5[id], h6[id]'),
     ).find((el) => !el.closest('[hidden]'));
