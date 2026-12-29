@@ -149,6 +149,10 @@ test('read examples, switch languages and return to the same plugin selection', 
   await page.keyboard.press('Enter');
   await expect(dialog).not.toBeVisible();
   await expect(deb).toBeInViewport();
+  await language();
+  await expect(page).toHaveURL('/docs/apisix/installation-guide/#install-apisix');
+  await expect(page.locator('#install-apisix')).toBeInViewport();
+  await expect(page.getByRole('tab', { name: 'DEB', exact: true })).toBeVisible();
 
   await open('/docs/apisix/plugins/ai-proxy-multi/');
   await group.getByRole('tab', { name: 'Ingress Controller', exact: true }).click();

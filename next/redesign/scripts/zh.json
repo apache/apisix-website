@@ -149,6 +149,7 @@
     "ocsp-stapling": "为 TLS 证书动态配置 OCSP 装订。"
   },
   "sections": {
+    "install-apisix": ["安装-apisix"],
     "description": ["描述", "简介"],
     "attributes": ["属性"],
     "examples": ["示例", "使用示例"],
