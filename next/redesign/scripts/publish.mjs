@@ -59,7 +59,7 @@ for (const prefix of ['', '/zh']) {
 const landings = [...buildMarketing(), '/docs/', '/plugins/', '/zh/docs/', '/zh/plugins/'];
 const full = 'out/llms-full.txt';
 const curated = 'out/llms.txt';
-const original = readFileSync(full, 'utf8');
+const original = readFileSync('../dist/llms-full.txt', 'utf8');
 const additions = [];
 for (const prefix of ['', '/zh']) {
   const sitemap = 'out' + prefix + '/sitemap.xml';
@@ -82,7 +82,7 @@ writeFileSync(
   full,
   original.replace('## Documentation\n', '## Documentation\n\n' + additions.join('\n') + '\n'),
 );
-const overview = readFileSync(curated, 'utf8')
+const overview = readFileSync('../dist/llms.txt', 'utf8')
   .replace('](' + site + '/plugins/)', '](' + site + '/plugins/index.md)')
   .replace(
     /Full deduplicated catalog of \d+ English and \d+ translated Chinese Markdown pages/,

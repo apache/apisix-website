@@ -78,6 +78,9 @@ for (const prefix of ['', '/zh']) {
       await expect(diagram).toHaveAccessibleName(
         zh ? /控制面.*Admin API.*etcd.*数据面/ : /control plane.*Admin API.*etcd.*Data plane/,
       );
+      for (const plane of ['.dataplane', '.controlplane', '.telemetry']) {
+        await expectReadable(diagram.locator(plane + ' strong'));
+      }
       await expect(diagram.locator('.dataplane')).toContainText(zh ? '模型代理' : 'AI proxy');
       await expect(diagram.locator('.controlplane')).toContainText(/Admin API.*etcd/s);
       await expect(diagram.locator('.telemetry')).toContainText('Prometheus');

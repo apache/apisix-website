@@ -62,6 +62,7 @@ for (const { path } of entries) {
 }
 
 const catalog = read('out/llms-full.txt');
+assert.equal(read('out/llms.txt').match(/^## Product guides$/gm)?.length, 1);
 for (const prefix of ['', '/zh']) {
   const xml = read('out' + prefix + '/sitemap.xml');
   const index = JSON.parse(read('out/search/' + (prefix ? 'zh' : 'en') + '.json'));
