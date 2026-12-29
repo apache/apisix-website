@@ -9,6 +9,11 @@ const site = 'https://apisix.apache.org';
 // files and Markdown twins from the source build without modifying it.
 cpSync('../dist', 'out', { recursive: true, force: false });
 if (existsSync('../dist/404.html')) cpSync('../dist/404.html', 'out/404.html');
+// The release guide and Chinese weekly report reference Docusaurus assets
+// that are absent when the preview is built from Astro alone.
+for (const image of ['release_flow.png', 'event_img/issue_photo.png']) {
+  cpSync('../../website/static/img/' + image, 'out/img/' + image, { force: false });
+}
 cpSync('generated/search', 'out/search', { recursive: true });
 cpSync('generated/assets', 'out/assets', { recursive: true });
 
