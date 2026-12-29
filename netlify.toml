@@ -1,11 +1,19 @@
-# The production site (https://apisix.apache.org) is served by Apache
-# infrastructure (Apache httpd + Fastly) and does NOT read this file.
-#
-# This config exists only to keep the auxiliary Netlify deploy
-# (apache-apisix.netlify.app and PR deploy previews) OUT of search indexes, so
-# they don't compete with the canonical production site for rankings. Netlify
-# applies these headers to every deploy it builds from this repo; Apache infra
-# ignores the file entirely.
+# Apache serves apisix.apache.org independently of this file.
+# Match only the two long-lived mirrors. Deploy previews must stay browsable.
+# Force redirects even when a static file exists at the requested path.
+[[redirects]]
+  from = "https://apache-apisix.netlify.app/*"
+  to = "https://apisix.apache.org/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://master--apache-apisix.netlify.app/*"
+  to = "https://apisix.apache.org/:splat"
+  status = 301
+  force = true
+
+# Keep preview pages out of search results.
 [[headers]]
   for = "/*"
 
