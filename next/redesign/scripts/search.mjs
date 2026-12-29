@@ -134,7 +134,8 @@ for (const lang of ['en', 'zh']) {
           : 'apisix';
     return {
       path,
-      scope,
+      scope: /^(general|docker|helm-chart)\//.test(key) ? 'resource' : scope,
+      project: doc.tree?.name,
       title: plugin?.name ?? doc.title,
       desc: plugin?.description ?? doc.description,
       // Scalar hides the fallback Markdown. Search its terms but open the visible explorer.

@@ -156,11 +156,21 @@ export function buildResources({
       const $ = astro(path);
       if (section === 'team') members($, { t, prefix, astro });
       if (!$('header.site-header').length) throw new Error('Missing Astro navigation on ' + path);
-      const target =
+      let target =
         section === 'team'
           ? (prefix ? '' : '/zh') + '/team/'
           : $('.main-nav a[title]').last().attr('href');
       if (!target?.startsWith('/')) throw new Error('Missing language destination on ' + path);
+      // The Chinese learning center has only an index. Blog tags and page
+      // counts also differ by language. A collection is a useful switch
+      // destination, but it isn't an alternate translation of this page.
+      if (!existsSync(join(dist, decodeURI(target), 'index.html'))) {
+        if (!['blog', 'learning-center'].includes(section))
+          throw new Error('Missing translation ' + target);
+        $('link[hreflang]').remove();
+        target = (prefix ? '' : '/zh') + '/' + section + '/';
+        if (path.startsWith(base + 'tags/') && section === 'blog') target += 'tags/';
+      }
       if (path === base) {
         if (section === 'downloads') {
           downloads($, { t, prefix });

@@ -65,6 +65,19 @@ const catalog = read('out/llms-full.txt');
 for (const prefix of ['', '/zh']) {
   const xml = read('out' + prefix + '/sitemap.xml');
   const index = JSON.parse(read('out/search/' + (prefix ? 'zh' : 'en') + '.json'));
+  for (const [project, label] of [
+    ['general', prefix ? '社区' : 'Community'],
+    ['docker', 'Docker'],
+    ['helm-chart', 'Helm'],
+  ]) {
+    const base = prefix + '/docs/' + project + '/';
+    const docs = index.filter((row) => row.path.startsWith(base));
+    if (existsSync('../dist' + base)) assert.ok(docs.length, base);
+    for (const row of docs) {
+      assert.equal(row.scope, 'resource', row.path);
+      assert.equal(row.project, label, row.path);
+    }
+  }
   for (const api of ['admin-api', 'control-api']) {
     const path = prefix + '/docs/apisix/' + api + '/';
     const result = index.find((entry) => entry.path === path);

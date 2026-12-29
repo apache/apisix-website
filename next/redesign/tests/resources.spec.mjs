@@ -68,5 +68,11 @@ test('find releases, guides and contributors from the main site', async ({ page,
     await expect(page.locator('.reader')).toBeVisible();
     await expect(page.locator('.reading-bar')).toContainText(prefix ? '社区' : 'Community');
   }
+  await page.goto('/learning-center/tags/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('link[hreflang]')).toHaveCount(0);
+  await page.locator('.lang summary').click();
+  await page.locator('.lang a[lang="zh-CN"]').click();
+  await expect(page).toHaveURL('/zh/learning-center/');
+  await expect(page.locator('main h1')).toHaveText('学习中心');
   expect(errors).toEqual([]);
 });

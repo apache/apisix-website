@@ -209,14 +209,10 @@ export function buildMarketing() {
     });
     paths.push(prefix + '/downloads/');
     const docs = JSON.parse(readFileSync(join(out, 'search', lang + '.json'), 'utf8'));
-    const compact = docs.map(({ title, path, scope, desc, aliases }) => [
+    const compact = docs.map(({ title, path, scope, desc, aliases, project }) => [
       title,
       path,
-      scope === 'ingress'
-        ? 'Ingress Controller'
-        : scope === 'plugin'
-          ? t('Plugins', '插件')
-          : 'APISIX',
+      scope === 'plugin' ? t('Plugins', '插件') : project || 'APISIX',
       desc?.slice(0, 120),
       aliases,
     ]);

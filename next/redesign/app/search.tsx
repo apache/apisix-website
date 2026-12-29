@@ -24,7 +24,8 @@ type Entry = {
   title: string;
   desc: string;
   aliases: string;
-  scope: Scope;
+  scope: Scope | 'resource';
+  project?: string;
   headings: [title: string, id: string, summary: string][];
 };
 function norm(value: string) {
@@ -190,7 +191,14 @@ export function SearchDocs(props: SharedProps) {
               <span className="hit-copy">
                 <span className="hit-title">
                   {highlight(heading || row.title, pattern)}{' '}
-                  <small>· {heading ? row.title : labels[row.scope]}</small>
+                  <small>
+                    ·{' '}
+                    {heading
+                      ? row.title
+                      : row.scope === 'resource'
+                        ? row.project
+                        : labels[row.scope]}
+                  </small>
                 </span>
                 <span className="hit-summary">{highlight(summary, pattern)}</span>
               </span>
