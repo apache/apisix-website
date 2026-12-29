@@ -42,6 +42,42 @@ async function expectReadable(locator, pseudo = null) {
   expect(ratio, String(locator) + (pseudo || '')).toBeGreaterThanOrEqual(4.5);
 }
 
+test('serves the requested representation for homepages and encoded article URLs', async ({
+  request,
+}) => {
+  for (const path of [
+    '/',
+    '/zh/',
+    '/zh/blog/2023/09/26/bi-weekly%20report/',
+    '/zh/blog/2022/11/28/a-poor-man%E2%80%98s-api/',
+    '/blog/2023/04/07/apisix-unity-group-q%26a/',
+  ]) {
+    const twin = await request.get(path + 'index.md');
+    expect(twin.status()).toBe(200);
+    const body = await twin.text();
+    expect(body).toMatch(/^# /);
+    for (const target of new Set([path + '?ref=home', path.slice(0, -1) || '/'])) {
+      const response = await request.get(target, {
+        headers: { Accept: 'text/markdown;charset=utf-8;q=0.8, text/html;q=0.5' },
+      });
+      expect(response.status()).toBe(200);
+      expect(response.headers().vary).toContain('Accept');
+      expect(response.headers()['content-type']).toMatch(/^text\/markdown\b/);
+      expect(await response.text()).toBe(body);
+    }
+  }
+  for (const [path, accept] of [
+    ['/', '*/*'],
+    ['/', 'text/html, text/markdown;q=0.5'],
+    ['/zh/', 'text/markdown;q=0'],
+    ['/zh/docs/apisix/deployment-modes/', 'text/markdown'],
+  ]) {
+    const response = await request.get(path, { headers: { Accept: accept } });
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toMatch(/^text\/html\b/);
+  }
+});
+
 for (const prefix of ['', '/zh']) {
   const zh = Boolean(prefix);
   test(
@@ -88,6 +124,24 @@ for (const prefix of ['', '/zh']) {
       expect(await markdown.text()).toContain(
         await diagram.locator('#deployment-flow').innerText(),
       );
+      await expect(page.locator('.stat-row .stat')).toHaveCount(3);
+      await expect(page.locator('.stories strong')).toHaveText([
+        'Flipkart',
+        'Airwallex',
+        'DataVisor',
+        'Tencent Games',
+        'HONOR',
+        'Lenovo',
+      ]);
+      const tokenQuestion = page.locator('#common-questions details').filter({
+        has: page.locator('a[href$="/plugins/ai-rate-limiting/"]'),
+      });
+      await tokenQuestion.locator('summary').click();
+      await expect(tokenQuestion.locator('p')).toBeVisible();
+      await tokenQuestion.locator('a').click();
+      await expect(page).toHaveURL(prefix + '/docs/apisix/plugins/ai-rate-limiting/');
+      await expect(page.locator('h1')).toContainText('ai-rate-limiting');
+      await open('/');
       await page.locator('.topology a').click();
       await expect(page).toHaveURL(prefix + '/docs/apisix/deployment-modes/#decoupled');
       await expect(page.locator('h2#decoupled')).toBeInViewport();

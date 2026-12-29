@@ -9,6 +9,175 @@ export default function page({ counts, t, prefix, comparison }) {
     'Route, secure and monitor APIs and LLM traffic with Apache APISIX, an open source API gateway and AI gateway with 100+ plugins and Kubernetes support.',
     'Apache APISIX 是开源 API 网关与 AI 网关，支持动态路由、身份认证、负载均衡、模型代理和令牌配额，可在 Kubernetes 上部署。',
   );
+  const stories = [
+    [
+      'Flipkart',
+      'https://blog.flipkart.tech/unifying-the-gates-building-flipkarts-centralized-api-gateway-for-10x-scale-d2023feec352',
+      t(
+        'How Flipkart unified seller authentication and sessions across web and mobile',
+        '印度电商 Flipkart 如何统一卖家后台和移动应用的身份认证与会话管理（英文）',
+      ),
+    ],
+    [
+      'Airwallex',
+      prefix + '/blog/2021/11/03/airwallex-usercase/',
+      t(
+        'How Airwallex routes sign-in requests to the region that holds each user’s data',
+        '空中云汇如何将登录请求路由到用户数据所在的区域',
+      ),
+    ],
+    [
+      'DataVisor',
+      t('/blog/2023/12/19/datavisor-uses-apisix/', '/zh/blog/2023/12/01/datavisor-uses-apisix/'),
+      t(
+        'How DataVisor shifts traffic between Kubernetes clusters during upgrades',
+        'DataVisor 如何在升级期间将流量切换到备用 Kubernetes 集群',
+      ),
+    ],
+    [
+      'Tencent Games',
+      prefix + '/blog/2025/05/07/apisix-gateway-practice-in-tencent-timi/',
+      t(
+        'How TiMi Studio Group deploys game gateways on Kubernetes with GitOps',
+        '天美工作室群如何用 GitOps 在 Kubernetes 上部署游戏网关',
+      ),
+    ],
+    [
+      'HONOR',
+      prefix + '/blog/2025/04/27/apisix-honor-gateway-practice-in-massive-business/',
+      t(
+        'How HONOR reached 1 million QPS on one gateway cluster in Q4 2024',
+        '荣耀如何在 2024 年第四季度实现单集群每秒 100 万次请求',
+      ),
+    ],
+    [
+      'Lenovo',
+      '/blog/2023/06/02/lenovo-uses-apisix/',
+      t(
+        'How Lenovo combined decentralized gateways with a shared developer portal',
+        '联想如何用统一开发者门户管理分布式网关（英文）',
+      ),
+    ],
+  ];
+  const questions = [
+    [
+      t('What is Apache APISIX?', 'Apache APISIX 是什么？'),
+      t(
+        'Apache APISIX is an open source API gateway and AI gateway. It matches each request to a route, runs plugins such as authentication and rate limiting, then forwards the request to an upstream service or model.',
+        'Apache APISIX 是开源 API 网关和 AI 网关。它为请求匹配路由，执行身份认证、限流等插件，再将请求转发到上游服务或模型。',
+      ),
+      '/docs/apisix/architecture-design/apisix/',
+      t('Follow a request through APISIX', '了解请求处理流程'),
+    ],
+    [
+      t('How can I try APISIX locally?', '如何在本地运行 APISIX？'),
+      t(
+        'Start APISIX with Docker, create a route through the Admin API on port 9180, then send a request to port 9080 to check that it reaches your service.',
+        '使用 Docker 启动 APISIX，通过 9180 端口的 Admin API 创建路由，再向 9080 端口发送请求，确认请求能到达后端服务。',
+      ),
+      '/docs/apisix/getting-started/README/',
+      t('Docker quickstart', '用 Docker 快速上手'),
+    ],
+    [
+      t('Does APISIX require etcd?', 'APISIX 必须使用 etcd 吗？'),
+      t(
+        'No. In standalone mode, APISIX can read local YAML or JSON files or receive the full configuration through the Standalone Admin API. Traditional and decoupled deployments use etcd.',
+        '独立模式无需 etcd。APISIX 可以从本地 YAML 或 JSON 文件读取配置，也可以通过 Standalone Admin API 接收全量配置。传统部署和分离部署使用 etcd。',
+      ),
+      '/docs/apisix/deployment-modes/#standalone',
+      t('Configure standalone mode', '配置独立模式'),
+    ],
+    [
+      t(
+        'Does APISIX support Kubernetes Ingress and Gateway API?',
+        'APISIX 支持 Kubernetes Ingress 和 Gateway API 吗？',
+      ),
+      t(
+        'Yes. APISIX Ingress Controller translates Kubernetes Ingress, Gateway API HTTPRoute and ApisixRoute resources into gateway configuration. APISIX then routes requests to the matching services.',
+        '支持。APISIX Ingress Controller 将 Kubernetes Ingress、Gateway API 的 HTTPRoute 和 ApisixRoute 资源转换为网关配置，由 APISIX 将请求转发到匹配的服务。',
+      ),
+      '/ingress-controller/#case-formats',
+      t('Compare Kubernetes routing options', '对比 Kubernetes 路由配置方式'),
+    ],
+    [
+      t('Can APISIX act as a load balancer?', 'APISIX 能做负载均衡吗？'),
+      t(
+        'Yes. Add your service instances to an upstream and select a load balancing algorithm. Round robin with equal weights sends requests to each instance in turn.',
+        '可以。将多个服务实例添加到同一个上游，选择负载均衡算法。例如，使用轮询算法并设置相同权重，APISIX 就会依次将请求发给各个实例。',
+      ),
+      '/docs/apisix/getting-started/load-balancing/',
+      t('Set up load balancing', '配置负载均衡'),
+    ],
+    [
+      t('How do I protect an API with an API key?', '如何用 API 密钥保护接口？'),
+      t(
+        'Create a consumer with a key credential and enable the key-auth plugin on the route. By default, clients can send the key in the apikey request header.',
+        '为调用方创建消费者和密钥凭据，在路由上启用 key-auth 插件。默认情况下，客户端可以通过 apikey 请求头传递密钥。',
+      ),
+      '/docs/apisix/getting-started/key-authentication/',
+      t('Configure key authentication', '配置密钥认证'),
+    ],
+    [
+      t('How do I rate limit API requests per client?', '如何为每个调用方单独限流？'),
+      t(
+        'On an authenticated route, set the limit-count plugin’s key to consumer_name. Each consumer gets a separate request quota. Use Redis to share those counters across gateway nodes.',
+        '在已启用认证的路由上，将 limit-count 插件的计数键设为 consumer_name，每个消费者就有独立的请求额度。多台网关可以通过 Redis 共享计数器。',
+      ),
+      '/api-gateway/#case-limits',
+      t('See per-client rate limits', '查看按调用方限流的示例'),
+    ],
+    [
+      t('How do I run a canary release with APISIX?', '如何用 APISIX 做灰度发布？'),
+      t(
+        'Use the traffic-split plugin to send a share of requests to a new version. For example, start with weights of 9 and 1 for the stable and new versions. That sends about 10% of traffic to the new version.',
+        '使用 traffic-split 插件将部分流量分配给新版本。例如，将稳定版和新版的权重分别设置为 9 和 1，约 10% 的请求就会进入新版。',
+      ),
+      '/api-gateway/#case-rollout',
+      t('See a weighted rollout', '查看按权重分流的示例'),
+    ],
+    [
+      t(
+        'Can HTTP clients call a gRPC service through APISIX?',
+        'HTTP 客户端如何通过 APISIX 调用 gRPC 服务？',
+      ),
+      t(
+        'Yes. Register the Protobuf definition and map an HTTP route to a gRPC service and method with grpc-transcode. APISIX converts the request to gRPC and returns the response as JSON.',
+        '先注册 Protobuf 定义，再用 grpc-transcode 插件将 HTTP 路由映射到 gRPC 服务和方法。APISIX 将请求转换为 gRPC 调用，并以 JSON 格式返回响应。',
+      ),
+      '/api-gateway/#case-protocol',
+      t('Explore gRPC transcoding', '了解 gRPC 转码'),
+    ],
+    [
+      t('Can the same gateway handle APIs and LLMs?', '能否同时代理普通 API 和大模型请求？'),
+      t(
+        'Yes. Use regular routes for your services and enable ai-proxy or ai-proxy-multi on model routes. Both can share authentication policies while you set separate request and token limits.',
+        '可以。业务服务使用常规路由，模型路由启用 ai-proxy 或 ai-proxy-multi 插件。两类路由可共用认证策略，分别按请求数和 Token 用量限流。',
+      ),
+      '/ai-gateway/',
+      t('Explore the AI gateway', '了解 AI 网关'),
+    ],
+    [
+      t('How do I limit LLM token usage?', '如何限制大模型的 Token 用量？'),
+      t(
+        'Set a token budget and a time window with ai-rate-limiting. By default, the plugin counts both prompt and completion tokens. You can also limit just the input or the output.',
+        '通过 ai-rate-limiting 插件设置 Token 额度和时间窗口。插件默认统计输入和输出的 Token 总数，也可以只限制输入或只限制输出。',
+      ),
+      '/docs/apisix/plugins/ai-rate-limiting/',
+      t('Set a token budget', '设置 Token 额度'),
+    ],
+    [
+      t(
+        'Can APISIX switch models when a token quota runs out?',
+        'Token 额度用完后，APISIX 能自动切换模型吗？',
+      ),
+      t(
+        'Yes. In ai-proxy-multi, assign a lower priority to the backup model and enable the rate_limiting fallback strategy. When the primary model exhausts its quota, APISIX routes subsequent requests to the backup.',
+        '可以。在 ai-proxy-multi 中为备用模型设置较低的优先级，并启用 rate_limiting 回退策略。主模型的额度耗尽后，APISIX 会将后续请求转发给备用模型。',
+      ),
+      '/ai-gateway/#case-backup',
+      t('See model fallback in action', '查看模型切换示例'),
+    ],
+  ];
   const content = /* HTML */ `<section class="hero wrap" id="overview">
       <div class="intro">
         <p class="asf-badge">
@@ -271,31 +440,12 @@ export default function page({ counts, t, prefix, comparison }) {
         <span class="kicker">${t('Case studies', '用户案例')}</span>
         <h2 id="apisix-in-production">${t('APISIX in production', 'APISIX 生产实践')}</h2>
         <div>
-          <a href="${prefix}/blog/2025/05/07/apisix-gateway-practice-in-tencent-timi/"
-            ><strong>Tencent Games</strong
-            ><span
-              >${t(
-                'How TiMi Studio Group deploys game gateways on Kubernetes with GitOps',
-                '天美工作室群如何用 GitOps 在 Kubernetes 上部署游戏网关',
-              )}</span
-            >${icon('corner', 18)}</a
-          ><a href="${prefix}/blog/2025/04/27/apisix-honor-gateway-practice-in-massive-business/"
-            ><strong>HONOR</strong
-            ><span
-              >${t(
-                'How HONOR reached 1 million QPS on one gateway cluster in Q4 2024',
-                '荣耀如何在 2024 年第四季度实现单集群每秒 100 万次请求',
-              )}</span
-            >${icon('corner', 18)}</a
-          ><a href="/blog/2023/06/02/lenovo-uses-apisix/"
-            ><strong>Lenovo</strong
-            ><span
-              >${t(
-                'How Lenovo combined decentralized gateways with a shared developer portal',
-                '联想如何用统一开发者门户管理分布式网关（英文）',
-              )}</span
-            >${icon('corner', 18)}</a
-          >
+          ${stories
+            .map(
+              ([name, href, summary]) =>
+                `<a href="${href}"><strong>${name}</strong><span>${summary}</span>${icon('corner', 18)}</a>`,
+            )
+            .join('')}
         </div>
       </div>
     </section>
@@ -489,9 +639,6 @@ export default function page({ counts, t, prefix, comparison }) {
             </li>
             <li class="stat">
               <strong>${counts.ai}</strong><span>${t('AI plugins', 'AI 插件')}</span>
-            </li>
-            <li class="stat">
-              <strong>3</strong><span>${t('deployment modes', '部署模式')}</span>
             </li>
             <li class="stat">
               <strong>Apache 2.0</strong><span>${t('license', '开源协议')}</span>
@@ -838,65 +985,14 @@ export default function page({ counts, t, prefix, comparison }) {
         </h2>
       </div>
       <div class="answers">
-        <details>
-          <summary>
-            ${t('What is Apache APISIX?', 'Apache APISIX 是什么？')}${icon('chevron', 18)}
-          </summary>
-          <p>
-            ${t(
-              'Apache APISIX is an open source API gateway and AI gateway. It matches incoming requests to routes, applies configured plugins and forwards traffic to upstream services. See the ',
-              'Apache APISIX 是开源 API 网关和 AI 网关。它根据路由匹配请求、执行配置的插件并将流量转发到上游服务。参阅',
-            )}<a href="${prefix}/docs/apisix/architecture-design/apisix/"
-              >${t('request lifecycle', '网关架构')}</a
-            >${t('.', '。')}
-          </p>
-        </details>
-        <details>
-          <summary>
-            ${t(
-              'Can the same gateway handle APIs and LLMs?',
-              '能否同时代理普通 API 和模型请求？',
-            )}${icon('chevron', 18)}
-          </summary>
-          <p>
-            ${t(
-              'Yes. Use regular routes for your services and ',
-              '可以。业务服务通过常规路由访问，模型请求使用 ',
-            )}<a href="${prefix}/ai-gateway/">${t('AI Gateway plugins', 'AI 网关插件')}</a>${t(
-              ' for model requests. Configure provider access, routing and token limits per use case.',
-              '配置供应商、路由和令牌限额。',
-            )}
-          </p>
-        </details>
-        <details>
-          <summary>
-            ${t('Does APISIX require etcd?', 'APISIX 必须使用 etcd 吗？')}${icon('chevron', 18)}
-          </summary>
-          <p>
-            ${t(
-              'No. Traditional and decoupled deployments use etcd. In ',
-              '不一定。传统部署和分离部署使用 etcd。',
-            )}<a href="${prefix}/docs/apisix/deployment-modes/#standalone"
-              >${t('standalone mode', '独立模式')}</a
-            >${t(
-              ', APISIX can load local YAML or JSON files or receive the full configuration through the Standalone Admin API. Both options work without etcd.',
-              '无需 etcd，既可从本地 YAML 或 JSON 文件读取配置，也可通过 Standalone Admin API 接收全量配置。',
-            )}
-          </p>
-        </details>
-        <details>
-          <summary>
-            ${t('How can I try APISIX locally?', '如何在本地试用？')}${icon('chevron', 18)}
-          </summary>
-          <p>
-            ${t('Follow the ', '按照')}<a href="${prefix}/docs/apisix/getting-started/README/"
-              >${t('Docker quickstart', '快速入门')}</a
-            >${t(
-              '. Create a route through the Admin API on port 9180 and send a request through port 9080.',
-              '启动网关，通过 9180 端口的 Admin API 创建路由，再向 9080 端口发送请求。',
-            )}
-          </p>
-        </details>
+        ${questions
+          .map(
+            ([question, answer, href, label]) => `<details>
+              <summary>${question}${icon('chevron', 18)}</summary>
+              <p>${answer} <a href="${prefix + href}">${label}</a></p>
+            </details>`,
+          )
+          .join('')}
       </div>
     </section>
 

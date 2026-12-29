@@ -172,6 +172,27 @@ for (const prefix of ['', '/zh']) {
       );
     }
     if (route === '/') {
+      const schemas = schema.filter((item) => item['@type'] === 'FAQPage');
+      assert.equal(schemas.length, 1, path);
+      const [faq] = schemas;
+      const questions = $('#common-questions details');
+      assert.equal(questions.length, 12, path);
+      assert.equal(faq.mainEntity.length, questions.length, path);
+      assert.equal(new Set(faq.mainEntity.map((entry) => entry.name)).size, questions.length);
+      questions.each((i, el) => {
+        const question = $(el).find('summary').text().trim();
+        const answer = $(el).find('p').clone();
+        const link = answer.find('a');
+        const href = link.attr('href');
+        assert.equal(faq.mainEntity[i].name, question);
+        assert.equal(faq.mainEntity[i].acceptedAnswer.text, answer.text().trim());
+        const [target, anchor] = href.split('#');
+        assert.ok(href.startsWith(prefix + '/'), href);
+        const destination = page('out', target);
+        if (anchor) assert.equal(destination('#' + anchor).length, 1, href);
+        link.replaceWith('[' + link.text() + '](' + site + href + ')');
+        assert.ok(md.includes('### ' + question + '\n\n' + answer.text().trim()), question);
+      });
       assert.equal(
         schema.find((item) => item['@type'] === 'SoftwareApplication').description,
         $('meta[name="description"]').attr('content'),

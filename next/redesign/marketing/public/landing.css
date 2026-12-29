@@ -628,7 +628,7 @@ main .container {
 .stat-row,
 .hero-facts {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   margin: 0;
   padding: 0;
   gap: 30px;
@@ -692,6 +692,12 @@ main .container {
   --muted: #d3d9e2;
   padding-block: clamp(40px, 5vw, 72px);
 }
+.stories > div {
+  row-gap: 0;
+}
+.stories a {
+  border-bottom: 0;
+}
 .stories a:hover {
   color: inherit;
 }
@@ -721,6 +727,13 @@ main .container {
   background: white;
   border-bottom: 0;
 }
+@media (min-width: 761px) {
+  .page-home .questions > :first-child {
+    align-self: start;
+    position: sticky;
+    top: calc(var(--nav) + 28px);
+  }
+}
 .answers details {
   border-bottom: 1px solid var(--rule);
   padding-block: 21px;
@@ -741,6 +754,11 @@ main .container {
 .answers p {
   margin: 12px 32px 4px 0;
   font-size: 16px;
+}
+.page-home .answers p a {
+  display: block;
+  width: fit-content;
+  margin-top: 8px;
 }
 .answers details[open] .ico {
   transform: rotate(180deg);
@@ -1058,8 +1076,17 @@ main .definition-layout {
     margin-top: 8px;
   }
   .stat-row {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
+    grid-template-columns: 1.25fr 1fr auto;
+    gap: 10px;
+  }
+  .stat {
+    padding-left: 10px;
+  }
+  .stat strong {
+    font-size: clamp(17px, 5vw, 28px);
+  }
+  .stat span {
+    font-size: 13px;
   }
   .answers summary {
     font-size: 17px;
