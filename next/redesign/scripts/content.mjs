@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
-import { translatedId } from './sections.mjs';
+import { sectionAliases, translatedId } from './sections.mjs';
 import chinese from './zh.json' with { type: 'json' };
 
 const site = 'https://apisix.apache.org';
@@ -130,8 +130,7 @@ const movedSections = {
 };
 
 function restoreLinks($, content, path, localize) {
-  const aliases = chinese.anchors[path.replace(/^\/zh\/docs\/apisix\/(.*)\/$/, '$1')];
-  for (const [old, current] of Object.entries(aliases ?? {})) {
+  for (const [old, current] of Object.entries(sectionAliases(path))) {
     if (!content.find(`[id="${old}"]`).length) {
       content.find(`[id="${current}"]`).first().before($('<span></span>').attr('id', old));
     }
@@ -313,7 +312,7 @@ export function buildContent(source = join(root, '../dist'), out = join(root, 'g
     } catch {
       return href;
     }
-    const id = translatedId(targets.get(path), key);
+    const id = translatedId(targets.get(path), key, path);
     return id ? path + search + '#' + encodeURIComponent(id) : href;
   }
   function save(doc) {

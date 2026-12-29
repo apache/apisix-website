@@ -155,7 +155,9 @@ test('read examples, switch languages and return to the same plugin selection', 
   await expect(page.getByRole('tab', { name: 'DEB', exact: true })).toBeVisible();
 
   for (const [path, section, translated] of [
+    ['mtls', 'Protect Route', '保护路由'],
     ['mtls', 'See Also', '相关文档'],
+    ['getting-started/load-balancing', 'Enable Load Balancing', '启用负载均衡'],
     ['getting-started/load-balancing', 'What’s Next', '下一步'],
   ]) {
     await open('/docs/apisix/' + path + '/');
@@ -166,6 +168,13 @@ test('read examples, switch languages and return to the same plugin selection', 
     await expect(page).toHaveURL('/zh/docs/apisix/' + path + '/#' + encodeURIComponent(translated));
     await expect(page.locator('#' + translated)).toBeInViewport();
   }
+
+  // The Chinese guide has no matching section. Do not jump to the previous sibling.
+  await open('/docs/apisix/getting-started/README/#add-a-plugin');
+  await expect(page.locator('#add-a-plugin')).toBeInViewport();
+  await language();
+  await expect(page).toHaveURL('/zh/docs/apisix/getting-started/README/');
+  await expect(page.locator('h1')).toBeInViewport();
 
   await open('/docs/apisix/plugins/ai-proxy-multi/');
   await group.getByRole('tab', { name: 'Ingress Controller', exact: true }).click();

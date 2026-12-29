@@ -162,7 +162,7 @@ export function LanguageLink({
       onClick={(event) => {
         if (category) return;
         // A linked heading near the footer may never reach the top of the viewport.
-        const target = id && document.getElementById(hash);
+        const target = hash && document.getElementById(hash);
         if (window.scrollY > 0 && target && target.offsetHeight) {
           const top = target.getBoundingClientRect().top;
           const remaining =
@@ -172,9 +172,10 @@ export function LanguageLink({
         const current =
           window.scrollY > 0 &&
           Array.from(document.querySelectorAll<HTMLElement>('.reader :is(h2,h3,h4)[id]')).findLast(
-            (h) => h.offsetHeight && h.getBoundingClientRect().top < 130 && sections[h.id],
+            (h) => h.offsetHeight && h.getBoundingClientRect().top < 130,
           );
-        event.currentTarget.hash = current ? sections[current.id] : '';
+        event.currentTarget.hash =
+          current && Object.hasOwn(sections, current.id) ? sections[current.id] : '';
       }}
     >
       <Globe size={15} />

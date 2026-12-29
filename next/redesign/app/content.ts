@@ -57,7 +57,7 @@ export function sectionLinks(doc: Page, opposite: string) {
   const ids = new Set(zh.toc.map((h) => h.url.slice(1)));
   for (const h of en.toc) {
     const key = h.url.slice(1);
-    const match = translatedId(ids, key);
+    const match = translatedId(ids, key, zh.path);
     if (match) {
       if (doc === en) result[key] = match;
       else result[match] = key;
