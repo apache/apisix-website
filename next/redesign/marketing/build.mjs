@@ -103,7 +103,8 @@ function markdown($, path, title, description) {
   root.find('svg,button,.fabric,[aria-hidden=true]').remove();
   root.find('br').replaceWith(' ');
   root.find('.stories strong').after(' — ');
-  root.find('.stat strong').after(' ');
+  root.find('.stat strong, .evidence a > b').after(' ');
+  root.find('td .tier').before(' ');
   root.find('.flow-step .arrow').text(' → ');
   root.find('.chip-row span.chip + span.chip').before(', ');
   root.find('.release-meta > div').each((_, el) => {

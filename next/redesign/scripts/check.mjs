@@ -158,8 +158,20 @@ for (const prefix of ['', '/zh']) {
     assert.equal($('script[data-analytics=matomo]').length, 1, path);
     const schema = JSON.parse($('script[type="application/ld+json"]').text());
     assert.ok(schema.length, path + ' schema');
+    const md = read('out' + path + 'index.md');
+    for (const metric of $('.stat, .evidence a')) {
+      const value = $(metric).find('strong, b').text().trim();
+      const label = $(metric).find('span').text().trim();
+      assert.ok(md.includes(value + ' ' + label), path + ' Markdown metric: ' + label);
+    }
+    for (const tier of $('td .tier')) {
+      const href = new URL($(tier).prev('a').attr('href'), site + path);
+      assert.ok(
+        md.includes('](' + href + ') ' + $(tier).text().trim()),
+        path + ' Markdown: ' + href,
+      );
+    }
     if (route === '/') {
-      const md = read('out' + path + 'index.md');
       assert.equal(
         schema.find((item) => item['@type'] === 'SoftwareApplication').description,
         $('meta[name="description"]').attr('content'),
@@ -206,7 +218,7 @@ for (const prefix of ['', '/zh']) {
       2,
       path + ' Markdown index',
     );
-    assert.ok(read('out' + path + 'index.md').startsWith('# '), path);
+    assert.ok(md.startsWith('# '), path);
   }
   const hub = prefix + '/plugins/';
   const cards = page('out', hub);

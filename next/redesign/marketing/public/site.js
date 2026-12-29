@@ -154,7 +154,12 @@
         panels[i].hidden = i !== active;
       });
     }
-    buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
+    buttons.forEach((button, i) =>
+      button.addEventListener('click', () => {
+        select(i);
+        if (name === 'panel') history.replaceState(history.state, '', '#' + panels[i].id);
+      }),
+    );
     select(0);
     return { panels, select };
   });

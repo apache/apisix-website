@@ -106,6 +106,15 @@ for (const prefix of ['', '/zh']) {
       );
       await expect(page.locator('main h1')).toContainText(zh ? '荣耀' : 'Honor');
       await open('/');
+      await page.locator('[data-panel="mode-1"]').click();
+      await page.locator('#mode-1 a[href*="/plugins/ai-rate-limiting/"]').click();
+      await expect(page).toHaveURL(
+        (url) => url.pathname === prefix + '/docs/apisix/plugins/ai-rate-limiting/',
+      );
+      await expect(page.locator('main h1')).toContainText('ai-rate-limiting');
+      await page.goBack();
+      await expect(page.locator('#mode-1')).toBeInViewport();
+      await expect(page.locator('[data-panel="mode-1"]')).toHaveAttribute('aria-pressed', 'true');
       await page.locator('[data-panel="mode-2"]').click();
       await expect(page.locator('#mode-2')).toBeVisible();
       await page.locator('button[data-search]').click();

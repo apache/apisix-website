@@ -591,6 +591,9 @@ main .container {
 .page-home .more + .more {
   margin-top: 12px;
 }
+#workloads .example {
+  scroll-margin-top: 96px;
+}
 #why-apisix {
   padding-top: 0;
 }
