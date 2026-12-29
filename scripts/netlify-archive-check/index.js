@@ -18,7 +18,7 @@ exports.onPostBuild = ({ constants: { PUBLISH_DIR } }) => {
       if (!file) throw new Error(`Missing APISIX archive: ${locale}${route}`);
 
       const html = fs.readFileSync(file, 'utf8');
-      const assets = html.matchAll(/(?:src|href)="(\/(?:zh\/)?(?:assets|img)\/[^"?#]+)/g);
+      const assets = html.matchAll(/(?:src|href)="(\/(?:zh\/)?(?:(?:assets|img)\/[^"?#]+|opensearch\.xml))(?=["?#])/g);
       Array.from(assets).forEach(([, asset]) => {
         if (!fs.existsSync(path.join(PUBLISH_DIR, asset))) {
           throw new Error(`Missing archive asset: ${asset}`);

@@ -96,7 +96,7 @@ const pageName = apiId === 'admin-api' ? 'Admin API' : 'Control API';
 </DocPage>
 
 <style is:global>
-  html.reference-dark {
+  html.reference-dark:has(#api-reference-openapi:not([hidden])) {
     color-scheme: dark;
     --color-surface: #0d131d;
     --color-surface-alt: #1e293b;
