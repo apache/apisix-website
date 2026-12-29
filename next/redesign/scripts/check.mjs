@@ -70,6 +70,38 @@ for (const prefix of ['', '/zh']) {
     const result = index.find((entry) => entry.path === path);
     assert.deepEqual(result.headings, [], path + ' must not link to hidden fallback headings');
   }
+  for (const route of [
+    '/downloads/',
+    '/comparisons/',
+    '/blog/',
+    '/learning-center/',
+    '/team/',
+    '/integrations/',
+    '/docs/general/events/',
+  ]) {
+    const path = prefix + route;
+    const before = page('../dist', path);
+    const after = page('out', path);
+    for (const selector of ['link[rel=canonical]', 'link[hreflang]']) {
+      assert.deepEqual(tags(after, selector, 'href'), tags(before, selector, 'href'), path);
+    }
+    assert.equal(after('.mast').length, 1, path);
+    assert.equal(after('main h1').length, 1, path);
+    assert.equal(after('script[data-analytics=matomo]').length, 1, path);
+    for (const link of tags(after, '.release-actions a, .quick-links a', 'href')) {
+      const url = new URL(link, site + path);
+      if (url.origin !== site) continue;
+      assert.ok(existsSync('out' + url.pathname + 'index.html'), path + ' → ' + link);
+      if (url.hash) assert.equal(after(url.hash).length, 1, path + ' → ' + link);
+    }
+    if (route === '/downloads/') {
+      const sources = tags(before, '.download-options a', 'href');
+      assert.ok(sources.length > 0);
+      assert.deepEqual(tags(after, '.download-options a', 'href'), sources);
+      for (const url of sources)
+        assert.ok(read('out' + path + 'index.md').includes('](' + url + ')'), url);
+    }
+  }
   const comparison = prefix ? '/comparisons/apisix-vs-kong/' : '/learning-center/apisix-vs-kong/';
   for (const route of [
     '/',

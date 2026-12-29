@@ -1,3 +1,4 @@
+import { resourceLinks } from './content.mjs';
 import { buildMarketing } from '../marketing/build.mjs';
 import { existsSync, cpSync, readFileSync, writeFileSync } from 'node:fs';
 import { load } from 'cheerio';
@@ -12,6 +13,16 @@ cpSync('generated/search', 'out/search', { recursive: true });
 cpSync('generated/assets', 'out/assets', { recursive: true });
 
 for (const prefix of ['', '/zh']) {
+  // Keep the generated Markdown destinations in sync with the HTML adapters.
+  for (const article of ['apisix/building-apisix', 'helm-chart/FAQ']) {
+    const file = 'out' + prefix + '/docs/' + article + '/index.md';
+    if (!existsSync(file)) continue;
+    let text = readFileSync(file, 'utf8');
+    for (const [old, current] of Object.entries(resourceLinks)) {
+      text = text.replaceAll('](' + site + old + ')', '](' + site + current + ')');
+    }
+    writeFileSync(file, text);
+  }
   const hub = prefix + '/plugins/index.md';
   cpSync('generated' + hub, 'out' + hub);
   const path = prefix + '/docs/';

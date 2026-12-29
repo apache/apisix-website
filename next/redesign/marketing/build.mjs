@@ -3,6 +3,7 @@
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { load } from 'cheerio';
+import { buildResources } from './resources.mjs';
 import home from './home.mjs';
 import ai from './ai-gateway.mjs';
 import api from './api-gateway.mjs';
@@ -99,6 +100,10 @@ function markdown($, path, title, description) {
   const root = $('main').clone();
   root.find('svg,button,.fabric,[aria-hidden=true]').remove();
   root.find('br').replaceWith(' ');
+  root.find('.release-meta > div').each((_, el) => {
+    const pair = $(el);
+    pair.replaceWith($('<p></p>').text(plain(pair.find('dt')) + ' · ' + plain(pair.find('dd'))));
+  });
   root.find('a[href]').each((_, el) => {
     const link = $(el);
     const label = plain(link) || link.find('img').attr('alt');
@@ -109,7 +114,7 @@ function markdown($, path, title, description) {
     const node = $(el);
     if (node.parents('h2,h3,h4,summary,p,li,tr,a').length) return;
     const text = plain(node);
-    if (!text) return;
+    if (!text || text === description) return;
     if (el.name === 'pre') lines.push('```\n' + node.text() + '\n```');
     else if (el.name === 'tr')
       lines.push(
@@ -126,29 +131,36 @@ function markdown($, path, title, description) {
   return lines.join('\n\n') + '\n';
 }
 
-function renderPage(config) {
-  const { render, prefix, path, classes, style } = config;
-  const { title, description, content } = render(config);
-  const $ = astro(prefix + (render === home ? '/' : '/ai-gateway/'));
-  const footer = $('footer.site-footer').remove();
-  const announcement = $('.announcement').remove();
-  $('body')
-    .attr('class', classes)
-    .empty()
-    .append(navigation(config), `<main id="main">${content}</main>`, announcement, footer);
+function frame($, config) {
+  const { path, render, style } = config;
+  $('header.site-header').replaceWith(navigation(config));
+  $('main').attr('id', 'main').after($('.announcement').remove());
   decorateFooter($, config);
   $('#nav a')
     .filter((_, a) => $(a).attr('href') === path)
     .attr('aria-current', 'page')
     .closest('.menu')
     .addClass('current');
-  if (render === kong) $('#nav a[href$="/comparisons/"]').addClass('current');
-  addMetadata($, { ...config, title, description });
-  $('link[rel="stylesheet"]').remove();
-  for (const css of ['site', render !== home && 'product', style].filter(Boolean)) {
+  if (render) $('link[rel="stylesheet"]').remove();
+  for (const css of [
+    'site',
+    render && render !== home && 'product',
+    render ? style : 'resources',
+  ].filter(Boolean)) {
     $('head').append(`<link rel="stylesheet" href="/marketing/${css}.css">`);
   }
   $('head').append('<script defer src="/marketing/site.js"></script>');
+}
+
+function renderPage(config) {
+  const { render, prefix, path, classes } = config;
+  const { title, description, content } = render(config);
+  const $ = astro(prefix + (render === home ? '/' : '/ai-gateway/'));
+  $('main').html(content);
+  $('body').attr('class', classes);
+  frame($, config);
+  if (render === kong) $('#nav a[href$="/comparisons/"]').addClass('current');
+  addMetadata($, { ...config, title, description });
   mkdirSync(join(out, path), { recursive: true });
   writeFileSync(join(out, path, 'index.html'), $.html());
   writeFileSync(join(out, path, 'index.md'), markdown($, path, title, description));
@@ -184,21 +196,18 @@ export function buildMarketing() {
     });
 
     paths.push(...products.map(([, path]) => path));
-    const catalog = prefix + '/comparisons/';
-    const $ = astro(catalog);
-    const articles = [];
-    $('main a[href^="/learning-center/"]').each((_, node) => {
-      const a = $(node);
-      if (a.attr('href') === comparison.en) {
-        const [title, href, , description] = products.find(([, path]) => path === comparison[lang]);
-        a.attr('href', href);
-        a.find('h3').text(title);
-        a.find('p.desc').text(description);
-        return;
-      }
-      articles.push([plain(a.find('h2,h3')) || plain(a), a.attr('href'), 'Comparisons']);
+    const resources = buildResources({
+      dist,
+      out,
+      prefix,
+      t,
+      astro,
+      comparison: comparison[lang],
+      frame,
+      products,
+      markdown,
     });
-    writeFileSync(join(out, catalog, 'index.html'), $.html());
+    paths.push(prefix + '/downloads/');
     const docs = JSON.parse(readFileSync(join(out, 'search', lang + '.json'), 'utf8'));
     const compact = docs.map(({ title, path, scope, desc, aliases }) => [
       title,
@@ -211,12 +220,7 @@ export function buildMarketing() {
       desc?.slice(0, 120),
       aliases,
     ]);
-    const rows = [
-      ...products,
-      [plain($('main h1')), catalog, 'Comparisons'],
-      ...compact,
-      ...articles,
-    ];
+    const rows = [...products, ...compact, ...resources];
     writeFileSync(join(out, 'marketing', 'search-' + lang + '.json'), JSON.stringify(rows));
   }
   return paths;

@@ -23,6 +23,7 @@ type Page = {
   toc: TOCItemType[];
   tree: Root;
   versions: Entry[];
+  versionLabel?: string;
   markdownUrl?: string;
   openApiUrl?: string;
   prev?: Entry;

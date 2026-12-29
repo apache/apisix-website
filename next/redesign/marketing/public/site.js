@@ -131,6 +131,7 @@
       (links[next] || query).focus();
     }
   });
+  if (!document.body.matches('.page-ai,.page-home')) return;
   all('[data-copy]').forEach(
     (btn) =>
       (btn.onclick = async () => {

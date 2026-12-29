@@ -97,8 +97,14 @@ export default async function Content({ params }: Params) {
   const count = groups ? pluginCount(groups) : 0;
   const isHome = !hub && !html;
   const isKube = path.includes('/ingress-controller/');
+  const project = path.split('/docs/')[1]?.split('/')[0];
+  const resource = {
+    general: ['apisix-website', '/docs/general/join/'],
+    docker: ['apisix-docker', '/docs/docker/build/'],
+    'helm-chart': ['apisix-helm-chart', '/docs/helm-chart/apisix/'],
+  }[project];
   const links = [
-    { url: lang + start, name: 'APISIX', icon: Layers, active: !hub && !isHome && !isKube },
+    { url: lang + start, name: 'APISIX', icon: Layers, active: project === 'apisix' },
     { url: lang + ingress, name: 'Ingress Controller', icon: Network, active: isKube },
     { url: lang + '/plugins/', name: zh ? '插件中心' : 'Plugin Hub', icon: Blocks, active: hub },
   ];
@@ -213,7 +219,9 @@ export default async function Content({ params }: Params) {
           type: 'icon',
           label: 'GitHub',
           text: 'GitHub',
-          url: 'https://github.com/apache/' + (isKube ? 'apisix-ingress-controller' : 'apisix'),
+          url:
+            'https://github.com/apache/' +
+            (resource?.[0] ?? (isKube ? 'apisix-ingress-controller' : 'apisix')),
           icon: (
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z" />
@@ -307,8 +315,8 @@ export default async function Content({ params }: Params) {
                 {zh ? '文档' : 'Docs'}
               </a>
               <span>/</span>
-              <a href={lang + (isKube ? ingress : start)}>
-                {isKube ? 'Ingress Controller' : 'APISIX'}
+              <a href={lang + (resource?.[1] ?? (isKube ? ingress : start))}>
+                {doc.tree.name} {doc.versionLabel}
               </a>
               {path.includes('/plugins/') && (
                 <>

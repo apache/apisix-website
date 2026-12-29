@@ -7,7 +7,13 @@ import { translatedId } from './sections.mjs';
 import chinese from './zh.json' with { type: 'json' };
 
 const site = 'https://apisix.apache.org';
-const projects = { apisix: 'APISIX', 'ingress-controller': 'Ingress Controller' };
+const projects = {
+  apisix: 'APISIX',
+  'ingress-controller': 'Ingress Controller',
+  general: 'Community',
+  docker: 'Docker',
+  'helm-chart': 'Helm',
+};
 const root = resolve(import.meta.dirname, '..');
 const label = (el) => el.text().replace(/\s+/g, ' ').trim();
 
@@ -84,7 +90,7 @@ function navigation($, base, paths, zh, pluginNames) {
       });
   }
   const tree = {
-    name: projects[base.split('/').at(-2)],
+    name: zh && base.endsWith('/general/') ? '社区' : projects[base.split('/').at(-2)],
     children: children($('.docs-sidebar-tree > ul')),
   };
   if (!links.length) throw new Error(`No navigation found for ${base}`);
@@ -106,7 +112,14 @@ const movedPages = {
   '/hub/openid-connect': '/docs/apisix/plugins/openid-connect/',
   '/zh/docs/apisix/CHANGELOG/': 'https://github.com/apache/apisix/blob/master/CHANGELOG.md',
 };
+export const resourceLinks = {
+  '/docs/docker/build/#build-an-image-from-customizedpatched-source-code':
+    '/docs/docker/build/#build-an-image-from-locally-customizedpatched-source-code',
+  '/docs/ingress-controller/tutorials/check-crd-status':
+    ingressReference + 'configuration-troubleshoot/#inspect-synchronized-gateway-configurations',
+};
 const movedSections = {
+  ...resourceLinks,
   ['/docs/general/join/#' + encodeURIComponent('加入-slack-频道')]:
     '/zh/docs/general/join/#join-the-slack-channel',
   ['/docs/general/join/#' + encodeURIComponent('订阅邮件列表')]:
@@ -272,7 +285,7 @@ export function buildContent(source = join(root, '../dist'), out = join(root, 'g
   }
   const targets = new Map();
   function localize(href) {
-    if (!/^\/docs\/(apisix|ingress-controller|general)\//.test(href)) return href;
+    if (!/^\/docs\/(apisix|ingress-controller|general|docker|helm-chart)\//.test(href)) return href;
     const { pathname, search, hash } = new URL(href, site);
     const path = '/zh' + pathname.replace(/\/?$/, '/');
     if (!local(path)) return href;
@@ -339,12 +352,18 @@ export function buildContent(source = join(root, '../dist'), out = join(root, 'g
     });
     for (const project of Object.keys(projects)) {
       const base = home + project + '/';
+      // Release-only builds may omit the optional Docker and Helm checkouts.
+      if (['docker', 'helm-chart'].includes(project) && !existsSync(join(source, base))) continue;
       const paths = new Set(
         readdirSync(join(source, base), { recursive: true })
-          .filter((file) => file.endsWith('/index.html') && !/^(?:next\/|v?\d+\.)/.test(file))
+          .filter(
+            (file) => file.endsWith('/index.html') && !/^(?:next\/|(?:apisix-|v)?\d+\.)/.test(file),
+          )
           .sort()
           .map((file) => base + file.slice(0, -'index.html'.length)),
       );
+      // The community event index is a collection of links, not a Markdown article.
+      paths.delete(home + 'general/events/');
       let nav;
       for (const path of paths) {
         const $ = read(path);
@@ -372,6 +391,8 @@ export function buildContent(source = join(root, '../dist'), out = join(root, 'g
             return { title: label($(a)), url: local(article) ? article : landing };
           })
           .get();
+        const version = label($('.docs-sidebar > p'));
+        if (version) page.versionLabel = version;
         if ($('#api-reference-container').length) page.openApiUrl = site + path;
         article($, page, localize);
         save(page);
