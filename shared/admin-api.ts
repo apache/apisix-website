@@ -128,7 +128,7 @@ export function mountApiReference(
             container.hidden = false;
           },
           theme: 'default',
-          darkMode: false,
+          darkMode: reference.dataset.theme === 'dark',
           hideDarkModeToggle: true,
           hideClientButton: true,
           hideModels: true,

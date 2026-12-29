@@ -363,7 +363,7 @@ jobs:
           # product/resource pages, and shared Astro assets come from the Astro
           # build. Everything else in website/build (team, contribute, search,
           # sitemaps, .htaccess, robots) stays as Docusaurus produced it.
-          for path in index.html zh/index.html _astro \
+          for path in index.html index.md zh/index.html zh/index.md _astro \
                       blog zh/blog learning-center zh/learning-center \
                       articles zh/articles events zh/events \
                       integrations zh/integrations cookbooks zh/cookbooks \
@@ -508,6 +508,10 @@ jobs:
           # twin instead of the deliberately absent /blog/index.md.
           blog_post_twin=$(find website/build/blog -mindepth 2 -type f -name index.md -print -quit)
           test -n "$blog_post_twin"
+          for twin in index.md zh/index.md; do
+            test -s "website/build/$twin"
+            grep -Fq "](https://apisix.apache.org/$twin)" website/build/llms-full.txt
+          done
           test -f website/build/docs/apisix/plugins/cors/index.md
           test -f website/build/integrations/redis/index.md
           test -f website/build/cookbooks/redis-ai-cache/index.md

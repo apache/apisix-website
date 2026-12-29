@@ -122,7 +122,7 @@ module.exports = {
     hideableSidebar: true,
     announcementBar: {
       id: 'query',
-      backgroundColor: '#e8433e',
+      backgroundColor: '#bf3430',
       textColor: 'white',
       content:
         '\u{1F914} Introducing APISIX AI Gateway – Built for LLMs and AI workloads. <a target="_blank" rel="noopener noreferrer" href="/ai-gateway/"> Learn More</a>',

@@ -246,6 +246,31 @@ test('emits accurate text/markdown alternates and deduplicated llms.txt / llms-f
   expect(llmsFullBody).toContain(`${SITE}${enDoc}index.md`);
   expect(llmsFullBody).toContain(`${SITE}${zhTranslatedDoc}index.md`);
   expect(llmsFullBody).not.toContain(`${SITE}${zhFallbackDoc}index.md`);
+
+  for (const home of ['/', '/zh/']) {
+    const twin = `${home}index.md`;
+    await page.goto(home);
+    await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute('href', SITE + twin);
+    const response = await request.get(twin);
+    expect(response.status()).toBe(200);
+    const text = await response.text();
+    expect(text.startsWith(`# ${await page.locator('main h1').innerText()}\n\nSource: ${SITE}${home}\n`)).toBe(true);
+    expect(text).toContain(await page.locator('main .lead').innerText());
+    expect(text).toContain(`](${SITE}${home}docs/apisix/getting-started/README/)`);
+    for (const catalog of [llmsBody, llmsFullBody]) {
+      expect(catalog.split(`](${SITE}${twin})`)).toHaveLength(2);
+    }
+  }
+
+  for (const path of ['/zh/blog/2023/09/26/bi-weekly%20report/', '/zh/blog/2022/11/28/a-poor-man%E2%80%98s-api/']) {
+    const twin = `${path}index.md`;
+    expect(llmsFullBody).toContain(`](${SITE}${twin})`);
+    await page.goto(path);
+    await expect(page.locator('link[rel="alternate"][type="text/markdown"]')).toHaveAttribute('href', SITE + twin);
+    const response = await request.get(twin);
+    expect(response.status()).toBe(200);
+    expect(await response.text()).toContain(`\nSource: ${SITE}${path}\n`);
+  }
 });
 
 test('Learning Center readers can follow curated recommendations in order', async ({ page }) => {

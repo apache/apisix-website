@@ -4,6 +4,7 @@
  * levels in places (APISIX: Plugins > Observability > Loggers > 19 docs), so a
  * fixed-depth renderer silently drops whole categories.
  */
+import { docHref } from '../lib/doc-href.mjs';
 import type { SidebarNode } from '../lib/content';
 
 interface Props {
@@ -36,7 +37,7 @@ const containsActive = (n: SidebarNode): boolean =>
           <Astro.self nodes={node.items!} active={active} titleById={titleById} urlById={urlById} />
         </details>
       ) : node.id ? (
-        <a href={urlById(node.id)} class={node.id === active ? 'active' : ''} aria-current={node.id === active ? 'page' : undefined}>{titleById?.get(node.id) ?? node.id}</a>
+        <a href={docHref(urlById(node.id))} class={node.id === active ? 'active' : ''} aria-current={node.id === active ? 'page' : undefined}>{titleById?.get(node.id) ?? node.id}</a>
       ) : (
         <span>{node.label}</span>
       )}

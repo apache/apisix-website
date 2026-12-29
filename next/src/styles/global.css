@@ -1,8 +1,11 @@
 :root {
-  --color-primary: #e8433e;
+  --color-primary: #bf3430;
   --color-primary-dark: #9a2521;
   --color-text: #1c1e21;
   --color-text-soft: #525860;
+  --docsearch-primary-color: var(--color-primary);
+  --docsearch-highlight-color: var(--color-primary);
+  --docsearch-muted-color: var(--color-text-soft);
   --color-surface: #fff;
   --color-surface-alt: #f8f8fa;
   --color-border: #eaecef;
@@ -688,7 +691,6 @@ h2:hover .anchor-link, h3:hover .anchor-link, .anchor-link:focus-visible { opaci
 .docsearch-slot { margin-left: .5rem; }
 .docsearch-slot .DocSearch-Button { height: 36px; margin: 0; border-radius: 8px; background: var(--color-surface-alt); }
 .docsearch-slot .DocSearch-Button:hover { box-shadow: none; border-color: var(--color-hover-border); }
-:root { --docsearch-primary-color: var(--color-primary); --docsearch-highlight-color: var(--color-primary); }
 @media (max-width: 996px) { .docsearch-slot { display: none; } }
 
 /* ---------- docs version picker ---------- */

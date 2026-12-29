@@ -47,6 +47,15 @@ const pageName = apiId === 'admin-api' ? 'Admin API' : 'Control API';
 <DocPage entry={entry} activeId={entry.pathId} locale={locale} path={`/docs/apisix/${apiId}/`} sidebar={sidebar} titleById={titleById} urlById={urlById} editUrl={editUrl} versionLabel={`APISIX ${APISIX_DOCS_VERSION}`} versions={versionsFor(docsHref)} hideContent={Boolean(specUrl)}>
   <Fragment slot="reference">
     {specUrl && <section id="api-reference-openapi">
+      <script is:inline>
+        try {
+          const theme = localStorage.getItem('theme');
+          if (theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('reference-dark');
+            document.getElementById('api-reference-openapi').dataset.theme = 'dark';
+          }
+        } catch { /* Storage can be unavailable in a private window. */ }
+      </script>
       <nav class="api-toolbar" aria-label={zh ? 'API 文档导航' : 'API reference navigation'}>
         <div class="api-location">
           <a class="api-back" href={docsHref}>
@@ -85,3 +94,29 @@ const pageName = apiId === 'admin-api' ? 'Admin API' : 'Control API';
     </script>
   </Fragment>
 </DocPage>
+
+<style is:global>
+  html.reference-dark:has(#api-reference-openapi:not([hidden])) {
+    color-scheme: dark;
+    --color-surface: #0d131d;
+    --color-surface-alt: #1e293b;
+    --color-text: #edf2fa;
+    --color-text-soft: #bdc9da;
+    --color-border: #334155;
+    --color-code-bg: #1e293b;
+  }
+  .reference-dark .api-toolbar,
+  .reference-dark .api-version ul,
+  .reference-dark .api-download {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+  }
+  .reference-dark :is(.api-page-name, .api-version a, .api-action, .api-back, #api-reference-loading) {
+    color: var(--color-text);
+  }
+  .reference-dark :is(.api-version summary, .api-version a[aria-current], .api-toolbar a:hover) {
+    background: var(--color-surface-alt);
+    border-color: var(--color-border);
+    color: #ffaaa6;
+  }
+</style>

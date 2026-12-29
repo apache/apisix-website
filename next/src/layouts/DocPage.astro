@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import { docHref } from '../lib/doc-href.mjs';
 import SidebarNodes from '../components/SidebarNodes.astro';
 import { SITE, type Locale } from '../lib/site';
 import type { DocEntry, SidebarNode, VersionEntry } from '../lib/content';
@@ -25,6 +26,7 @@ const {
 } = Astro.props;
 const active = Astro.props.activeId ?? entry.id;
 const { Content } = entry.mod;
+const publicPath = docHref(path);
 
 const jsonLd = [{
   '@context': 'https://schema.org',
@@ -32,7 +34,7 @@ const jsonLd = [{
   headline: entry.title,
   description: entry.description,
   author: { '@type': 'Organization', name: 'Apache APISIX' },
-  mainEntityOfPage: `${SITE}${locale === 'zh' ? '/zh' : ''}${path}`,
+  mainEntityOfPage: `${SITE}${locale === 'zh' ? '/zh' : ''}${publicPath}`,
 }];
 
 /**
@@ -48,7 +50,7 @@ const rawCanonical = entry.canonical ?? entry.mod.frontmatter.canonical;
 const canonicalOverride = locale === 'zh'
   ? rawCanonical?.startsWith('https://docs.api7.ai/')
     ? rawCanonical.replace('https://docs.api7.ai', ZH_HUB)
-    : entry.hasTranslation ? rawCanonical : `${SITE}${path}`
+    : entry.hasTranslation ? rawCanonical : `${SITE}${publicPath}`
   : rawCanonical;
 const hasAlternate = entry.hasTranslation && !canonicalOverride;
 const markdownUrl = `${SITE}${locale === 'zh' && entry.hasTranslation ? '/zh' : ''}${path}index.md`;
@@ -57,7 +59,7 @@ const markdownUrl = `${SITE}${locale === 'zh' && entry.hasTranslation ? '/zh' : 
   title={entry.title}
   description={entry.description}
   locale={locale}
-  path={path}
+  path={publicPath}
   jsonLd={jsonLd}
   canonicalOverride={canonicalOverride}
   markdownUrl={markdownUrl}

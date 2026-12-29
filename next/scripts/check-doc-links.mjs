@@ -30,7 +30,7 @@ const broken = new Map();
     pages += 1;
     for (const [, url] of nav[0].matchAll(/href="(\/[^"#]*)"/g)) {
       checked += 1;
-      if (!fs.existsSync(path.join(dist, url, 'index.html'))) {
+      if (!fs.existsSync(path.join(dist, url.replace(/index\.html$/, ''), 'index.html'))) {
         if (!broken.has(url)) broken.set(url, path.relative(dist, p));
       }
     }

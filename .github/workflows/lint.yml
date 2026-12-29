@@ -5,6 +5,8 @@ on: [pull_request]
 jobs:
   astro-main-pages:
     name: Astro main pages
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3.1.0
@@ -78,9 +80,30 @@ jobs:
             exit 1
           fi
           test ! -f dist/zh/docs/apisix/deployment-modes/index.md
+      - name: Test Markdown negotiation with Apache httpd
+        working-directory: next
+        run: |
+          if [ ! -x /usr/sbin/apache2 ]; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends apache2-bin
+          fi
+          node scripts/check-apache-markdown.mjs
       - name: Test main pages on desktop and mobile
         working-directory: next
         run: npm run test:e2e
+      - name: Build and verify the Fumadocs preview
+        working-directory: next/redesign
+        run: |
+          npm ci
+          npm run format:check
+          npm run build
+          npm run check
+          ../node_modules/.bin/playwright install chromium --only-shell
+      - name: Test bilingual preview journeys
+        working-directory: next/redesign
+        run: npm test
+        env:
+          GH_TOKEN: ${{ github.token }}
   markdownlint:
     name: 🍇 Markdown
     runs-on: ubuntu-latest

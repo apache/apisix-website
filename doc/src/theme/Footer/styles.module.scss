@@ -1,6 +1,6 @@
 @import "../../css/util";
 
-$links-color: #707279;
+$links-color: var(--color-secondary-text);
 $margin: 8px;
 
 .container {

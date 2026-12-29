@@ -185,6 +185,7 @@ pgpv apache-apisix-********.asc apache-apisix-********</code></pre>
   .section-title p, .release-guide p { margin: 0; color: var(--color-text-soft); }
   .project-list { display: grid; gap: 1rem; }
   .project-card {
+    --project-fill: var(--project-color);
     display: grid;
     grid-template-columns: minmax(0, 1fr) 300px;
     gap: 2rem;
@@ -194,6 +195,10 @@ pgpv apache-apisix-********.asc apache-apisix-********</code></pre>
     border-radius: 8px;
     background: #fff;
   }
+  /* Keep the project accent on the card, with a darker fill behind white labels. */
+  [data-project="apache/apisix"] { --project-fill: var(--color-primary); }
+  [data-project="apache/apisix-java-plugin-runner"] { --project-fill: #a65600; }
+  [data-project="apache/apisix-python-plugin-runner"] { --project-fill: #0875ae; }
   .project-main { min-width: 0; }
   .project-heading { display: flex; gap: 1rem; align-items: flex-start; }
   .project-mark {
@@ -204,7 +209,7 @@ pgpv apache-apisix-********.asc apache-apisix-********</code></pre>
     width: 46px;
     height: 46px;
     border-radius: 8px;
-    background: var(--project-color);
+    background: var(--project-fill);
     color: #fff;
     font-size: 1.15rem;
     font-weight: 800;
@@ -228,9 +233,9 @@ pgpv apache-apisix-********.asc apache-apisix-********</code></pre>
     width: 100%;
     min-height: 46px;
     padding: .65rem .9rem;
-    border: 1px solid var(--project-color);
+    border: 1px solid var(--project-fill);
     border-radius: 8px;
-    background: var(--project-color);
+    background: var(--project-fill);
     color: #fff;
     font-weight: 700;
     cursor: pointer;
@@ -239,7 +244,7 @@ pgpv apache-apisix-********.asc apache-apisix-********</code></pre>
   .download-menu summary::-webkit-details-marker { display: none; }
   .download-menu summary::after { content: "▾"; margin-left: .75rem; }
   .download-menu[open] summary::after { transform: rotate(180deg); }
-  .download-menu summary:focus-visible { outline: 2px solid var(--project-color); outline-offset: 3px; }
+  .download-menu summary:focus-visible { outline: 2px solid var(--project-fill); outline-offset: 3px; }
   .download-options {
     position: absolute;
     z-index: 5;

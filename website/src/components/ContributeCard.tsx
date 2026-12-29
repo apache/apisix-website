@@ -18,15 +18,15 @@ const Card = styled.div<CommonStyleProps>`
   padding: 0.75rem 1.25rem;
 
   &:hover {
-    background-color: rgb(255, 241, 240, 0.2);
+    background-color: var(--color-secondary-bg);
     cursor: pointer;
 
     p {
-      color: rgb(232, 67, 62);
+      color: var(--color-primary);
     }
   }
 
-  background-color: ${(props) => (props.isShow ? 'rgb(255,241,240,0.2)' : '')};
+  background-color: ${(props) => (props.isShow ? 'var(--color-secondary-bg)' : '')};
 `;
 
 const ProjectTitle = styled.div`
@@ -40,7 +40,7 @@ const ProjectTitle = styled.div`
 const Title = styled.p<CommonStyleProps>`
   margin: 0;
   font-size: 1.5rem;
-  color: ${(props) => (props.isShow ? 'rgb(232, 67, 62)' : '')};
+  color: ${(props) => (props.isShow ? 'var(--color-primary)' : '')};
 `;
 
 const Issue = styled.div`
@@ -55,7 +55,7 @@ const Issue = styled.div`
 
 const ProjectDesc = styled.div<CommonStyleProps>`
   display: flex;
-  color: ${(props) => (props.isShow ? 'rgb(232, 67, 62)' : '')};
+  color: ${(props) => (props.isShow ? 'var(--color-primary)' : '')};
 `;
 
 const List = styled.div<CommonStyleProps>`
@@ -153,8 +153,8 @@ const ContributeCard: FC<ContributeCardProps> = (props) => {
                   <div
                     style={{
                       marginLeft: '0.25rem',
-                      fontSize: '0.5rem',
-                      color: '#333',
+                      fontSize: '0.75rem',
+                      color: 'var(--color-secondary-text)',
                     }}
                   >
                     {item.comments}

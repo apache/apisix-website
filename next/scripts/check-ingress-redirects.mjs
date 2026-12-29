@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parse } from 'smol-toml';
+import apisix from '../../config/apisix-versions.js';
+import { onPostBuild } from '../../scripts/netlify-archive-check/index.js';
+import mirrorRedirect from '../../netlify/edge-functions/mirror-redirect.mjs';
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const htaccessPath = path.resolve(scriptDirectory, '../../.htaccess');
@@ -221,3 +225,76 @@ assert.deepEqual(firstRedirect('/zh/learning-center/what-is-an-api-gateway/'), {
 });
 
 console.log(`Validated ${directRedirects.length} direct documentation redirects.`);
+
+// Netlify continues to static files and any remaining redirect rules on undefined.
+const netlify = parse(fs.readFileSync(new URL('../../netlify.toml', import.meta.url), 'utf8'));
+assert.deepEqual(netlify.edge_functions, [{ function: 'mirror-redirect', path: '/*' }]);
+assert.equal(netlify.redirects, undefined, 'A fallback redirect can loop back to Apache');
+assert(netlify.headers.some(({ for: pattern, values }) => (
+  pattern === '/*' && values['X-Robots-Tag'] === 'noindex'
+)));
+
+const mirror = 'https://apache-apisix.netlify.app';
+const branch = 'https://master--apache-apisix.netlify.app';
+const canonical = 'https://apisix.apache.org';
+
+function checkMirror(route, keepArchive = false) {
+  const suffix = `${route}?q=a%2Fb&lang=zh&lang=en`;
+  for (const origin of [mirror, branch]) {
+    const response = mirrorRedirect(new Request(origin + suffix));
+    if (origin === mirror && keepArchive) {
+      assert.equal(response, undefined, `Expected local archive at ${route}`);
+    } else {
+      assert.equal(response?.status, 301, origin + suffix);
+      assert.equal(response.headers.get('location'), canonical + suffix);
+    }
+  }
+}
+
+for (const locale of ['', '/zh']) {
+  for (const { label, href } of apisix.archivedVersions) {
+    const url = new URL(href);
+    assert.equal(url.origin, mirror);
+    checkMirror(locale + url.pathname, true);
+    checkMirror(`${locale}/docs/apisix/${label}`, true);
+  }
+  for (const version of [...apisix.versions, 'next', '3.90', '3.2-extra', '2.3', '2.16']) {
+    checkMirror(`${locale}/docs/apisix/${version}/plugins/key-auth/`);
+  }
+  for (const asset of ['/assets/js/main.js', '/assets/css/styles.css', '/img/logo2.svg', '/opensearch.xml']) {
+    checkMirror(locale + asset, true);
+  }
+  for (const plugin of ['key-auth/', 'missing/', '']) {
+    const route = `${locale}/docs/apisix/3.2/plugins/${plugin}`;
+    const redirect = firstRedirect(route);
+    assert.deepEqual(redirect, { status: 301, destination: mirror + route });
+    assert.equal(mirrorRedirect(new Request(redirect.destination)), undefined, `Loop at ${route}`);
+    checkMirror(route, true);
+  }
+}
+
+for (const route of ['/', '/zh/', '/blog/', '/downloads/', '/docs/apisix/', '/docs/ingress-controller/',
+  '/plugins/', '/zh/blog/%E6%B5%8B%E8%AF%95/', '//other.example/path']) {
+  checkMirror(route);
+}
+for (const host of ['deploy-preview-2186--apache-apisix.netlify.app', 'feature--apache-apisix.netlify.app',
+  'apache-apisix.netlify.app.example.org', 'apisix.apache.org', 'localhost']) {
+  assert.equal(mirrorRedirect(new Request(`https://${host}/blog/`)), undefined);
+}
+
+console.log(`Validated both Netlify mirrors and ${apisix.archivedVersions.length} archived versions in both locales.`);
+
+// A fresh website build without archived files must never replace the live archive.
+assert(netlify.plugins.some((plugin) => plugin.package === './scripts/netlify-archive-check'));
+const env = process.env;
+try {
+  const build = { constants: { PUBLISH_DIR: scriptDirectory } };
+  process.env = { ...env, SITE_NAME: 'apache-apisix', CONTEXT: 'production' };
+  assert.throws(() => onPostBuild(build), /Missing APISIX archive/);
+  for (const context of ['deploy-preview', 'branch-deploy']) {
+    process.env.CONTEXT = context;
+    onPostBuild(build);
+  }
+} finally {
+  process.env = env;
+}

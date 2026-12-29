@@ -1,7 +1,7 @@
 ---
 /** Full port of the production homepage: same sections, same copy, zero JS. */
 import Base from '../layouts/Base.astro';
-import { APISIX_SAME_AS, APISIX_SOFTWARE_ID, APISIX_SOURCE_CODE_JSONLD, t, localePrefix, SOCIAL_IMAGE, type Locale } from '../lib/site';
+import { APISIX_SAME_AS, APISIX_SOFTWARE_ID, APISIX_SOURCE_CODE_JSONLD, t, localePrefix, SITE, SOCIAL_IMAGE, type Locale } from '../lib/site';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -145,6 +145,7 @@ const SOFTWARE_APPLICATION_SCHEMA = {
     'Apache APISIX 是一个动态、高性能的开源 API 网关和 AI 网关，提供负载均衡、身份认证、限流限速、AI 代理、LLM 负载均衡等能力和 100+ 插件。')}
   locale={locale}
   path="/"
+  markdownUrl={`${SITE}${p}/index.md`}
   image={SOCIAL_IMAGE}
   jsonLd={[SOFTWARE_APPLICATION_SCHEMA, APISIX_SOURCE_CODE_JSONLD]}
 >

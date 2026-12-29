@@ -97,6 +97,8 @@ const apiIds = ['admin-api', 'control-api'];
 
       ['missing', 'invalid-json', 'invalid-spec', 'network', 'timeout', 'scalar-script'].forEach((mode) => {
         test(`${route} restores Markdown on ${mode}`, async ({ page }) => {
+          const darkTimeout = !version && mode === 'timeout';
+          if (darkTimeout) await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
           if (mode === 'timeout') await page.clock.install();
           if (mode === 'scalar-script') {
             await page.route('**/standalone.js', (request) => request.abort());
@@ -114,10 +116,16 @@ const apiIds = ['admin-api', 'control-api'];
             await requested;
             await expect(page.locator('#api-reference-loading')).toBeVisible();
             await expect(page.locator('#api-reference-markdown')).toBeHidden();
+            if (darkTimeout) await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(13, 19, 29)');
             await page.clock.fastForward(16000);
           }
           await expect(page.locator('#api-reference-markdown')).toBeVisible({ timeout: 16000 });
           await expect(page.locator('#api-reference-openapi')).toBeHidden();
+          if (darkTimeout) {
+            // Scalar's dark background must not bleed into the light Markdown layout.
+            await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+            expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe('dark');
+          }
           const hasNoOverflow = await page.evaluate(
             () => document.documentElement.scrollWidth <= window.innerWidth + 1,
           );

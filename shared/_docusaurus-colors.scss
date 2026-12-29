@@ -1,0 +1,18 @@
+// Shared by the archived docs and the remaining Docusaurus site pages.
+:root {
+  --ifm-color-primary: #ad2b27;
+  --color-primary: var(--ifm-color-primary);
+}
+
+html[data-theme="dark"] {
+  --ifm-color-primary: #ff988e;
+}
+
+html:root {
+  --docsearch-muted-color: var(--color-secondary-text);
+}
+
+.markdown .alert a {
+  color: var(--ifm-alert-foreground-color);
+  text-decoration: underline;
+}
