@@ -204,7 +204,15 @@ export function buildResources({
               .append(icon('download', 15)),
           );
       }
-      if (path === base || $('main article').length) {
+      if (path === prefix + '/blog/tags/case-studies/') {
+        rows.push([
+          t('Case studies', '用户案例'),
+          path,
+          t('Blog', '博客'),
+          '',
+          t('用户案例', 'Case studies'),
+        ]);
+      } else if (path === base || $('main article').length) {
         rows.push([
           $('main h1').first().text().trim(),
           path,

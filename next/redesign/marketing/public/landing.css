@@ -20,7 +20,7 @@ main .container {
 .page-home .hero h1 em {
   white-space: nowrap;
 }
-.page-home .hero h1 em:first-of-type {
+.page-home .hero h1 em:first-of-type:not(:only-of-type) {
   display: inline;
   color: var(--ink);
 }
@@ -396,6 +396,7 @@ main .container {
 .hero:lang(zh) .intro .lead {
   max-width: 24em;
   line-height: 1.75;
+  text-wrap: balance;
 }
 .hero:lang(zh) h1 em:last-child {
   display: inline;
@@ -499,13 +500,11 @@ main .container {
 }
 .alt,
 .definition-section,
-.questions,
-.page-home .pillar-section {
+.questions {
   background: #f8f9fa;
   border-block: 1px solid var(--rule);
 }
-.ai-gateway .badge,
-.why-block .badge {
+.ai-gateway .badge {
   font: 570 13px var(--mono);
   text-transform: uppercase;
   color: var(--red);
@@ -567,19 +566,30 @@ main .container {
 .chip:hover {
   border-color: #e68e88;
 }
-.arch-visual {
-  margin: 42px 0 0;
-  text-align: center;
+.arch .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+  align-items: center;
 }
-.arch-visual img {
-  width: min(900px, 100%);
-  height: auto;
+.arch .sub {
+  font-size: 17px;
+  margin-top: 20px;
 }
-.arch-visual figcaption {
-  max-width: 780px;
-  margin: 25px auto 0;
-  font-size: 14px;
-  color: var(--muted);
+.update-flow ol {
+  margin: 0 0 24px;
+  padding-left: 1.5em;
+}
+.update-flow li {
+  padding: 12px 0 12px 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.update-flow li::marker {
+  color: var(--red);
+  font-weight: 700;
+}
+.page-home .more + .more {
+  margin-top: 12px;
 }
 #why-apisix {
   padding-top: 0;
@@ -641,7 +651,7 @@ main .container {
   font-size: 15px;
 }
 .measures p {
-  font-size: 13px;
+  font-size: 14px;
   margin-top: 22px;
 }
 .measures p a,
@@ -650,34 +660,42 @@ main .container {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.page-home .pillar-section {
-  border: 0;
-  background: #fff;
-  padding-block: 0;
+.capabilities h2 {
+  margin-bottom: 32px;
 }
 .pillar {
   display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 8%;
+  grid-template-columns: 3fr 5fr 11rem;
+  gap: 4%;
   align-items: center;
-  padding-block: 52px;
-  border-bottom: 1px solid var(--rule);
+  padding-block: 28px;
+  border-top: 1px solid var(--rule);
 }
-.pillar-text p.sub {
-  font-size: 17px;
-  margin-top: 18px;
+.pillar .kicker {
+  margin-bottom: 8px;
 }
-.pillar-visual {
-  text-align: center;
+.pillar h3 {
+  font-size: 22px;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
 }
-.pillar-visual img {
-  width: 100%;
-  height: auto;
-  max-height: 225px;
+.pillar .more {
+  justify-self: end;
 }
-.pillar-section:nth-of-type(even) .pillar-visual {
-  grid-row: 1;
-  grid-column: 1;
+.proof-band {
+  background: #191c22;
+  color: #fff;
+  --rule: #414650;
+  --muted: #d3d9e2;
+  padding-block: clamp(40px, 5vw, 72px);
+}
+.stories a:hover {
+  color: inherit;
+}
+.stories .kicker,
+.stories .ico,
+.stories a:hover strong {
+  color: #ff968c;
 }
 .stories strong,
 .stories span {
@@ -977,6 +995,7 @@ main .definition-layout {
   .feature-grid,
   .provider-layout,
   .pillar,
+  .arch .container,
   #why-apisix .container {
     grid-template-columns: 100%;
     gap: 20px;
@@ -1014,19 +1033,23 @@ main .definition-layout {
   .ai-gateway .card {
     padding-block: 18px;
   }
-  .why-block,
-  .pillar-section:nth-of-type(even) .pillar-visual {
+  .why-block {
     grid-column: auto;
     grid-row: auto;
   }
   .pillar {
-    padding-block: 32px;
+    padding-block: 23px;
+    gap: 12px;
   }
-  .pillar-visual img {
-    max-height: 160px;
+  .pillar .more {
+    justify-self: start;
   }
-  .pillar-text p.sub {
-    font-size: 16px;
+  .switcher {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .switcher button span {
+    display: none;
   }
   .measures {
     margin-top: 8px;

@@ -92,11 +92,31 @@ for (const prefix of ['', '/zh']) {
       await expect(page).toHaveURL(prefix + '/docs/apisix/deployment-modes/#decoupled');
       await expect(page.locator('h2#decoupled')).toBeInViewport();
       await open('/');
+      await page.locator('#mode-0 a[href$="/api-gateway/"]').click();
+      await expect(page).toHaveURL(prefix + '/api-gateway/');
+      await expect(page.locator('main h1')).toBeVisible();
+      await open('/');
+      await page.locator('.stack a[title="Grafana"]').click();
+      await expect(page).toHaveURL(prefix + '/integrations/grafana/');
+      await expect(page.locator('h1')).toContainText('Grafana');
+      await open('/');
+      await page.locator('.stories a').filter({ hasText: 'HONOR' }).click();
+      await expect(page).toHaveURL(
+        prefix + '/blog/2025/04/27/apisix-honor-gateway-practice-in-massive-business/',
+      );
+      await expect(page.locator('main h1')).toContainText(zh ? '荣耀' : 'Honor');
+      await open('/');
       await page.locator('[data-panel="mode-2"]').click();
       await expect(page.locator('#mode-2')).toBeVisible();
       await page.locator('button[data-search]').click();
       const query = page.locator('dialog[open] input');
       const result = page.locator('dialog .results a').first();
+      await query.fill(zh ? '用户案例' : 'Case studies');
+      await expect(result).toHaveAttribute('href', prefix + '/blog/tags/case-studies/');
+      await result.click();
+      await expect(page.locator('.post-card').first()).toBeVisible();
+      await open('/');
+      await page.locator('button[data-search]').click();
       await query.fill('Kong');
       const comparison = zh ? '/comparisons/apisix-vs-kong/' : '/learning-center/apisix-vs-kong/';
       await expect(result).toHaveAttribute('href', prefix + comparison);

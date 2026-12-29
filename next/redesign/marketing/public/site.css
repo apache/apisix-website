@@ -1017,7 +1017,13 @@ body:lang(zh) p {
 }
 @media (max-width: 760px) {
   .tools {
-    gap: 14px;
+    gap: 0;
+    margin-right: -8px;
+  }
+  .tools :is(.search, .lang summary, .toggle) {
+    min-width: 40px;
+    min-height: 40px;
+    justify-content: center;
   }
   .source-link {
     display: none;

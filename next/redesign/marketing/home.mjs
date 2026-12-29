@@ -25,8 +25,8 @@ export default function page({ counts, t, prefix, comparison }) {
         </h1>
         <p class="lead">
           ${t(
-            'Apache APISIX routes, secures and monitors traffic between your applications, backend services and AI models.',
-            'Apache APISIX 统一管理应用、后端服务和 AI 模型之间的流量，支持动态路由、身份认证与可观测性。',
+            'Update routes without restarting Apache APISIX. Use one gateway to authenticate API and AI traffic, limit requests to services and set token budgets for models.',
+            'Apache APISIX 无需重启即可更新路由。API 和模型可共用认证策略，分别按请求数和 Token 用量限流。',
           )}
         </p>
         <div class="buttons">
@@ -112,7 +112,7 @@ export default function page({ counts, t, prefix, comparison }) {
           ><a href="${prefix}/docs/apisix/plugins/prometheus/" title="Prometheus">
             <img alt="" height="32" src="/img/integrations/icon-prometheus.svg" width="32" />
             <span>Prometheus</span> </a
-          ><a href="${prefix}/docs/apisix/plugins/prometheus/" title="Grafana">
+          ><a href="${prefix}/integrations/grafana/" title="Grafana">
             <img alt="" height="32" src="/img/integrations/grafana.svg" width="32" />
             <span>Grafana</span> </a
           ><a href="${prefix}/docs/apisix/plugins/kafka-logger/" title="Apache Kafka">
@@ -136,17 +136,22 @@ export default function page({ counts, t, prefix, comparison }) {
       </h2>
       <p class="sub">
         ${t(
-          ' High-performance traffic management for APIs, microservices, and LLM workloads — dynamic routing, load balancing, authentication, and observability. ',
-          ' 面向 API、微服务与 LLM 工作负载的高性能流量管理——动态路由、负载均衡、身份认证与可观测性。 ',
+          'Choose a workload to see how APISIX routes an API request, limits token usage or connects a Kubernetes service.',
+          '选择一种场景，查看如何转发 API 请求、限制模型用量或接入 Kubernetes 服务。',
         )}
       </p>
       <div class="switcher">
         <button aria-controls="mode-0" aria-pressed="true" data-panel="mode-0">
-          ${icon('routes', 19)}API Gateway</button
+          ${icon('routes', 19)}${t('API Gateway', 'API 网关')}</button
         ><button aria-controls="mode-1" aria-pressed="false" data-panel="mode-1">
-          ${icon('ai', 19)}AI Gateway</button
-        ><button aria-controls="mode-2" aria-pressed="false" data-panel="mode-2">
-          ${icon('layers', 19)}Kubernetes Ingress
+          ${icon('ai', 19)}${t('AI Gateway', 'AI 网关')}</button
+        ><button
+          aria-controls="mode-2"
+          aria-pressed="false"
+          data-panel="mode-2"
+          aria-label="Kubernetes Ingress"
+        >
+          ${icon('layers', 19)}<span>Kubernetes</span> Ingress
         </button>
       </div>
       <div class="example" id="mode-0">
@@ -154,10 +159,13 @@ export default function page({ counts, t, prefix, comparison }) {
           <h3>${t('Route a request to a service', '转发到后端服务')}</h3>
           <p>
             ${t(
-              'Match a path, choose an upstream and distribute requests across instances. Update routes without restarting APISIX.',
-              '匹配请求路径、指定上游并在实例之间分发请求。路由可动态更新。',
+              'Requests to /get go to httpbin.org on port 80. Add more upstream nodes to distribute requests using round robin.',
+              '将 /get 请求转发到 httpbin.org 的 80 端口。添加更多上游节点后，网关会按轮询策略分配请求。',
             )}
           </p>
+          <a class="more" href="${prefix}/api-gateway/"
+            >${t('Explore API Gateway', '了解 API 网关')}${icon('arrow', 16)}</a
+          >
           <a
             class="more"
             href="${t(
@@ -169,11 +177,11 @@ export default function page({ counts, t, prefix, comparison }) {
         </div>
         <div class="code">
           <div>
-            ${icon('term', 16)} Route · JSON<button data-copy type="button">
+            ${icon('term', 16)} ${t('Route', '路由')} · JSON<button data-copy type="button">
               ${icon('copy', 15)}<span>${t('Copy', '复制')}</span>
             </button>
           </div>
-          <pre><code>{
+          <pre><code class="language-json">{
   <span class="field">"uri"</span>: <span class="value">"/get"</span>,
   <span class="field">"upstream"</span>: {
     <span class="field">"type"</span>: <span class="value">"roundrobin"</span>,
@@ -189,21 +197,32 @@ export default function page({ counts, t, prefix, comparison }) {
           <h3>${t('Set a token budget', '设置模型令牌配额')}</h3>
           <p>
             ${t(
-              'Limit token use on a model route. APISIX counts the usage reported by the model provider and can reject subsequent requests.',
-              '按模型返回的用量计数，达到配额后拒绝后续请求。',
+              'Add this plugin to an ai-proxy route. Each gateway node has a budget of 1,000 tokens per 60 seconds. Once the budget is spent, later requests receive HTTP 429 until the window resets.',
+              '在 ai-proxy 路由的 plugins 中添加这段配置。每个网关节点每 60 秒有 1,000 个 Token 的配额，按模型返回的用量计数。配额用尽后，后续请求会收到 HTTP 429，直到下个窗口开始。',
             )}
           </p>
           <a class="more" href="${prefix}/ai-gateway/"
             >${t('Explore AI Gateway', '了解 AI 网关')}${icon('arrow', 16)}</a
           >
+          <a
+            class="more"
+            href="${prefix}/docs/apisix/plugins/ai-rate-limiting/#${t(
+              'apply-rate-limiting-with-ai-proxy',
+              '与-ai-proxy-一起应用速率限制',
+            )}"
+            >${t('See the full configuration', '查看完整配置')}${icon('arrow', 16)}</a
+          >
         </div>
         <div class="code">
           <div>
-            ${icon('term', 16)} Plugin excerpt · JSON<button data-copy type="button">
+            ${icon('term', 16)} ${t('Plugin excerpt', '插件片段')} · JSON<button
+              data-copy
+              type="button"
+            >
               ${icon('copy', 15)}<span>${t('Copy', '复制')}</span>
             </button>
           </div>
-          <pre><code>{
+          <pre><code class="language-json">{
   <span class="field">"ai-rate-limiting"</span>: {
     <span class="field">"limit"</span>: 1000,
     <span class="field">"time_window"</span>: 60,
@@ -228,11 +247,14 @@ export default function page({ counts, t, prefix, comparison }) {
         </div>
         <div class="code">
           <div>
-            ${icon('term', 16)} HTTPRoute · rules excerpt<button data-copy type="button">
+            ${icon('term', 16)} HTTPRoute · ${t('rules excerpt', 'rules 片段')}<button
+              data-copy
+              type="button"
+            >
               ${icon('copy', 15)}<span>${t('Copy', '复制')}</span>
             </button>
           </div>
-          <pre><code>rules:
+          <pre><code class="language-yaml">rules:
   - matches:
       - path:
           type: PathPrefix
@@ -244,44 +266,37 @@ export default function page({ counts, t, prefix, comparison }) {
       </div>
     </section>
 
-    <section class="section" id="start">
-      <h2 class="visually-hidden" id="${t('get-started-with-apache-apisix', '快速开始')}">
-        ${t('Get started with Apache APISIX', '快速开始')}
-      </h2>
-      <div class="container grid-3 pathways">
-        <a class="card" href="${prefix}/docs/apisix/getting-started/README/"
-          >${icon('term', 24)}
-          <h3>${t('Get started', '快速开始')}</h3>
-          <p>
-            ${t(
-              'Install APISIX and configure your first route in minutes.',
-              '几分钟内安装 APISIX 并配置你的第一条路由。',
-            )}
-          </p>
-          <p class="card-link">${t('Read the docs →', '阅读文档 →')}</p></a
-        ><a
-          class="card"
-          href="${t('/learning-center/what-is-an-api-gateway/', '/zh/learning-center/')}"
-          >${icon('book', 24)}
-          <h3>${t('Understand API gateways', '学习核心概念')}</h3>
-          <p>
-            ${t(
-              'Learn how an API gateway routes, secures, and observes traffic, and where Apache APISIX fits.',
-              'API 网关、AI 网关、限流限速、mTLS、Kubernetes 等。',
-            )}
-          </p>
-          <p class="card-link">${t('Read the API gateway guide →', '进入学习中心 →')}</p></a
-        ><a class="card" href="${prefix}/blog/"
-          >${icon('people', 24)}
-          <h3>${t('Case studies', '用户案例')}</h3>
-          <p>
-            ${t(
-              'See how teams run Apache APISIX in production at scale.',
-              '看看各团队如何在生产环境大规模运行 Apache APISIX。',
-            )}
-          </p>
-          <p class="card-link">${t('Read case studies →', '阅读用户案例 →')}</p></a
-        >
+    <section class="section proof-band">
+      <div class="wrap stories">
+        <span class="kicker">${t('Case studies', '用户案例')}</span>
+        <h2 id="apisix-in-production">${t('APISIX in production', 'APISIX 生产实践')}</h2>
+        <div>
+          <a href="${prefix}/blog/2025/05/07/apisix-gateway-practice-in-tencent-timi/"
+            ><strong>Tencent Games</strong
+            ><span
+              >${t(
+                'How TiMi Studio Group deploys game gateways on Kubernetes with GitOps',
+                '天美工作室群如何用 GitOps 在 Kubernetes 上部署游戏网关',
+              )}</span
+            >${icon('corner', 18)}</a
+          ><a href="${prefix}/blog/2025/04/27/apisix-honor-gateway-practice-in-massive-business/"
+            ><strong>HONOR</strong
+            ><span
+              >${t(
+                'How HONOR reached 1 million QPS on one gateway cluster in Q4 2024',
+                '荣耀如何在 2024 年第四季度实现单集群每秒 100 万次请求',
+              )}</span
+            >${icon('corner', 18)}</a
+          ><a href="/blog/2023/06/02/lenovo-uses-apisix/"
+            ><strong>Lenovo</strong
+            ><span
+              >${t(
+                'How Lenovo combined decentralized gateways with a shared developer portal',
+                '联想如何用统一开发者门户管理分布式网关（英文）',
+              )}</span
+            >${icon('corner', 18)}</a
+          >
+        </div>
       </div>
     </section>
 
@@ -309,7 +324,7 @@ export default function page({ counts, t, prefix, comparison }) {
           >
           <span class="chip">OpenAI</span><span class="chip">Anthropic</span
           ><span class="chip">AWS Bedrock</span><span class="chip">DeepSeek</span
-          ><span class="chip">Ollama</span><span class="chip">+ more</span>
+          ><span class="chip">Ollama</span><span class="chip">${t('and more', '更多模型')}</span>
         </p>
         <div class="grid-3">
           <a class="card" href="${prefix}/docs/apisix/plugins/ai-proxy/"
@@ -339,7 +354,12 @@ export default function page({ counts, t, prefix, comparison }) {
                 '指定哪些上游故障会触发重试或切换到备用模型。',
               )}
             </p></a
-          ><a class="card" href="${prefix}/docs/apisix/plugins/ai-rate-limiting/"
+          ><a
+            class="card"
+            href="${prefix}/docs/apisix/plugins/ai-rate-limiting/#${t(
+              'load-balance-and-rate-limit-by-consumers',
+              '按消费者进行负载均衡和速率限制',
+            )}"
             >${icon('shield', 24)}
             <h3>${t('Token rate limiting', '令牌限流')}</h3>
             <p>
@@ -353,8 +373,8 @@ export default function page({ counts, t, prefix, comparison }) {
             <h3>${t('Prompt security', '提示词防护')}</h3>
             <p>
               ${t(
-                'Guardrails, content moderation, and prompt decoration before requests reach the model.',
-                '在请求抵达模型之前检查提示词并审核内容。',
+                'Check prompts against allow and deny patterns before forwarding them to the model.',
+                '在转发给模型之前，按允许和拒绝规则检查提示词。',
               )}
             </p></a
           ><a class="card" href="${prefix}/docs/apisix/plugins/ai-prompt-template/"
@@ -378,31 +398,51 @@ export default function page({ counts, t, prefix, comparison }) {
 
     <section class="section arch" id="architecture">
       <div class="container">
-        <p class="kicker">${t('Architecture', '架构')}</p>
-        <h2 id="${t('dynamic-by-design-built-on-nginx-and-etcd', '为动态而生-基于-nginx-与-etcd')}">
-          ${t('Dynamic by design, built on NGINX and etcd', '为动态而生，基于 NGINX 与 etcd')}
-        </h2>
-        <p class="sub">
-          ${t(
-            'APISIX applies plugins as requests arrive. With etcd, route updates reach the cluster while it serves traffic.',
-            'APISIX 在处理请求时执行插件策略。通过 etcd，集群中的网关节点可在线同步路由变更。',
-          )}
-        </p>
-        <figure class="arch-visual reveal">
-          <img
-            alt="${t('Apache APISIX architecture diagram', 'Apache APISIX 架构图')}"
-            height="738"
-            loading="lazy"
-            src="/img/architecture.svg"
-            width="1200"
-          />
-          <figcaption>
+        <div>
+          <p class="kicker">${t('Architecture', '架构')}</p>
+          <h2
+            id="${t('dynamic-by-design-built-on-nginx-and-etcd', '为动态而生-基于-nginx-与-etcd')}"
+          >
             ${t(
-              'NGINX handles connections while APISIX updates routes and reloads plugins as traffic flows.',
-              'NGINX 负责连接处理，APISIX 支持在线更新路由和热加载插件。',
+              'How does APISIX update routes without a restart?',
+              'APISIX 如何在不重启的情况下更新路由？',
             )}
-          </figcaption>
-        </figure>
+          </h2>
+          <p class="sub">
+            ${t(
+              'In a decoupled deployment, NGINX continues to handle connections while APISIX updates routing rules across the cluster.',
+              '在分离部署模式下，APISIX 在线同步集群的路由规则，NGINX 持续处理连接。',
+            )}
+          </p>
+        </div>
+        <div class="update-flow">
+          <ol>
+            <li>
+              ${t('Submit a route change through the Admin API.', '通过 Admin API 提交路由变更。')}
+            </li>
+            <li>
+              ${t(
+                'The control plane writes the new configuration to etcd.',
+                '控制面将新配置写入 etcd。',
+              )}
+            </li>
+            <li>
+              ${t(
+                'Data plane nodes pick up the change and update routes in memory.',
+                '数据面节点监听变更，在内存中更新路由。',
+              )}
+            </li>
+          </ol>
+          <a class="more" href="${prefix}/docs/apisix/deployment-modes/"
+            >${t('Compare deployment modes', '对比部署模式')}${icon('arrow', 16)}</a
+          >
+          <a class="more" href="/img/architecture.svg"
+            >${t('View the full architecture diagram (SVG)', '查看完整架构图（英文 SVG）')}${icon(
+              'arrow',
+              16,
+            )}</a
+          >
+        </div>
       </div>
     </section>
 
@@ -411,28 +451,25 @@ export default function page({ counts, t, prefix, comparison }) {
         <h2
           id="${t('building-for-large-scale-high-value-systems', '适用于超大规模-复杂的业务系统')}"
         >
-          ${t('Building for large-scale, high value systems', '适用于超大规模、复杂的业务系统')}
+          ${t('What can you extend with APISIX plugins?', 'APISIX 插件能扩展哪些能力？')}
         </h2>
         <p class="sub">
           ${t(
-            'Apache APISIX is an open-source API gateway for routing, securing, and managing traffic to APIs and microservices at scale.',
-            'Apache APISIX 是云原生开源 API 网关，可用于大规模 API 和微服务流量的路由、安全与流量管理。',
+            'Authenticate requests on a route, set rate limits per consumer and trace calls to upstream services. Write custom plugins for your own policies.',
+            '在路由上启用认证，按调用方设置限流策略，追踪对上游服务的请求。还可以编写自定义插件实现业务策略。',
           )}
         </p>
         <div class="why-block">
-          <p class="badge solid">${t('Why APISIX API Gateway?', '为什么选择 APISIX API 网关？')}</p>
-          <h3 class="feature-headline">
+          <h3>${t('Explore the plugin catalog', '浏览插件中心')}</h3>
+          <p>
             ${t(
-              'Give teams a shared place to manage API traffic.',
-              '让不同团队在同一个网关上管理 API 流量。',
-            )}
-          </h3>
-          <p class="feature-lead">
-            ${t(
-              'Apache APISIX provides 100+ open-source plugins and gateway-level capabilities for traffic management, security, observability, and protocol handling.',
-              'Apache APISIX 提供 100+ 开源插件，以及面向流量管理、安全、可观测性和协议处理的网关能力。',
+              'Look up a plugin by name or filter by category to find configuration examples.',
+              '按名称搜索或按类别筛选插件，查看参数说明和配置示例。',
             )}
           </p>
+          <a class="cta-link" href="${prefix}/plugins/"
+            >${t('Browse plugins →', '查看全部插件 →')}</a
+          >
           <p>
             ${t(' Evaluating open-source options?   ', ' 正在评估开源方案？   ')}<a
               class="cta-link"
@@ -440,17 +477,15 @@ export default function page({ counts, t, prefix, comparison }) {
                 '/learning-center/open-source-api-gateway-comparison/',
                 '/zh/comparisons/',
               )}"
-              >${t(
-                ' Compare API gateway architectures, extensibility, Kubernetes support, and operations → ',
-                ' 查看 API 网关对比与选型内容 → ',
-              )}</a
+              >${t(' Compare open source API gateways → ', ' 查看 API 网关对比与选型内容 → ')}</a
             >
           </p>
         </div>
         <div class="measures">
           <ul class="stat-row" role="list">
             <li class="stat">
-              <strong>${counts.plugins}</strong><span>${t('open-source plugins', '开源插件')}</span>
+              <strong>${counts.plugins}</strong>
+              <span>${t('open-source plugins', '开源插件')}</span>
             </li>
             <li class="stat">
               <strong>${counts.ai}</strong><span>${t('AI plugins', 'AI 插件')}</span>
@@ -459,7 +494,7 @@ export default function page({ counts, t, prefix, comparison }) {
               <strong>3</strong><span>${t('deployment modes', '部署模式')}</span>
             </li>
             <li class="stat">
-              <strong>Apache 2.0</strong><span>${t('licensed', '开源协议')}</span>
+              <strong>Apache 2.0</strong><span>${t('license', '开源协议')}</span>
             </li>
           </ul>
           <p>
@@ -495,7 +530,7 @@ export default function page({ counts, t, prefix, comparison }) {
               width="30"
             />
             <span>Prometheus</span> </a
-          ><a class="chip" href="${prefix}/docs/apisix/plugins/prometheus/" title="Grafana">
+          ><a class="chip" href="${prefix}/integrations/grafana/" title="Grafana">
             <img alt="" height="30" loading="lazy" src="/img/integrations/grafana.svg" width="30" />
             <span>Grafana</span> </a
           ><a class="chip" href="${prefix}/docs/apisix/plugins/datadog/" title="Datadog">
@@ -665,140 +700,132 @@ export default function page({ counts, t, prefix, comparison }) {
       </div>
     </section>
 
-    <section class="section pillar-section">
-      <div class="container pillar">
-        <div class="pillar-text">
+    <section class="wrap section capabilities">
+      <h2>${t('API gateway capabilities', 'API 网关核心能力')}</h2>
+      <div class="pillar">
+        <div>
           <p class="kicker">${t('Performance', '性能')}</p>
-          <h2 id="${t('ultimate-performance', '极致的性能体验')}">
+          <h3 id="${t('ultimate-performance', '极致的性能体验')}">
             ${t('Match routes quickly', '快速匹配路由')}
-          </h2>
-          <p class="sub">
-            ${t(
-              'APISIX uses a radix tree to match requests to routes. An etcd watch keeps routing rules in sync across gateway nodes.',
-              'APISIX 使用基数树匹配路由，通过监听 etcd 变更在网关节点之间同步规则。',
-            )}
-          </p>
+          </h3>
         </div>
-        <div class="pillar-visual reveal">
-          <img
-            alt=""
-            height="746"
-            loading="lazy"
-            src="/img/infographs/performance.svg"
-            width="603"
-          />
-        </div>
+        <p>
+          ${t(
+            'APISIX uses a radix tree to match requests to routes. An etcd watch keeps routing rules in sync across gateway nodes.',
+            'APISIX 使用基数树匹配路由，通过监听 etcd 变更在网关节点之间同步规则。',
+          )}
+        </p>
+        <a class="more" href="${prefix}/docs/apisix/router-radixtree/"
+          >${t('Route matching', '路由匹配')}${icon('arrow', 16)}</a
+        >
       </div>
-    </section>
-
-    <section class="section pillar-section">
-      <div class="container pillar flip">
-        <div class="pillar-text">
+      <div class="pillar">
+        <div>
           <p class="kicker">${t('Security', '安全')}</p>
-          <h2 id="${t('shield-against-the-malicious', '阻拦恶意程序')}">
+          <h3 id="${t('shield-against-the-malicious', '阻拦恶意程序')}">
             ${t('Control access to each API', '按 API 控制访问权限')}
-          </h2>
-          <p class="sub">
-            ${t(
-              'Authenticate callers with API keys, JWTs or OpenID Connect. Use Keycloak for authorization and configure CORS for browser access.',
-              '通过 API 密钥、JWT 或 OpenID Connect 验证调用方身份，使用 Keycloak 管理授权，并为浏览器访问配置 CORS。',
-            )}
-          </p>
+          </h3>
         </div>
-        <div class="pillar-visual reveal">
-          <img alt="" height="787" loading="lazy" src="/img/infographs/security.svg" width="1783" />
-        </div>
+        <p>
+          ${t(
+            'Authenticate callers with API keys, JWTs or OpenID Connect. Use Keycloak for authorization and configure CORS for browser access.',
+            '通过 API 密钥、JWT 或 OpenID Connect 验证调用方身份，使用 Keycloak 管理授权，并为浏览器访问配置 CORS。',
+          )}
+        </p>
+        <a class="more" href="${prefix}/docs/apisix/plugins/openid-connect/"
+          >OpenID Connect${icon('arrow', 16)}</a
+        >
       </div>
-    </section>
-
-    <section class="section pillar-section">
-      <div class="container pillar">
-        <div class="pillar-text">
-          <p class="kicker">${t('Scalability and availability', '高可用与可扩展性')}</p>
-          <h2 id="${t('scales-with-your-users', '与用户一起扩容')}">
-            ${t('Scales with your users', '按业务需求扩展')}
-          </h2>
-          <p class="sub">
-            ${t(
-              'Extend APISIX with custom plugins, match requests with your own routing logic and choose how to balance traffic across service instances.',
-              '用自定义插件扩展网关能力，通过路由规则筛选请求，并选择适合服务的负载均衡算法。',
-            )}
-          </p>
+      <div class="pillar">
+        <div>
+          <p class="kicker">${t('Extensibility', '可扩展性')}</p>
+          <h3 id="${t('scales-with-your-users', '与用户一起扩容')}">
+            ${t('Customize load balancing', '自定义负载均衡策略')}
+          </h3>
         </div>
-        <div class="pillar-visual reveal">
-          <img alt="" height="779" loading="lazy" src="/img/infographs/scale.svg" width="998" />
-        </div>
+        <p>
+          ${t(
+            'Extend APISIX with custom plugins, match requests with your own routing logic and choose how to balance traffic across service instances.',
+            '用自定义插件扩展网关能力，通过路由规则筛选请求，并选择适合服务的负载均衡算法。',
+          )}
+        </p>
+        <a class="more" href="${prefix}/docs/apisix/terminology/upstream/"
+          >${t('Upstreams', '上游配置')}${icon('arrow', 16)}</a
+        >
       </div>
-    </section>
-
-    <section class="section pillar-section">
-      <div class="container pillar flip">
-        <div class="pillar-text">
-          <p class="kicker">${t('Fully dynamic', '完全动态')}</p>
-          <h2 id="${t('save-dev-time-design-what-matters', '热更新-节省开发时间')}">
-            ${t('Update routing rules as traffic flows', '热更新，节省开发时间')}
-          </h2>
-          <p class="sub">
-            ${t(
-              'Adjust traffic weights and reload plugins while APISIX serves requests. Health checks and circuit breakers help protect upstream services.',
-              '在线调整流量权重、热加载插件。使用健康检查和服务熔断保护后端服务。',
-            )}
-          </p>
+      <div class="pillar">
+        <div>
+          <p class="kicker">${t('Traffic management', '流量管理')}</p>
+          <h3 id="${t('save-dev-time-design-what-matters', '热更新-节省开发时间')}">
+            ${t('Update routing rules as traffic flows', '在线调整流量权重')}
+          </h3>
         </div>
-        <div class="pillar-visual reveal">
-          <img alt="" height="640" loading="lazy" src="/img/infographs/dynamic.svg" width="1057" />
-        </div>
+        <p>
+          ${t(
+            'Adjust traffic weights and reload plugins while APISIX serves requests. Health checks and circuit breakers help protect upstream services.',
+            '在线调整流量权重、热加载插件。使用健康检查和服务熔断保护后端服务。',
+          )}
+        </p>
+        <a class="more" href="${prefix}/docs/apisix/plugins/traffic-split/"
+          >${t('Traffic splitting', '流量分配')}${icon('arrow', 16)}</a
+        >
       </div>
-    </section>
-
-    <section class="section pillar-section">
-      <div class="container pillar">
-        <div class="pillar-text">
+      <div class="pillar">
+        <div>
           <p class="kicker">${t('Multi-platform and protocol', '多平台、多协议')}</p>
-          <h2 id="${t('create-once-run-anywhere', '一次创建-随处运行')}">
-            ${t('Create once, run anywhere', '一次创建，随处运行')}
-          </h2>
-          <p class="sub">
-            ${t(
-              'Apache APISIX can run on bare metal or Kubernetes, giving teams deployment flexibility across infrastructure environments. It supports HTTP-to-gRPC transcoding, WebSocket, gRPC, Dubbo, MQTT proxy, and ARM64.',
-              'Apache APISIX 可运行于裸机和 Kubernetes，为团队在不同基础设施环境中部署网关提供灵活性。它支持 HTTP 到 gRPC 转换、WebSocket、gRPC、Dubbo、MQTT 代理和 ARM64。',
-            )}
-          </p>
+          <h3 id="${t('create-once-run-anywhere', '一次创建-随处运行')}">
+            ${t('Connect different protocols', '连接不同协议的服务')}
+          </h3>
         </div>
-        <div class="pillar-visual reveal">
-          <img
-            alt=""
-            height="244"
-            loading="lazy"
-            src="/img/infographs/multiplatform.svg"
-            width="543"
-          />
-        </div>
+        <p>
+          ${t(
+            'Apache APISIX can run on bare metal or Kubernetes, giving teams deployment flexibility across infrastructure environments. It supports HTTP-to-gRPC transcoding, WebSocket, gRPC, Dubbo, MQTT proxy, and ARM64.',
+            'Apache APISIX 可运行于裸机和 Kubernetes，为团队在不同基础设施环境中部署网关提供灵活性。它支持 HTTP 到 gRPC 转换、WebSocket、gRPC、Dubbo、MQTT 代理和 ARM64。',
+          )}
+        </p>
+        <a class="more" href="${prefix}/docs/apisix/plugins/grpc-transcode/"
+          >${t('gRPC transcoding', 'gRPC 转码')}${icon('arrow', 16)}</a
+        >
       </div>
     </section>
 
-    <section class="wrap section stories">
-      <span class="kicker">${t('Case studies', '用户案例')}</span>
-      <h2 id="apisix-in-production">${t('APISIX in production', 'APISIX 生产实践')}</h2>
-      <div>
-        <a href="/blog/2025/05/07/apisix-gateway-practice-in-tencent-timi/"
-          ><strong>Tencent Games</strong
-          ><span>${t('How TiMi Studio Group manages game traffic', '腾讯天美的游戏网关实践')}</span
-          >${icon('corner', 18)}</a
-        ><a href="/blog/2025/04/27/apisix-honor-gateway-practice-in-massive-business/"
-          ><strong>HONOR</strong
-          ><span
-            >${t(
-              'Running a gateway for large-scale mobile services',
-              '荣耀的海量业务网关实践',
-            )}</span
-          >${icon('corner', 18)}</a
-        ><a href="/blog/2023/06/02/lenovo-uses-apisix/"
-          ><strong>Lenovo</strong
-          ><span>${t('How Lenovo uses Apache APISIX', '联想如何使用 APISIX')}</span>${icon(
-            'corner',
-            18,
-          )}</a
+    <section class="section" id="start">
+      <h2 class="visually-hidden" id="${t('get-started-with-apache-apisix', '快速开始')}">
+        ${t('Get started with Apache APISIX', '快速开始')}
+      </h2>
+      <div class="container grid-3 pathways">
+        <a class="card" href="${prefix}/api-gateway/#case-rollout"
+          >${icon('routes', 24)}
+          <h3>${t('Try a canary release', '体验灰度发布')}</h3>
+          <p>
+            ${t(
+              'Start with 10% of traffic on a new version and adjust the split between releases.',
+              '先让新版本接收 10% 的流量，再调整两个版本之间的流量权重。',
+            )}
+          </p>
+          <p class="card-link">${t('Adjust the traffic split →', '调整流量比例 →')}</p></a
+        ><a
+          class="card"
+          href="${t('/learning-center/what-is-an-api-gateway/', '/zh/learning-center/')}"
+          >${icon('book', 24)}
+          <h3>${t('Understand API gateways', '学习核心概念')}</h3>
+          <p>
+            ${t(
+              'Learn how an API gateway routes, secures, and observes traffic, and where Apache APISIX fits.',
+              'API 网关、AI 网关、限流限速、mTLS、Kubernetes 等。',
+            )}
+          </p>
+          <p class="card-link">${t('Read the API gateway guide →', '进入学习中心 →')}</p></a
+        ><a class="card" href="${prefix}/blog/tags/case-studies/"
+          >${icon('people', 24)}
+          <h3>${t('Case studies', '用户案例')}</h3>
+          <p>
+            ${t(
+              'See how teams run Apache APISIX in production at scale.',
+              '看看各团队如何在生产环境大规模运行 Apache APISIX。',
+            )}
+          </p>
+          <p class="card-link">${t('Read case studies →', '阅读用户案例 →')}</p></a
         >
       </div>
     </section>
@@ -817,8 +844,8 @@ export default function page({ counts, t, prefix, comparison }) {
           </summary>
           <p>
             ${t(
-              'Apache APISIX is an open source API gateway. It matches incoming requests to routes, applies configured plugins and forwards traffic to upstream services. See the ',
-              'Apache APISIX 是开源 API 网关。它根据路由匹配请求、执行配置的插件并将流量转发到上游服务。参阅',
+              'Apache APISIX is an open source API gateway and AI gateway. It matches incoming requests to routes, applies configured plugins and forwards traffic to upstream services. See the ',
+              'Apache APISIX 是开源 API 网关和 AI 网关。它根据路由匹配请求、执行配置的插件并将流量转发到上游服务。参阅',
             )}<a href="${prefix}/docs/apisix/architecture-design/apisix/"
               >${t('request lifecycle', '网关架构')}</a
             >${t('.', '。')}
@@ -847,13 +874,13 @@ export default function page({ counts, t, prefix, comparison }) {
           </summary>
           <p>
             ${t(
-              'Traditional and decoupled deployments use etcd. In ',
-              '传统模式和控制面与数据面分离的部署使用 etcd。',
-            )}<a href="${prefix}/docs/apisix/deployment-modes/"
+              'No. Traditional and decoupled deployments use etcd. In ',
+              '不一定。传统部署和分离部署使用 etcd。',
+            )}<a href="${prefix}/docs/apisix/deployment-modes/#standalone"
               >${t('standalone mode', '独立模式')}</a
             >${t(
-              ', APISIX loads routes from local YAML or JSON files.',
-              '可以从本地配置文件读取路由，无需运行 etcd 集群。',
+              ', APISIX can load local YAML or JSON files or receive the full configuration through the Standalone Admin API. Both options work without etcd.',
+              '无需 etcd，既可从本地 YAML 或 JSON 文件读取配置，也可通过 Standalone Admin API 接收全量配置。',
             )}
           </p>
         </details>
@@ -862,12 +889,11 @@ export default function page({ counts, t, prefix, comparison }) {
             ${t('How can I try APISIX locally?', '如何在本地试用？')}${icon('chevron', 18)}
           </summary>
           <p>
-            ${t('Follow the ', '在隔离环境按')}<a
-              href="${prefix}/docs/apisix/getting-started/README/"
+            ${t('Follow the ', '按照')}<a href="${prefix}/docs/apisix/getting-started/README/"
               >${t('Docker quickstart', '快速入门')}</a
             >${t(
-              ' in an isolated environment. Create a route through the Admin API on port 9180 and send a request through port 9080.',
-              '启动网关，确认管理接口可用，再创建路由并发送请求。',
+              '. Create a route through the Admin API on port 9180 and send a request through port 9080.',
+              '启动网关，通过 9180 端口的 Admin API 创建路由，再向 9080 端口发送请求。',
             )}
           </p>
         </details>

@@ -80,7 +80,9 @@ function addMetadata($, { en, zh, path, lang, title, description, render }) {
     if (lang === 'zh') delete article.datePublished;
     entries.push({ ...article, ...common, headline: title, mainEntityOfPage: url });
     $('meta[property="og:type"]').attr('content', 'article');
-  } else if (render !== home) {
+  } else if (render === home) {
+    entries.find((entry) => entry['@type'] === 'SoftwareApplication').description = description;
+  } else {
     entries.push({ '@context': 'https://schema.org', '@type': 'WebPage', ...common, name: title });
   }
   const questions = $('.answers details')
@@ -100,6 +102,10 @@ function markdown($, path, title, description) {
   const root = $('main').clone();
   root.find('svg,button,.fabric,[aria-hidden=true]').remove();
   root.find('br').replaceWith(' ');
+  root.find('.stories strong').after(' — ');
+  root.find('.stat strong').after(' ');
+  root.find('.flow-step .arrow').text(' → ');
+  root.find('.chip-row span.chip + span.chip').before(', ');
   root.find('.release-meta > div').each((_, el) => {
     const pair = $(el);
     pair.replaceWith($('<p></p>').text(plain(pair.find('dt')) + ' · ' + plain(pair.find('dd'))));
@@ -115,8 +121,14 @@ function markdown($, path, title, description) {
     if (node.parents('h2,h3,h4,summary,p,li,tr,a').length) return;
     const text = plain(node);
     if (!text || text === description) return;
-    if (el.name === 'pre') lines.push('```\n' + node.text() + '\n```');
-    else if (el.name === 'tr')
+    if (el.name === 'pre') {
+      const language = node
+        .find('code')
+        .attr('class')
+        ?.match(/\blanguage-(\w+)/)?.[1];
+      if (language) lines.push(plain(node.prev()));
+      lines.push('```' + (language || '') + '\n' + node.text() + '\n```');
+    } else if (el.name === 'tr')
       lines.push(
         '- ' +
           node

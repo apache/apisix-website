@@ -158,6 +158,25 @@ for (const prefix of ['', '/zh']) {
     assert.equal($('script[data-analytics=matomo]').length, 1, path);
     const schema = JSON.parse($('script[type="application/ld+json"]').text());
     assert.ok(schema.length, path + ' schema');
+    if (route === '/') {
+      const md = read('out' + path + 'index.md');
+      assert.equal(
+        schema.find((item) => item['@type'] === 'SoftwareApplication').description,
+        $('meta[name="description"]').attr('content'),
+      );
+      for (const label of ['OpenAI, Anthropic, AWS Bedrock', 'HONOR — ', 'Standalone Admin API']) {
+        assert.ok(md.includes(label), path + ' Markdown: ' + label);
+      }
+      for (const code of $('.example pre code')) {
+        const language = $(code).hasClass('language-json') ? 'json' : 'yaml';
+        const label = $(code).closest('.code').find('div').first().clone();
+        label.find('button, svg').remove();
+        assert.ok(
+          md.includes(label.text().trim() + '\n\n```' + language + '\n' + $(code).text() + '\n```'),
+          path + ' ' + language,
+        );
+      }
+    }
     if (route === '/docs/') {
       const groups = schema.filter((entry) => entry['@type'] === 'CollectionPage');
       assert.equal(groups.length, 1, path + ' schema');
