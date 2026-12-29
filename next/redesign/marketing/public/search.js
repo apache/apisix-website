@@ -37,7 +37,7 @@ function lookup(row, q, every) {
   const direct =
     title === q || slug === q || (site && alias === q)
       ? 0
-      : title.startsWith(q) || known || (site && norm(row.project) === q)
+      : (title.startsWith(q) && every(title)) || known || (site && norm(row.project) === q)
         ? 1
         : title.includes(q) && every(title)
           ? 3
@@ -64,7 +64,7 @@ function lookup(row, q, every) {
     const score =
       name === q
         ? 2
-        : name.startsWith(q)
+        : name.startsWith(q) && every(name)
           ? 3
           : name.includes(q) && every(name)
             ? 4

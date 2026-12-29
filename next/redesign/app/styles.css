@@ -1374,6 +1374,13 @@ body {
   html {
     scroll-padding-top: 105px;
   }
+  /* Offset article anchors without scrolling the page when the sticky menu takes focus. */
+  html:has(.article-layout) {
+    scroll-padding-top: 0;
+  }
+  .reader [id] {
+    scroll-margin-top: 112px;
+  }
   #nd-page {
     padding: 27px 5.25% 46px;
   }

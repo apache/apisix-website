@@ -200,6 +200,8 @@ for (const prefix of ['', '/zh']) {
       await page.locator('button[data-search]').click();
       const query = page.locator('dialog[open] input');
       const result = page.locator('dialog .results a').first();
+      await query.fill('CAS');
+      await expect(result).toHaveAttribute('href', prefix + '/docs/apisix/plugins/cas-auth/');
       await query.fill(zh ? '用户案例' : 'Case studies');
       await expect(result).toHaveAttribute('href', prefix + '/blog/tags/case-studies/');
       await result.click();

@@ -114,6 +114,26 @@ test('read examples, switch languages and return to the same plugin selection', 
   await expect(page).toHaveURL('/zh/docs/apisix/plugins/ai-proxy/#' + encodeURIComponent('示例'));
   await expect(page.locator('#示例')).toBeInViewport();
 
+  await page
+    .locator('#属性')
+    .evaluate((heading) => heading.scrollIntoView({ behavior: 'instant' }));
+  await language();
+  await expect(page).toHaveURL('/docs/apisix/plugins/ai-proxy/#attributes');
+  await expect(page.locator('#attributes')).toBeInViewport();
+
+  const deb = page.locator('#通过-deb-仓库安装');
+  await open('/zh/docs/apisix/installation-guide/#通过-deb-仓库安装');
+  await expect(deb).toBeInViewport();
+  await page.getByRole('tab', { name: 'RPM', exact: true }).click();
+  await expect(deb).toBeHidden();
+  if (isMobile) await page.locator('[data-toc-popover] button').click();
+  await page.getByRole('link', { name: '通过 DEB 仓库安装', exact: true }).click();
+  await expect(page.getByRole('tab', { name: 'DEB', exact: true })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(deb).toBeInViewport();
+
   await open('/docs/apisix/plugins/ai-proxy-multi/');
   await group.getByRole('tab', { name: 'Ingress Controller', exact: true }).click();
   const nested = group.locator('.doc-tabs').first();

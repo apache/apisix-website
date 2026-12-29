@@ -72,6 +72,17 @@ export function enableTabs(article: Element, zh: boolean) {
   }
   reveal();
   window.addEventListener('hashchange', reveal, options);
+  // Switching tabs can hide the current fragment. Reusing its link fires no hashchange.
+  document.addEventListener(
+    'click',
+    (event) => {
+      if (!location.hash || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return;
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (link?.hash === location.hash) reveal();
+    },
+    options,
+  );
   return () => controller.abort();
 }
 
