@@ -120,6 +120,11 @@ test('read examples, switch languages and return to the same plugin selection', 
   await language();
   await expect(page).toHaveURL('/docs/apisix/plugins/ai-proxy/#attributes');
   await expect(page.locator('#attributes')).toBeInViewport();
+  await page.locator('.to-top').click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await language();
+  await expect(page).toHaveURL('/zh/docs/apisix/plugins/ai-proxy/');
+  await expect(page.locator('h1')).toBeInViewport();
 
   const deb = page.locator('#通过-deb-仓库安装');
   await open('/zh/docs/apisix/installation-guide/#通过-deb-仓库安装');
@@ -132,6 +137,17 @@ test('read examples, switch languages and return to the same plugin selection', 
     'aria-selected',
     'true',
   );
+  await expect(deb).toBeInViewport();
+
+  await page.getByRole('tab', { name: 'RPM', exact: true }).click();
+  await expect(deb).toBeHidden();
+  await page.keyboard.press('ControlOrMeta+k');
+  await dialog.locator('input').fill('通过 DEB 仓库安装');
+  await expect(dialog.locator('[role=option][aria-selected=true]')).toContainText(
+    '通过 DEB 仓库安装',
+  );
+  await page.keyboard.press('Enter');
+  await expect(dialog).not.toBeVisible();
   await expect(deb).toBeInViewport();
 
   await open('/docs/apisix/plugins/ai-proxy-multi/');

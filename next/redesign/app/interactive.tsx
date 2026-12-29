@@ -160,14 +160,13 @@ export function LanguageLink({
       href={filteredLink(href + (id ? '#' + encodeURIComponent(id) : ''), query)}
       lang={zh ? 'en' : 'zh-CN'}
       onClick={(event) => {
-        if (!category && window.scrollY > 0) {
-          const current = Array.from(
-            document.querySelectorAll<HTMLElement>('.reader :is(h2,h3,h4)[id]'),
-          ).findLast(
+        if (category) return;
+        const current =
+          window.scrollY > 0 &&
+          Array.from(document.querySelectorAll<HTMLElement>('.reader :is(h2,h3,h4)[id]')).findLast(
             (h) => h.offsetHeight && h.getBoundingClientRect().top < 130 && sections[h.id],
           );
-          if (current) event.currentTarget.hash = sections[current.id];
-        }
+        event.currentTarget.hash = current ? sections[current.id] : '';
       }}
     >
       <Globe size={15} />

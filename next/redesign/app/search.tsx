@@ -17,6 +17,7 @@ import {
 } from 'fumadocs-ui/components/dialog/search';
 import { Blocks, BookOpen, CornerDownLeft, Hash, Network, X } from 'lucide-react';
 import { norm, search, searchLabels, type Entry } from '../marketing/public/search.js';
+import { revealFragment } from './article-tabs';
 import './search.css';
 
 function highlight(text: string, pattern: RegExp | null) {
@@ -79,7 +80,11 @@ export function SearchDocs(props: SharedProps) {
         id: url,
         // Some search results use the original Astro renderer, which has no Next payload.
         type: 'action' as const,
-        onSelect: () => window.location.assign(url),
+        onSelect: () => {
+          if (location.hash && new URL(url, location.href).href === location.href)
+            requestAnimationFrame(revealFragment);
+          else window.location.assign(url);
+        },
         node: (
           <>
             <Icon size={17} aria-hidden />
