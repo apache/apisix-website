@@ -32,7 +32,9 @@ if (process.env.EXPECT_DOCUSARUS_ROUTES === 'true') {
       // Docusaurus pins its newest release at a versioned path, too.
       await page.locator('.theme-doc-version-banner a').click();
       await expect(page).toHaveURL(docs + versions.at(-1) + '/' + plugin);
-      await expect(page.locator('.theme-doc-version-badge')).toContainText(versions.at(-1));
+      await expect(page.locator('.theme-doc-version-badge')).toHaveText(
+        'Version: ' + versions.at(-1),
+      );
       await page.locator('footer a[href="' + prefix + '/plugins/"]').click();
       await expect(page).toHaveURL(prefix + '/plugins/');
       await page.locator('[data-plugin="ai-proxy"]').click();
