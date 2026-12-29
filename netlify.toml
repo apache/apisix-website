@@ -1,21 +1,15 @@
-# Apache serves apisix.apache.org independently of this file.
-# Match only the two long-lived mirrors. Deploy previews must stay browsable.
-# Force redirects even when a static file exists at the requested path.
-[[redirects]]
-  from = "https://apache-apisix.netlify.app/*"
-  to = "https://apisix.apache.org/:splat"
-  status = 301
-  force = true
+# The main mirror must retain the archived docs and their static assets.
+# A catch-all redirect here would send archived plugin pages back to Apache.
+[[edge_functions]]
+  function = "mirror-redirect"
+  path = "/*"
 
-[[redirects]]
-  from = "https://master--apache-apisix.netlify.app/*"
-  to = "https://apisix.apache.org/:splat"
-  status = 301
-  force = true
-
-# Keep preview pages out of search results.
+# Keep preview and archive pages out of search results.
 [[headers]]
   for = "/*"
 
   [headers.values]
     X-Robots-Tag = "noindex"
+
+[[plugins]]
+  package = "./scripts/netlify-archive-check"
