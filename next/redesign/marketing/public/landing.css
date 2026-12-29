@@ -27,19 +27,8 @@ main .container {
 .page-home .hero h1 em:last-child {
   display: block;
 }
-.page-home .hero .asf-badge {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  font-size: 14px;
-  font-weight: 540;
-  letter-spacing: -0.016em;
-  color: #363f4a;
-  margin: 0;
-  width: fit-content;
-}
-.asf-badge .pulse {
-  margin-left: 3px;
+.page-home .hero h1 {
+  margin-top: 0;
 }
 .hero .intro .lead {
   margin-top: 21px;
@@ -628,10 +617,12 @@ main .container {
 .stat-row,
 .hero-facts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   margin: 0;
   padding: 0;
   gap: 30px;
+}
+.stat-row {
+  grid-template-columns: 1fr 1fr 2fr;
 }
 .stat {
   list-style: none;
@@ -929,6 +920,9 @@ main .definition-layout {
   }
 }
 @media (max-width: 1000px) {
+  .stat strong {
+    font-size: 2.7vw;
+  }
   .hero h1,
   .night .hero h1,
   .hero:lang(zh) h1 {
@@ -988,9 +982,6 @@ main .definition-layout {
     max-width: 32em;
     font-size: 16px;
     margin: 18px 0 23px;
-  }
-  .hero .intro .asf-badge {
-    font-size: 13px;
   }
   .hero .btn,
   .night .intro .buttons .btn {
@@ -1076,14 +1067,17 @@ main .definition-layout {
     margin-top: 8px;
   }
   .stat-row {
-    grid-template-columns: 1.25fr 1fr auto;
-    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .stat-row .foundation {
+    grid-column: 1 / -1;
   }
   .stat {
     padding-left: 10px;
   }
   .stat strong {
-    font-size: clamp(17px, 5vw, 28px);
+    font-size: clamp(20px, 6vw, 28px);
   }
   .stat span {
     font-size: 13px;

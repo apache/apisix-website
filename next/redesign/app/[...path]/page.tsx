@@ -24,6 +24,7 @@ import {
   ScrollText,
 } from 'lucide-react';
 import { Home, shortcuts } from '../home';
+import { docHref } from '../doc-href.mjs';
 import aliases from '../../generated/plugin-aliases.json';
 import {
   legal,
@@ -249,7 +250,7 @@ export default async function Content({ params }: Params) {
               <House size={15} />
               {zh ? '项目首页' : 'Website'}
             </a>
-            <LanguageLink href={opposite} zh={zh} sections={sectionLinks(doc, opposite)} />
+            <LanguageLink href={docHref(opposite)} zh={zh} sections={sectionLinks(doc, opposite)} />
           </div>
         ),
       }}
@@ -331,7 +332,7 @@ export default async function Content({ params }: Params) {
               <div className="translation-note">
                 <Globe size={15} />
                 本页正文沿用英文版。
-                <a href={opposite}>
+                <a href={docHref(opposite)}>
                   查看英文原页 <ArrowUpRight size={14} />
                 </a>
               </div>

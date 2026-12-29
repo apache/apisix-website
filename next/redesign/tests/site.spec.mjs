@@ -125,6 +125,9 @@ for (const prefix of ['', '/zh']) {
         await diagram.locator('#deployment-flow').innerText(),
       );
       await expect(page.locator('.stat-row .stat')).toHaveCount(3);
+      await expect(page.locator('.stat-row .foundation')).toHaveText(
+        zh ? 'Apache 软件基金会 顶级项目' : 'Apache Software Foundation Top-level project',
+      );
       await expect(page.locator('.stories strong')).toHaveText([
         'Flipkart',
         'Airwallex',
@@ -228,6 +231,14 @@ for (const prefix of ['', '/zh']) {
       const option = dialog.locator('[role="option"][aria-selected="true"]');
       await dialog.locator('input').fill('HTTPRoute');
       await expect(option).toContainText(/HTTPRoute/i);
+      await dialog.locator('input').fill('HTTPRoute filters');
+      await expect(option).toContainText('HTTPRoute filters');
+      await page.keyboard.press('Enter');
+      const id = 'how-do-httproute-filters-interact-with-pluginconfig-crds';
+      await expect(page).toHaveURL(prefix + '/docs/ingress-controller/FAQ/index.html#' + id);
+      await expect(page.locator('#' + id)).toBeInViewport();
+      await open('/docs/');
+      await page.locator('.big-search').click();
       await dialog.getByRole('button', { name: zh ? '插件' : 'Plugins', exact: true }).click();
       await dialog.locator('input').fill('OIDC');
       await expect(option).toContainText('openid-connect');

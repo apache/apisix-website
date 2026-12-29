@@ -2,7 +2,10 @@
 
 import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react';
 import { useSidebar } from 'fumadocs-ui/layouts/docs/slots/sidebar';
-import { RootProvider } from 'fumadocs-ui/provider/next';
+import { FrameworkProvider } from 'fumadocs-core/framework';
+import { RootProvider } from 'fumadocs-ui/provider/base';
+import { useParams, usePathname, useRouter } from 'next/navigation';
+import { docHref } from './doc-href.mjs';
 import { SearchDocs } from './search';
 import { useSearchContext } from 'fumadocs-ui/contexts/search';
 import {
@@ -160,7 +163,11 @@ function DocsLink({
 }: React.ComponentProps<'a'> & { prefetch?: boolean }) {
   if (href.includes('/plugins/#')) return <CategoryLink href={href} {...props} />;
   const directory = /^\/(zh\/)?docs\/[^?#]*[^/?#]$/.test(href);
-  return <a href={directory ? href + '/' : href} {...props} />;
+  return <a href={docHref(directory ? href + '/' : href)} {...props} />;
+}
+// The static export renders the same Fumadocs tree at both forms of a URL.
+function useDocumentPath() {
+  return usePathname().replace(/\/index\.html$/, '/');
 }
 function normalize(s: string) {
   return s
@@ -178,18 +185,24 @@ export function Providers({
   categories: Record<string, string>;
 }) {
   return (
-    <RootProvider
-      components={{ Link: DocsLink }}
-      theme={{ defaultTheme: 'light', enableSystem: true }}
-      i18n={{ locale: zh ? 'zh' : 'en', translations: zh ? cn : undefined }}
-      search={{ SearchDialog: SearchDocs }}
+    <FrameworkProvider
+      Link={DocsLink}
+      usePathname={useDocumentPath}
+      useParams={useParams}
+      useRouter={useRouter}
     >
-      {Object.keys(categories).length ? (
-        <CatalogState categories={categories}>{children}</CatalogState>
-      ) : (
-        children
-      )}
-    </RootProvider>
+      <RootProvider
+        theme={{ defaultTheme: 'light', enableSystem: true }}
+        i18n={{ locale: zh ? 'zh' : 'en', translations: zh ? cn : undefined }}
+        search={{ SearchDialog: SearchDocs }}
+      >
+        {Object.keys(categories).length ? (
+          <CatalogState categories={categories}>{children}</CatalogState>
+        ) : (
+          children
+        )}
+      </RootProvider>
+    </FrameworkProvider>
   );
 }
 export function SearchButton({ zh }: { zh: boolean }) {

@@ -319,14 +319,6 @@ kbd {
   border-color: #f9aca4;
   background: #fff9f9;
 }
-.pulse {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #f2382c;
-  box-shadow: 0 0 0 4px #feebe8;
-  margin-right: 1px;
-}
 .divider {
   height: 14px;
   border-left: 1px solid #d9dbdf;

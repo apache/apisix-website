@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { load } from 'cheerio';
+import { docHref } from '../app/doc-href.mjs';
 
 const ALIASES = {
   'limit-req':
@@ -133,7 +134,7 @@ for (const lang of ['en', 'zh']) {
           ? 'ingress'
           : 'apisix';
     return {
-      path,
+      path: docHref(path),
       scope: /^(general|docker|helm-chart)\//.test(key) ? 'resource' : scope,
       project: doc.tree?.name,
       title: plugin?.name ?? doc.title,

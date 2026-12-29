@@ -180,12 +180,6 @@ export default function page({ counts, t, prefix, comparison }) {
   ];
   const content = /* HTML */ `<section class="hero wrap" id="overview">
       <div class="intro">
-        <p class="asf-badge">
-          <span class="pulse"></span>${t(
-            'Apache Software Foundation top-level project',
-            'Apache 软件基金会顶级项目',
-          )}
-        </p>
         <h1>
           ${t(
             'The open-source <em>API Gateway</em> &amp; <em>AI Gateway</em>',
@@ -640,8 +634,9 @@ export default function page({ counts, t, prefix, comparison }) {
             <li class="stat">
               <strong>${counts.ai}</strong><span>${t('AI plugins', 'AI 插件')}</span>
             </li>
-            <li class="stat">
-              <strong>Apache 2.0</strong><span>${t('license', '开源协议')}</span>
+            <li class="stat foundation">
+              <strong>${t('Apache Software Foundation', 'Apache 软件基金会')}</strong>
+              <span>${t('Top-level project', '顶级项目')}</span>
             </li>
           </ul>
           <p>
