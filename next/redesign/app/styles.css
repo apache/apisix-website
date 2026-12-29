@@ -201,8 +201,8 @@ select {
   justify-content: space-between;
 }
 .plugin-card > div > :first-child {
-  width: 28px;
-  height: 28px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
 }
 .plugin-card > div > svg:last-child {
@@ -1035,8 +1035,8 @@ body {
   font-size: 15px;
 }
 .compact .plugin-card > div > :first-child {
-  width: 23px;
-  height: 23px;
+  width: 32px;
+  height: 32px;
 }
 .article-layout #nd-page {
   max-width: 892px;
@@ -1332,7 +1332,7 @@ body {
   .compact .plugin-card {
     display: block;
     position: relative;
-    padding: 17px 16px 17px 60px;
+    padding: 17px 16px 17px 70px;
   }
   .plugin-card > div {
     position: absolute;
@@ -1488,7 +1488,6 @@ body {
   font-weight: 550;
 }
 
-.restore-filter,
 .empty a {
   display: inline-flex;
   align-items: center;
@@ -1496,14 +1495,6 @@ body {
   text-decoration: none;
   color: var(--red);
   font-size: 14px;
-}
-.restore-filter {
-  margin: 4px 0 10px;
-  background: var(--tint);
-  padding: 7px 12px;
-  border-radius: 8px;
-  overflow-wrap: anywhere;
-  max-width: 100%;
 }
 .empty a {
   margin-left: 16px;
@@ -1524,4 +1515,73 @@ body {
 }
 .docs-legal a:hover {
   text-decoration: underline;
+}
+
+.page-nav:empty {
+  display: none;
+}
+@media (min-width: 768px) {
+  .page-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .page-nav.next-only > a {
+    grid-column: 2;
+  }
+  /* Keep the reading surface and sticky sidebar in sync in WebKit. */
+  @supports (-webkit-hyphens: none) {
+    #nd-docs-layout,
+    #nd-sidebar,
+    [data-sidebar-panel] {
+      transition: none;
+    }
+  }
+}
+.manual-copy {
+  font-size: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.manual-copy button {
+  float: right;
+}
+.manual-copy textarea {
+  display: block;
+  width: 100%;
+  background: var(--soft);
+  margin-top: 8px;
+  padding: 10px;
+}
+.reader .doc-tabs > [role='tablist'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+}
+.reader .doc-tabs [role='tab'] {
+  padding: 9px 12px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.reader .doc-tabs [role='tab']:is(:hover, [aria-selected='true']) {
+  color: var(--red);
+  border-bottom-color: currentColor;
+}
+.reader .doc-panel {
+  padding-top: 8px;
+}
+.reader .doc-panel .doc-tabs {
+  border-left: 2px solid var(--border);
+  padding-left: 12px;
+}
+@media print {
+  .doc-tabs > [role='tablist'] {
+    display: none !important;
+  }
+  .doc-panel[hidden],
+  .doc-panel > p[hidden] {
+    display: block;
+  }
 }

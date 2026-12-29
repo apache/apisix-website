@@ -195,7 +195,7 @@ export default function page({ counts, t, prefix }) {
                 '让应用沿用 APISIX 中的调用方身份。即使多个团队访问同一模型入口，也能分别设置令牌配额。',
               )}
             </p>
-            <a href="/docs/apisix/plugins/ai-proxy-multi/#load-balance-and-rate-limit-by-consumers"
+            <a href="${prefix}/docs/apisix/plugins/ai-proxy-multi/#${t('load-balance-and-rate-limit-by-consumers', '按消费者进行负载均衡和速率限制')}"
               >${t('See per-consumer quotas ', '查看调用方配额示例 ')}${icon('arrow', 17)}</a
             >
           </article>
@@ -222,7 +222,7 @@ export default function page({ counts, t, prefix }) {
                 '从可信的 OpenAPI 文档生成工具。APISIX 直接提供 MCP 服务，在调用工具前执行路由级认证和限流。',
               )}
             </p>
-            <a href="/docs/apisix/plugins/openapi-to-mcp/#serve-an-api-over-streamable-http"
+            <a href="${prefix}/docs/apisix/plugins/openapi-to-mcp/#${t('serve-an-api-over-streamable-http', '通过-streamable-http-提供-api')}"
               >${t('Explore OpenAPI to MCP ', '查看 OpenAPI 转 MCP ')}${icon('arrow', 17)}</a
             >
           </article>
@@ -290,7 +290,7 @@ export default function page({ counts, t, prefix }) {
                 </p>
               </div>
             </div>
-            <a href="/docs/apisix/plugins/ai-proxy-multi/#configure-instance-priority-and-rate-limiting"
+            <a href="${prefix}/docs/apisix/plugins/ai-proxy-multi/#${t('configure-instance-priority-and-rate-limiting', '配置实例优先级和速率限制')}"
               >${t('View the quota example ', '查看配额回退示例 ')}${icon('arrow', 17)}</a
             >
           </article>
@@ -435,7 +435,7 @@ export default function page({ counts, t, prefix }) {
           </p>
         </div>
         <div class="deploy-modes">
-          <a href="/docs/apisix/deployment-modes/#standalone"
+          <a href="${prefix}/docs/apisix/deployment-modes/#standalone"
             ><img alt="" height="134" loading="lazy" src="/marketing/labs/standalone.svg" width="320" /><span
               ><b>${t('Standalone', '独立部署')}</b>${icon('arrow', 18)}</span
             >
@@ -445,7 +445,7 @@ export default function page({ counts, t, prefix }) {
                 '用本地文件管理路由和 AI 策略，无需运行 etcd。',
               )}
             </p></a
-          ><a href="/docs/apisix/deployment-modes/#decoupled"
+          ><a href="${prefix}/docs/apisix/deployment-modes/#decoupled"
             ><img alt="" height="134" loading="lazy" src="/marketing/labs/decoupled.svg" width="320" /><span
               ><b>${t('Separate control and traffic', '控制面与数据面分离')}</b>${icon('arrow', 18)}</span
             >

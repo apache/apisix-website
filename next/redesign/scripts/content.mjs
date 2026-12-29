@@ -1,8 +1,9 @@
 // Build Fumadocs data from the same rendered Markdown and navigation as the Astro site.
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
+import { translatedId } from './sections.mjs';
 import chinese from './zh.json' with { type: 'json' };
 
 const site = 'https://apisix.apache.org';
@@ -41,7 +42,7 @@ function metadata($, path) {
   };
 }
 
-function navigation($, base, paths, zh) {
+function navigation($, base, paths, zh, pluginNames) {
   const links = [];
   // Both guides have content but no entry in their upstream sidebar.
   const extras = {
@@ -70,7 +71,7 @@ function navigation($, base, paths, zh) {
         const anchor = $(li).children('a');
         const url = anchor.attr('href');
         if (!paths.has(url)) return [];
-        const entries = [page(url, label(anchor))];
+        const entries = [page(url, pluginNames.get(url) ?? label(anchor))];
         const extra = extras[url.slice(base.length)];
         if (
           extra &&
@@ -106,12 +107,16 @@ const movedPages = {
   '/zh/docs/apisix/CHANGELOG/': 'https://github.com/apache/apisix/blob/master/CHANGELOG.md',
 };
 const movedSections = {
+  ['/docs/general/join/#' + encodeURIComponent('加入-slack-频道')]:
+    '/zh/docs/general/join/#join-the-slack-channel',
+  ['/docs/general/join/#' + encodeURIComponent('订阅邮件列表')]:
+    '/zh/docs/general/join/#subscribe-to-the-mailing-list',
   '/zh/docs/apisix/admin-api/#global-rule': '/zh/docs/apisix/admin-api/#global-rules',
   '/docs/apisix/deployment-modes/#api-driven-experimental':
     '/docs/apisix/deployment-modes/#api-driven',
 };
 
-function restoreLinks($, content, path) {
+function restoreLinks($, content, path, localize) {
   const aliases = chinese.anchors[path.replace(/^\/zh\/docs\/apisix\/(.*)\/$/, '$1')];
   for (const [old, current] of Object.entries(aliases ?? {})) {
     if (!content.find(`[id="${old}"]`).length) {
@@ -135,7 +140,8 @@ function restoreLinks($, content, path) {
     const href =
       movedSections[local] ??
       (movedPages[page] ? movedPages[page] + local.slice(page.length) : local);
-    if (raw !== href) $(link).attr('href', href);
+    const target = path.startsWith('/zh/') ? localize(href) : href;
+    if (raw !== target) $(link).attr('href', target);
   });
   content
     .find('img[src="../../assets/images/dashboard-settings-btn-icon.png"]')
@@ -145,12 +151,12 @@ function restoreLinks($, content, path) {
     );
 }
 
-function article($, doc) {
+function article($, doc, localize) {
   const content = $('article.docs-content');
   if (!content.length) throw new Error(`Missing documentation on ${doc.path}`);
   const zh = doc.lang === 'zh';
   content.find('h1').remove();
-  restoreLinks($, content, doc.path);
+  restoreLinks($, content, doc.path, localize);
   content.find('pre').each((_, el) => {
     const block = $(el);
     const title = block.prev('.code-title');
@@ -260,8 +266,42 @@ function pluginIcons(source, out) {
 
 export function buildContent(source = join(root, '../dist'), out = join(root, 'generated')) {
   const pages = [];
+  const local = (path) => existsSync(join(source, path, 'index.html'));
   function read(path) {
     return load(readFileSync(join(source, path, 'index.html'), 'utf8'));
+  }
+  const targets = new Map();
+  function localize(href) {
+    if (!/^\/docs\/(apisix|ingress-controller|general)\//.test(href)) return href;
+    const { pathname, search, hash } = new URL(href, site);
+    const path = '/zh' + pathname.replace(/\/?$/, '/');
+    if (!local(path)) return href;
+    if (!hash) return path + search;
+    if (!targets.has(path)) {
+      const $ = read(path);
+      targets.set(
+        path,
+        new Set(
+          $('[id]')
+            .map((_, el) => el.attribs.id)
+            .get(),
+        ),
+      );
+    }
+    // restoreLinks adds this anchor to the translated configuration file.
+    if (
+      path.endsWith('/apisix-ingress-controller/configuration-file/') &&
+      hash === '#listener-port-matching'
+    )
+      return path + hash;
+    let key;
+    try {
+      key = decodeURIComponent(hash.slice(1));
+    } catch {
+      return href;
+    }
+    const id = translatedId(targets.get(path), key);
+    return id ? path + search + '#' + encodeURIComponent(id) : href;
   }
   function save(doc) {
     write(join(out, doc.path, 'index.json'), doc);
@@ -285,6 +325,9 @@ export function buildContent(source = join(root, '../dist'), out = join(root, 'g
     });
     const doc = metadata(catalog, hub);
     plugins(catalog, doc, out);
+    const pluginNames = new Map(
+      doc.groups.flatMap((group) => group.plugins.map((p) => [p.url, p.name])),
+    );
     write(join(out, hub, 'index.json'), doc);
     const landing = metadata(read(home), home);
     save({
@@ -306,7 +349,11 @@ export function buildContent(source = join(root, '../dist'), out = join(root, 'g
       for (const path of paths) {
         const $ = read(path);
         const page = metadata($, path);
-        nav ??= navigation($, base, paths, page.lang === 'zh');
+        if (pluginNames.has(path)) {
+          page.originalTitle = page.title;
+          page.title = pluginNames.get(path);
+        }
+        nav ??= navigation($, base, paths, page.lang === 'zh', pluginNames);
         page.tree = nav.tree;
         const i = nav.links.findIndex((link) => link.url === path);
         if (i >= 0) {
@@ -316,12 +363,17 @@ export function buildContent(source = join(root, '../dist'), out = join(root, 'g
         page.versions = $('.version-picker a[href]')
           .map((i, a) => {
             const url = $(a).attr('href');
-            // The archive and unreleased docs are built separately by Docusaurus.
-            return { title: label($(a)), url: i === 0 ? url : new URL(url, site).href };
+            // Prefer the same article in assembled archives. Release-only previews
+            // explicitly label the official site when no local archive is present.
+            const version = url.slice(base.length).split('/')[0];
+            const article = base + version + '/' + path.slice(base.length);
+            if (i === 0) return { title: label($(a)), url: path };
+            const landing = local(url) ? url : new URL(url, site).href;
+            return { title: label($(a)), url: local(article) ? article : landing };
           })
           .get();
         if ($('#api-reference-container').length) page.openApiUrl = site + path;
-        article($, page);
+        article($, page, localize);
         save(page);
       }
     }

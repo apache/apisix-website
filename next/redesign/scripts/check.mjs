@@ -7,6 +7,9 @@ const read = (file) => readFileSync(file, 'utf8');
 const page = (where, path) => load(read(where + path + 'index.html'));
 const entries = JSON.parse(read('generated/pages.json'));
 let snippets = 0;
+let tabs = 0;
+const anchors = new Map();
+const catalogs = new Map();
 const tags = ($, selector, attr) =>
   $(selector)
     .map((_, node) => $(node).attr(attr))
@@ -38,6 +41,17 @@ for (const { path } of entries) {
   assert.deepEqual(rendered, original, path + ' code blocks');
   snippets += original.length;
   const ids = new Set(tags(after, '[id]', 'id'));
+  anchors.set(path, ids);
+  after('.reader .doc-tabs').each((_, group) => {
+    const panels = after(group).children('.doc-panel');
+    assert.ok(panels.length > 0, path + ' empty tab group');
+    assert.ok(panels.filter('[data-default]').length <= 1, path + ' conflicting default tabs');
+    for (const panel of panels) {
+      assert.ok(after(panel).children().first().is('p:has(strong)'), path + ' missing tab label');
+    }
+    tabs++;
+  });
+  if (path.includes('/apisix/plugins/')) catalogs.set(path, after('h1').first().text());
   for (const id of tags(before, 'article.docs-content :is(h1,h2,h3,h4,h5,h6)[id]', 'id')) {
     assert.ok(ids.has(id), path + '#' + id);
   }
@@ -71,6 +85,17 @@ for (const prefix of ['', '/zh']) {
     assert.equal($('h1').length, 1, path);
     for (const href of tags($, 'a[href]', 'href')) {
       assert.doesNotMatch(href, /\$(?:\{|%7b)/i, path + ' unresolved link');
+    }
+    for (const href of tags($, 'main a[href*="/docs/"]', 'href')) {
+      const target = new URL(href, site + path);
+      if (target.origin !== site) continue;
+      assert.ok(target.pathname.startsWith(prefix + '/docs/'), path + ' language: ' + href);
+      assert.ok(anchors.has(target.pathname), path + ' missing page: ' + href);
+      if (target.hash)
+        assert.ok(
+          anchors.get(target.pathname).has(decodeURIComponent(target.hash.slice(1))),
+          path + ' missing heading: ' + href,
+        );
     }
     if (route === '/ingress-controller/') {
       const release = $('#cap-kube-sync a').attr('href');
@@ -119,6 +144,13 @@ for (const prefix of ['', '/zh']) {
     assert.ok(read('out' + path + 'index.md').startsWith('# '), path);
   }
   const hub = prefix + '/plugins/';
+  const cards = page('out', hub);
+  cards('[data-plugin]').each((_, card) => {
+    const { href, 'data-plugin': name } = card.attribs;
+    assert.equal(cards(card).find('h3').text().trim(), name, href);
+    assert.equal(catalogs.get(href), name, href);
+    assert.equal(index.find((row) => row.path === href)?.title, name, href);
+  });
   const links = ($) => tags($, '[data-plugin]', 'href');
   assert.deepEqual(links(page('out', hub)), links(page('../dist', hub)), hub + ' catalog');
 }
@@ -126,6 +158,8 @@ console.log(
   'Verified',
   entries.length,
   'documentation pages,',
+  tabs,
+  'tab groups,',
   snippets,
   'code blocks and both sets of landing pages.',
 );

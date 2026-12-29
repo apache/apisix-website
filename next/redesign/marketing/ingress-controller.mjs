@@ -75,7 +75,7 @@ export default function page({ counts, t, prefix }) {
           ><b>3</b
           ><span>${t('Ways to define routes', '种路由声明方式')}${icon('arrow', 15)}</span></a
         ><a
-          href="/docs/ingress-controller/concepts/gateway-api/#supported-kubernetes-gateway-api-resources"
+          href="${prefix}/docs/ingress-controller/concepts/gateway-api/#supported-kubernetes-gateway-api-resources"
           ><b>5</b
           ><span
             >${t('Gateway API route types', '类 Gateway API 路由')}${icon('arrow', 15)}</span
@@ -238,7 +238,7 @@ export default function page({ counts, t, prefix }) {
               )}
             </p>
             <a
-              href="/docs/ingress-controller/reference/apisix-ingress-controller/examples/#configure-plugin-config"
+              href="${prefix}/docs/ingress-controller/reference/apisix-ingress-controller/examples/#configure-plugin-config"
               >${t('Explore shared plugins', '查看插件复用示例')}${icon('arrow', 17)}</a
             >
           </article>
@@ -343,7 +343,7 @@ export default function page({ counts, t, prefix }) {
             'Reference an ApisixPluginConfig from multiple ApisixRoutes to manage access in one place. For HTTPRoute, use a PluginConfig extension reference.',
             '多条 ApisixRoute 可以引用同一个 ApisixPluginConfig。使用 HTTPRoute 时，应通过扩展引用指向 PluginConfig。',
           ),
-          '/docs/ingress-controller/reference/apisix-ingress-controller/examples/#configure-plugin-config',
+          `${prefix}/docs/ingress-controller/reference/apisix-ingress-controller/examples/#configure-plugin-config`,
           t('Learn more', '深入了解'),
         )}${capability(
           'kube-endpoints',
@@ -369,7 +369,7 @@ export default function page({ counts, t, prefix }) {
             'Assign a weight to each backend reference in HTTPRoute or each backend in ApisixRoute. Relative weights let a new version start with a small share.',
             '用 HTTPRoute 的后端引用或 ApisixRoute 的后端权重，把小部分请求交给新版本，再逐步提高权重。',
           ),
-          '/docs/ingress-controller/reference/apisix-ingress-controller/examples/#configure-weighted-services',
+          `${prefix}/docs/ingress-controller/reference/apisix-ingress-controller/examples/#configure-weighted-services`,
           t('Learn more', '深入了解'),
         )}${capability(
           'kube-sync',
@@ -407,7 +407,8 @@ export default function page({ counts, t, prefix }) {
           </p>
         </div>
         <div class="deploy-modes">
-          <a href="/docs/ingress-controller/concepts/deployment-architecture/#admin-api-mode"
+          <a
+            href="${prefix}/docs/ingress-controller/concepts/deployment-architecture/#admin-api-mode"
             ><img
               alt=""
               height="134"

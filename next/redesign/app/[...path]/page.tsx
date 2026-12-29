@@ -28,6 +28,7 @@ import aliases from '../../generated/plugin-aliases.json';
 import {
   legal,
   readPage,
+  sectionLinks,
   urls,
   start,
   ingress,
@@ -35,7 +36,7 @@ import {
   type Params,
   type Entry,
 } from '../content';
-import { Progress, ArticleTools, PluginBrowser, Versions } from '../interactive';
+import { LanguageLink, Progress, ArticleTools, PluginBrowser, Versions } from '../interactive';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -240,14 +241,12 @@ export default async function Content({ params }: Params) {
               <House size={15} />
               {zh ? '项目首页' : 'Website'}
             </a>
-            <a className="language-link" href={opposite} lang={zh ? 'en' : 'zh-CN'}>
-              <Globe size={15} />
-              {zh ? 'English' : '简体中文'}
-            </a>
+            <LanguageLink href={opposite} zh={zh} sections={sectionLinks(doc, opposite)} />
           </div>
         ),
       }}
     >
+      {!isHome && !hub && <Progress zh={zh} />}
       <DocsPage
         full={hub || isHome}
         toc={toc}
@@ -255,7 +254,19 @@ export default async function Content({ params }: Params) {
         tableOfContent={{ enabled: showToc, style: 'clerk' }}
         tableOfContentPopover={{ enabled: showToc }}
         footer={{
-          enabled: !!(doc.prev || doc.next),
+          className: 'page-nav' + (!doc.prev ? ' next-only' : ''),
+          children: (
+            <footer className="docs-legal">
+              <nav aria-label="Apache Software Foundation">
+                {legal(lang).links.map(({ title, url }) => (
+                  <a key={url} href={url}>
+                    {title}
+                  </a>
+                ))}
+              </nav>
+              <p>{legal(lang).text}</p>
+            </footer>
+          ),
           items: { previous: neighbors(doc.prev), next: neighbors(doc.next) },
         }}
       >
@@ -290,7 +301,6 @@ export default async function Content({ params }: Params) {
           </>
         ) : (
           <>
-            <Progress zh={zh} />
             <div className="reading-bar">
               <a href={lang + '/docs/'}>
                 <BookOpen size={15} />
@@ -323,16 +333,6 @@ export default async function Content({ params }: Params) {
             </DocsBody>
           </>
         )}
-        <footer className="docs-legal">
-          <nav aria-label="Apache Software Foundation">
-            {legal(lang).links.map(({ title, url }) => (
-              <a key={url} href={url}>
-                {title}
-              </a>
-            ))}
-          </nav>
-          <p>{legal(lang).text}</p>
-        </footer>
       </DocsPage>
     </DocsLayout>
   );

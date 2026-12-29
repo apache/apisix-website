@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react';
 import { useSidebar } from 'fumadocs-ui/layouts/docs/slots/sidebar';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import { SearchDocs } from './search';
 import { useSearchContext } from 'fumadocs-ui/contexts/search';
 import {
+  Globe,
   Search,
   ChevronDown,
   ArrowUpRight,
@@ -19,6 +20,7 @@ import {
   ArrowUp,
 } from 'lucide-react';
 
+import { enableTabs, decodeFragment } from './article-tabs';
 import type { Entry, Group } from './content';
 
 const cn = {
@@ -56,14 +58,90 @@ function useHash() {
     () => '',
   );
 }
+const Catalog = createContext({
+  category: '',
+  query: '',
+  ready: false,
+  setQuery: (_value: string) => {},
+});
+function CatalogState({
+  categories,
+  children,
+}: {
+  categories: Record<string, string>;
+  children: React.ReactNode;
+}) {
+  const key = normalize(decodeFragment(useHash()));
+  const category = Object.hasOwn(categories, key) ? categories[key] : '';
+  const [query, remember] = useState<string>();
+  useEffect(() => {
+    const restore = () => remember(new URLSearchParams(location.search).get('filter') || '');
+    restore();
+    window.addEventListener('popstate', restore);
+    return () => window.removeEventListener('popstate', restore);
+  }, []);
+  function setQuery(value: string) {
+    const url = new URL(location.href);
+    if (value) url.searchParams.set('filter', value);
+    else url.searchParams.delete('filter');
+    history.replaceState(history.state, '', url);
+    remember(value);
+  }
+  return (
+    <Catalog.Provider
+      value={{ category, query: query ?? '', ready: query !== undefined, setQuery }}
+    >
+      {children}
+    </Catalog.Provider>
+  );
+}
+function filteredLink(href: string, query: string) {
+  if (!query) return href;
+  const [path, hash] = href.split('#');
+  return path + '?' + new URLSearchParams({ filter: query }) + (hash ? '#' + hash : '');
+}
+
+export function LanguageLink({
+  href,
+  zh,
+  sections,
+}: {
+  href: string;
+  zh: boolean;
+  sections: Record<string, string>;
+}) {
+  const { category, query } = useContext(Catalog);
+  const hash = decodeFragment(useHash());
+  const id = category || (Object.hasOwn(sections, hash) && sections[hash]);
+  return (
+    <a
+      className="language-link"
+      href={filteredLink(href + (id ? '#' + encodeURIComponent(id) : ''), query)}
+      lang={zh ? 'en' : 'zh-CN'}
+      onClick={(event) => {
+        if (!hash && window.scrollY > 0) {
+          const current = Array.from(
+            document.querySelectorAll<HTMLElement>('.reader :is(h2,h3,h4)[id]'),
+          ).findLast(
+            (h) => h.offsetHeight && h.getBoundingClientRect().top < 130 && sections[h.id],
+          );
+          event.currentTarget.hash = current ? sections[current.id] : category;
+        }
+      }}
+    >
+      <Globe size={15} />
+      {zh ? 'English' : '简体中文'}
+    </a>
+  );
+}
 function CategoryLink({ href, onClick, ...props }: React.ComponentProps<'a'>) {
   const { setOpen } = useSidebar();
-  const hash = useHash();
-  const active = href?.endsWith(hash || '#plugin-catalog');
+  const { category, query } = useContext(Catalog);
+  const active = href?.endsWith('#' + encodeURIComponent(category || 'plugin-catalog'));
   return (
     <a
       {...props}
-      href={href}
+      href={filteredLink(href!, query)}
       data-active={active}
       aria-current={active ? 'location' : undefined}
       onClick={(e) => {
@@ -90,7 +168,15 @@ function normalize(s: string) {
     .replace(/[-/_\s]+/g, ' ')
     .trim();
 }
-export function Providers({ zh, children }: { zh: boolean; children: React.ReactNode }) {
+export function Providers({
+  zh,
+  children,
+  categories,
+}: {
+  zh: boolean;
+  children: React.ReactNode;
+  categories: Record<string, string>;
+}) {
   return (
     <RootProvider
       components={{ Link: DocsLink }}
@@ -98,7 +184,11 @@ export function Providers({ zh, children }: { zh: boolean; children: React.React
       i18n={{ locale: zh ? 'zh' : 'en', translations: zh ? cn : undefined }}
       search={{ SearchDialog: SearchDocs }}
     >
-      {children}
+      {Object.keys(categories).length ? (
+        <CatalogState categories={categories}>{children}</CatalogState>
+      ) : (
+        children
+      )}
     </RootProvider>
   );
 }
@@ -122,12 +212,15 @@ export function Versions({ items, zh }: { items: Entry[]; zh: boolean }) {
         defaultValue="0"
         onChange={(e) => {
           const i = Number(e.target.value);
+          // Reset before the browser snapshots the form for Back/Forward.
+          e.currentTarget.selectedIndex = 0;
           if (i) location.assign(items[i].url);
         }}
       >
         {items.map((entry, i) => (
           <option value={i} key={i}>
             {entry.title.replace(/^APISIX /, '')}
+            {entry.url.startsWith('https://') ? ' ↗ apisix.apache.org' : ''}
           </option>
         ))}
       </select>
@@ -137,9 +230,11 @@ export function Versions({ items, zh }: { items: Entry[]; zh: boolean }) {
 }
 export function ArticleTools({ markdown, zh }: { markdown: string; zh: boolean }) {
   const [copied, setCopied] = useState(false);
+  const [manual, setManual] = useState<string>();
   const [linked, setLinked] = useState(false);
   useEffect(() => {
     const article = document.querySelector('.reader')!;
+    const disposeTabs = enableTabs(article, zh);
     for (const el of article.querySelectorAll<HTMLButtonElement>('.rd-tools button'))
       el.hidden = false;
     async function copy(e: Event) {
@@ -174,45 +269,77 @@ export function ArticleTools({ markdown, zh }: { markdown: string; zh: boolean }
       }, 1500);
     }
     article.addEventListener('click', copy);
-    return () => article.removeEventListener('click', copy);
+    return () => {
+      disposeTabs();
+      article.removeEventListener('click', copy);
+    };
   }, [zh]);
   async function copyPage() {
+    setManual(undefined);
+    let text = '';
     try {
       const r = await fetch(markdown);
       if (!r.ok) throw new Error(String(r.status));
-      await navigator.clipboard.writeText(await r.text());
+      text = await r.text();
+      await navigator.clipboard.writeText(text);
       setCopied(true);
       setTimeout(() => setCopied(false), 1700);
     } catch {
-      location.assign(markdown);
+      setManual(text);
     }
   }
   return (
-    <div className="article-tools">
-      <button onClick={copyPage}>
-        {copied ? <Check size={14} /> : <Copy size={14} />}
-        {copied ? (zh ? '已复制' : 'Copied') : zh ? '复制本页' : 'Copy page'}
-      </button>
-      <a href={markdown}>
-        <FileText size={14} />
-        Markdown
-      </a>
-      <button
-        aria-label={zh ? '复制链接' : 'Copy link'}
-        title={zh ? '复制链接' : 'Copy link'}
-        onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(location.href);
-            setLinked(true);
-            setTimeout(() => setLinked(false), 1500);
-          } catch {
-            window.prompt(zh ? '复制链接' : 'Copy link', location.href);
-          }
-        }}
-      >
-        {linked ? <Check size={15} /> : <Link2 size={15} />}
-      </button>
-    </div>
+    <>
+      <div className="article-tools">
+        <button aria-live="polite" onClick={copyPage}>
+          {copied ? <Check size={14} /> : <Copy size={14} />}
+          {copied ? (zh ? '已复制' : 'Copied') : zh ? '复制本页' : 'Copy page'}
+        </button>
+        <a href={markdown}>
+          <FileText size={14} />
+          Markdown
+        </a>
+        <button
+          aria-label={zh ? '复制链接' : 'Copy link'}
+          title={zh ? '复制链接' : 'Copy link'}
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(location.href);
+              setLinked(true);
+              setTimeout(() => setLinked(false), 1500);
+            } catch {
+              window.prompt(zh ? '复制链接' : 'Copy link', location.href);
+            }
+          }}
+        >
+          {linked ? <Check size={15} /> : <Link2 size={15} />}
+        </button>
+      </div>
+      {manual !== undefined && (
+        <div className="manual-copy" role="status">
+          <button onClick={() => setManual(undefined)} aria-label={zh ? '关闭' : 'Close'}>
+            <X size={16} />
+          </button>
+          {manual ? (
+            <label>
+              {zh ? '已选中 Markdown，请手动复制。' : 'Markdown selected. Copy the text below.'}
+              <textarea
+                readOnly
+                rows={6}
+                value={manual}
+                ref={(el) => {
+                  el?.select();
+                }}
+              />
+            </label>
+          ) : zh ? (
+            '无法读取 Markdown，请重试。'
+          ) : (
+            'Could not load Markdown. Please retry.'
+          )}
+        </div>
+      )}
+    </>
   );
 }
 export function PluginBrowser({
@@ -225,19 +352,10 @@ export function PluginBrowser({
   aliases: Record<string, string>;
 }) {
   const [compact, setCompact] = useState(false);
-  const [previous, remember] = useState('');
+  const { query, setQuery, ready, category: selected } = useContext(Catalog);
   useEffect(() => {
-    if (history.state?.catalogQuery) remember(history.state.catalogQuery);
-  }, []);
-  const [query, setQuery] = useState('');
-  const hash = useHash();
-  const selected =
-    groups.find(
-      (g) => hash === '#' + encodeURIComponent(g.id) || hash === '#' + encodeURIComponent(g.anchor),
-    )?.id ?? '';
-  useEffect(() => {
-    if (hash) window.scrollTo(0, 0);
-  }, [hash]);
+    if (location.hash) window.scrollTo(0, 0);
+  }, [selected]);
   const q = normalize(query);
   const visible = groups
     .filter((g) => !selected || selected === g.id)
@@ -257,13 +375,13 @@ export function PluginBrowser({
           <Search size={17} />
           <input
             id="filter"
+            readOnly={!ready}
             type="search"
             aria-label={zh ? '搜索插件' : 'Search plugins'}
             placeholder={zh ? '搜索插件名称或功能' : 'Search by plugin name or capability'}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
-              remember('');
             }}
           />
           <span id="count" aria-live="polite">
@@ -312,18 +430,6 @@ export function PluginBrowser({
           </button>
         )}
       </div>
-      {previous && !query && (
-        <button
-          className="restore-filter"
-          onClick={() => {
-            setQuery(previous);
-            remember('');
-          }}
-        >
-          <Search size={14} />
-          {zh ? '恢复上次搜索' : 'Restore search'} “{previous}”
-        </button>
-      )}
       {!count && (
         <p className="empty">
           {zh ? '没有找到匹配的插件。' : 'No matching plugins.'}{' '}
@@ -356,9 +462,6 @@ export function PluginBrowser({
               <a
                 className="plugin-card"
                 href={p.url}
-                onClick={() =>
-                  history.replaceState({ ...history.state, catalogQuery: query }, '', location.href)
-                }
                 data-plugin={p.name}
                 data-testid="plugin-card"
                 key={p.name}
@@ -369,7 +472,7 @@ export function PluginBrowser({
                       <use href={p.icon} />
                     </svg>
                   ) : (
-                    <img src={p.icon} width={26} height={26} alt="" />
+                    <img src={p.icon} width={40} height={40} alt="" />
                   )}
                   <ArrowUpRight size={16} />
                 </div>

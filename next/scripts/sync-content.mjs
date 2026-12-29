@@ -3,7 +3,7 @@
  * upstream apache/apisix docs checkout into ./content, applying the same
  * normalizations the current sync-docs.js does, plus static-friendly rewrites:
  *   - strip MDX `import` lines
- *   - flatten <Tabs>/<TabItem> into sequential sections
+ *   - preserve nested MDX tab groups with readable static labels
  *   - `:::type Title` -> `:::type[Title]` (remark-directive label syntax)
  *   - relative image paths -> raw.githubusercontent.com
  *   - relative .md links -> absolute site URLs
@@ -25,7 +25,7 @@ const WEBSITE_REPO = process.env.WEBSITE_REPO || path.join(root, '.sync/website'
 const OUT = path.join(root, 'content');
 const require = createRequire(import.meta.url);
 
-const stats = { copied: 0, tabsFlattened: 0, importsStripped: 0, codeTitles: 0, canonicals: 0 };
+const stats = { copied: 0, tabsConverted: 0, importsStripped: 0, codeTitles: 0, canonicals: 0 };
 
 function walk(dir) {
   if (!fs.existsSync(dir)) return [];
@@ -35,14 +35,31 @@ function walk(dir) {
   });
 }
 
-function flattenTabs(src) {
-  if (!/<Tabs/i.test(src)) return src;
-  stats.tabsFlattened += 1;
-  return src
-    .replace(/<TabItem[^>]*label=["']([^"']+)["'][^>]*>/g, '\n**$1**\n')
-    .replace(/<TabItem[^>]*value=["']([^"']+)["'][^>]*>/g, '\n**$1**\n')
-    .replace(/<\/?Tabs[^>]*>/g, '')
-    .replace(/<\/TabItem>/g, '');
+function convertTabs(src) {
+  if (!src.includes('<Tabs')) return src;
+  stats.tabsConverted += 1;
+  // Keep Markdown parseable inside the wrappers. Without JS all examples
+  // remain visible. Nested groups have their own labels and default value.
+  const groups = [];
+  return src.replace(/<([/]?)(Tabs|TabItem)\b([^>]*)>/g, (_, close, tag, attrs) => {
+    if (close) {
+      if (tag === 'Tabs') groups.pop();
+      return '\n\n</div><!-- doc-tab -->\n\n';
+    }
+    if (tag === 'Tabs') {
+      const labels = new Map();
+      for (const [, label, value] of attrs.matchAll(/label:\s*['"]([^'"]+)['"],\s*value:\s*['"]([^'"]+)['"]/g)) {
+        labels.set(value, label);
+      }
+      groups.push({ labels, selected: attrs.match(/defaultValue=['"]([^'"]+)/)?.[1] });
+      return '\n\n<div class="doc-tabs">\n\n';
+    }
+    const group = groups.at(-1);
+    const value = attrs.match(/value=['"]([^'"]+)/)?.[1] ?? '';
+    const label = attrs.match(/label=['"]([^'"]+)/)?.[1] ?? group?.labels.get(value) ?? value;
+    const selected = group?.selected === value || /\sdefault\b/.test(attrs);
+    return `\n\n<div class="doc-panel"${selected ? ' data-default' : ''}>\n\n**${label}**\n\n`;
+  });
 }
 
 function transform(src, {
@@ -55,7 +72,7 @@ function transform(src, {
     stats.importsStripped += 1;
     return '';
   });
-  out = flattenTabs(out);
+  out = convertTabs(out);
   // Upstream docs embed MDX <head> blocks carrying a cross-site canonical
   // (e.g. plugin pages -> docs.api7.ai/hub/*). Docusaurus hoists them into
   // the page head; we lift the URL into frontmatter for the layout to emit.

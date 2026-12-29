@@ -163,7 +163,9 @@ for (const [dir, urlPrefixes, enCompanionDir] of COLLECTIONS) {
       const url = resolveUrl(file, dir, urlPrefix, enCompanionDir);
       if (!url) continue;
       matched = true;
-      const prose = body.replace(/^\s*<!--[\s\S]*?-->\s*/, '').trim();
+      const prose = body
+        .replace(/^<div class="doc-(?:tabs|panel)"(?: data-default)?>$|^<\/div><!-- doc-tab -->$/gm, '')
+        .replace(/^\s*<!--[\s\S]*?-->\s*/, '').trim();
       const doc = [
         `# ${title}`,
         '',

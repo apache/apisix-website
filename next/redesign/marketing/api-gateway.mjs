@@ -280,7 +280,7 @@ export default function page({ counts, t, prefix }) {
             'APISIX supports dynamic rewrites, traffic splits and health checks. In file-driven Standalone mode, it can load new rules from local files without replacing workers.',
             'APISIX 可动态更新路径重写、分流策略和健康检查。文件驱动的独立模式还支持在保留工作进程的同时加载新规则。',
           ),
-          '/docs/apisix/deployment-modes/#standalone',
+          `${prefix}/docs/apisix/deployment-modes/#standalone`,
           t('Learn more', '深入了解'),
         )}${capability(
           'api-weighted',
@@ -361,7 +361,7 @@ export default function page({ counts, t, prefix }) {
           </p>
         </div>
         <div class="deploy-modes">
-          <a href="/docs/apisix/deployment-modes/#traditional"
+          <a href="${prefix}/docs/apisix/deployment-modes/#traditional"
             ><img
               alt=""
               height="134"
@@ -375,7 +375,7 @@ export default function page({ counts, t, prefix }) {
                 '控制面和数据面运行在同一个 APISIX 实例上。',
               )}
             </p></a
-          ><a href="/docs/apisix/deployment-modes/#decoupled"
+          ><a href="${prefix}/docs/apisix/deployment-modes/#decoupled"
             ><img
               alt=""
               height="134"
@@ -389,7 +389,7 @@ export default function page({ counts, t, prefix }) {
                 '使用独立节点管理配置，数据面实例专注于处理流量。',
               )}
             </p></a
-          ><a href="/docs/apisix/deployment-modes/#standalone"
+          ><a href="${prefix}/docs/apisix/deployment-modes/#standalone"
             ><img
               alt=""
               height="134"

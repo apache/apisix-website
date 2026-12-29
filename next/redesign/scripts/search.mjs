@@ -35,7 +35,26 @@ const ALIASES = {
   opentelemetry: 'OTel OTLP tracing 链路追踪',
   zipkin: 'tracing 链路追踪',
   skywalking: 'tracing 链路追踪',
-  'ingress-controller/concepts/gateway-api': 'Kubernetes Gateway API HTTPRoute HTTP Route',
+  'ingress-controller/concepts/gateway-api': 'Kubernetes Gateway API HTTPRoute HTTP Route 网关接口',
+  'ingress-controller/concepts/deployment-architecture': '部署架构 部署模式 独立模式',
+  'ingress-controller/concepts/resources': '资源 自定义资源 CRD',
+  'ingress-controller/install': '安装 Helm 安装部署',
+  'ingress-controller/configure': '配置 控制器配置',
+  'ingress-controller/developer-guide': '开发指南',
+  'ingress-controller/upgrade-guide': '升级指南 升级',
+  'ingress-controller/FAQ': '常见问题',
+  'ingress-controller/getting-started/get-apisix-ingress-controller': '快速入门 快速开始',
+  'ingress-controller/getting-started/load-balancing': '负载均衡 轮询',
+  'ingress-controller/getting-started/rate-limiting': '限流 限速 请求限流',
+  'ingress-controller/getting-started/key-authentication': '密钥认证 身份认证 鉴权 key-auth',
+  'ingress-controller/reference/apisix-ingress-controller/annotation': '注解 注解参考',
+  'ingress-controller/reference/apisix-ingress-controller/api-reference':
+    '自定义资源定义 API 参考 CRD',
+  'ingress-controller/reference/apisix-ingress-controller/configuration-file': '配置文件 配置项',
+  'ingress-controller/reference/apisix-ingress-controller/configuration-troubleshoot':
+    '配置排错 故障排查 问题排查',
+  'ingress-controller/reference/apisix-ingress-controller/examples': '配置示例',
+  'apisix/getting-started/load-balancing': '负载均衡',
   'ingress-controller/getting-started/configure-routes': 'HTTPRoute 配置路由 Ingress ApisixRoute',
   'ingress-controller/overview': 'Ingress Controller Kubernetes K8s 入口控制器',
   plugins: 'Plugin hub 插件中心 插件 plugin catalog',
@@ -87,6 +106,11 @@ for (const lang of ['en', 'zh']) {
   const prefix = lang === 'zh' ? '/zh' : '';
   const hub = read(prefix + '/plugins/index');
   const plugins = new Map(hub.groups.flatMap((group) => group.plugins.map((p) => [p.url, p])));
+  for (const p of plugins.values()) {
+    const { originalTitle } = read(p.url + 'index');
+    if (originalTitle && originalTitle !== p.name)
+      ALIASES[p.name] = [ALIASES[p.name], originalTitle].filter(Boolean).join(' ');
+  }
   if (lang === 'en') {
     write(
       'plugin-aliases',

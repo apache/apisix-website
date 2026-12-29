@@ -353,7 +353,7 @@ export default function page({ t, prefix }) {
           <article class="scene" id="mode-file">
             <h3>${t('Ship the change as a file', '用文件发布路由变更')}</h3>
             <div class="delivery">
-              <a href="/docs/apisix/deployment-modes/#standalone"
+              <a href="${prefix}/docs/apisix/deployment-modes/#standalone"
                 >Apache APISIX${icon('corner', 15)}</a
               >
               <div aria-hidden="true" class="pipeline">
@@ -386,7 +386,7 @@ export default function page({ t, prefix }) {
           <article class="scene" id="mode-planes">
             <h3>${t('Manage routes across data planes', '统一管理多个数据面')}</h3>
             <div class="delivery">
-              <a href="/docs/apisix/deployment-modes/#decoupled"
+              <a href="${prefix}/docs/apisix/deployment-modes/#decoupled"
                 >Apache APISIX${icon('corner', 15)}</a
               >
               <div aria-hidden="true" class="pipeline">
