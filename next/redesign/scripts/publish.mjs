@@ -1,14 +1,18 @@
 import { resourceLinks } from './content.mjs';
 import { buildMarketing } from '../marketing/build.mjs';
-import { existsSync, cpSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { load } from 'cheerio';
 
 const site = 'https://apisix.apache.org';
 
-// Next produces a fresh export on every build. Fill in untouched routes, static
-// files and Markdown twins from the source build without modifying it.
+// Apache serves the site's own /404.html. Remove Next's generated error pages
+// from the fresh export before copying the original files and archived routes.
+if (existsSync('../dist/404.html')) {
+  for (const file of ['404.html', '404', '_not-found']) {
+    rmSync('out/' + file, { recursive: true, force: true });
+  }
+}
 cpSync('../dist', 'out', { recursive: true, force: false });
-if (existsSync('../dist/404.html')) cpSync('../dist/404.html', 'out/404.html');
 // The release guide and Chinese weekly report reference Docusaurus assets
 // that are absent when the preview is built from Astro alone.
 for (const image of ['release_flow.png', 'event_img/issue_photo.png']) {

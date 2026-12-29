@@ -1,7 +1,9 @@
-# APISIX website preview
+# APISIX website and Fumadocs
 
-This opt-in build reads the existing Astro output and writes a static site to
-`out/`. The regular site build and the production deployment stay independent.
+The [deployment workflow](../../.github/workflows/deploy.yml) builds the current
+pages with Astro and merges them with the Docusaurus archives. It uses this
+complete site as `next/dist/`, renders the bilingual website and Fumadocs,
+and publishes the verified `next/redesign/out/` export to `asf-site`.
 
 [Homepage](screenshots/home.jpg) · [AI Gateway](screenshots/ai.jpg) ·
 [Documentation](screenshots/docs.jpg) · [Search](screenshots/search.jpg)
@@ -60,5 +62,6 @@ npm test
   `marketing/public/search.js` for ranking and matching. The main site loads
   the documentation and site indexes when the search dialog opens.
 
-This build adds a second rendering step and a browser runtime for the docs.
-It keeps review and rollback separate from the production publishing process.
+With a complete site as input, run `EXPECT_DOCUSARUS_ROUTES=true npm test`
+to exercise local archive navigation and feed links. The deployment workflow
+tests a disposable copy using local assets before uploading the original export.

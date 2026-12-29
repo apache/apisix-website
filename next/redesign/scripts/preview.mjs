@@ -3,8 +3,9 @@ import Negotiator from 'negotiator';
 import sirv from 'sirv';
 
 const port = Number(process.env.PORT || 4395);
-const serve = sirv('out', { dev: true, extensions: ['html'] });
-const serveMarkdown = sirv('out', { dev: true, extensions: ['md', 'html'] });
+const directory = process.env.PREVIEW_SITE_DIR || 'out';
+const serve = sirv(directory, { dev: true, extensions: ['html'] });
+const serveMarkdown = sirv(directory, { dev: true, extensions: ['md', 'html'] });
 const markdown = 'text/markdown;charset=utf-8';
 createServer((req, res) => {
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');

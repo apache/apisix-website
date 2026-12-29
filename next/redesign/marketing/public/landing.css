@@ -9,6 +9,12 @@ main .container {
 .hero .intro {
   min-width: 0;
 }
+@media (min-width: 761px) and (max-height: 639px) {
+  .page-home .hero .intro {
+    align-self: start;
+    padding-top: 20px;
+  }
+}
 .hero h1,
 .night .hero h1 {
   font-size: clamp(51px, 4.75vw, 70px);

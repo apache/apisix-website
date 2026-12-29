@@ -448,7 +448,7 @@ export function PluginBrowser({
             readOnly={!ready}
             type="search"
             aria-label={zh ? '搜索插件' : 'Search plugins'}
-            placeholder={zh ? '搜索插件名称或功能' : 'Search by plugin name or capability'}
+            placeholder={zh ? '搜索插件' : 'Search plugins'}
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);

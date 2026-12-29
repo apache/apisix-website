@@ -1347,6 +1347,16 @@ body {
     padding-right: 32px;
   }
 }
+@media (min-width: 768px) and (max-width: 1279px) {
+  /* Reserve a narrow strip for the fixed controls when the sidebar is closed. */
+  #nd-docs-layout[data-sidebar-collapsed='true'] [data-sidebar-panel] {
+    flex-direction: column;
+    inset-inline-start: 8px;
+  }
+  #nd-docs-layout[data-sidebar-collapsed='true'] #nd-page {
+    padding-inline-start: 56px;
+  }
+}
 @media (max-width: 1160px) {
   .plugin-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1514,9 +1524,6 @@ body {
   .reader {
     font-size: 15.5px;
   }
-  .reader .heading-link {
-    opacity: 1;
-  }
   .reader h2 {
     font-size: 1.44em;
   }
@@ -1528,10 +1535,6 @@ body {
   .hub-controls select,
   .hub-controls button {
     padding-inline: 9px;
-  }
-  .hub-controls select {
-    max-width: 34%;
-    font-size: 13px;
   }
   .hub-controls button {
     font-size: 0;
@@ -1558,6 +1561,26 @@ body {
   .reader .rd-snippet pre {
     font-size: 12.5px;
     padding: 13px;
+  }
+}
+@media (max-width: 767px), (hover: none) {
+  .reader .heading-link {
+    opacity: 1;
+    min-width: 24px;
+    text-align: center;
+  }
+  .hub-controls input,
+  .hub-controls select {
+    font-size: 16px;
+  }
+}
+@media (max-width: 440px) {
+  .hub-controls {
+    flex-wrap: wrap;
+  }
+  .hub-controls select {
+    order: 1;
+    width: 100%;
   }
 }
 @media (max-width: 410px) {

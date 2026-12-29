@@ -51,6 +51,8 @@ RewriteRule ^([^/].*/)?$ /$1index.md [L]
     ExpiresByType image/jpeg           		"access plus 1 hour"
     ExpiresByType text/css            		"access plus 1 hour"
     ExpiresByType application/javascript    "access plus 1 hour"
+    ExpiresByType text/javascript           "access plus 1 hour"
+    ExpiresByType text/plain                "access plus 1 hour"
     ExpiresByType application/json       	"access plus 1 hour"
     ExpiresDefault                  		"access plus 10 days"
 

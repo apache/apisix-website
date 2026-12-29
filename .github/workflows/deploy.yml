@@ -28,7 +28,7 @@ jobs:
   build:
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     permissions:
       contents: read
 
@@ -521,28 +521,6 @@ jobs:
           test -f website/build/img/integrations/icon-prometheus.svg
           test -f website/build/img/architecture.svg
 
-      - name: Assert every published page carries one Matomo tracker
-        run: |
-          node -e '
-            const fs = require("fs"), path = require("path");
-            const walk = (dir, out = []) => {
-              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-                const full = path.join(dir, entry.name);
-                if (entry.isDirectory()) walk(full, out);
-                else if (entry.name.endsWith(".html")) out.push(full);
-              }
-              return out;
-            };
-            const pages = walk("website/build");
-            const bad = pages.filter((file) => (fs.readFileSync(file, "utf8").match(/data-analytics="matomo"/g) || []).length !== 1);
-            if (bad.length) {
-              console.error(`${bad.length} of ${pages.length} pages lack exactly one Matomo tracker:`);
-              console.error(bad.slice(0, 50).join("\n"));
-              process.exit(1);
-            }
-            console.log(`${pages.length} pages carry exactly one Matomo tracker`);
-          '
-
       - name: Assert every version-picker link resolves
         run: |
           # The picker used to link version roots (/docs/apisix/3.15/), which
@@ -608,79 +586,15 @@ jobs:
             fi
           done
 
-      - name: Generate final sitemaps
+      - name: Generate sitemaps for the assembled input
         run: |
           node next/scripts/generate-sitemaps.mjs --dist website/build
-          grep -q '<loc>https://apisix.apache.org/learning-center/mcp-protocol-ai-gateway/</loc>' website/build/sitemap.xml
-          grep -q '<loc>https://apisix.apache.org/integrations/redis/</loc>' website/build/sitemap.xml
-          grep -q '<loc>https://apisix.apache.org/cookbooks/redis-ai-cache/</loc>' website/build/sitemap.xml
-          grep -q '<loc>https://apisix.apache.org/zh/learning-center/</loc>' website/build/zh/sitemap.xml
-          if grep -q '<loc>https://apisix.apache.org/zh/learning-center/what-is-an-api-gateway/</loc>' website/build/zh/sitemap.xml; then
-            echo 'Retired English-only Chinese learning-center URL remains in the sitemap.'
-            exit 1
-          fi
-          if grep -Eq '<loc>https://apisix\.apache\.org/(zh/)?(blog/(tags|page|archive)|learning-center/(tags|page|archive)|articles/(page|archive)|events/archive)/' website/build/sitemap.xml website/build/zh/sitemap.xml; then
-            echo 'Low-value aggregation URLs remain in the final sitemap.'
-            exit 1
-          fi
-          if grep -q '<loc>https://apisix.apache.org/docs/apisix/plugins/cors/</loc>' website/build/sitemap.xml; then
-            echo 'A page canonicalized to API7 remains in the APISIX sitemap.'
-            exit 1
-          fi
-          if grep -Eq '<loc>https://apisix\.apache\.org/(zh/)?docs/[^/]+/(next|([[:alnum:]_-]+-)?[0-9]+\.[0-9]+(\.[0-9]+)?)/' website/build/sitemap.xml website/build/zh/sitemap.xml; then
-            echo 'Historical or next docs remain in the final sitemap.'
-            exit 1
-          fi
-          if grep -Eq '^Disallow: /(zh/)?docs/.+/(next|([[:alnum:]_-]+-)?[0-9]+\.[0-9]+(\.[0-9]+)?)/' website/build/robots.txt; then
-            echo 'robots.txt still blocks versioned docs from reading noindex/canonical.'
-            exit 1
-          fi
 
-      # Production HTML points at the CDN, but a new content-hashed bundle is
-      # unavailable there until after this job succeeds and publishes it. Test
-      # an isolated copy with local asset URLs so hydration exercises the exact
-      # JS/CSS produced above without changing the artifact that gets published.
-      - name: Prepare the final site for local browser testing
+      - name: Prepare the Astro and Docusaurus input for browser testing
         id: e2e-site
-        run: |
-          set -euo pipefail
-          cdn_origin='https://apisix-website-static.apiseven.com'
-          cdn_origin_pattern='https://apisix-website-static\.apiseven\.com'
-          kapa_script='https://widget.kapa.ai/kapa-widget.bundle.js'
-          e2e_site=$(mktemp -d "$RUNNER_TEMP/apisix-website-e2e.XXXXXX")
-          cp -R website/build/. "$e2e_site/"
-          # Keep third-party Kapa/reCAPTCHA traffic from blocking layout tests;
-          # the checks below ensure only the disposable copy loses the widget.
-          find "$e2e_site" -type f -name '*.html' -exec \
-            sed -i \
-              -e "s|$cdn_origin_pattern/assets/|/assets/|g" \
-              -e "s|$cdn_origin_pattern/zh/assets/|/zh/assets/|g" \
-              -e 's|<script src="https://widget\.kapa\.ai/kapa-widget\.bundle\.js"[^>]*></script>||g' {} +
-          for asset_prefix in "$cdn_origin/assets/" "$cdn_origin/zh/assets/"; do
-            if grep -RqlF --include='*.html' "$asset_prefix" "$e2e_site"; then
-              echo "CDN asset URLs remain in the local E2E site: $asset_prefix"
-              exit 1
-            fi
-            if ! grep -RqlF --include='*.html' "$asset_prefix" website/build; then
-              echo "The production build lost its CDN asset URLs: $asset_prefix"
-              exit 1
-            fi
-          done
-          if grep -RqlF --include='*.html' "$kapa_script" "$e2e_site"; then
-            echo 'The third-party Kapa widget remains in the isolated E2E site.'
-            exit 1
-          fi
-          if ! grep -RqlF --include='*.html' "$kapa_script" website/build; then
-            echo 'The production build lost the Kapa widget.'
-            exit 1
-          fi
-          test -d "$e2e_site/assets/js"
-          test -d "$e2e_site/assets/css"
-          test -d "$e2e_site/zh/assets/js"
-          test -d "$e2e_site/zh/assets/css"
-          echo "site=$e2e_site" >> "$GITHUB_OUTPUT"
+        run: bash next/scripts/prepare-e2e-site.sh website/build
 
-      - name: Test the final overlaid site on desktop and mobile
+      - name: Test the Astro and Docusaurus input on desktop and mobile
         working-directory: next
         run: npm run test:e2e
         env:
@@ -688,12 +602,91 @@ jobs:
           PLAYWRIGHT_WEB_SERVER_COMMAND: python3 -m http.server 4321 --bind 127.0.0.1 --directory ${{ steps.e2e-site.outputs.site }}
           EXPECT_DOCUSARUS_ROUTES: 'true'
 
+      # Use the complete site as the source so that Fumadocs can resolve
+      # archived articles locally. Keep website/build intact for the Docusaurus cache.
+      - name: Build the production website and Fumadocs
+        run: |
+          mv next/dist "$RUNNER_TEMP/astro-dist"
+          cp -a website/build next/dist
+          npm --prefix next/redesign ci
+          npm --prefix next/redesign run build
+          cmp .htaccess next/redesign/out/.htaccess
+          cmp .asf.yaml next/redesign/out/.asf.yaml
+          cmp website/build/404.html next/redesign/out/404.html
+          node next/scripts/generate-sitemaps.mjs --dist next/redesign/out
+          npm --prefix next/redesign run check
+          node next/scripts/assert-local-canonical-targets.mjs --dist next/redesign/out
+
+      - name: Assert every published page carries one Matomo tracker
+        run: |
+          node -e '
+            const fs = require("fs"), path = require("path");
+            const walk = (dir, out = []) => {
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) walk(full, out);
+                else if (entry.name.endsWith(".html")) out.push(full);
+              }
+              return out;
+            };
+            const pages = walk("next/redesign/out");
+            const bad = pages.filter((file) => (fs.readFileSync(file, "utf8").match(/data-analytics="matomo"/g) || []).length !== 1);
+            if (bad.length) {
+              console.error(`${bad.length} of ${pages.length} pages lack exactly one Matomo tracker:`);
+              console.error(bad.slice(0, 50).join("\n"));
+              process.exit(1);
+            }
+            console.log(`${pages.length} pages carry exactly one Matomo tracker`);
+          '
+
+      - name: Verify final sitemaps and robots.txt
+        working-directory: next/redesign/out
+        run: |
+          grep -q '<loc>https://apisix.apache.org/learning-center/mcp-protocol-ai-gateway/</loc>' sitemap.xml
+          grep -q '<loc>https://apisix.apache.org/integrations/redis/</loc>' sitemap.xml
+          grep -q '<loc>https://apisix.apache.org/cookbooks/redis-ai-cache/</loc>' sitemap.xml
+          grep -q '<loc>https://apisix.apache.org/zh/learning-center/</loc>' zh/sitemap.xml
+          if grep -q '<loc>https://apisix.apache.org/zh/learning-center/what-is-an-api-gateway/</loc>' zh/sitemap.xml; then
+            echo 'Retired English-only Chinese learning-center URL remains in the sitemap.'
+            exit 1
+          fi
+          if grep -Eq '<loc>https://apisix\.apache\.org/(zh/)?(blog/(tags|page|archive)|learning-center/(tags|page|archive)|articles/(page|archive)|events/archive)/' sitemap.xml zh/sitemap.xml; then
+            echo 'Low-value aggregation URLs remain in the final sitemap.'
+            exit 1
+          fi
+          if grep -q '<loc>https://apisix.apache.org/docs/apisix/plugins/cors/</loc>' sitemap.xml; then
+            echo 'A page canonicalized to API7 remains in the APISIX sitemap.'
+            exit 1
+          fi
+          if grep -Eq '<loc>https://apisix\.apache\.org/(zh/)?docs/[^/]+/(next|([[:alnum:]_-]+-)?[0-9]+\.[0-9]+(\.[0-9]+)?)/' sitemap.xml zh/sitemap.xml; then
+            echo 'Historical or next docs remain in the final sitemap.'
+            exit 1
+          fi
+          if grep -Eq '^Disallow: /(zh/)?docs/.+/(next|([[:alnum:]_-]+-)?[0-9]+\.[0-9]+(\.[0-9]+)?)/' robots.txt; then
+            echo 'robots.txt still blocks versioned docs from reading noindex/canonical.'
+            exit 1
+          fi
+
+      - name: Prepare the production export for browser testing
+        id: production-e2e
+        run: |
+          next/node_modules/.bin/playwright install chromium --only-shell
+          bash next/scripts/prepare-e2e-site.sh next/redesign/out
+
+      - name: Test the production website, search and version navigation
+        working-directory: next/redesign
+        run: npm test
+        env:
+          PREVIEW_SITE_DIR: ${{ steps.production-e2e.outputs.site }}
+          EXPECT_DOCUSARUS_ROUTES: 'true'
+          GH_TOKEN: ${{ github.token }}
+
       - name: Upload final site for publishing
         if: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/master') || github.event_name == 'schedule' }}
         uses: actions/upload-artifact@v4
         with:
           name: website-build
-          path: website/build
+          path: next/redesign/out
           include-hidden-files: true
           retention-days: 1
 

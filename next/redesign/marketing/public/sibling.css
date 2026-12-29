@@ -18,12 +18,6 @@
 .format[hidden] {
   display: none;
 }
-.page-ai section,
-.page-ai .scene,
-.fieldnote,
-.cap {
-  scroll-margin-top: 90px;
-}
 .evidence a {
   padding-inline: 12% 4%;
 }

@@ -362,7 +362,8 @@ export function buildContent(source = join(root, '../dist'), out = join(root, 'g
           .sort()
           .map((file) => base + file.slice(0, -'index.html'.length)),
       );
-      // The community event index is a collection of links, not a Markdown article.
+      // Keep Docusaurus tag indexes and the community event listing out of the reader.
+      paths.delete(base + 'tags/');
       paths.delete(home + 'general/events/');
       let nav;
       for (const path of paths) {

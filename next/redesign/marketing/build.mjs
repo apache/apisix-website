@@ -1,4 +1,4 @@
-// Render the opt-in product site with the same canonical origin, analytics,
+// Render the product site with the same canonical origin, analytics,
 // organization schema, legal footer and assets as the existing Astro build.
 import { appendFileSync, cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
