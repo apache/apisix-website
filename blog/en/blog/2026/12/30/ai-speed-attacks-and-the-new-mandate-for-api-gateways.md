@@ -1,5 +1,5 @@
 ---
-title: "Targeting Financial Firms With $30 in AI Calls — How API Gateways Can Respond"
+title: "Targeting Financial Firms With About $30 in AI Calls — How API Gateways Can Respond"
 authors:
   - name: "Ming Wen"
     title: "Apache APISIX PMC Chair"
@@ -84,15 +84,13 @@ The financial losses making headlines in December 2026 overwhelmingly stem from 
 
 On December 30, 2026, the [Payment & Clearing Association of China told Xinhua](https://imgs.news.cn/fortune/20261230/d38e6d0ab9014a25b9bd16e97b60b4ee/c.html) that payment institutions were not connected to the direct payment channel between businesses and their banks. Its preliminary review found that sporadic attacks mainly affected businesses' own financial systems. Separately, [a banker in southern China told The Paper](https://www.thepaper.cn/newsDetail_forward_34810879) that the incidents involved third-party service providers and that financial institutions' own systems had not been breached.
 
-Yet that exact detail reveals the deepest architectural flaw. According to preliminary security investigations, attackers altered payee details, amounts, or approval states *inside* the compromised corporate system before signing—then used the company's own legitimate digital certificate to send transfer instructions during off-hours or weekends.
+Suppose a company approves a transfer to a supplier. If a compromised finance system changes the payee before automatically signing the instruction, all three checks at the bank could still pass.
 
-From the receiving bank's perspective:
+- The TLS connection is valid.
+- The client certificate and digital signature pass verification.
+- The payment order matches the API schema.
 
-- TLS was valid;
-- The digital signature and client certificate were 100% authentic;
-- The payload matched the API schema with zero SQL injection or malformed syntax.
-
-Every defense built on *"valid authentication + valid signature = legitimate business intent"* passed the request straight through. For fifteen years, enterprises wired high-value financial execution directly to low-assurance peripheral software via static keys and unattended auto-signing certificates, with no independent guardrail in between.
+**These checks cannot establish that the company approved the payee named in the signed order.** That requires an independent way to [confirm key transaction details](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html), including the payee and amount.
 
 ## Designing for "Assume Breach" When Patching Can't Keep Up
 
@@ -112,7 +110,7 @@ For a decade, API gateways like [Apache APISIX](/) have been valued for high-thr
 
 In an era of machine-speed attacks, **the gateway occupies the single most strategic chokepoint in the architecture**:
 
-- Unlike passive monitoring tools, the gateway sits **inline**, with real-time authority to inspect, block, hold, rewrite, or circuit-break traffic at sub-millisecond latency.
+- The gateway sits **inline**, where it can inspect, block, or rewrite a request before it reaches the upstream service.
 - Unlike backend code releases, gateway policies reload **hot with zero downtime**, bridging the gap between AI-paced threats and enterprise-paced release cycles.
 
 Looking into 2027, API gateways and [AI gateways](/ai-gateway/) supporting financial and critical-infrastructure workloads must evolve along five concrete engineering dimensions:
@@ -133,7 +131,7 @@ If we cannot assume every upstream ERP or partner server is free of 0-days, veri
 - Per-request limits paired with **sliding-window cumulative amount and frequency circuit breakers** per account, merchant, or agent;
 - **Time-window locks** that automatically tighten caps or block unfamiliar beneficiaries during off-hours, weekends, and holidays.
 
-These controls are deterministic, auditable, and sub-millisecond—avoiding black-box ML false positives while directly neutralizing "valid signature, forged intent" attacks.
+These rules can limit losses. A payment to an allowlisted recipient can still fall within the spending limit and lack the payer's approval. Measure the latency of policy checks under representative load, especially when multiple gateway instances share counters.
 
 ### 3. Beyond Binary Allow/Deny: Async Hold & Out-of-Band Approval (HITL)
 
