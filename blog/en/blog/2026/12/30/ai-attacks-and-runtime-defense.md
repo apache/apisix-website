@@ -1,5 +1,5 @@
 ---
-title: "Targeting Financial Firms With About $30 in AI Calls — How API Gateways Can Respond"
+title: "When AI Attacks Cost $30: Why Legacy Security Fails—and Why Defense Must Move to Runtime"
 authors:
   - name: "Ming Wen"
     title: "Apache APISIX PMC Chair"
