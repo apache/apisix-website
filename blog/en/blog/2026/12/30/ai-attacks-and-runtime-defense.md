@@ -1,5 +1,5 @@
 ---
-title: "AI Attacks for Just $30: A New Mandate for API Gateways as Speed and Cost Favor Attackers"
+title: "When AI Attacks Cost $30: Why Legacy Security Fails—and Why Defense Must Move to Runtime"
 authors:
   - name: "Ming Wen"
     title: "Apache APISIX PMC Chair"
@@ -104,7 +104,7 @@ That requires three structural shifts:
 2. **Shrink public exposure and standing credentials:** Pull ERPs, admin consoles, and internal APIs off the public internet behind zero-trust access and mTLS; replace long-lived static keys with short-lived, narrowly scoped credentials.
 3. **Bridge the speed gap with an inline runtime enforcement plane:** Passive SIEM alerts arrive hours too late, and patching dozens of backend services takes weeks. Organizations need a deterministic **inline execution layer** sitting directly on the critical path of API and AI traffic—able to enforce controls and contain threats in seconds without modifying legacy backend code.
 
-## The New Mandate for API & AI Gateways
+## Moving Defense to Runtime: Where API & AI Gateways Step In
 
 For a decade, API gateways like [Apache APISIX](/) have been valued for high-throughput routing, load balancing, JWT/mTLS authentication, [rate limiting](/docs/apisix/plugins/limit-req/), and observability.
 
@@ -146,7 +146,7 @@ Weekend cable-pulling and nationwide flat transfer caps happen because instituti
 - **Defending against automated recon:** Simple per-IP rate limiting fails against proxy-rotating AI agents running slow, persistent probes. Gateways need cross-IP behavioral detection for parameter fuzzing and 404/403 enumeration sequences—and the option to engage **AI tarpits** or deceptive responses that burn an attacker's context window and token budget.
 - **Governing internal AI agents & MCP:** While late 2026 highlighted external attackers using AI, 2027 will also bring enterprises wiring autonomous agents into finance, trading, and customer systems via [MCP and AI gateways](/learning-center/mcp-protocol-ai-gateway/). A compromised or prompt-injected agent combines privileged credentials with machine-speed execution. The gateway must serve as the zero-trust control plane for every tool call: keeping real secrets isolated behind the gateway, minting short-lived, least-privilege tokens bound to the originating human user (on-behalf-of), enforcing parameter-level guardrails, and exposing low-latency hooks to integrate with existing fraud and risk engines.
 
-## Back to Fundamentals
+## Back to Fundamentals: Security Belongs at Runtime
 
 Every wave of technological disruption triggers a cycle of security hype before engineering fundamentals reassert themselves.
 
