@@ -1,5 +1,5 @@
 ---
-title: "黑客花费30美元就能攻击金融机构：攻防速度失衡后，网关层的新使命"
+title: "当 AI 黑客用 30 美元撕开金融防线：攻防速度失衡后，网关层的新使命"
 authors:
   - name: "温铭"
     title: "Apache APISIX PMC 主席"

@@ -1,5 +1,5 @@
 ---
-title: "Targeting Financial Firms With About $30 in AI Calls — How API Gateways Can Respond"
+title: "When $30 AI Attacks Break Patching: The New Mandate for API Gateways"
 authors:
   - name: "Ming Wen"
     title: "Apache APISIX PMC Chair"
