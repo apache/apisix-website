@@ -1,5 +1,5 @@
 ---
-title: "瞄准全球金融机构，AI 推理费仅约 30 美元——API 网关如何应对？"
+title: "黑客花费30美元就能攻击金融机构：攻防速度失衡后，网关层的新使命"
 authors:
   - name: "温铭"
     title: "Apache APISIX PMC 主席"
