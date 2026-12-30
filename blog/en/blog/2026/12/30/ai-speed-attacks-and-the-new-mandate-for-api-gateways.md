@@ -23,7 +23,7 @@ In December 2026, a wave of AI-assisted cyberattacks hit financial ecosystems ac
 
 The final two weeks of December 2026 have been a sobering wake-up call for financial infrastructure teams worldwide.
 
-On December 19, 2026, Payments Network Malaysia (PayNet) and Malaysian banking associations introduced a temporary, precautionary **RM 10,000 per-transaction limit** on select DuitNow and shared-ATM instant transfers, ahead of Malaysia elevating its national cyber threat level to *Waspada* (Caution) on December 24. On December 27, the Singapore Police Force (SPF) and the Cyber Security Agency of Singapore (CSA) issued a joint advisory ([AD-2026-021](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/)) confirming that recent data breaches leveraged **Agentic Offensive Frameworks (AOFs)** such as ARTEX and CyberStrikeAI. In China, police in Shanghai disclosed on December 28 an AI-assisted intrusion into a corporate financial system that triggered over 400 unauthorized transfers exceeding 18 million RMB, prompting ERP vendors to urge clients to pause direct bank-enterprise payment links pending secondary bank-side approval—and sending corporate finance teams back to their offices over the weekend to physically unplug network cables and USB signing tokens.
+On December 19, 2026, Payments Network Malaysia (PayNet) and Malaysian banking associations introduced a temporary, precautionary **RM 10,000 per-transaction limit** on select DuitNow and shared-ATM instant transfers, ahead of Malaysia elevating its national cyber threat level to *Waspada* (Caution) on December 24. On December 27, the Singapore Police Force (SPF) and the Cyber Security Agency of Singapore (CSA) issued a joint advisory ([AD-2026-021](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/)) reporting the use of **Agentic Offensive Frameworks (AOFs)**, particularly ARTEX, in recent data breaches. The advisory also listed CyberStrikeAI as an example of an AOF. In China, police in Shanghai disclosed on December 28 an AI-assisted intrusion into a corporate financial system that triggered over 400 unauthorized transfers exceeding 18 million RMB, prompting ERP vendors to urge clients to pause direct bank-enterprise payment links pending secondary bank-side approval—and sending corporate finance teams back to their offices over the weekend to physically unplug network cables and USB signing tokens.
 
 Over the past few days, I have heard from CTOs, CISOs, and platform architects at banks, brokerages, and fintechs across multiple regions. Almost everyone is asking the same question: *"Are AI-driven attacks simply unstoppable now—and do we need to buy another 'AI firewall'?"*
 
@@ -43,13 +43,13 @@ On December 23, 2026, [Microsoft Security Research](https://www.microsoft.com/en
 
 Meanwhile, intrusion timelines have compressed from weeks to hours:
 
-- **FBI (November–December 2026):** Documented ARTEX-enabled intrusions achieving privileged access—and in some cases data exfiltration—in **under 3 hours**.
+- [The FBI's November 13, 2026 advisory](https://www.ic3.gov/CSA/2026/261113.pdf) reported that in some ARTEX incidents, attackers took **less than three hours** to go from selecting a target to gaining privileged access.
 - **DARKNAVY (December 2026):** Reported a fastest observed AI system compromise of **4 hours**, and found fewer than **30 substantive human instructions** across a two-week attacker-AI chat log.
 - **360 Security (December 2026):** Observed traced corporate payment-link campaigns moving from initial reconnaissance to payout-channel verification in roughly **12 hours**.
 
 ### 2. The End of "Security Through Obscurity"
 
-In its December 27 joint advisory, Singapore's SPF and CSA stated plainly that these AOFs did not rely on exotic zero-days. Instead, they automated the discovery and exploitation of **"fundamental security weaknesses, including credentials or secrets exposed in publicly accessible assets, misconfigured systems, and inadequately secured internet-facing applications and APIs."**
+Singapore's SPF and CSA reported on December 27 that attackers used these frameworks to exploit **exposed credentials and secrets, misconfigured systems, and inadequately protected public applications and APIs**.
 
 For a decade, forgotten staging portals, exposed legacy ERPs, and undocumented shadow APIs survived largely because human attackers had finite bandwidth. Autonomous agents now probe hundreds of targets in parallel, 24/7, eliminating the margin of safety that obscurity once provided.
 
