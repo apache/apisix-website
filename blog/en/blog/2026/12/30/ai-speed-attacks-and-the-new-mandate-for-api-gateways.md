@@ -1,5 +1,5 @@
 ---
-title: "When $30 AI Attacks Break Patching: The New Mandate for API Gateways"
+title: "AI Attacks for Just $30: A New Mandate for API Gateways as Speed and Cost Favor Attackers"
 authors:
   - name: "Ming Wen"
     title: "Apache APISIX PMC Chair"

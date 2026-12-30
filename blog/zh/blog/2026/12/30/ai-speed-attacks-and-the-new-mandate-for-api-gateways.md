@@ -1,5 +1,5 @@
 ---
-title: "当黑客只花 30 美元调用 AI，试图撕开金融防线：攻防速度失衡后，网关层的新使命"
+title: "成本只有 30 美元的AI攻击：攻防速度和成本失衡后，网关层的新使命"
 authors:
   - name: "温铭"
     title: "Apache APISIX PMC 主席"
