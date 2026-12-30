@@ -1,5 +1,5 @@
 ---
-title: "When $30 AI Attacks Break Patching: The New Mandate for API Gateways"
+title: "Targeting Financial Firms With $30 in AI Calls — How API Gateways Can Respond"
 authors:
   - name: "Ming Wen"
     title: "Apache APISIX PMC Chair"
@@ -31,15 +31,15 @@ As an open-source infrastructure maintainer whose work sits in front of financia
 
 ## Cutting Through the Noise: This Isn't About AI Magic—It's About Speed Asymmetry
 
-Look at the primary forensic disclosures published in Q4 2026, and one conclusion stands out: **core banking systems were not cracked by some sci-fi AI super-weapon. What collapsed was the traditional economics—and speed—of defense.**
+The forensic reports from Q4 2026 point to a common problem. **As the cost of running attacks fell, attackers could move faster than defenders could respond.**
 
-In October 2026, a wave of intrusions hit South Korean financial organizations. According to [CrowdStrike's October 7 analysis](https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/), the activity was not driven by a massive nation-state unit, but by a financially motivated solo operator combining the open-source AI pentesting framework **ARTEX** with **Claude Code** and low-cost LLM APIs (primarily DeepSeek v4.1-flash, alongside GLM-5.3 and Grok 4.6). Tellingly, the attacker left directory listing enabled on their own servers, exposing Claude Code session histories and ARTEX configs directly to researchers. The barrier to operating at team scale had fallen dramatically.
+From late September to early October 2026, attackers targeted South Korean financial institutions. [CrowdStrike's October 7 analysis](https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/) assessed with moderate confidence that the activity was financially motivated. CrowdStrike did not attribute it to a known group or establish how many people were involved. Researchers found **Claude Code** session histories and configuration files for the open-source penetration testing framework **ARTEX** in publicly accessible directories. The records showed that ARTEX primarily used DeepSeek v4.1-flash, while other Claude Code sessions used GLM-5.3 and Grok 4.6.
 
 Three forces are rewriting the rules at once:
 
 ### 1. The Collapse of Attack Costs and Timelines
 
-On December 23, 2026, [Microsoft Security Research disclosed](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/) telemetry from a single exposed CyberStrikeAI installation targeting 25 distinct financial-institution hostnames worldwide over just under five days. The platform made more than 17,000 model calls and consumed nearly 1.6 billion tokens—yet because nearly 95% of input tokens were cached, **Microsoft estimated the LLM inference cost at just $30** (excluding server hosting and human time, and without confirming whether any of the 25 targeted hostnames were breached).
+On December 23, 2026, [Microsoft Security Research](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/) reported that a single CyberStrikeAI installation targeted 25 distinct hostnames belonging to financial institutions worldwide. In just under five days, it made more than 17,000 model calls and consumed nearly 1.6 billion tokens. With nearly 95% of input tokens cached, **Microsoft estimated the inference cost at about $30**. That estimate excluded server and labor costs. The report did not establish whether any of those 25 targets were compromised.
 
 Meanwhile, intrusion timelines have compressed from weeks to hours:
 
@@ -57,9 +57,9 @@ For a decade, forgotten staging portals, exposed legacy ERPs, and undocumented s
 
 Even more consequential than automated exploitation is **the rate at which AI now discovers brand-new vulnerabilities**.
 
-In the past, a major software component might disclose a handful of CVEs per year. In 2026—even after filtering out the surge of low-quality AI-generated "slop" reports that forced some open-source projects to pause bug bounties—maintainer-verified, patched vulnerabilities exploded across critical software:
+In the past, a major software component might disclose a handful of CVEs per year. In 2026, even as low-quality AI-generated reports forced some open-source projects to pause bug bounties, maintainers reported a surge in **verified findings and fixes** across critical software.
 
-- **Browsers:** Mozilla confirmed Firefox 150 fixed **271 vulnerabilities** discovered using Claude Mythos Preview in April 2026, and in December reported an OpenAI agentic workflow surfaced **146 new Firefox bugs in roughly three weeks**—around eight times its 2025 discovery rate.
+- **Browsers:** [Firefox 150 fixed 271 vulnerabilities](https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/) that Mozilla found while evaluating Claude Mythos Preview. In October, Mozilla reported that across its entire security program in 2026, it was finding and fixing roughly eight times as many bugs as in 2025. In a separate test described in [OpenAI's December 11 case study](https://openai.com/business/customer-stories/mozilla-firefox-security/), Mozilla found **146 Firefox bugs in about three weeks**, including 17 high-severity issues.
 - **OS Kernels & Core Libraries:** OpenSSL patched **12 AI-discovered CVEs** in early 2026; Anthropic's public coordinated-disclosure dashboard logged **1,424 upstream-patched vulnerabilities and 910 assigned CVEs/GHSAs** by early December; OpenAI's November Linux kernel scan dynamically reproduced over a thousand flaws; and total global CVEs published in 2026 crossed **100,000** by mid-November.
 
 The core battleground is now **speed**:
@@ -82,7 +82,7 @@ The financial losses making headlines in December 2026 overwhelmingly stem from 
 
 ### Blind Spot 2: "Signed" Is No Longer Safe
 
-In China's December 2026 corporate payment incidents, both banking insiders and the Payment & Clearing Association of China clarified an important fact: **banks' core systems were not breached**; compromises occurred primarily in enterprise-side ERP/OA software and peripheral links.
+On December 30, 2026, the [Payment & Clearing Association of China told Xinhua](https://imgs.news.cn/fortune/20261230/d38e6d0ab9014a25b9bd16e97b60b4ee/c.html) that payment institutions were not connected to the direct payment channel between businesses and their banks. Its preliminary review found that sporadic attacks mainly affected businesses' own financial systems. Separately, [a banker in southern China told The Paper](https://www.thepaper.cn/newsDetail_forward_34810879) that the incidents involved third-party service providers and that financial institutions' own systems had not been breached.
 
 Yet that exact detail reveals the deepest architectural flaw. According to preliminary security investigations, attackers altered payee details, amounts, or approval states *inside* the compromised corporate system before signing—then used the company's own legitimate digital certificate to send transfer instructions during off-hours or weekends.
 
