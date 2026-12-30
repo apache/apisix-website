@@ -1,0 +1,99 @@
+import { execFileSync } from 'node:child_process';
+import { expect, test } from '@playwright/test';
+import { load } from 'cheerio';
+import { readSource, versions } from './upstream.mjs';
+
+const site = 'https://apisix.apache.org';
+
+// Only the combined deployment contains local Docusaurus releases.
+if (process.env.EXPECT_DOCUSARUS_ROUTES === 'true') {
+  test('follow an archived plugin through the latest release back to the current reader', async ({
+    page,
+    isMobile,
+  }) => {
+    const source = readSource('plugins/ai-proxy.md');
+    const canonical = load(source)('link[rel=canonical]').attr('href');
+    expect(canonical).toBe('https://docs.api7.ai/hub/ai-proxy');
+
+    async function selectVersion(version) {
+      if (isMobile) await page.getByRole('button', { name: /^(Open Sidebar|展开导航)$/ }).click();
+      await page.locator('.versions select:visible').selectOption({ label: version });
+    }
+
+    for (const prefix of ['', '/zh']) {
+      const docs = prefix + '/docs/apisix/';
+      const plugin = 'plugins/ai-proxy/';
+      await page.goto(docs + plugin);
+      await selectVersion(versions.at(-2));
+      await expect(page).toHaveURL(docs + versions.at(-2) + '/' + plugin);
+      await expect(page.locator('.theme-doc-markdown h1')).toHaveText('ai-proxy');
+      await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex,follow');
+
+      // Docusaurus pins its newest release at a versioned path, too.
+      await page.locator('.theme-doc-version-banner a').click();
+      await expect(page).toHaveURL(docs + versions.at(-1) + '/' + plugin);
+      await expect(page.locator('.theme-doc-version-badge')).toHaveText(
+        'Version: ' + versions.at(-1),
+      );
+      await page.locator('footer a[href="' + prefix + '/plugins/"]').click();
+      await expect(page).toHaveURL(prefix + '/plugins/');
+      await page.locator('[data-plugin="ai-proxy"]').click();
+      await expect(page).toHaveURL(docs + plugin);
+      await expect(page.locator('.reader')).toBeVisible();
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
+        'href',
+        prefix ? 'https://docs.apiseven.com/hub/ai-proxy' : canonical,
+      );
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+        'content',
+        site + docs + plugin,
+      );
+      await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'index,follow');
+
+      // ai-proxy did not exist in 3.10. Its picker must fall back to that release's guide.
+      await selectVersion('3.10');
+      await expect(page).toHaveURL(docs + '3.10/getting-started/README/');
+      await expect(page.locator('.theme-doc-markdown h1')).toBeVisible();
+    }
+  });
+
+  test('homepages identify the project and lead to the article advertised by both feeds', async ({
+    page,
+    request,
+  }) => {
+    const repo = execFileSync('gh', ['api', 'repos/apache/apisix', '--jq', '.html_url'], {
+      encoding: 'utf8',
+      timeout: 20000,
+    }).trim();
+    for (const prefix of ['', '/zh']) {
+      const home = await page.goto(prefix + '/', { waitUntil: 'domcontentloaded' });
+      const $ = load(await home.text());
+      expect($('link[rel=canonical]').attr('href')).toBe(site + prefix + '/');
+      expect($('link[hreflang=en]').attr('href')).toBe(site + '/');
+      expect($('link[hreflang=zh]').attr('href')).toBe(site + '/zh/');
+      const schema = JSON.parse($('script[type="application/ld+json"]').text());
+      expect(schema.find((entry) => entry['@type'] === 'SoftwareSourceCode')?.codeRepository).toBe(
+        repo,
+      );
+
+      const blog = prefix + '/blog/';
+      await page.locator('footer a[href="' + blog + '"]').click();
+      await expect(page).toHaveURL(blog);
+      async function feed(name) {
+        const response = await request.get(blog + name);
+        expect(response.status(), blog + name).toBe(200);
+        return load(await response.text(), { xml: true });
+      }
+      const rss = await feed('rss.xml');
+      const atom = await feed('atom.xml');
+      const article = new URL(rss('channel item link').first().text());
+      expect(article.origin).toBe(site);
+      expect(article.pathname.startsWith(blog)).toBe(true);
+      expect(atom('feed entry link').first().attr('href')).toBe(article.href);
+      await page.locator('main a[href="' + article.pathname + '"]').click();
+      await expect(page).toHaveURL(article.pathname);
+      await expect(page.locator('article h1')).toHaveText(rss('channel item title').first().text());
+      await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', article.href);
+    }
+  });
+}

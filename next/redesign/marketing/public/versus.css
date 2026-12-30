@@ -141,6 +141,16 @@
 #policies tr > :nth-child(3) {
   padding-right: 0;
 }
+#policies thead {
+  position: sticky;
+  top: var(--nav);
+  z-index: 3;
+  box-shadow: 0 1px var(--rule);
+  background: white;
+}
+.use {
+  scroll-margin-top: 72px;
+}
 #policies thead th {
   font-size: 20px;
   font-weight: 650;
@@ -731,13 +741,6 @@
     border: 0;
     padding: 10px 8px;
     font-size: 13px;
-  }
-  #policies thead {
-    position: sticky;
-    top: var(--nav);
-    z-index: 3;
-    box-shadow: 0 1px var(--rule);
-    background: white;
   }
   #policies thead tr > :first-child {
     position: absolute;

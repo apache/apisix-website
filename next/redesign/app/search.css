@@ -186,6 +186,15 @@ dialog.lookup {
   }
 }
 
+@media (pointer: coarse) {
+  .lookup .lookup-footer {
+    display: none;
+  }
+  .lookup-input button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
 .lookup-input input:focus-visible {
   outline: none;
 }

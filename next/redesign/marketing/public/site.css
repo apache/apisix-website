@@ -1020,3 +1020,21 @@ body:lang(zh) p {
     max-width: none;
   }
 }
+@media (pointer: coarse) and (min-width: 761px) {
+  .tools {
+    gap: 8px;
+  }
+  .tools :is(.search, .lang summary, .toggle, .source-link) {
+    min-width: 40px;
+    min-height: 42px;
+    justify-content: center;
+  }
+  #nav > a {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+  }
+  .search kbd {
+    display: none;
+  }
+}

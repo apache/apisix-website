@@ -1,11 +1,22 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { load } from 'cheerio';
 
 const site = 'https://apisix.apache.org';
 const read = (file) => readFileSync(file, 'utf8');
 const page = (where, path) => load(read(where + path + 'index.html'));
 const entries = JSON.parse(read('generated/pages.json'));
+// The export is the whole site, including routes that the redesign doesn't render.
+for (const file of readdirSync('../dist', { recursive: true })) {
+  const target = 'out/' + file;
+  assert.ok(existsSync(target), file + ' missing from export');
+  if (
+    /^(?:zh\/)?docs\/[^/]+\/(?:next|(?:[\w-]+-)?v?\d+\.\d+(?:\.\d+)?)\/.+\.html$/.test(file) ||
+    /(?:^|\/)(?:404\.html|rss\.xml|atom\.xml|robots\.txt|\.htaccess|\.asf\.yaml)$/.test(file)
+  ) {
+    assert.ok(readFileSync(target).equals(readFileSync('../dist/' + file)), file + ' changed');
+  }
+}
 let snippets = 0;
 let tabs = 0;
 const anchors = new Map();
@@ -91,6 +102,9 @@ for (const prefix of ['', '/zh']) {
     '/downloads/',
     '/comparisons/',
     '/blog/',
+    '/articles/',
+    '/cookbooks/',
+    '/events/archive/',
     '/learning-center/',
     '/team/',
     '/integrations/',
