@@ -1,5 +1,5 @@
 ---
-title: "当 AI 攻击成本跌到几十美元：传统安全为何集体失效，如何用 API 网关重建运行时防线？"
+title: "当 AI 攻击成本跌到几十美元：传统安全为何集体失效，运行时防线如何重建？"
 authors:
   - name: "温铭"
     title: "Apache APISIX PMC 主席"

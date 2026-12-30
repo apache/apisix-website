@@ -1,5 +1,5 @@
 ---
-title: "When AI Attacks Cost $30: Why Legacy Security Fails—and How to Build Runtime Defenses with API Gateways"
+title: "When AI Attacks Cost $30: Why Legacy Security Fails—and Why Defense Must Move to Runtime"
 authors:
   - name: "Ming Wen"
     title: "Apache APISIX PMC Chair"
