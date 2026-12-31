@@ -1,23 +1,19 @@
 ---
 title: "Apache APISIX 2026 Year in Review"
 keywords: ["Apache APISIX", "Community", "Year in Review", "API Gateway", "AI Gateway", "MCP", "Open Source"]
-description: "Apache APISIX shipped seven stable releases in 2026. Meet the people behind a missing half second, TLS passthrough and session revocation, and find six things to test before upgrading to 3.21.0."
+description: "In 2026, 109 people contributed across six Apache APISIX repositories. Explore seven gateway releases, from MCP tools to GraphQL quotas and plugin tracing, and six things to test before upgrading to 3.21.0."
 tags: [Community]
 image: https://static.api7.ai/uploads/2026/12/31/b8MA9Wkf_2026-annual-report-cover-en.webp
 imageAlt: "Apache APISIX 2026 Year in Review, with 109 contributors and 1,182 commits across six repositories"
 ---
 
-> In 2026, the Apache APISIX community shipped **seven stable gateway releases**. Across six repositories, **109 people** contributed. If we'd counted only commits to the gateway itself, **we'd have missed 41 of them**.
+> The Apache APISIX community shipped seven stable gateway releases in 2026. Early in the year, we added support for more AI models. By September, AI agents could use APISIX to call existing business APIs. Teams running APISIX could also set quotas based on the cost of each GraphQL query and see how much time each plugin spent processing a request.
 
 <!--truncate-->
 
-What difference did those 41 people make? For anyone trying to set a timeout in Kubernetes, one answer was half a second.
+When we put together the 2026 contributor list, we looked at the commit history of six repositories. **Of the 109 people who contributed, 41 made all their commits outside the core gateway repository.**
 
-A timeout of `500ms` could bring a configuration sync to a halt. The Ingress Controller converted the value to seconds and dropped the fractional part. By the time APISIX saw the configuration, half a second had become zero. The gateway rejected it.
-
-In November, efegokdemir [fixed the conversion and added regression tests](https://github.com/apache/apisix-ingress-controller/pull/2894). The same setting now reaches APISIX as `0.5` seconds.
-
-You can find the entire fix in the Ingress Controller repository. That's why we looked beyond the gateway when we put together the 2026 report.
+You may have used their work the last time you deployed APISIX with Helm, edited a route in the Dashboard, or synced configuration through the Ingress Controller.
 
 ## The year in numbers
 
@@ -75,7 +71,7 @@ New [stream metrics](https://github.com/apache/apisix/pull/13796) show operators
 
 For WebSocket connections, 3.19.0 also introduced a proxy mode that lets plugins inspect or rewrite individual frames in either direction after the handshake.
 
-## How contributors worked across projects
+## Three stories behind the numbers
 
 ### One TLS setting, three repositories
 
@@ -102,6 +98,16 @@ Even when the operator had configured APISIX to report a failure, the underlying
 Hockenba took the problem to [lua-resty-openidc](https://github.com/zmartzone/lua-resty-openidc/pull/571). Its maintainers merged the fix on September 5. Back in APISIX, Hockenba updated the dependency, added tests, and worked through session refresh and cache expiration with reviewers. On December 28, [#14242](https://github.com/apache/apisix/pull/14242) became Hockenba's first merged pull request in the gateway repository.
 
 So how long does that copy work? With Redis revocation enabled, the worker that handles a successful logout immediately rejects the cookie and any copies. Another worker may still have a cached result saying the cookie is valid. By default, that result expires after five seconds.
+
+### The half second that went missing
+
+The five-second window is easy to explain once you know about the cache. A timeout in Kubernetes posed a different question. How could half a second turn into zero?
+
+When a user set a timeout of `500ms` in Kubernetes, the controller converted it to seconds and dropped the fractional part. Half a second became zero. APISIX rejected the configuration, and the controller stopped syncing it.
+
+In November, efegokdemir [fixed the conversion and added regression tests](https://github.com/apache/apisix-ingress-controller/pull/2894). The same `500ms` setting now reaches APISIX as `0.5` seconds.
+
+The entire fix was in the Ingress Controller repository. If we'd counted only commits to the gateway, we'd have missed efegokdemir and 40 other contributors.
 
 ## Planning an upgrade to 3.21.0?
 

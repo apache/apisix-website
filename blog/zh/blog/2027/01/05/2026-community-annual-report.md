@@ -1,25 +1,19 @@
 ---
 title: "Apache APISIX 2026 社区年度报告"
 keywords: ["Apache APISIX", "社区年度报告", "API 网关", "AI 网关", "MCP", "开源贡献者"]
-description: "2026 年，Apache APISIX 社区发布了 7 个网关正式版本，六个仓库共有 109 位贡献者。从一个 500 毫秒的超时设置说起，回顾 AI 网关、MCP 和生产运维的变化，了解升级到 3.21.0 前可以验证的六个场景。"
+description: "2026 年，Apache APISIX 社区发布了 7 个网关正式版本，六个仓库共有 109 位贡献者。回顾 AI 网关、MCP、GraphQL 限流和插件耗时追踪的进展，了解升级到 3.21.0 前可以验证的六个场景。"
 tags: [Community]
 image: https://static.api7.ai/uploads/2026/12/31/hSntA3bV_2026-annual-report-cover.webp
 imageAlt: "Apache APISIX 2026 社区年度报告，六个仓库、109 位贡献者和 1,182 次提交"
 ---
 
-> 2026 年，Apache APISIX 社区发布了 **7 个网关正式版本**。六个仓库共有 **109 位贡献者**，其中 **41 位**的提交全部来自核心网关以外的仓库。
+> 2026 年，Apache APISIX 社区发布了 7 个网关版本。年初，开发者可以通过 APISIX 接入更多大模型。到了 9 月，智能体也能通过 APISIX 调用已有的业务 API。在日常的网关运维中，团队可以按 GraphQL 查询成本分配额度，也能查清一次请求在各个插件上花了多少时间。
 
 <!--truncate-->
 
-这 41 位贡献者的改动，和你每天用的 APISIX 有什么关系？
+整理年度贡献者名单时，我们把六个仓库的提交记录放在了一起。**109 位贡献者中，有 41 位的提交全部来自核心网关以外的仓库。**
 
-从一个 500 毫秒的超时设置说起。
-
-在 Kubernetes 里把超时时间设为 `500ms`，配置同步却中断了。原来，Ingress Controller 把毫秒换算成秒时，只保留了整数部分。半秒变成了零，APISIX 拒绝了这份配置。
-
-11 月，efegokdemir 在 Ingress Controller 仓库里[修复了换算问题，并补上回归测试](https://github.com/apache/apisix-ingress-controller/pull/2894)。同样的配置，现在传到网关的是 `0.5` 秒。
-
-这次修复没有改动核心网关的一行代码。只看网关仓库，我们就会漏掉 efegokdemir 和另外 40 位贡献者。
+用 Helm 部署 APISIX，在 Dashboard 里修改路由，通过 Ingress Controller 同步配置，这些日常操作都可能用到他们的改动。
 
 ## 01　六个仓库，1,182 次提交
 
@@ -108,6 +102,14 @@ TLS 透传从网关走到路由编辑页，在三个仓库里都留下了记录�
 Hockenba 暂停了 APISIX 这边的工作，先给依赖库 lua-resty-openidc [提交修复](https://github.com/zmartzone/lua-resty-openidc/pull/571)。9 月 5 日，修复合并。他回到 APISIX，更新依赖、补上测试，和评审者继续核对会话刷新和缓存过期时的行为。12 月 28 日，[PR #14242](https://github.com/apache/apisix/pull/14242) 合并了。这是 Hockenba 在 APISIX 主仓库合并的第一个 PR。
 
 那份 Cookie 副本还能用多久？启用 Redis 撤销并成功退出后，本次提交的 Cookie 及其副本在处理退出请求的工作进程里立即失效。其他工作进程可能还保留着之前的校验结果，这段缓存默认保留 5 秒。
+
+### 消失的半秒钟
+
+这 5 秒可以在缓存配置里找到答案。另一个时间问题却出在单位换算上。用户在 Kubernetes 里把超时时间设成半秒，怎么到了网关就变成了零？
+
+Ingress Controller 把 `500ms` 换算成秒时只保留了整数部分。APISIX 拒绝了超时时间为零的配置，同步也随之中断。11 月，efegokdemir [修复了这个换算问题](https://github.com/apache/apisix-ingress-controller/pull/2894)，还加上了回归测试。现在，同样的 `500ms` 传到 APISIX 就是 `0.5` 秒。
+
+这次修复的改动都在 Ingress Controller 仓库里。只看核心网关的提交记录，我们就会漏掉 efegokdemir 和另外 40 位贡献者。
 
 ## 05　准备升级到 3.21.0？
 
