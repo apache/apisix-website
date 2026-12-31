@@ -1,7 +1,7 @@
 ---
 title: "社区月报 (01.01 - 01.26)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 允许在认证插件中配置匿名消费者，按需为未提供身份凭据的调用方开放受保护的路由。本期 5 位开发者共提交了 17 次代码变更。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2025/01/26/0D0LuLs2_monthly-report-cover-cn-jan.png
 ---

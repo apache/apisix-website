@@ -1,5 +1,6 @@
 ---
 title: "DataVisor Case Study: Custom APISIX Plugins"
+translationKey: datavisor-uses-apisix
 authors:
   - name: Xiaobiao Zhao
     title: Author

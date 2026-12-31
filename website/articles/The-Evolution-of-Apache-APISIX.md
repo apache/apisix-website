@@ -11,7 +11,7 @@ description: Apache APISIX 是最受欢迎的 API 网关之一。我将介绍一
 
 <!-- markdownlint-disable -->
 
-<iframe src="//player.bilibili.com/player.html?aid=890054774&bvid=BV1xP4y1p7p8&cid=394697073&page=1" frameborder="0" scrolling="no" allowfullscreen="true" style={{width:"100%", maxHeight: "calc(100vw / 5 * 3)", height: "calc(100vh / 5 * 3)"}}></iframe>
+[在哔哩哔哩观看演讲视频](https://www.bilibili.com/video/BV1xP4y1p7p8/)
 
 ## 分享人简介
 
@@ -25,4 +25,4 @@ Apache APISIX 是最受欢迎的 API 网关之一：https://github.com/apache/ap
 
 关注 Apache APISIX 公众号，回复“ApacheCon”下载 PPT。
 
-<img src="https://static.apiseven.com/202108/1639468506819-7f829080-19de-4d94-b103-e1d967e0baea.png" alt="Apache APISIX WeChat" style={{width: "200px"}} />
+<img src="https://static.apiseven.com/202108/1639468506819-7f829080-19de-4d94-b103-e1d967e0baea.png" alt="Apache APISIX WeChat" width="200" />

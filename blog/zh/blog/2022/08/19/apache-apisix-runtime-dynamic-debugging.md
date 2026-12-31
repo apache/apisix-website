@@ -68,7 +68,7 @@ APISIX 通过其动态的优势， 提供了强大的运行时动态调试的能
 
 ![network error/log error.png](https://static.apiseven.com/2022/blog/0820/3.png)
 
-关于上图配置的具体含义，请参考 [Debug Mode](https://apisix.apache.org/zh/docs/apisix/architecture-design/debug-mode/)。
+关于上图配置的具体含义，请参考 [Debug Mode](https://apisix.apache.org/zh/docs/apisix/debug-mode/)。
 
 下图是开启动态调试后对应的日志信息，可以看到该日志包含了指定函数的入参和出参。当调用 dns 解析的函数时，查询的域名为 `httpbin.org`，返回的结果是该域名解析出的 IP，并且该解析结果是从本地缓存的 DNS 查询结果中命中的，甚至可以看到这个域名在本地的 DNS 缓存中的存活时间等详细信息。但是在没有启用动态调试的时候，日志就没有那么详细了。
 

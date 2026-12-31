@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: “独行者速，众行者远”。Apache APISIX 社区周报希望可以帮助社区小伙伴们更好地掌握 Apache APISIX 社区的进展，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 支持将路由证书存入密钥管理服务，并在配置文件中新增了管理接口密钥检查选项。这两周有 30 位开发者参与，合计提交了 51 次代码变更。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/04/26/OQ9oHj6h_%E7%A4%BE%E5%8C%BA%E5%8F%8C%E5%91%A8%E6%8A%A5-%E5%85%AC%E4%BC%97%E5%8F%B7%E5%A4%B4%E5%9B%BE20230426.png
 ---

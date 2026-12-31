@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: 云原生 API 网关 Apache APISIX 近两周新增了 openid-connect 插件中支持 PKCE、Ingress 资源可以直接使用 APISIX 的插件等功能。
+description: 使用 Ingress 注解即可绑定 APISIX 插件配置。网关还允许自定义插件优先级，并在 OpenID Connect 认证中支持 PKCE。
 tags: [Community]
 ---
 

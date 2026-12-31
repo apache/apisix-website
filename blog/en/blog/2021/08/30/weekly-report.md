@@ -6,7 +6,7 @@ keywords:
 - Community Weekly
 - Contributor
 - Good first issue
-description: The Apache APISIX Community Weekly Newsletter hopes to help community members better understand the weekly progress of the Apache APISIX community.
+description: Apache APISIX added case-insensitive URI blocking, a denylist for referrers and options to set Kafka producer acknowledgments and cluster names.
 tags: [Community]
 ---
 

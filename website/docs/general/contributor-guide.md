@@ -6,7 +6,7 @@ keywords:
 - APISIX
 - Apache APISIX
 - contributor guide
-description: Guidelines for Apache APISIX contributors.
+description: Choose an Apache APISIX issue, set up your Git workflow, submit a pull request for review and configure two-factor authentication.
 ---
 
 This document describes the general flow for contributing to APISIX repos.

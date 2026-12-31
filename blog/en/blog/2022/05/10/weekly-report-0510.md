@@ -6,7 +6,7 @@ keywords:
 - Kubernetes
 - TiDB
 - Contributor
-description: The Apache APISIX Community Weekly Report hopes to help community members better understand the weekly progress of the Apache APISIX community.
+description: The APISIX xRPC framework gained basic stream and Redis support, plus the ability to select a dynamic upstream by its upstream_id.
 tags: [Community]
 ---
 

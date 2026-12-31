@@ -1,5 +1,5 @@
 ---
-title: "当 Amazon Lambda 遇上 Apache APISIX 可以擦出什么火花？"
+title: "AWS Lambda 插件与 API 网关的 Serverless 集成"
 authors:
   - name: "程小兰"
     title: "Author"

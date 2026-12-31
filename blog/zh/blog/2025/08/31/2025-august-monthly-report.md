@@ -1,7 +1,7 @@
 ---
 title: "2025 社区月报 (08.01 - 08.31)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: AI 网关可对多个模型后端进行健康检查，把请求转发给可用节点。APISIX 还新增了阿里云内容审核插件，支持检查大模型的请求和响应内容。
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/08/29/IH1SUVsc_aug-monthly-report-cover-cn.webp
 ---

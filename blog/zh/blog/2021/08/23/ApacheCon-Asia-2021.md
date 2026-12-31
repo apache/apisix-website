@@ -53,7 +53,7 @@ Apache APISIX 是领先的 API 网关 OSS 之一。为了确保一切按计划�
 
 分享者：温铭
 
-温铭，[api7.ai](api7.ai) 创始人，Apache APISIX PMC 主席，Apache 基金会 member，他演讲的题目是“Apache APISIX 从开源项目到商业化之路”。
+温铭，[api7.ai](https://api7.ai/) 创始人，Apache APISIX PMC 主席，Apache 基金会 member，他演讲的题目是“Apache APISIX 从开源项目到商业化之路”。
 
 [**查看分享**](/articles/Apache-APISIX-From-OpenSource-Commercialization)
 

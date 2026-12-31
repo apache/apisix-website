@@ -1,7 +1,7 @@
 ---
 title: "2025 Monthly Report (October 01 - October 31)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Cap pending log entries in APISIX to limit memory use when log servers slow down. The Kafka logger also gained support for SCRAM authentication.
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/10/31/YSKKLLkx_202510-monthly-report-cover-en.webp
 ---

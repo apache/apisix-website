@@ -1,7 +1,7 @@
 ---
 title: "2025 Monthly Report (May 01 - May 30)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Charge for API usage with Lago, check the health of Layer 4 upstreams and update standalone APISIX configurations in memory through a dedicated Admin API.
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/05/30/cQZIKC0l_2025-may-monthly-report-cover-en.webp
 ---

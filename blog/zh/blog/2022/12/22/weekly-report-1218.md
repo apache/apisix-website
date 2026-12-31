@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: 云原生 API 网关 Apache APISIX 近两周新增了国密密码套件，域名解析优化，Admin API 通过 gRPC 协议链接 ectd 等新功能。
+description: APISIX 新增 Consul 服务发现，文件日志插件也能记录响应体。针对数万个命名空间的集群，社区还修复了 Ingress 控制器初始化耗时过长的问题。
 tags: [Community]
 image: https://static.apiseven.com/2022/12/22/63a40d559fbf7.png
 ---
@@ -86,7 +86,7 @@ Apache APISIX 的项目官网和 Github 上的 Issue 上已经积累了比较丰
 
     本文从君润人力业务快速扩张的背景入手，重点介绍开源 API 网关 APISIX 对其自研平台系统架构的多样化应用场景支持。
 
-- [译文 | A poor man's API](https://apisix.apache.org/zh/blog/2022/12/a-poor-man%E2%80%98s-api/)
+- [译文 | A poor man's API](https://apisix.apache.org/zh/blog/2022/11/28/a-poor-man%E2%80%98s-api/)
 
     本文将展示如何在不编写任何代码的情况下，简单实现一个 API 实践。
 

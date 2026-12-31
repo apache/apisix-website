@@ -1,5 +1,6 @@
 ---
 title: "译文 | A poor man's API"
+translationKey: poor-man-api
 authors:
   - name: "Nicolas Fränkel"
     title: "Author"

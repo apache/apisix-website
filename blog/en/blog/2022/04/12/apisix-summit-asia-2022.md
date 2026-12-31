@@ -34,7 +34,7 @@ There are more important speakers: Fei Xiong (Partner of Matrix Partners China),
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649753814098-6c7fa7d6-bac0-4f72-bcba-9367b7e4c59b.png" alt="Ming Wen" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649753814098-6c7fa7d6-bac0-4f72-bcba-9367b7e4c59b.png" alt="Ming Wen" width="300" />
 
 Ming Wen, Apache APISIX PMC Chair, API7.ai Co-Founder
 
@@ -42,7 +42,7 @@ Ming Wen, Apache APISIX PMC Chair, API7.ai Co-Founder
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649754170526-0567dfa2-e092-42b9-b489-818844d5f60e.png" alt="Fei Xiong" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649754170526-0567dfa2-e092-42b9-b489-818844d5f60e.png" alt="Fei Xiong" width="300" />
 
 Fei Xiong, Matrix Partners China Partner
 
@@ -50,7 +50,7 @@ Fei Xiong, Matrix Partners China Partner
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649754208008-9a1c1c42-7443-4a05-bfc7-6bfada38be9b.png" alt="Sheng Wu" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649754208008-9a1c1c42-7443-4a05-bfc7-6bfada38be9b.png" alt="Sheng Wu" width="300" />
 
 Sheng Wu, Tetrate Founding Engineer, Apache SkyWalking Founder
 
@@ -58,7 +58,7 @@ Sheng Wu, Tetrate Founding Engineer, Apache SkyWalking Founder
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649754287122-ffd70624-526e-4e47-8944-ea675e8cafb2.png" alt="Yuansheng Wang" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649754287122-ffd70624-526e-4e47-8944-ea675e8cafb2.png" alt="Yuansheng Wang" width="300" />
 
 Yuansheng Wang, Apache APISIX PMC Member, API7.ai Co-Founder&CTO
 
@@ -66,7 +66,7 @@ Yuansheng Wang, Apache APISIX PMC Member, API7.ai Co-Founder&CTO
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649754397286-265b70cd-00fb-4618-a2fb-b8ed3f156879.png" alt="Qing Chen" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649754397286-265b70cd-00fb-4618-a2fb-b8ed3f156879.png" alt="Qing Chen" width="300" />
 
 Qing Chen，Ops Architect of Excelliance Tech.
 
@@ -74,7 +74,7 @@ Qing Chen，Ops Architect of Excelliance Tech.
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649754486535-2384e0d3-09eb-4a4f-9749-f9eb789eefdf.png" alt="Shengwei Pan" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649754486535-2384e0d3-09eb-4a4f-9749-f9eb789eefdf.png" alt="Shengwei Pan" width="300" />
 
 Shengwei Pan, Product Development Engineer of Alibaba Cloud
 
@@ -82,7 +82,7 @@ Shengwei Pan, Product Development Engineer of Alibaba Cloud
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649754632367-a2c926b8-38cd-46e6-a37c-15d09dfc58fc.png" alt="Jean-Philippe GOUIN" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649754632367-a2c926b8-38cd-46e6-a37c-15d09dfc58fc.png" alt="Jean-Philippe GOUIN" width="300" />
 
 Jean-Philippe GOUIN，VMware Tanzu Labs Product Manager
 
@@ -90,7 +90,7 @@ Jean-Philippe GOUIN，VMware Tanzu Labs Product Manager
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649754730088-df00e488-4b91-41d4-a504-e007dbc7bb36.png" alt="Daniel Kocot" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649754730088-df00e488-4b91-41d4-a504-e007dbc7bb36.png" alt="Daniel Kocot" width="300" />
 
 Daniel Kocot, VMware Tanzu Labs Product Manager
 
@@ -98,7 +98,7 @@ Daniel Kocot, VMware Tanzu Labs Product Manager
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649754840337-d341f228-50aa-4b0f-9825-dff00a2694d9.png" alt="Heng Du" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649754840337-d341f228-50aa-4b0f-9825-dff00a2694d9.png" alt="Heng Du" width="300" />
 
 Heng Du, Alibaba Cloud Senior Technical Expert, Apache RocketMQ PMC Member
 
@@ -106,7 +106,7 @@ Heng Du, Alibaba Cloud Senior Technical Expert, Apache RocketMQ PMC Member
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649754905828-8662cabb-f2b7-484f-8853-364839f89fca.png" alt="Chaofan Wang" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649754905828-8662cabb-f2b7-484f-8853-364839f89fca.png" alt="Chaofan Wang" width="300" />
 
 Chaofan Wang, Head of TKE Cluster Management at Tencent Cloud
 
@@ -114,7 +114,7 @@ Chaofan Wang, Head of TKE Cluster Management at Tencent Cloud
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649754972861-8ec9eced-075a-421f-835f-6ebf0811f967.jpg" alt="Chao Zhang" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649754972861-8ec9eced-075a-421f-835f-6ebf0811f967.jpg" alt="Chao Zhang" width="300" />
 
 Chao Zhang, Apache APISIX PMC Member, API7.ai Technical Expert
 
@@ -122,7 +122,7 @@ Chao Zhang, Apache APISIX PMC Member, API7.ai Technical Expert
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649755032049-b35c2f44-aecc-4dce-8768-4b2500dfc4d4.png" alt="Jintao Zhang" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649755032049-b35c2f44-aecc-4dce-8768-4b2500dfc4d4.png" alt="Jintao Zhang" width="300" />
 
 Jintao Zhang, Apache APISIX PMC Member, API7.ai Technical Expert
 
@@ -130,7 +130,7 @@ Jintao Zhang, Apache APISIX PMC Member, API7.ai Technical Expert
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649755117432-8b365e5e-eced-4363-8564-adeb81a006b8.png" alt="Rui Chen" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649755117432-8b365e5e-eced-4363-8564-adeb81a006b8.png" alt="Rui Chen" width="300" />
 
 Rui Chen, Head of BlueKing Container Platform and Microservices Project at Tencent
 
@@ -138,7 +138,7 @@ Rui Chen, Head of BlueKing Container Platform and Microservices Project at Tence
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649755167267-a7759d7f-7864-4f2b-b7a7-1a2b5d1aa8d3.png" alt="Qi Gu" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649755167267-a7759d7f-7864-4f2b-b7a7-1a2b5d1aa8d3.png" alt="Qi Gu" width="300" />
 
 Qi Gu, Technical Expert of Alibaba Cloud Native Application Platform at Alibaba Cloud
 
@@ -146,7 +146,7 @@ Qi Gu, Technical Expert of Alibaba Cloud Native Application Platform at Alibaba 
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649755370572-5e134779-223e-4eec-9a96-857667131f0b.png" alt="Wenjie Shi" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649755370572-5e134779-223e-4eec-9a96-857667131f0b.png" alt="Wenjie Shi" width="300" />
 
 Wenjie Shi, Senior Development Engineer of Basic Components at Snowball
 
@@ -154,7 +154,7 @@ Wenjie Shi, Senior Development Engineer of Basic Components at Snowball
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649755492680-bd78091d-380a-491d-8e44-eb67cbcab7f6.png" alt="Zhuo Chen" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649755492680-bd78091d-380a-491d-8e44-eb67cbcab7f6.png" alt="Zhuo Chen" width="300" />
 
 Zhuo Chen, Senior System Development Engineer of UPYUN
 
@@ -162,7 +162,7 @@ Zhuo Chen, Senior System Development Engineer of UPYUN
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649755650884-e463be09-c151-4b7d-9c90-3b6e942b9baf.png" alt="Qiang Zhang" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649755650884-e463be09-c151-4b7d-9c90-3b6e942b9baf.png" alt="Qiang Zhang" width="300" />
 
 Qiang Zhang, Head of Cloud Platform Gateway at WPS
 
@@ -170,7 +170,7 @@ Qiang Zhang, Head of Cloud Platform Gateway at WPS
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649755834307-fe88fc18-4385-4593-9cb5-b63c82344918.png" alt="Lilin Hu" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649755834307-fe88fc18-4385-4593-9cb5-b63c82344918.png" alt="Lilin Hu" width="300" />
 
 Lilin Hu, R&D Director of Beeto
 
@@ -178,7 +178,7 @@ Lilin Hu, R&D Director of Beeto
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649755867711-ba0cb5c0-bf32-48e5-8417-777c98e946f6.png" alt="Jian Zhou" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649755867711-ba0cb5c0-bf32-48e5-8417-777c98e946f6.png" alt="Jian Zhou" width="300" />
 
 Jian Zhou, Senior Java Development Engineer of Huya
 
@@ -186,19 +186,19 @@ Jian Zhou, Senior Java Development Engineer of Huya
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649753814098-6c7fa7d6-bac0-4f72-bcba-9367b7e4c59b.png" alt="Ming Wen" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649753814098-6c7fa7d6-bac0-4f72-bcba-9367b7e4c59b.png" alt="Ming Wen" width="300" />
 
 Ming Wen, Apache APISIX PMC Chair, API7.ai Co-Founder
 
-<img src="https://static.apiseven.com/202108/1649756082972-bc9125e7-75ea-4d49-9f77-2734f4e405ca.png" alt="Trista Pan" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649756082972-bc9125e7-75ea-4d49-9f77-2734f4e405ca.png" alt="Trista Pan" width="300" />
 
 Trista Pan, SphereEx Co-Founder & CTO, Apache Shardingsphere PMC Member
 
-<img src="https://static.apiseven.com/202108/1649756136470-95ae5822-cb1f-4e52-bc07-b1012bddad70.png" alt="Mark Shan" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649756136470-95ae5822-cb1f-4e52-bc07-b1012bddad70.png" alt="Mark Shan" width="300" />
 
 Mark Shan, Chair of Tencent Open Source Alliance
 
-<img src="https://static.apiseven.com/202108/1649756182945-e22cb5c9-c74b-4f1d-81db-0784c17f305c.jpg" alt="Jia Zhai" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649756182945-e22cb5c9-c74b-4f1d-81db-0784c17f305c.jpg" alt="Jia Zhai" width="300" />
 
 Jia Zhai, StreamNative Co-Founder
 
@@ -206,19 +206,19 @@ Jia Zhai, StreamNative Co-Founder
 
 #### Speaker
 
-<img src="https://static.apiseven.com/202108/1649756270951-9479e9f2-c523-4927-a840-a6d2a8cf0b01.png" alt="Yeliang Wang" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649756270951-9479e9f2-c523-4927-a840-a6d2a8cf0b01.png" alt="Yeliang Wang" width="300" />
 
 Yeliang Wang, API7.ai Partner and VP of Technology
 
-<img src="https://static.apiseven.com/202108/1649754208008-9a1c1c42-7443-4a05-bfc7-6bfada38be9b.png" alt="Sheng Wu" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649754208008-9a1c1c42-7443-4a05-bfc7-6bfada38be9b.png" alt="Sheng Wu" width="300" />
 
 Sheng Wu, Tetrate Founding Engineer, Apache SkyWalking Founder
 
-<img src="https://static.apiseven.com/202108/1649756372774-773e120d-3f67-419d-be0e-914579c24084.png" alt="Xiaosi Zhou" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649756372774-773e120d-3f67-419d-be0e-914579c24084.png" alt="Xiaosi Zhou" width="300" />
 
 Xiaosi Zhou, QingCloud Head of Container Division, KubeSphere Founder
 
-<img src="https://static.apiseven.com/202108/1649756433342-96ad1548-7a66-4476-8288-03b108cb8dd3.jpg" alt="Yubo Wang" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649756433342-96ad1548-7a66-4476-8288-03b108cb8dd3.jpg" alt="Yubo Wang" width="300" />
 
 Yubo Wang, Amazon Web Services, Director of Developer Relations
 
@@ -226,7 +226,7 @@ Yubo Wang, Amazon Web Services, Director of Developer Relations
 
 Scan the QR code or [click here](https://apisix-summit.org/) to register for **Apache APISIX Summit ASIA 2022**.
 
-<img src="https://static.apiseven.com/202108/1649733967719-664f2584-6e5a-41c1-b799-fa337b89ecc3.png" alt="Website QR Code" style={{width: "300px"}} />
+<img src="https://static.apiseven.com/202108/1649733967719-664f2584-6e5a-41c1-b799-fa337b89ecc3.png" alt="Website QR Code" width="300" />
 
 ### Join the Apache APISIX Slack channel
 

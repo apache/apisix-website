@@ -1,11 +1,12 @@
 ---
 title: "Biweekly Report (Mar 27 - Apr 9)"
+translationKey: biweekly-report-2023-04-09
 keywords: 
 - Apache APISIX
 - API Gateway
 - Weekly Report
 - Contributor
-description: The Apache APISIX Community Biweekly Report can help community members better grasp the progress of the Apache APISIX community so that everyone can participate in the Apache APISIX community.
+description: Upstream status reports and custom headers for fault injection came to Apache APISIX. The Ingress controller also gained webhook validation for plugins.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/04/14/xNrvzURr_biweekly-report-0327-0412.png
 ---

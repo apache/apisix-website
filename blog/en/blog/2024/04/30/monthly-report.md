@@ -1,7 +1,7 @@
 ---
 title: "Monthly Report (April 01 - April 30)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Limit the request and response body sizes logged to Kafka by APISIX and inspect Kubernetes discovery data through a new diagnostic interface.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/04/30/XvSXCOav_monthly-report-apr-en.png
 ---

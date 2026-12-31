@@ -5,7 +5,7 @@ keywords:
 - API Gateway
 - Weekly Report
 - Contributor
-description: The Apache APISIX Community Biweekly Report can help community members better grasp the progress of the Apache APISIX community so that everyone can participate in the Apache APISIX community.
+description: APISIX added custom headers to mock responses and fixed a stream mode error in limit-count. The Admin API also gained a force-delete option.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/07/17/shxmVhkq_%E8%8B%B1%E6%96%87%E5%A4%B4%E5%9B%BE.png
 ---

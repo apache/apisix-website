@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: 云原生 API 网关 Apache APISIX 近两周新增了 openid-connect 插件中支持 PKCE、Ingress 资源可以直接使用 APISIX 的插件等功能。
+description: APISIX 的 Prometheus 插件可监控共享内存，JWT 认证也能设置时钟偏差容忍值。开发者还可以通过控制接口查看全部插件的元数据。
 tags: [Community]
 image: https://static.apiseven.com/2022/weeklyreport/0809/biweekly-2022.7.16-2022.7.31-zh.png
 ---

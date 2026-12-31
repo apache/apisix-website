@@ -6,7 +6,7 @@ keywords:
 - Key auth
 - xRPC
 - Contributor
-description: The Apache APISIX Community Weekly Report hopes to help community members better understand the weekly progress of the Apache APISIX community.
+description: Redis pipelining and publish/subscribe support came to APISIX alongside xRPC timeouts, log filtering and response body hooks for external plugins.
 tags: [Community]
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "社区双周报 (01.15 - 01.28)"
 keywords: ["Apache APISIX", "API 网关", "社区周报", "贡献者"]
-description: Apache APISIX 社区的双周报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 新增 ocsp-stapling 插件，用于 TLS 证书状态检查。本期还收录了政采云使用网关优化跨网 RPC 性能的实践。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/01/30/Nr5Ybd2a_20240130_ZH_Cover.png
 ---

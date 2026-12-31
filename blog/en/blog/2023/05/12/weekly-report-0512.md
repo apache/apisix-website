@@ -5,7 +5,7 @@ keywords:
 - API Gateway
 - Weekly Report
 - Contributor
-description: The Apache APISIX Community Biweekly Report can help community members better grasp the progress of the Apache APISIX community so that everyone can participate in the Apache APISIX community.
+description: Apply multiple regular expressions in APISIX proxy-rewrite rules and see how the 3.3.0 release improved performance when matching multiple domains.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/05/12/wLqmVIUc_%E7%A4%BE%E5%8C%BA%E5%B0%81%E9%9D%A2%E8%8B%B1%E6%96%87%E7%89%88.png
 ---

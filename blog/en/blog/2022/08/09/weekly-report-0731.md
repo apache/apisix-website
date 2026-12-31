@@ -5,7 +5,7 @@ keywords:
 - API Gateway
 - Weekly Report
 - Contributor
-description: The cloud native API gateway Apache APISIX has added functions such as supporting custom plugin priorities and checking plugin_metadata in configuration files in the past two weeks.
+description: Set clock skew tolerance for JWT verification, monitor shared dictionaries with Prometheus and configure multiple ClickHouse endpoints in APISIX.
 tags: [Community]
 image: https://static.apiseven.com/2022/weeklyreport/0809/biweekly-2022.7.16-2022.7.31-en.png
 ---

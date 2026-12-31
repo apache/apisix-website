@@ -1,7 +1,7 @@
 ---
 title: "社区月报 (08.01 - 08.31)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 新增 ai-prompt-template 插件，可在网关中使用提示词模板。密钥管理也开始支持 AWS Secrets Manager。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/08/30/ocmlhcfS_aug-cover-cn.png
 ---

@@ -1,5 +1,6 @@
 ---
 title: "APISIX 的出海征程势如破竹：APISIX 马来西亚 Meetup"
+translationKey: 2023-apisix-meetup-malaysia
 authors:
   - name: Yilia Lin
     title: Author

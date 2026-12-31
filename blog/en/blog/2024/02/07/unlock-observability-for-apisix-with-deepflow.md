@@ -26,7 +26,7 @@ Through DeepFlow, APISIX can achieve comprehensive observability from traffic mo
 
 ## 1. Install APISIX and DeepFlow
 
-For convenience, this article describes deploying both DeepFlow and APISIX as Kubernetes services, with the entire deployment process taking approximately 5 minutes. For detailed deployment steps, refer to the [DeepFlow](https://deepflow.io/docs/ce-install/all-in-one/) and [APISIX](https://apisix.apache.org/docs/apisix/3.2/installation-guide/) official deployment documentation.
+For convenience, this article describes deploying both DeepFlow and APISIX as Kubernetes services, with the entire deployment process taking approximately 5 minutes. For detailed deployment steps, refer to the [DeepFlow](https://deepflow.io/docs/ce-install/all-in-one/) and [APISIX](https://apisix.apache.org/docs/apisix/installation-guide/) official deployment documentation.
 
 Note: To leverage DeepFlow's observability capabilities that utilize eBPF technology, your host's **Linux kernel must be version 4.14 or higher**.
 

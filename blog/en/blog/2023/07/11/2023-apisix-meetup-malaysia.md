@@ -1,5 +1,6 @@
 ---
 title: "Accelerating API Gateway Excellence: Apache APISIX Community Meetup in Malaysia"
+translationKey: 2023-apisix-meetup-malaysia
 authors:
   - name: Yilia Lin
     title: Author

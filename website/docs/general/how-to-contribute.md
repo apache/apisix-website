@@ -6,7 +6,7 @@ keywords:
   - APISIX
   - Apache APISIX
   - contributor guide
-description: Guidelines for Apache APISIX contributors.
+description: Explore ways to contribute to Apache APISIX and learn how the community selects committers and Project Management Committee members.
 ---
 
 **• Engage with the Community • Build Connections • Earn Rewards**

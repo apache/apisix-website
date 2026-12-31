@@ -1,7 +1,7 @@
 ---
 title: "2025 社区月报 (09.01 - 09.30)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: 模型服务返回 429 或 5xx 时，APISIX 可切换到其他健康节点重试。AI 网关的访问日志还增加了延迟和 Token 用量，方便定位问题。
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/09/29/qUyHsgwA_sep-monthly-report-cover-cn.webp
 ---

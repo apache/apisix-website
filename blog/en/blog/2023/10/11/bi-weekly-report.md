@@ -5,7 +5,7 @@ keywords:
 - API Gateway
 - Weekly Report
 - Contributor
-description: Our bi-weekly Apache APISIX community report is your window into the project's weekly developments. It is a tool to facilitate your seamless integration into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Use ACL tokens for Consul service discovery in APISIX, specify a resolv.conf file for DNS lookups and use the traffic-split plugin with HTTPS.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/10/09/8BFlF9SE_EN-COVER.png
 ---

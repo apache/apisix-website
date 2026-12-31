@@ -1,7 +1,7 @@
 ---
 title: "2025 社区月报 (10.01 - 10.31)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: 外部日志服务不可用时，APISIX 各日志插件均可限制积压条数，超过上限就丢弃新日志。Kafka 日志插件还新增了 SCRAM 认证支持。
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/10/31/8W29SZKg_202510-monthly-report-cover-cn.webp
 ---

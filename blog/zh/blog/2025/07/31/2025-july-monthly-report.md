@@ -1,7 +1,7 @@
 ---
 title: "2025 社区月报 (07.01 - 07.31)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 将 Prometheus 指标计算与输出分开，默认每 15 秒计算一次。工作进程直接读取共享内存中的缓存，响应指标采集请求。
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/07/31/pjYuOSbt_2025-july-monthly-report-cover-cn.webp
 ---

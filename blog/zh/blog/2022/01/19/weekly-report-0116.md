@@ -6,7 +6,7 @@ keywords:
 - APISIX
 - API Gateway
 - 开源
-description: “独行者速，众行者远”。Apache APISIX 社区周报希望可以帮助社区小伙伴们更好地掌握 Apache APISIX 社区的每周进展，方便大家参与到 Apache APISIX 社区中来。
+description: 借助新增的 forward-auth 插件，APISIX 可将认证交给外部服务。网关还支持代理 gRPC-Web 请求，并按 MQTT 客户端 ID 分配流量。
 tags: [Community]
 ---
 

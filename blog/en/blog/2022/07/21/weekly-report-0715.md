@@ -5,7 +5,7 @@ keywords:
 - API Gateway
 - Weekly Report
 - Contributor
-description: The cloud native API gateway Apache APISIX has added functions such as supporting custom plugin priorities and checking plugin_metadata in configuration files in the past two weeks.
+description: APISIX added PKCE to OpenID Connect and Ingress annotations for ApisixPluginConfig. A Dashboard fix prevents ID conflicts when copying routes.
 tags: [Community]
 ---
 

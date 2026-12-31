@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: “独行者速，众行者远”。Apache APISIX 社区周报希望可以帮助社区小伙伴们更好地掌握 Apache APISIX 社区的进展，方便大家参与到 Apache APISIX 社区中来。
+description: 当外部鉴权服务不可用时，APISIX 的 forward-auth 插件可按配置降级。请求改写插件也支持多条正则匹配规则，便于处理不同路径。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/05/12/0VlxwwCy_%E7%A4%BE%E5%8C%BA%E5%B0%81%E9%9D%A2%E4%B8%AD%E6%96%87%E7%89%88.png
 ---

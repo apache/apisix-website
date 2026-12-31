@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: Apache APISIX 社区的双周报旨在帮助社区成员更全面了解项目的每周进展，更迅速便捷地融入 Apache APISIX 社区。
+description: APISIX 允许四层路由关联服务，OpenID Connect 插件也可传递自定义授权参数。本期还记录了健康检查组件升级至 3.2.0 的变化。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/10/23/5olIUVPU_ZH-1023.png
 ---

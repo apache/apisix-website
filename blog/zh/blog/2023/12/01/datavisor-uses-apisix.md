@@ -1,5 +1,6 @@
 ---
 title: "API 网关 APISIX 在 DataVisor 的应用与实践"
+translationKey: datavisor-uses-apisix
 authors:
   - name: 赵晓彪
     title: Author

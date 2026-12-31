@@ -1,7 +1,7 @@
 ---
 title: "社区月报 (09.01 - 09.30)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 的 AI 网关插件可统一模型请求格式，在转发前补充提示词。新增的消费者标签插件还能让上游服务根据认证请求中的标签区分调用方。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/09/30/InojHYaL_sep-cover-cn.png
 ---

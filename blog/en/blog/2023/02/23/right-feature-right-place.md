@@ -10,13 +10,7 @@ keywords:
   - Architecture
   - Resiliency
   - Solution Architecture
-description: >
-  Before moving to Developer Relations, I transitioned from Software Architect to Solution Architect long ago. It's a reasonably common career move. The problem in this situation is two-fold:
-
-  1. You know perfectly well software libraries
-  2. You don't know well infrastructure components
-
-  It seems logical that people in this situation try to solve problems with the solutions they are most familiar with. However, it doesn't mean it's the best approach. It's a bad one in most cases.
+description: Compare per-user rate limiting with Bucket4j in Spring Boot and with Apache APISIX at the gateway. See how configuration and team roles shape the choice.
 tags: [Ecosystem]
 image: https://static.apiseven.com/uploads/2023/03/01/UTBANOhW_choice-geedae7b7e1.jpg
 ---

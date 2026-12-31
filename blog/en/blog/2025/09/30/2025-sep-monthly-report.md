@@ -1,7 +1,7 @@
 ---
 title: "2025 Monthly Report (September 01 - September 30)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: The APISIX AI gateway can retry a request on another healthy model endpoint after a 429 or 5xx response and log which model the client originally requested.
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/09/29/APa3g8ZM_sep-monthly-report-cover-en.webp
 ---

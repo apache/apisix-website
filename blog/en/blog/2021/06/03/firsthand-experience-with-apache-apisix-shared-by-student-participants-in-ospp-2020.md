@@ -1,5 +1,6 @@
 ---
 title: First Experience with Apache APISIX Shared by Student in OSPP 2020
+translationKey: ospp-2020-student-interview
 slug: /blog/2021/06/03/firsthand-experience-with-apache-apisix-from-ospp-2020-students
 author: "Ruofei Zhao"
 authorURL: "https://github.com/Serendipity96"

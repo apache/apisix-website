@@ -1,11 +1,12 @@
 ---
 title: "社区双周报 (2.13 - 2.26)"
+translationKey: biweekly-report-2023-02-26
 keywords: 
 - Apache APISIX
 - API 网关
 - 社区周报
 - 贡献者
-description: “独行者速，众行者远”。Apache APISIX 社区周报希望可以帮助社区小伙伴们更好地掌握 Apache APISIX 社区的进展，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 可从环境变量读取 Vault 令牌。四层代理新增 Tars 服务发现，OpenTelemetry 插件开始支持 HTTPS 上游。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/02/27/GgmyRHBB_%E7%A4%BE%E5%8C%BA%E5%8F%8C%E5%91%A8%E6%8A%A5-%E5%A4%B4%E5%9B%BE-04%E6%9C%9F.png
 ---

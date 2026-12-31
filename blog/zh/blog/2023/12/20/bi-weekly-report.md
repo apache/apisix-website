@@ -1,7 +1,7 @@
 ---
 title: "社区双周报 (12.04 - 12.17)"
 keywords: ["Apache APISIX", "API 网关", "社区周报", "贡献者"]
-description: Apache APISIX 社区的双周报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: 浏览器跨域请求可通过 Timing-Allow-Origin 响应头获取计时信息。APISIX 还新增了 Brotli 压缩和 JWE 解密插件。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/12/20/hTVExnq0_ZH.png
 ---

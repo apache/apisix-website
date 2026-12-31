@@ -6,7 +6,7 @@ keywords:
 - AWS
 - OIDC
 - 贡献者
-description: “独行者速，众行者远”。Apache APISIX 社区周报希望可以帮助社区小伙伴们更好地掌握 Apache APISIX 社区的每周进展，方便大家参与到 Apache APISIX 社区中来。
+description: 监控四层代理流量时，APISIX 可用 Prometheus 插件采集指标。社区还为 Redis 代理增加了指标采集功能，并支持从 SSL 对象获取上游证书。
 tags: [Community]
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "社区双周报 (01.01 - 01.14)"
 keywords: ["Apache APISIX", "API 网关", "社区周报", "贡献者"]
-description: Apache APISIX 社区的双周报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 与运行时支持从源码一键编译安装。网关的日志插件可选择记录请求体，响应改写插件也能用正则表达式处理 Brotli 压缩的内容。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/01/18/bQr92a4V_Cover_CHN.png
 ---

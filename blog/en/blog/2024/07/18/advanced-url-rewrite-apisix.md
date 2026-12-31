@@ -9,9 +9,7 @@ keywords:
   - APISIX
   - URL
   - URL rewriting
-description: >
-  I spoke at Swiss PgDay in Switzerland in late June. The talk was about how to create a no-code API with the famous PostgreSQL database, the related PostgREST, and Apache APISIX, of course. I already wrote about the idea in a previous post. However, I wanted to improve it, if only slightly.
-  PostgREST offers a powerful `SELECT` mechanism. To list all entities with a column equal to a value, you need the following command: curl /products?id=eq.1.
+description: Turn a product ID in a REST URL into a PostgREST query parameter using Apache APISIX, a short Lua function and the proxy-rewrite plugin.
 tags: [Ecosystem]
 image: https://static.apiseven.com/uploads/2024/07/11/zFguMrgf_notebook-1840276.jpg
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Monthly Report (June 01 - June 30)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Store TLS certificates and private keys in a secret manager for Apache APISIX. The project also switched its YAML parser from tinyyaml to lyaml.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/06/28/Qk8AZmuH_june-monthly-report-en.png
 ---

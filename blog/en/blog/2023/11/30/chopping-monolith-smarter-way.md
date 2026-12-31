@@ -11,10 +11,7 @@ keywords:
   - Architecture
   - System Architecture
   - System Design
-description: >
-  In my previous post Chopping the Monolith, I explained that some parts of a monolith are pretty stable and only the fast-changing parts are worth being "chopped."
-  I turned the post into a talk and presented it at several conferences.
-  I think it's pretty well received; I believe it's because most developers understand, or have direct experience, that microservices are not a good fit for traditional organizations, as per Conway's Law.
+description: Extract pricing from a shopping cart monolith by using a community APISIX plugin to pass cart data to a pricing service in a single client request.
 tags: [Ecosystem]
 image: https://static.apiseven.com/uploads/2023/11/29/LfrGvISN_roger_stone.jpg
 ---

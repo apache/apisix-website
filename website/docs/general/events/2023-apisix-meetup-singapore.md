@@ -6,7 +6,7 @@ keywords:
   - Conferences
   - Workshops
   - Meetups
-description: This page provides information about previous Apache APISIX's community events.
+description: Review the July 2023 Singapore meetup agenda for reliable API design, a hands-on Apache APISIX session and open source contributions.
 ---
 
 Apache APISIX Community Meetups are a place where APISIX users, contributors, and maintainers come together to discuss everything APISIX.

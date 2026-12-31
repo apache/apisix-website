@@ -1,7 +1,7 @@
 ---
 title: "Biweekly Report (January 01 - January 14)"
 keywords: ["Apache APISIX", "API Gateway", "Weekly Report", "Contributor"]
-description: Our bi-weekly Apache APISIX community report is your window into the project's weekly developments. It is a tool to facilitate your seamless integration into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Apply regular expression filters to Brotli-compressed responses in APISIX, log request bodies and build the gateway and its runtime from source in one step.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/01/18/3j9gLLve_Cover_ENG.png
 ---

@@ -1,5 +1,6 @@
 ---
 title: "荷兰智慧城市革命：WeCity 与 APISIX 的合作之旅"
+translationKey: wecity-uses-apisix
 authors:
   - name: Arjen Hof
     title: Author

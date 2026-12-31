@@ -12,7 +12,7 @@ description: 在过去的一年里，APISIX 已经成为全世界最活跃的 AP
 
 <!-- markdownlint-disable -->
 
-<iframe src="//player.bilibili.com/player.html?aid=762343193&bvid=BV1Q64y1Y7fF&cid=388411338&page=1" frameborder="0" scrolling="no" allowfullscreen="true" style={{width:"100%", maxHeight: "calc(100vw / 5 * 3)", height: "calc(100vh / 5 * 3)"}}></iframe>
+[在哔哩哔哩观看演讲视频](https://www.bilibili.com/video/BV1Q64y1Y7fF/)
 
 ## 分享人简介
 
@@ -26,4 +26,4 @@ description: 在过去的一年里，APISIX 已经成为全世界最活跃的 AP
 
 关注 Apache APISIX 公众号，回复“ApacheCon”下载 PPT。
 
-<img src="https://static.apiseven.com/202108/1639468506819-7f829080-19de-4d94-b103-e1d967e0baea.png" alt="Apache APISIX WeChat" style={{width: "200px"}} />
+<img src="https://static.apiseven.com/202108/1639468506819-7f829080-19de-4d94-b103-e1d967e0baea.png" alt="Apache APISIX WeChat" width="200" />

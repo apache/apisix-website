@@ -11,10 +11,7 @@ keywords:
   - Web Developent
   - Cost optimization
   - imgproxy
-description: >
-  In my previous post Evolving your APIs, I mention the main API versioning approaches. During the talk of the same name, I sometimes get some questions on the subject. In this post, I'll detail each of them.
-  I assume readers know the reasons behind versioning, semantic versioning, and product lifecycle. If not, I encourage you to read a bit about these themes; in particular, chapter 24 of the excellent API Design Patterns book focuses on them.
-  I'll summarize the subject in a few words in any case.
+description: Compare path, query parameter and header strategies for HTTP API versioning and configure Apache APISIX routes to direct clients to the right version.
 tags: [Ecosystem]
 image: https://static.apiseven.com/uploads/2023/11/06/PjxXv0E9_signpost-3691159.jpg
 ---

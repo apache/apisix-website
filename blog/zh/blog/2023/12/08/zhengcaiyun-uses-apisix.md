@@ -1,5 +1,6 @@
 ---
 title: "政采云 APISIX 优化跨网 RPC 性能实践"
+translationKey: zhengcaiyun-uses-apisix
 authors:
   - name: 王晓彬
     title: Author

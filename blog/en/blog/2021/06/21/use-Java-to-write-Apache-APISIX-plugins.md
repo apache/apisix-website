@@ -226,9 +226,4 @@ After the development of the plugin is completed, the deployment operation can b
 
 ## Video Tutorial
 
-<iframe
-    height="350"
-    width="600"
-    src="https://api7-website-1301662268.file.myqcloud.com/2021-06-21-use-Java-to-write-Apache-APISIX-plugins.mp4"
-    frameborder="0">
-</iframe>
+<video controls preload="none" src="https://api7-website-1301662268.file.myqcloud.com/2021-06-21-use-Java-to-write-Apache-APISIX-plugins.mp4"></video>

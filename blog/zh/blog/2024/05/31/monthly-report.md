@@ -1,7 +1,7 @@
 ---
 title: "社区月报 (05.01 - 05.31)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 接入 HashiCorp Vault 时可指定命名空间。使用 OpenID Connect 认证时，网关也支持为令牌自省请求设置自定义请求头。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/05/31/Z09ywV24_may-cover-cn.png
 ---

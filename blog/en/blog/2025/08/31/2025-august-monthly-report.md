@@ -1,7 +1,7 @@
 ---
 title: "2025 Monthly Report (August 01 - August 31)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: APISIX added health checks for multiple LLM backends, token and latency metrics for AI requests and Alibaba Cloud content moderation for prompts and replies.
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/08/29/dfR8DC8m_aug-monthly-report-cover-en.webp
 ---

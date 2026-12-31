@@ -569,7 +569,7 @@ And it does:
 
 In this post, I've described a working Apache APISIX architecture and implemented mutual TLS between all the components: etcd and APISIX, client and APISIX, and finally, client and upstream. I hope it will help you to achieve the same.
 
-The complete source code for this post can be found on [GitHub](https//github.com/ajavageek/tls-apisix).
+The complete source code for this post can be found on [GitHub](https://github.com/ajavageek/tls-apisix).
 
 **To go further:**
 

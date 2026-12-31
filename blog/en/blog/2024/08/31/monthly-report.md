@@ -1,7 +1,7 @@
 ---
 title: "Monthly Report (August 01 - August 31)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Explore the APISIX ai-prompt-template plugin and AWS Secrets Manager support, plus a guide to sharing rate limits across consumer groups.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/08/30/VoTAlVBX_aug-cover-en.png
 ---

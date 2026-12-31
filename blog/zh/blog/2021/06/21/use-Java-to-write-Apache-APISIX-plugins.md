@@ -234,9 +234,4 @@ curl -H 'token: 123456' 127.0.0.1:9080/get
 
 ## 6. 视频教程
 
-<iframe
-    height="350"
-    width="600"
-    src="https://api7-website-1301662268.file.myqcloud.com/2021-06-21-use-Java-to-write-Apache-APISIX-plugins.mp4"
-    frameborder="0">
-</iframe>
+<video controls preload="none" src="https://api7-website-1301662268.file.myqcloud.com/2021-06-21-use-Java-to-write-Apache-APISIX-plugins.mp4"></video>

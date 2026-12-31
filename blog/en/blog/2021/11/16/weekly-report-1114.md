@@ -7,7 +7,7 @@ keywords:
 - APISIX
 - API Gateway
 - Apache
-description: The Apache APISIX Community Weekly Report hopes to help community members better understand the weekly progress of the Apache APISIX community.
+description: Combine multiple variables in APISIX rate limit keys, match routes on POST form fields and send gateway metrics to Datadog or access logs to SkyWalking.
 tags: [Community]
 ---
 

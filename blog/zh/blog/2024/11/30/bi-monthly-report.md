@@ -1,7 +1,7 @@
 ---
 title: "社区双月报 (10.01 - 11.30)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: AI 网关可从外部知识库检索信息，补充大模型回答所需的上下文。APISIX 还引入了内容审核插件，能在有害内容评分超过配置阈值时拒绝请求。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/11/29/69Av0Gu3_nov-cover-cn.png
 ---

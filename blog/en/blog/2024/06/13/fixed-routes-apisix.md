@@ -9,8 +9,7 @@ keywords:
   - APISIX
   - routes
   - split-traffic
-description: >
-  My ideas for blog posts inevitably start to dry up after over two years at Apache APISIX. Hence, I did some triage on the [APISIX repo](https://github.com/apache/apisix/issues). I stumbled upon this one question.
+description: Split traffic between two sites for first-time visitors, then use Apache APISIX route rules to send returning users to the site stored in their cookie.
 tags: [Ecosystem]
 image: https://static.apiseven.com/uploads/2024/06/12/2XTLbwyU_tower-1897536.jpg
 ---

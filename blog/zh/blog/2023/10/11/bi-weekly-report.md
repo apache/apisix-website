@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: Apache APISIX 社区的双周报旨在帮助社区成员更全面了解项目的每周进展，更迅速便捷地融入 Apache APISIX 社区。
+description: 将流量分配到 HTTPS 上游时，可使用 APISIX 的分流插件。DNS 服务发现允许指定解析配置文件，Consul 服务发现也支持 ACL 令牌。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/10/09/QdFwS3Ge_ZH-COVER.png
 ---

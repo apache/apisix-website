@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: “独行者速，众行者远”。Apache APISIX 社区周报希望可以帮助社区小伙伴们更好地掌握 Apache APISIX 社区的进展，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 的镜像插件支持 gRPC 和 gRPCS 流量，网关还能复用 etcd 连接。Ingress 控制器移除了对 v2beta3 资源的支持。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/05/21/MUFArk4t_%E7%A4%BE%E5%8C%BA%E5%8F%8C%E5%91%A8%E6%8A%A5-%E5%85%AC%E4%BC%97%E5%8F%B7%E5%A4%B4%E5%9B%BE.png
 ---

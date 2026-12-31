@@ -1,7 +1,7 @@
 ---
 title: "社区月报 (12.01 - 12.31)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: 通过 APISIX 插件元数据即可统一配置限流响应头的名称。网关还支持使用系统 CA 证书，工作流插件省略匹配条件时则会默认匹配。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/12/31/xuAagbRY_monthly-report-cover-cn.png
 ---

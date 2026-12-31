@@ -12,8 +12,7 @@ keywords:
   - JavaScript
   - Redis
   - OpentTelemetry
-description: >
-  I continue to work on my Opentelemetry demo. Its main idea is to showcase _traces_ across various technology stacks, including asynchronous communication via an MQTT queue. This week, I added a couple of components and changed the architecture. Here are some noteworthy learnings; note that some of them might not be entirely connected to OpenTelemetry.
+description: Explore an OpenTelemetry demo with Go and Ruby services, an MQTT queue and a Redis cache. A second APISIX gateway routes requests to warehouse services.
 tags: [Ecosystem]
 image: https://static.apiseven.com/uploads/2024/05/29/RkjCnHCV_sun-rays-7387131.jpg
 ---
