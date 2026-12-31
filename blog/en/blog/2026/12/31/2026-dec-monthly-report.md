@@ -14,11 +14,11 @@ image: https://static.api7.ai/uploads/2026/12/31/dteAH7m6_2026-12-monthly-report
 
 In December, the Apache APISIX community improved request security, session management, and gateway operations. This report covers Coraza WAF inspection, Redis-backed session revocation, and the redesigned Dashboard.
 
-From December 1 to 31, 22 contributors made 124 commits. Twelve of them contributed for the first time. Thank you to everyone who participated. We welcome more contributors to help improve Apache APISIX.
+From December 1 to 31, 22 contributors made 125 commits. Twelve of them contributed for the first time. Thank you to everyone who participated. We welcome more contributors to help improve Apache APISIX.
 
 ## Contributor Statistics
 
-<p align="center"><a href="/img/blog/2026-dec-contributors.webp"><img src="/img/blog/2026-dec-contributors.webp" alt="Apache APISIX Contributors List" width="420" height="724" loading="lazy" /></a></p>
+<p align="center"><a href="https://static.api7.ai/uploads/2026/12/31/H4ZxJh8s_2026-dec-contributor-list-new.webp"><img src="https://static.api7.ai/uploads/2026/12/31/H4ZxJh8s_2026-dec-contributor-list-new.webp" alt="Apache APISIX Contributors List" width="420" height="724" loading="lazy" /></a></p>
 
 <p align="center"><a href="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp" alt="New Contributors List" width="360" height="640" loading="lazy" /></a></p>
 
@@ -83,6 +83,14 @@ Contributor: [Hockenba](https://github.com/Hockenba)
 The `openid-connect` plugin supports `session.revocation: redis` for cookie sessions with a configured Redis connection. A successful logout revokes the submitted cookie immediately on the handling worker, while other workers may accept copies until their cached checks expire (five seconds by default). If Redis is unreachable, unchecked sessions are accepted by default or rejected with HTTP 503 when `session.revocation_fail_mode` is `closed`, and login and logout require Redis in both modes.
 
 Before upgrading, rename any custom shared dictionary named `refresh` in `custom_lua_shared_dict` to prevent an NGINX startup failure when `openid-connect` is enabled.
+
+### 8. Update the Prometheus Metrics Client
+
+PR: https://github.com/apache/apisix/pull/14489
+
+Contributor: [moonming](https://github.com/moonming)
+
+The `prometheus` plugin upgrades to `nginx-lua-prometheus-api7` 2.0.1, which updates one histogram bucket per observation and waits longer for the index lock during startup. APISIX now validates all five configurable histogram bucket lists when it reads the configuration and reports the invalid field. Upgrades and rollbacks require a full restart or container replacement because the shared dictionary format changed, and the client requires OpenResty 1.31.9.1 or an equivalent runtime with atomic `ngx.shared.DICT:compare_expire` support.
 
 ## Conclusion
 

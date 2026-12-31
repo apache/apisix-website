@@ -14,11 +14,11 @@ image: https://static.api7.ai/uploads/2026/12/31/pFwhkWSs_2026-12-monthly-report
 
 12 月，Apache APISIX 社区在请求防护、会话管理和网关运维等方面带来了新的进展。本期月报将介绍如何在网关内使用 Coraza 检查请求、借助 Redis 撤销会话，以及通过新版 Dashboard 管理资源。
 
-12 月 1 日至 31 日，22 位贡献者为社区带来了 124 次提交，其中包括 12 位新贡献者。感谢大家的参与和支持，欢迎更多伙伴一起完善 Apache APISIX！
+12 月 1 日至 31 日，22 位贡献者为社区带来了 125 次提交，其中包括 12 位新贡献者。感谢大家的参与和支持，欢迎更多伙伴一起完善 Apache APISIX！
 
 ## 贡献者统计
 
-<p align="center"><a href="/img/blog/2026-dec-contributors.webp"><img src="/img/blog/2026-dec-contributors.webp" alt="贡献者名单" width="420" height="724" loading="lazy" /></a></p>
+<p align="center"><a href="https://static.api7.ai/uploads/2026/12/31/H4ZxJh8s_2026-dec-contributor-list-new.webp"><img src="https://static.api7.ai/uploads/2026/12/31/H4ZxJh8s_2026-dec-contributor-list-new.webp" alt="贡献者名单" width="420" height="724" loading="lazy" /></a></p>
 
 <p align="center"><a href="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp" alt="新晋贡献者" width="360" height="640" loading="lazy" /></a></p>
 
@@ -83,6 +83,14 @@ APISIX 内置的 Dashboard 更新了界面，支持在资源列表中搜索、�
 使用 Cookie 存储会话时，可以在 `openid-connect` 插件中配置 Redis 连接并设置 `session.revocation: redis`。用户成功退出登录后，本次提交的 Cookie 在处理退出请求的 Worker 上立即失效，其他 Worker 在校验结果的缓存过期前仍可能接受该 Cookie 的副本，默认缓存时间为 5 秒。Redis 不可用时，默认策略允许无法核验的会话继续访问，将 `session.revocation_fail_mode` 设为 `closed` 则返回 HTTP 503，而登录和退出登录在两种模式下都需要 Redis。
 
 升级提示：启用 `openid-connect` 时，请在升级前重命名 `custom_lua_shared_dict` 中名为 `refresh` 的自定义共享字典，否则 NGINX 会因名称冲突而无法启动。
+
+### 8. 更新 Prometheus 指标客户端
+
+相关 PR：https://github.com/apache/apisix/pull/14489
+
+贡献者：[moonming](https://github.com/moonming)
+
+`prometheus` 插件将 `nginx-lua-prometheus-api7` 升级到 2.0.1。新版客户端每次采样只更新一个直方图桶，并延长了启动时等待索引锁的时间。APISIX 现在会在读取配置时校验五组可配置的直方图分桶，并在配置有误时指出具体字段。由于共享字典格式发生变化，升级或回滚都需要完整重启实例或替换容器，同时客户端要求 OpenResty 1.31.9.1 或具备原子 `ngx.shared.DICT:compare_expire` 支持的等效运行时。
 
 ## 结语
 
