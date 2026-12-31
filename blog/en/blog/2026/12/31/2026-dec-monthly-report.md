@@ -3,7 +3,7 @@ title: "2026 Monthly Report (December 01 - December 31)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
 description: "Apache APISIX adds Coraza WAF to block attacks at the gateway, Redis-backed cookie revocation at logout, and TLS session resumption across nodes."
 tags: [Community]
-image: /TODO_COVER_IMAGE_EN
+image: https://static.api7.ai/uploads/2026/12/31/dteAH7m6_2026-12-monthly-report-cover-en.webp
 ---
 
 > Apache APISIX adds Coraza WAF to block attacks at the gateway, Redis-backed cookie revocation at logout, and TLS session resumption across nodes.
@@ -18,9 +18,9 @@ From December 1 to 31, 22 contributors made 124 commits. Twelve of them contribu
 
 ## Contributor Statistics
 
-<img src="/TODO_CONTRIBUTOR_LIST_IMAGE" alt="Apache APISIX Contributors List" />
+<a href="https://static.api7.ai/uploads/2026/12/31/k2h9Ifcq_2026-12-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/k2h9Ifcq_2026-12-contributors.webp" alt="Apache APISIX Contributors List" width="1400" height="2412" loading="lazy" /></a>
 
-<img src="/TODO_NEW_CONTRIBUTORS_IMAGE" alt="New Contributors List" />
+<a href="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp" alt="New Contributors List" width="2160" height="3840" loading="lazy" /></a>
 
 ## Feature Highlights
 

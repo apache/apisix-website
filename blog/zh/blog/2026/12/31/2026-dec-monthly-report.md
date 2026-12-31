@@ -3,7 +3,7 @@ title: "2026 社区月报 (12.01 - 12.31)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
 description: "Apache APISIX 新增 Coraza WAF 插件，支持在网关内检查请求并拦截攻击。用户退出登录时，OpenID Connect 插件可借助 Redis 撤销会话，使本次退出时提交的 Cookie 失效。新增的会话票据密钥共享功能还支持客户端切换节点后恢复 TLS 会话。"
 tags: [Community]
-image: /TODO_COVER_IMAGE_ZH
+image: https://static.api7.ai/uploads/2026/12/31/pFwhkWSs_2026-12-monthly-report-cover-cn.webp
 ---
 
 > Apache APISIX 新增 Coraza WAF 插件，支持在网关内检查请求并拦截攻击。用户退出登录时，OpenID Connect 插件可借助 Redis 撤销会话，使本次退出时提交的 Cookie 失效。新增的会话票据密钥共享功能还支持客户端切换节点后恢复 TLS 会话。
@@ -18,9 +18,9 @@ image: /TODO_COVER_IMAGE_ZH
 
 ## 贡献者统计
 
-<img src="/TODO_CONTRIBUTOR_LIST_IMAGE" alt="贡献者名单" />
+<a href="https://static.api7.ai/uploads/2026/12/31/k2h9Ifcq_2026-12-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/k2h9Ifcq_2026-12-contributors.webp" alt="贡献者名单" width="1400" height="2412" loading="lazy" /></a>
 
-<img src="/TODO_NEW_CONTRIBUTORS_IMAGE" alt="新晋贡献者" />
+<a href="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp" alt="新晋贡献者" width="2160" height="3840" loading="lazy" /></a>
 
 ## 近期亮点功能
 
