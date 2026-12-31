@@ -27,8 +27,6 @@ We merged **815 pull requests** across all branches of [apache/apisix](https://g
   </a>
 </p>
 
-*Dates in the chart come from [GitHub Releases](https://github.com/apache/apisix/releases) in UTC and may differ by a day from the release announcements.*
-
 > Our snapshot runs through 03:43 UTC on December 31, 2026. Individuals authored 1,149 commits and Dependabot authored 33. We counted each GitHub account ID once across the six repositories, excluded bots from the contributor totals, and used the earliest commit we could attribute to each account to identify first-time contributors. Monthly and quarterly totals use UTC.
 
 ## One gateway for model calls and API requests

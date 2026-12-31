@@ -27,8 +27,6 @@ imageAlt: "Apache APISIX 2026 社区年度报告，六个仓库、109 位贡献�
   </a>
 </p>
 
-*图中各版本的发布日期以 [GitHub Releases](https://github.com/apache/apisix/releases) 记录的 UTC 时间为准，可能与中文发布公告的日期相差一天。*
-
 从 2 月的 [3.15.0](/zh/blog/2026/02/05/release-apache-apisix-3.15.0/) 到 11 月的 [3.21.0](/zh/blog/2026/11/20/release-apache-apisix-3.21.0/)，相邻两个正式版本平均间隔约 48 天。[主仓库](https://github.com/apache/apisix)各分支共合并 **815 个 PR**，较 2025 年的 295 个增长了 **176.3%**。
 
 > 统计截至北京时间 2026 年 12 月 31 日 11:43。月度和季度数据按 UTC 汇总六个仓库默认分支的提交。1,182 次提交中，个人账号提交了 1,149 次，Dependabot 提交了 33 次。贡献者按 GitHub 账号 ID 跨仓库去重，排除机器人。首次贡献以可识别的历史提交为准。
