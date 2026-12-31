@@ -43,7 +43,9 @@ test('read examples, switch languages and return to the same plugin selection', 
   await page.locator('.to-top').click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
 
-  await open('/docs/ingress-controller/overview/');
+  // Start the history check from a fully loaded document. A script navigation
+  // during the initial load can replace the overview's history entry.
+  await page.goto('/docs/ingress-controller/overview/', { waitUntil: 'load' });
   const nav = page.locator('.page-nav');
   await expect(page.locator('.page-nav + .docs-legal')).toBeVisible();
   await expect(nav.locator('a')).toHaveCount(1);
@@ -64,7 +66,9 @@ test('read examples, switch languages and return to the same plugin selection', 
   await sidebar();
   const versions = page.locator('.versions select:visible');
   await versions.selectOption({ index: 1 });
-  await page.waitForURL('**/docs/ingress-controller/next/overview/', { waitUntil: 'commit' });
+  await page.waitForURL('**/docs/ingress-controller/next/overview/', {
+    waitUntil: 'domcontentloaded',
+  });
   await page.goBack({ waitUntil: 'domcontentloaded' });
   await expect(page).toHaveURL('/docs/ingress-controller/overview/');
   if (!isMobile) await expect(versions).toHaveValue('0');
