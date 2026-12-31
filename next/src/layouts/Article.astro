@@ -9,6 +9,7 @@ import { tagSlug } from '../lib/content';
 interface Props {
   post: Post;
   locale: Locale;
+  contentLocale?: Locale;
   path: string;
   /** e.g. "/blog" or "/learning-center" for tag links; omit to hide tags */
   tagBase?: string;
@@ -29,7 +30,7 @@ interface Props {
   languageSwitchPath?: string;
 }
 const {
-  post, locale, path, tagBase, backUrl, schemaType = 'BlogPosting', jsonLdExtra = [],
+  post, locale, contentLocale = locale, path, tagBase, backUrl, schemaType = 'BlogPosting', jsonLdExtra = [],
   related = [], newer, older, alternatePaths, canonicalOverride, languageSwitchPath,
 } = Astro.props;
 const { Content } = post.mod;
@@ -42,6 +43,7 @@ const image = post.image?.startsWith('/') ? new URL(post.image, SITE).href : pos
 const jsonLd = [{
   '@context': 'https://schema.org',
   '@type': schemaType,
+  inLanguage: contentLocale === 'zh' ? 'zh-CN' : 'en',
   headline: post.title,
   description: post.description,
   ...(post.dateStr ? { datePublished: post.dateStr } : {}),
@@ -60,6 +62,7 @@ const markdownUrl = isEnglishFallback
   title={post.title}
   description={post.description}
   locale={locale}
+  contentLocale={contentLocale}
   path={path}
   image={image}
   jsonLd={jsonLd}
@@ -158,3 +161,9 @@ const markdownUrl = isEnglishFallback
     </div>
   )}
 </Base>
+
+<style>
+  /* Legacy posts include portrait photos and QR codes with an explicit width. */
+  article.prose :global(img[width]) { aspect-ratio: auto; }
+  article.prose :global(video) { width: 100%; height: auto; }
+</style>

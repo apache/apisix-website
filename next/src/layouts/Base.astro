@@ -17,6 +17,8 @@ interface Props {
   title: string;
   description?: string;
   locale?: Locale;
+  /** Language of the content when it differs from the navigation locale. */
+  contentLocale?: Locale;
   /** Path of this page without locale prefix, e.g. "/blog/". Used for canonical + hreflang. */
   path: string;
   image?: string;
@@ -44,6 +46,7 @@ const {
   title,
   description,
   locale = 'en',
+  contentLocale = locale,
   path,
   image,
   jsonLd = [],
@@ -58,10 +61,10 @@ const {
   search = false,
 } = Astro.props;
 
-const currentEnUrl = `${SITE}${path}`;
-const currentZhUrl = `${SITE}/zh${path}`;
-const enUrl = alternatePaths ? `${SITE}${alternatePaths.en}` : currentEnUrl;
-const zhUrl = alternatePaths ? `${SITE}${alternatePaths.zh}` : currentZhUrl;
+const currentEnUrl = new URL(path, SITE).href;
+const currentZhUrl = new URL(`/zh${path}`, SITE).href;
+const enUrl = alternatePaths ? new URL(alternatePaths.en, SITE).href : currentEnUrl;
+const zhUrl = alternatePaths ? new URL(alternatePaths.zh, SITE).href : currentZhUrl;
 const canonical = canonicalOverride ?? (locale === 'zh' ? currentZhUrl : currentEnUrl);
 // A cross-site canonical and APISIX-local hreflang targets send conflicting
 // ownership signals. Upstream plugin docs therefore keep their API7 canonical
@@ -76,7 +79,7 @@ const desc = description?.trim() || DEFAULT_DESCRIPTION;
 const socialImage = image ?? SOCIAL_IMAGE;
 const allJsonLd = [...ORG_JSONLD, ...jsonLd];
 ---
-<html lang={locale === 'zh' ? 'zh-CN' : 'en'}>
+<html lang={contentLocale === 'zh' ? 'zh-CN' : 'en'}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -8,8 +8,15 @@ import { visit } from 'unist-util-visit';
 const MARKER = /\s*\{#([A-Za-z0-9-_.]+)\}\s*$/;
 
 export function remarkHeadingIds() {
-  return (tree) => {
+  return (tree, file) => {
+    // Runner guides mix page titles (Hot Reloading) with top-level sections
+    // (Overview, Testing). Keep the title and its anchor when it names the file.
+    const runner = /\/content\/docs-[\w-]+-plugin-runner-/.test(file.path);
     visit(tree, 'heading', (node) => {
+      if (runner && node.depth === 1) {
+        const slug = node.children[0]?.value?.toLowerCase().replaceAll(' ', '-');
+        if (slug !== file.stem) node.depth = 2;
+      }
       const last = node.children[node.children.length - 1];
       if (!last || last.type !== 'text') return;
       const m = last.value.match(MARKER);

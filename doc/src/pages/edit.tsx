@@ -45,8 +45,9 @@ const Edit: FC = () => {
   }, [pathExist]);
 
   return (
-    <Layout>
+    <Layout title={title}>
       <Head>
+        <meta name="robots" content="noindex,follow" />
         <meta
           name="twitter:title"
           content={`${title} - Apache APISIX® - Cloud-Native API Gateway`}

@@ -64,6 +64,8 @@ const pages = [
   'docs/apisix/upgrade-guide-from-2.15.x-to-3.0.0',
   'docs/ingress-controller/FAQ',
   'search',
+  'edit',
+  'zh/edit',
   'zh',
   'zh/learning-center',
   'zh/integrations',
@@ -84,6 +86,9 @@ const pages = [
 
 try {
   pages.forEach(writePage);
+  // Astro serializes ampersands as numeric entities and the final export uses named ones.
+  writePage('blog/numeric-q&a', { canonical: SITE + '/blog/numeric-q&#38;a/' });
+  writePage('blog/named-q&a', { canonical: SITE + '/blog/named-q&amp;a/' });
   writePage('external-canonical', { canonical: 'https://docs.api7.ai/hub/cors' });
   API7_OWNED_DOC_SAMPLES.forEach(({ path: urlPath, canonical }) => {
     writePage(pathToDirectory(urlPath), { canonical });
@@ -102,6 +107,7 @@ try {
   const zh = fs.readFileSync(path.join(dist, 'zh/sitemap.xml'), 'utf8');
   sax.parser(true).write(en).close();
   sax.parser(true).write(zh).close();
+  assert.doesNotMatch(en + zh, /<lastmod>/, 'do not label every URL with the build date');
 
   const excluded = [
     'learning-center/tags/ai-gateway',
@@ -130,6 +136,8 @@ try {
     'zh/docs/apisix/tags/plugins',
     '/search/',
     '/zh/search/',
+    '/edit/',
+    '/zh/edit/',
     'external-canonical',
     ...API7_OWNED_DOC_SAMPLES.map(({ path: urlPath }) => pathToDirectory(urlPath)),
     ...HISTORICAL_NOINDEX_DOCS.map(pathToDirectory),
@@ -149,6 +157,9 @@ try {
     assert.ok(en.includes(`<loc>${SITE}${urlPath}</loc>`), urlPath);
   });
   assert.match(en, /apisix-unity-group-q&amp;a/);
+  for (const slug of ['numeric', 'named']) {
+    assert.ok(en.includes('<loc>' + SITE + '/blog/' + slug + '-q&amp;a/</loc>'));
+  }
   assert.match(zh, /zh\/learning-center\/<\/loc>/);
   assert.match(zh, /zh\/integrations\/redis/);
   assert.match(zh, /zh\/cookbooks\/redis-ai-cache/);

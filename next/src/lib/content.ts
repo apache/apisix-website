@@ -313,9 +313,69 @@ function docTitle(mod: MdModule, id: string): string {
  * titles are implementation-oriented or too generic for search results.
  * These overrides affect the current Astro docs surface only; the synced
  * source files remain untouched so the next docs refresh does not erase the
- * intent mapping. Chinese translations keep their own authored metadata.
+ * intent mapping. Chinese translations only use explicitly localized overrides.
  */
-const SEO_DOC_OVERRIDES: Record<string, { title: string; description: string }> = {
+const SEO_DOC_OVERRIDES: { [key: string]: { title?: string; description: string } } = {
+  'apisix/batch-processor': {
+    description: 'Configure batch processing for Apache APISIX log plugins. Set batch size, buffer duration, retry delays and limits on pending entries.',
+  },
+  'apisix/debug-function': {
+    description: 'Trace HTTP 5xx errors to the API gateway or upstream service using the X-APISIX-Upstream-Status response header and sample requests.',
+  },
+  'apisix/discovery': {
+    description: 'Connect Apache APISIX to a service registry, configure Eureka discovery for upstream nodes and inspect discovery data with the Control API.',
+  },
+  'apisix/external-plugin': {
+    description: 'Learn how Apache APISIX communicates with external plugin runners and how to execute plugins written in other languages in the API gateway.',
+  },
+  'apisix/xrpc': {
+    description: 'Configure xRPC in Apache APISIX for TCP protocols. Explore dynamic routing, fault injection, logging, metrics and custom protocol support.',
+  },
+  'java-plugin-runner/hot-reloading': {
+    description: 'Reload Java plugin filters in Apache APISIX as source files change. Configure the runner paths, update a filter and check the next request.',
+  },
+  'zh/apisix/tutorials/protect-api': {
+    description: '学习如何在 Apache APISIX API 网关上为已发布的路由启用限流插件，控制单位时间内的请求量，并通过实际请求验证超限处理和响应结果。',
+  },
+  'zh/apisix/plugins/tencent-cloud-cls': {
+    description: '在 Apache APISIX API 网关上配置 tencent-cloud-cls 插件，将请求日志推送到腾讯云日志服务，验证上报结果并管理日志采集。',
+  },
+  'apisix/examples/plugins-hmac-auth-generate-signature': {
+    title: 'HMAC Authentication Signature Examples',
+    description: 'Generate request signatures for the Apache APISIX hmac-auth plugin with examples in Python, Java, Go, Ruby, JavaScript, PHP, Lua and Shell.',
+  },
+  'apisix/upgrade-guide-from-2.15.x-to-3.0.0': {
+    title: 'Upgrade the API Gateway from 2.15.x to 3.0.0',
+    description: 'Plan an Apache APISIX upgrade from 2.15.x to 3.0.0 and review changes to packages, dependencies, deployment modes and configuration.',
+  },
+  'ingress-controller/upgrade-guide': {
+    title: 'Kubernetes Ingress Controller Upgrade Guide',
+    description: 'Check data plane compatibility, architecture changes and configuration updates before upgrading the Apache APISIX Ingress Controller.',
+  },
+  'ingress-controller/developer-guide': {
+    title: 'Ingress Controller Developer Guide',
+    description: 'Set up a development environment for the Apache APISIX Ingress Controller and run the controller against a Kubernetes cluster.',
+  },
+  'java-plugin-runner/installation-guide': {
+    title: 'Install the Java Plugin Runner',
+    description: 'Install the Apache APISIX Java Plugin Runner, configure the runner and register a custom Java plugin filter with Spring.',
+  },
+  'go-plugin-runner/developer-guide': {
+    title: 'Go Plugin Runner Developer Guide',
+    description: 'Build the Apache APISIX Go Plugin Runner with make, start it on a Unix socket with APISIX_LISTEN_ADDRESS and run the test suite.',
+  },
+  'go-plugin-runner/getting-started': {
+    title: 'Get Started with the Go Plugin Runner',
+    description: 'Check Go and Apache APISIX compatibility, install the Go Plugin Runner and configure the API gateway to run and debug plugins.',
+  },
+  'python-plugin-runner/developer-guide': {
+    title: 'Python Plugin Runner Developer Guide',
+    description: 'Develop and debug Python plugins for Apache APISIX. Check plugin directory conventions, test your code and explore the runner protocol.',
+  },
+  'python-plugin-runner/getting-started': {
+    title: 'Get Started with the Python Plugin Runner',
+    description: 'Install the Python Plugin Runner, connect it to the Apache APISIX API gateway, configure a route and test your first request.',
+  },
   'apisix/FAQ': {
     title: 'Apache APISIX FAQ: API Gateway Questions',
     description: 'Answers to common Apache APISIX questions about API gateway routing, authentication, plugins, configuration, and troubleshooting.',
@@ -367,8 +427,8 @@ function docMetadata(
   };
   // A translated page owns its own title and description. If Chinese falls
   // back to English, use the English SEO mapping rather than the raw filename.
-  if (locale === 'zh' && hasTranslation) return authored;
-  return SEO_DOC_OVERRIDES[key] ?? authored;
+  const localizedKey = locale === 'zh' && hasTranslation ? `zh/${key}` : key;
+  return { ...authored, ...SEO_DOC_OVERRIDES[localizedKey] };
 }
 
 export function getGeneralDocs(locale: Locale): DocEntry[] {

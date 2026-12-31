@@ -5,6 +5,7 @@
  * Mirrors the current site's two-sitemap layout, priorities, and changefreq.
  */
 import fs from 'node:fs';
+import { decodeHTMLAttribute } from 'entities';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -13,7 +14,6 @@ const args = process.argv.slice(2);
 const distFlag = args.indexOf('--dist');
 const dist = distFlag !== -1 ? path.resolve(args[distFlag + 1]) : path.join(root, 'dist');
 const SITE = 'https://apisix.apache.org';
-const today = new Date().toISOString().slice(0, 10);
 const excludePatterns = [
   /^\/404\/$/,
   /^\/(?:zh\/)?docs\/[\w-]+\/(?:[\w-]+-)?\d+\.\d+(?:\.\d+)?\//,
@@ -21,7 +21,7 @@ const excludePatterns = [
   /^\/(?:zh\/)?docs\/[\w-]+\/next\//,
   // The current Ingress FAQ is a 301 alias for the overview, not an indexable page.
   /^\/(?:zh\/)?docs\/ingress-controller\/FAQ\/$/,
-  /^\/(?:zh\/)?search\/?$/,
+  /^\/(?:zh\/)?(?:search|edit)\/?$/,
   /^\/(?:zh\/)?blog\/(?:tags|page|archive)\//,
   /^\/(?:zh\/)?learning-center\/(?:tags|page|archive)\//,
   /^\/(?:zh\/)?(?:articles|events)\/(?:page|archive)\//,
@@ -59,7 +59,7 @@ function isSelfCanonicalPage(page) {
   const href = canonical ? attr(canonical[0], 'href') : undefined;
   if (!href) return false;
   try {
-    const resolved = new URL(href, SITE);
+    const resolved = new URL(decodeHTMLAttribute(href), SITE);
     resolved.hash = '';
     resolved.search = '';
     return resolved.href === new URL(page.url, SITE).href;
@@ -101,8 +101,9 @@ function sitemapLoc(url) {
     .replaceAll('>', '&gt;');
 }
 
+// A rebuild can leave every article unchanged. Omit lastmod until we have per-page revision dates.
 function render(urls) {
-  const items = urls.map((u) => `<url><loc>${sitemapLoc(`${SITE}${u}`)}</loc><changefreq>${getChangefreq(u)}</changefreq><priority>${getPriority(u)}</priority><lastmod>${today}</lastmod></url>`).join('');
+  const items = urls.map((u) => `<url><loc>${sitemapLoc(`${SITE}${u}`)}</loc><changefreq>${getChangefreq(u)}</changefreq><priority>${getPriority(u)}</priority></url>`).join('');
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${items}</urlset>\n`;
 }
 

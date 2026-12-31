@@ -75,6 +75,44 @@ for (const { path } of entries) {
     assert.equal(after('#api-reference-container').length, 1, path);
 }
 
+// Read the final export, including pages owned by the other renderers.
+const alternatives = new Map();
+for (const prefix of ['', '/zh']) {
+  const xml = load(read('out' + prefix + '/sitemap.xml'), { xml: true });
+  const titles = new Map();
+  const descriptions = new Map();
+  for (const loc of xml('url > loc').toArray()) {
+    const url = new URL(xml(loc).text());
+    const path = decodeURIComponent(url.pathname);
+    assert.equal(url.origin, site, path);
+    assert.equal(path.startsWith('/zh/'), Boolean(prefix), path);
+    assert.ok(!alternatives.has(url.href), 'Duplicate sitemap URL ' + url.href);
+    const $ = page('out', path);
+    assert.deepEqual(tags($, 'link[rel=canonical]', 'href'), [url.href], path);
+    assert.doesNotMatch($('meta[name=robots]').attr('content') ?? '', /\b(noindex|none)\b/i, path);
+    assert.equal($('h1').length, 1, path);
+    assert.equal($('title').length, 1, path);
+    const title = $('title').text().trim();
+    const description = $('meta[name=description]').attr('content')?.trim();
+    assert.ok(title && description, 'Missing search metadata on ' + path);
+    assert.ok(!titles.has(title), path + ' repeats the title of ' + titles.get(title));
+    titles.set(title, path);
+    if (path.includes('/blog/')) {
+      assert.ok(!descriptions.has(description), path + ' repeats ' + descriptions.get(description));
+      descriptions.set(description, path);
+    }
+    alternatives.set(url.href, tags($, 'link[hreflang]', 'href'));
+  }
+}
+for (const [url, targets] of alternatives) {
+  for (const target of targets) {
+    assert.ok(
+      alternatives.get(target)?.includes(url),
+      'Missing return link ' + target + ' → ' + url,
+    );
+  }
+}
+
 const catalog = read('out/llms-full.txt');
 assert.equal(read('out/llms.txt').match(/^## Product guides$/gm)?.length, 1);
 for (const prefix of ['', '/zh']) {

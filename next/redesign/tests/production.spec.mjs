@@ -5,8 +5,52 @@ import { readSource, versions } from './upstream.mjs';
 
 const site = 'https://apisix.apache.org';
 
+test('readers can follow a translated article and view legacy media', async ({ page, request }) => {
+  const response = await request.get('/search/en.json');
+  expect(response.status()).toBe(200);
+  expect(
+    (await response.json()).some((row) => row.path === '/docs/apisix/installation-guide/'),
+  ).toBe(true);
+
+  const en = '/blog/2022/11/23/poor-man-api/';
+  const zh = '/zh/blog/2022/11/28/a-poor-man%E2%80%98s-api/';
+  await page.goto(en);
+  await expect(page.locator('link[hreflang="zh"]')).toHaveAttribute('href', site + zh);
+  await page.locator('header .lang summary').click();
+  await page.locator('header .lang a[lang="zh-CN"]').click();
+  await expect(page).toHaveURL(zh);
+  await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', site + en);
+  await page.goto('/articles/Apache-APISIX-From-OpenSource-Commercialization-by-Apache-Way/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  await expect(page.locator('article img[alt="Apache APISIX WeChat"]')).toHaveAttribute(
+    'width',
+    '200',
+  );
+  await expect(page.locator('article a[href*="bilibili.com"]')).toHaveAttribute(
+    'href',
+    'https://www.bilibili.com/video/BV193411q7GW/',
+  );
+  await page.goto('/blog/2021/06/21/use-java-to-write-apache-apisix-plugins/');
+  await expect(page.locator('article video[controls]')).toHaveAttribute(
+    'src',
+    /use-Java-to-write-Apache-APISIX-plugins\.mp4$/,
+  );
+});
+
 // Only the combined deployment contains local Docusaurus releases.
 if (process.env.EXPECT_DOCUSARUS_ROUTES === 'true') {
+  test('runner pages keep one heading and wrap long paths', async ({ page, request }) => {
+    const response = await request.get('/search/en.json');
+    expect(response.ok()).toBe(true);
+    const path = '/docs/java-plugin-runner/hot-reloading/';
+    await page.goto(path);
+    await expect(page.locator('main h1')).toHaveCount(1);
+    await expect(page.locator('h1#hot-reloading')).toHaveText('Hot Reloading');
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+    ).toBeLessThanOrEqual(1);
+  });
+
   test('follow an archived plugin through the latest release back to the current reader', async ({
     page,
     isMobile,
