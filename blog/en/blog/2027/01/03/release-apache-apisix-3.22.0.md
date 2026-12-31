@@ -195,7 +195,7 @@ In `limit-conn` rules, once a key resolves, an invalid `conn` or `burst` now ret
 
 `batch-requests` now returns 400 before sending any item if the combined size exceeds 64 MiB by default. Shared fields count for each item that inherits them, even though APISIX shares their storage in memory. [PR #14453](https://github.com/apache/apisix/pull/14453)
 
-**Upgrade plan:** Count each effective header and query parameter as its name and value lengths plus four bytes. Split oversized batches or set a larger positive `max_request_header_size_total` in plugin metadata. Test the largest batch and verify that an over-limit batch sends nothing. Zero cannot disable the limit.
+**Upgrade plan:** Batches that complete under the default NGINX limits stay below the new 64 MiB limit. If you increased `large_client_header_buffers` or `keepalive_requests`, check your largest batches. Count each effective header and query parameter as its name and value lengths plus four bytes. Split oversized batches or set a larger positive `max_request_header_size_total` in plugin metadata. Verify that an over-limit batch sends nothing. Zero cannot disable the limit.
 
 ### Migrate AWS Secret references containing colons
 
