@@ -1,6 +1,6 @@
 ---
 title: "MCP & AI Gateway Architecture for LLMs"
-description: "Learn how Model Context Protocol (MCP) connects AI agents to tools and how an AI gateway or Apache APISIX secures, routes, and observes LLM API traffic."
+description: "Learn how MCP fits into an AI gateway. Convert one OpenAPI operation to an MCP tool with Apache APISIX and verify a REST API call from Python."
 slug: mcp-protocol-ai-gateway
 date: 2026-04-14
 tags: [mcp, ai-gateway, ai-agents, llm]
@@ -111,9 +111,54 @@ The [ai-proxy plugin](/docs/apisix/plugins/ai-proxy/) provides a unified interfa
 
 APISIX supports **token-based rate limiting** through its rate limiting plugins configured with token consumption metrics, enabling organizations to enforce per-consumer and per-route token budgets. Combined with the logging and metrics plugins, this provides complete visibility into AI spending across all applications and teams.
 
-For **MCP-to-HTTP bridging**, APISIX can proxy traffic between MCP clients using Streamable HTTP transport and backend MCP servers, applying the same authentication, rate limiting, and observability policies that govern traditional API traffic. This enables organizations to expose MCP servers through a managed gateway layer rather than allowing direct network access from AI agents to tool servers.
+**Proxying an MCP server** and **exposing a REST API as MCP tools** solve different problems. If your backend already speaks MCP over HTTP, a gateway route can forward the client's requests to that server. If your backend only serves REST, the [openapi-to-mcp plugin](/docs/apisix/plugins/openapi-to-mcp/) reads an OpenAPI document, lists the operations as tools and translates calls into HTTP requests.
 
 APISIX's dynamic configuration through etcd is particularly valuable for AI workloads where model endpoints, rate limits, and routing rules change frequently as new models are released, pricing changes, and usage patterns evolve. Configuration changes take effect in milliseconds without gateway restarts, enabling rapid response to provider outages or cost threshold breaches.
+
+## OpenAPI to MCP with an API gateway
+
+To try a REST API as an MCP tool, expose one read-only operation from the [Prometheus HTTP API](https://prometheus.io/docs/prometheus/latest/querying/api/#querying-label-values). The example runs Apache APISIX 3.21.0 and Prometheus 3.5.0 on your machine. You can test discovery and execution with the [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk/tree/v1.26.0) without a model or an API key.
+
+### Start the gateway and the REST API
+
+Save the [Docker Compose file](/downloads/openapi-to-mcp/compose.yaml) as `compose.yaml` and the [Python client](/downloads/openapi-to-mcp/verify.py) as `verify.py` in a new directory. Review both files. Use Python 3.12 and [Docker Compose 2.23.1 or later](https://docs.docker.com/reference/compose-file/configs/), which supports inline configuration files.
+
+The [standalone gateway](/docs/apisix/deployment-modes/) reads a one-operation OpenAPI 3.0.3 document from its own loopback interface. The route selects `streamable_http` explicitly because the plugin defaults to SSE. Only the two lab ports are published on the host, both on `127.0.0.1`. Keep this unauthenticated example private.
+
+Run these commands from the new directory on Linux or macOS.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install 'mcp==1.26.0'
+docker compose -p apisix-mcp-check up -d
+.venv/bin/python verify.py
+```
+
+### Verify tool discovery and the upstream response
+
+The client waits up to 60 seconds for Prometheus to collect its first sample. It then probes `GET /mcp`. The route accepts GET so that the plugin can return [HTTP 405](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#listening-for-messages-from-the-server) for this stateless endpoint. A 404 here means the request missed the route. The SDK uses POST to initialize a session at `http://127.0.0.1:19880/mcp`. Check the three lines of output.
+
+```text
+tools/list: listLabelValues
+tools/call: matches Prometheus ['prometheus']
+tools/call: rejected missing name
+```
+
+| Client action | What the client checks |
+| --- | --- |
+| [`tools/list`](https://modelcontextprotocol.io/specification/2025-11-25/server/tools#listing-tools) | The only tool is `listLabelValues`, the OpenAPI operation ID. Its schema requires `name` and permits the value `job`. |
+| `tools/call` with `{"name":"job"}` | APISIX sends `GET /api/v1/label/job/values`. The SDK client decodes `content[0].text`, checks the upstream status and compares the data with a direct request to Prometheus on port 19890. |
+| `tools/call` with `{}` | The tool reports a missing parameter. The MCP HTTP exchange can return 200 while the tool result has `isError: true`. |
+
+If a client expects `pathParameters`, check the schema returned by `tools/list`. This example sets `flatten_parameters: true`, so `name` is a top-level argument. If discovery works but the call fails, check the upstream `status` and the reachability of `base_url` from APISIX. The plugin fetches the document from a separate address, `openapi_url`.
+
+When adapting the example, publish only operations meant for the same callers. The input schema constrains arguments. Configure [authentication and access controls](/learning-center/api-gateway-authentication/) separately. The plugin applies configured upstream headers to every operation on the route.
+
+When finished, remove the lab containers and their temporary data.
+
+```bash
+docker compose -p apisix-mcp-check down -v
+```
 
 ## Future of AI Infrastructure
 

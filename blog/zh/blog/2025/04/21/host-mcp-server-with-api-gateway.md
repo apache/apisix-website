@@ -31,6 +31,8 @@ image: https://static.api7.ai/uploads/2025/04/21/yR6mkJHI_0-apisix-mcp-server-co
 
 为了打通这类服务与现代 API 架构的桥梁，Apache APISIX 新推出了 `mcp-bridge` 插件，助你将 基于 stdio 的 MCP 服务无缝转换为基于 HTTP SSE 流式接口，并通过 API 网关进行托管、路由和流量管理。
 
+如果后端只提供 REST API，可以参考 [OpenAPI 转 MCP 的 Python 客户端示例（英文）](/learning-center/mcp-protocol-ai-gateway/#openapi-to-mcp-with-an-api-gateway)，通过 Streamable HTTP 发现和调用工具，无需启动 stdio 服务。
+
 ## Model Context Protocol (MCP) 协议介绍
 
 MCP 是一种开放的协议，旨在标准化 AI 应用如何为大语言模型（LLMs）提供上下文信息。它允许开发者在不同 LLM 提供商之间进行切换，同时确保数据安全，便于与本地或远程数据源进行集成。MCP 支持客户端-服务器架构，MCP Server 暴露特定功能，客户端可以通过它访问所需的数据源。
