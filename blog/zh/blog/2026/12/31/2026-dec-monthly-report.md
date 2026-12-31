@@ -18,7 +18,7 @@ image: https://static.api7.ai/uploads/2026/12/31/pFwhkWSs_2026-12-monthly-report
 
 ## 贡献者统计
 
-<p align="center"><a href="https://static.api7.ai/uploads/2026/12/31/k2h9Ifcq_2026-12-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/k2h9Ifcq_2026-12-contributors.webp" alt="贡献者名单" width="420" height="724" loading="lazy" /></a></p>
+<p align="center"><a href="/img/blog/2026-dec-contributors.webp"><img src="/img/blog/2026-dec-contributors.webp" alt="贡献者名单" width="420" height="724" loading="lazy" /></a></p>
 
 <p align="center"><a href="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp" alt="新晋贡献者" width="360" height="640" loading="lazy" /></a></p>
 
@@ -31,6 +31,8 @@ image: https://static.api7.ai/uploads/2026/12/31/pFwhkWSs_2026-12-monthly-report
 贡献者：[AlinsRan](https://github.com/AlinsRan)
 
 使用 APISIX Runtime 1.5.1 或更高版本时，`ssl-session-ticket` 系统插件可让多个节点的业务 HTTPS 监听器和终止 TLS 的 Stream 监听器共享票据密钥，使客户端切换节点后仍能恢复 TLS 会话。运维人员通过 Admin API 的插件元数据或 Standalone 配置提供并轮换密钥。列表中的第一把密钥用于签发新票据，所有密钥都可用于解密已有票据。
+
+升级后，原先使用 NGINX 原生会话票据的业务监听器需要配置共享密钥，才能继续签发无状态票据。
 
 ### 2. 在新版 Dashboard 中管理资源
 

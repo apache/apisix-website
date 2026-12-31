@@ -18,7 +18,7 @@ From December 1 to 31, 22 contributors made 124 commits. Twelve of them contribu
 
 ## Contributor Statistics
 
-<p align="center"><a href="https://static.api7.ai/uploads/2026/12/31/k2h9Ifcq_2026-12-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/k2h9Ifcq_2026-12-contributors.webp" alt="Apache APISIX Contributors List" width="420" height="724" loading="lazy" /></a></p>
+<p align="center"><a href="/img/blog/2026-dec-contributors.webp"><img src="/img/blog/2026-dec-contributors.webp" alt="Apache APISIX Contributors List" width="420" height="724" loading="lazy" /></a></p>
 
 <p align="center"><a href="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp" alt="New Contributors List" width="360" height="640" loading="lazy" /></a></p>
 
@@ -31,6 +31,8 @@ PR: https://github.com/apache/apisix/pull/14290
 Contributor: [AlinsRan](https://github.com/AlinsRan)
 
 With APISIX Runtime 1.5.1 or later, the `ssl-session-ticket` system plugin lets clients resume TLS sessions across nodes that share ticket keys for business HTTPS and TLS-terminating Stream listeners. Operators supply and rotate the ordered key set through plugin metadata in the Admin API or through standalone configuration. The first key encrypts new tickets, while all keys in the set can decrypt existing tickets.
+
+After upgrading, business listeners that previously used native NGINX session tickets need shared keys to keep issuing stateless tickets.
 
 ### 2. Manage Resources in the Redesigned Dashboard
 
