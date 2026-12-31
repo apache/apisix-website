@@ -3,7 +3,7 @@ title: "Apache APISIX 2026 社区年度报告"
 keywords: ["Apache APISIX", "社区年度报告", "API 网关", "AI 网关", "MCP", "开源贡献者"]
 description: "2026 年，Apache APISIX 社区的 109 位贡献者在六个仓库留下了 1,182 次提交。回顾核心网关的 7 个正式版本，看看社区如何让智能体调用已有的业务 API，如何让运维人员在 Kubernetes 和 Dashboard 中配置 TLS 透传。"
 tags: [Community]
-image: /img/blog/2026-annual-report-zh.png
+image: https://static.api7.ai/uploads/2026/12/31/6KJmy7p1_2026-annual-report-zh.webp
 imageAlt: "Apache APISIX 2026 社区年度报告，六个仓库、109 位贡献者和 1,182 次提交"
 ---
 
@@ -21,7 +21,7 @@ imageAlt: "Apache APISIX 2026 社区年度报告，六个仓库、109 位贡献�
 
 在这 109 位贡献者中，**85 位**第一次在这些仓库留下提交记录，**19 位**参与了多个仓库的建设。
 
-![六个仓库的贡献者人数、每月提交量和各仓库提交数，以及主仓库的 PR 和版本发布时间](/img/blog/2026-annual-data-zh.png)
+![六个仓库的贡献者人数、每月提交量和各仓库提交数，以及主仓库的 PR 和版本发布时间](https://static.api7.ai/uploads/2026/12/31/WeVTADBd_2026-annual-data-zh.webp)
 
 *图中各版本的发布日期以 [GitHub Releases](https://github.com/apache/apisix/releases) 记录的 UTC 时间为准，可能与中文发布公告的日期相差一天。*
 
@@ -101,7 +101,7 @@ Hockenba 暂停了 APISIX 这边的工作，先给依赖库 lua-resty-openidc [�
 
 这次修复没有改动核心网关的一行代码，却让用户配置的 500 毫秒超时生效了。这也是我们把六个仓库的贡献者放在同一张图里的原因。
 
-![Apache APISIX 2026 年度贡献者头像墙，109 位贡献者按 GitHub 账号字母顺序排列](/img/blog/2026-contributors-wall-zh.png)
+![Apache APISIX 2026 年度贡献者头像墙，109 位贡献者按 GitHub 账号字母顺序排列](https://static.api7.ai/uploads/2026/12/31/p8yBnnTK_2026-contributors-wall-zh.webp)
 
 <details>
 <summary>查看全部 109 位贡献者及其参与的仓库</summary>
