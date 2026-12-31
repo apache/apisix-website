@@ -100,7 +100,8 @@ function normalizeMarkdown(src) {
     } else {
       lines[i] = line
         .replace(/`(\[[^\]`]+\]\((?:[\w./-]+\.md(?:#[\w-]+)?|#[\w-]+)\))`/g, '$1')
-        .replace(/(\*\*[^*]+：\*\*)(?=\p{Script=Han})/gu, '$1 ');
+        // A closing marker followed by a space cannot open the next bold label.
+        .replace(/(\*\*(?!\s)[^*]+：\*\*)(?=\p{Script=Han})/gu, '$1 ');
     }
   }
   return lines.join('\n');

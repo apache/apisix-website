@@ -36,7 +36,11 @@ for (const prefix of ['', '/zh']) {
   cpSync('generated' + hub, 'out' + hub);
   const path = prefix + '/docs/';
   const $ = load(readFileSync('out' + path + 'index.html', 'utf8'));
-  const lines = ['# ' + $('h1').first().text(), site + path, $('.hero-copy p').text()];
+  const lines = [
+    '# ' + $('h1').first().text(),
+    site + path,
+    $('meta[name=description]').attr('content'),
+  ];
   $('.projects a').each((_, link) => {
     const a = $(link);
     lines.push(
@@ -63,7 +67,7 @@ for (const prefix of ['', '/zh']) {
 const landings = [...buildMarketing(), '/docs/', '/plugins/', '/zh/docs/', '/zh/plugins/'];
 const full = 'out/llms-full.txt';
 const curated = 'out/llms.txt';
-const original = readFileSync('../dist/llms-full.txt', 'utf8');
+const catalog = readFileSync('../dist/llms-full.txt', 'utf8').split('\n');
 const additions = [];
 for (const prefix of ['', '/zh']) {
   const sitemap = 'out' + prefix + '/sitemap.xml';
@@ -73,18 +77,24 @@ for (const prefix of ['', '/zh']) {
     if (!xml.includes('<loc>' + url + '</loc>')) {
       xml = xml.replace('</urlset>', '<url><loc>' + url + '</loc></url></urlset>');
     }
-    if (!original.includes('](' + url + 'index.md)')) {
-      const heading = readFileSync('out' + path + 'index.md', 'utf8')
-        .split('\n')[0]
-        .replace(/^# /, '');
-      additions.push('- [' + heading + '](' + url + 'index.md)');
-    }
+    // The homepages and the English comparison replace earlier Astro exports.
+    const link = '](' + url + 'index.md)';
+    const heading = readFileSync('out' + path + 'index.md', 'utf8')
+      .split('\n')[0]
+      .slice(2);
+    const $ = load(readFileSync('out' + path + 'index.html', 'utf8'));
+    const line = '- [' + heading + link + ' — ' + $('meta[name=description]').attr('content');
+    const existing = catalog.findIndex((entry) => entry.includes(link));
+    if (existing === -1) additions.push(line);
+    else catalog[existing] = line;
   }
   writeFileSync(sitemap, xml);
 }
 writeFileSync(
   full,
-  original.replace('## Documentation\n', '## Documentation\n\n' + additions.join('\n') + '\n'),
+  catalog
+    .join('\n')
+    .replace('## Documentation\n', '## Documentation\n\n' + additions.join('\n') + '\n'),
 );
 const overview = readFileSync('../dist/llms.txt', 'utf8')
   .replace('](' + site + '/plugins/)', '](' + site + '/plugins/index.md)')

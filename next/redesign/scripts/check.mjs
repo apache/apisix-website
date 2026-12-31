@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { load } from 'cheerio';
+import { fromMarkdown } from 'mdast-util-from-markdown';
 
 const site = 'https://apisix.apache.org';
 const read = (file) => readFileSync(file, 'utf8');
@@ -137,6 +138,44 @@ for (const [url, targets] of alternatives) {
 }
 
 const catalog = read('out/llms-full.txt');
+const records = new Set(catalog.split('\n'));
+for (const file of readdirSync('out', { recursive: true })) {
+  if (!/(^|\/)index\.md$/.test(file)) continue;
+  const md = read('out/' + file);
+  const $ = page('out/', file.slice(0, -'index.md'.length));
+  const headings = fromMarkdown(md).children.filter(
+    (node) => node.type === 'heading' && node.depth === 1,
+  );
+  assert.equal(headings.length, 1, file);
+  const [first, second, third] = md.split('\n\n', 3);
+  const title = first.slice(2);
+  // Marketing uses the page title. Plugin readers use a short ID for the H1.
+  const metaTitle = $('title').text().trim();
+  const titles = [
+    $('main h1').first().text().trim(),
+    metaTitle,
+    metaTitle.replace(/ \| Apache APISIX$/, ''),
+  ];
+  assert.ok(first.startsWith('# ') && title && titles.includes(title), file + ' title');
+  const description = $('meta[name=description]').attr('content')?.replace(/\s+/g, ' ').trim();
+  if (file.startsWith('blog/') || file.startsWith('zh/blog/')) {
+    const prose = $('article.prose');
+    prose.find('pre, code, kbd, script, style').remove();
+    assert.equal(prose.find('strong strong').length, 0, file + ' nested emphasis');
+    assert.doesNotMatch(
+      prose.text(),
+      /\*\*[^*\n]+\*\*|\[[^\]\n]+\]\((?:https?:\/\/|\.\.?\/)/,
+      file,
+    );
+    assert.doesNotMatch(description, /`[^`]+`/, file);
+  }
+  assert.ok(
+    description && [second, third].some((line) => line?.replace(/^> /, '') === description),
+    file + ' description',
+  );
+  const url = new URL(file, site).href;
+  assert.ok(records.has(`- [${title}](${url}) — ${description}`), file + ' catalog entry');
+}
 assert.equal(read('out/llms.txt').match(/^## Product guides$/gm)?.length, 1);
 for (const prefix of ['', '/zh']) {
   const xml = read('out' + prefix + '/sitemap.xml');

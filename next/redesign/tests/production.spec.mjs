@@ -5,6 +5,33 @@ import { readSource, versions } from './upstream.mjs';
 
 const site = 'https://apisix.apache.org';
 
+test('Markdown and the full catalog use the localized reader metadata', async ({
+  page,
+  request,
+}) => {
+  const search = await request.get('/search/zh.json');
+  expect(search.ok()).toBe(true);
+  const path = '/zh/docs/apisix/tutorials/cache-api-responses/';
+  expect((await search.json()).some((row) => row.path === path)).toBe(true);
+  await page.goto(path);
+  const title = await page.locator('main h1').innerText();
+  const summary = await page.locator('meta[name=description]').getAttribute('content');
+  expect(summary).toMatch(/在 Apache APISIX 路由上配置 proxy-cache/);
+  const response = await request.get(path, { headers: { Accept: 'text/markdown' } });
+  expect(response.headers()['content-type']).toMatch(/^text\/markdown/);
+  const md = await response.text();
+  expect(md.split('\n\n').slice(0, 3)).toEqual([
+    `# ${title}`,
+    `> ${summary}`,
+    'Source: ' + site + path,
+  ]);
+  expect(md).toBe(await (await request.get(path + 'index.md')).text());
+  const catalog = await request.get('/llms-full.txt');
+  expect((await catalog.text()).split('\n')).toContain(
+    `- [${title}](${site}${path}index.md) — ${summary}`,
+  );
+});
+
 test('readers can follow a translated article and view legacy media', async ({ page, request }) => {
   const response = await request.get('/search/en.json');
   expect(response.status()).toBe(200);
@@ -20,6 +47,15 @@ test('readers can follow a translated article and view legacy media', async ({ p
   await page.locator('header .lang a[lang="zh-CN"]').click();
   await expect(page).toHaveURL(zh);
   await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', site + en);
+  await page.goto('/zh/blog/2026/12/30/ai-attacks-and-runtime-defense/');
+  const article = page.locator('article.prose');
+  await expect(article).not.toContainText('**');
+  await expect(article.locator('li').filter({ hasText: 'DARKNAVY' }).locator('strong')).toHaveText([
+    'DARKNAVY 安全研究人员（2026 年 12 月）',
+    '4 小时',
+    '不足 30 句',
+  ]);
+  await expect(article.locator('strong').filter({ hasText: '无停机缓冲垫' })).toHaveCount(1);
   await page.goto('/articles/Apache-APISIX-From-OpenSource-Commercialization-by-Apache-Way/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
   const image = page.locator('article img[alt="Apache APISIX WeChat"]');
@@ -48,6 +84,12 @@ if (process.env.EXPECT_DOCUSARUS_ROUTES === 'true') {
     await page.goto(path);
     await expect(page.locator('main h1')).toHaveCount(1);
     await expect(page.locator('h1#hot-reloading')).toHaveText('Hot Reloading');
+    const hot = await request.get(path + 'index.md');
+    expect((await hot.text()).split('\n')[0]).toBe('# Hot Reloading');
+    const python = await request.get('/docs/python-plugin-runner/getting-started/index.md');
+    const text = await python.text();
+    expect(text).toContain('\n## Testing\n');
+    expect(text).toContain('\n# Start or Restart\n');
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
     ).toBeLessThanOrEqual(1);

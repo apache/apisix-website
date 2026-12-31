@@ -12,7 +12,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { decodeHTML } from 'entities';
+import { decodeHTML, decodeHTMLAttribute } from 'entities';
+import { fromMarkdown } from 'mdast-util-from-markdown';
 import { parse } from 'ultrahtml';
 import { querySelector } from 'ultrahtml/selector';
 import { docHref } from '../src/lib/doc-href.mjs';
@@ -143,6 +144,32 @@ const written = new Map();
 let skipped = 0;
 let skippedFallbackZh = 0;
 
+// Read the resolved metadata, including localized overrides and YAML block scalars.
+function pageMetadata(url) {
+  const tree = parse(fs.readFileSync(path.join(dist, url, 'index.html'), 'utf8'));
+  const heading = querySelector(tree, 'main h1');
+  const meta = querySelector(tree, 'meta[name=description]');
+  const title = heading?.children.map(homeMarkdown).join('').trim();
+  const description = decodeHTMLAttribute(meta?.attributes.content ?? '').replace(/\s+/g, ' ').trim();
+  if (!title || !description) throw new Error(`Missing Markdown metadata for ${url}`);
+  return { title, description };
+}
+
+// Edit only actual headings, leaving fenced examples and the original prose intact.
+function sectionHeadings(body, title) {
+  if (!/^ {0,3}(?:#(?:\s|$)|=+[ \t]*$)/m.test(body)) return body;
+  for (const node of fromMarkdown(body).children.reverse()) {
+    if (node.type !== 'heading' || node.depth !== 1) continue;
+    const { start, end } = node.position;
+    const text = body.slice(start.offset, end.offset);
+    const section = start.offset === 0 && node.children.length === 1 && node.children[0].value === title
+      ? ''
+      : text.replace(/^#/, '##').replace(/\r?\n {0,3}=+\s*$/, '\n---');
+    body = body.slice(0, start.offset) + section + body.slice(end.offset);
+  }
+  return body.trim();
+}
+
 // The homepages are Astro components, so use their rendered copy and links
 // instead of maintaining a separate translation or including the site chrome.
 function homeMarkdown(node) {
@@ -195,28 +222,28 @@ for (const [dir, urlPrefixes, enCompanionDir] of COLLECTIONS) {
       }
     }
 
-    const title = fm.title || path.basename(file, '.md');
     let matched = false;
 
     for (const urlPrefix of urlPrefixes) {
       const url = resolveUrl(file, dir, urlPrefix, enCompanionDir);
       if (!url) continue;
       matched = true;
+      const { title, description } = pageMetadata(url);
       const prose = body
         .replace(/^<div class="doc-(?:tabs|panel)"(?: data-(?:group|value)="[^"]*")?(?: data-default)?>$|^<\/div><!-- doc-tab -->$/gm, '')
         .replace(/^\s*<!--[\s\S]*?-->\s*/, '').trim();
       const doc = [
         `# ${title}`,
         '',
-        fm.description ? `> ${fm.description}` : null,
-        fm.description ? '' : null,
+        `> ${description}`,
+        '',
         `Source: ${new URL(docHref(url), SITE).href}`,
         '',
-        prose,
+        sectionHeadings(prose, title),
         '',
-      ].filter((l) => l !== null).join('\n');
+      ].join('\n');
       fs.writeFileSync(path.join(dist, url, 'index.md'), doc);
-      written.set(url, { url, title, description: fm.description || '' });
+      written.set(url, { url, title, description });
     }
     if (!matched) skipped += 1;
   }

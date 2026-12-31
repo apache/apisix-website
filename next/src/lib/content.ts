@@ -149,7 +149,7 @@ function blogPost(path: string, mod: MdModule, locale: Locale): Post | null {
     url: `${localePrefix(locale)}/blog/${urlPath}/`,
     slug: urlPath,
     title: mod.frontmatter.title ?? name,
-    description: mod.frontmatter.description ?? excerpt(mod),
+    description: (mod.frontmatter.description ?? excerpt(mod)).replace(/`([^`\n]+)`/g, '$1'),
     date: new Date(`${y}-${mo}-${d}T00:00:00Z`),
     dateStr: `${y}-${mo}-${d}`,
     dateHuman: humanDate(new Date(`${y}-${mo}-${d}T00:00:00Z`), locale),
