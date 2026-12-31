@@ -14,7 +14,7 @@ image: /TODO_COVER_IMAGE_EN
 
 In December, the Apache APISIX community improved request security, session management, and gateway operations. This report covers Coraza WAF inspection, Redis-backed session revocation, and the redesigned Dashboard.
 
-From December 1 to 30, 17 contributors made 81 commits. Ten of them contributed for the first time. Thank you to everyone who participated. We welcome more contributors to help improve Apache APISIX.
+From December 1 to 31, 22 contributors made 124 commits. Twelve of them contributed for the first time. Thank you to everyone who participated. We welcome more contributors to help improve Apache APISIX.
 
 ## Contributor Statistics
 
@@ -79,6 +79,8 @@ PR: https://github.com/apache/apisix/pull/14242
 Contributor: [Hockenba](https://github.com/Hockenba)
 
 The `openid-connect` plugin supports `session.revocation: redis` for cookie sessions with a configured Redis connection. A successful logout revokes the submitted cookie immediately on the handling worker, while other workers may accept copies until their cached checks expire (five seconds by default). If Redis is unreachable, unchecked sessions are accepted by default or rejected with HTTP 503 when `session.revocation_fail_mode` is `closed`, and login and logout require Redis in both modes.
+
+Before upgrading, rename any custom shared dictionary named `refresh` in `custom_lua_shared_dict` to prevent an NGINX startup failure when `openid-connect` is enabled.
 
 ## Conclusion
 

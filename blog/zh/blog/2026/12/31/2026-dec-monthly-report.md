@@ -14,7 +14,7 @@ image: /TODO_COVER_IMAGE_ZH
 
 12 月，Apache APISIX 社区在请求防护、会话管理和网关运维等方面带来了新的进展。本期月报将介绍如何在网关内使用 Coraza 检查请求、借助 Redis 撤销会话，以及通过新版 Dashboard 管理资源。
 
-12 月 1 日至 30 日，17 位贡献者为社区带来了 81 次提交，其中包括 10 位新贡献者。感谢大家的参与和支持，欢迎更多伙伴一起完善 Apache APISIX！
+12 月 1 日至 31 日，22 位贡献者为社区带来了 124 次提交，其中包括 12 位新贡献者。感谢大家的参与和支持，欢迎更多伙伴一起完善 Apache APISIX！
 
 ## 贡献者统计
 
@@ -79,6 +79,8 @@ APISIX 内置的 Dashboard 更新了界面，支持在资源列表中搜索、�
 贡献者：[Hockenba](https://github.com/Hockenba)
 
 使用 Cookie 存储会话时，可以在 `openid-connect` 插件中配置 Redis 连接并设置 `session.revocation: redis`。用户成功退出登录后，本次提交的 Cookie 在处理退出请求的 Worker 上立即失效，其他 Worker 在校验结果的缓存过期前仍可能接受该 Cookie 的副本，默认缓存时间为 5 秒。Redis 不可用时，默认策略允许无法核验的会话继续访问，将 `session.revocation_fail_mode` 设为 `closed` 则返回 HTTP 503，而登录和退出登录在两种模式下都需要 Redis。
+
+升级提示：启用 `openid-connect` 时，请在升级前重命名 `custom_lua_shared_dict` 中名为 `refresh` 的自定义共享字典，否则 NGINX 会因名称冲突而无法启动。
 
 ## 结语
 
