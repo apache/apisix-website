@@ -489,7 +489,7 @@ server {
 }
 ```
 
-The `http_access_phase` function will match Method, domain and URI based on a base prefix tree implemented in C (only wildcards are supported, no regular expressions), the library is [lua-resty-radixtree](https://github.com/api7/lua -resty-radixtree). Whenever the routing rules change, the Lua code rebuilds this base tree: the
+The `http_access_phase` function will match Method, domain and URI based on a base prefix tree implemented in C (only wildcards are supported, no regular expressions), the library is [lua-resty-radixtree](https://github.com/api7/lua-resty-radixtree). Whenever the routing rules change, the Lua code rebuilds this base tree: the
 
 ```lua
 function _M.match(api_ctx)

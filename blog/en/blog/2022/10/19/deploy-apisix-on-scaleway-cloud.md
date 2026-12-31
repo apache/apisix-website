@@ -29,7 +29,7 @@ Firstly, let’s understand what is Apache APISIX and Scaleway, how you can leve
 
 ## What’s Apache APISIX?
 
-[Apache APISIX](https://apisix.apache.org/) is an open-source  **API Gateway** under [Apache Software Foundation](https://www.apache.org/) that is lightweight, independently deployable, and scalable that can run anywhere that allows developers to manage API endpoints. You can also leverage APISIX as [Kubernetes Ingress Controller](url) to deliver high performance and get the benefits of stateful load balancing, traffic split, hot reloading, and expansion capabilities by means of its offered diverse plug-ins to satisfy your specific needs.  You can read more about the use cases and features offered by Apache APISIX in the [documentation](https://apisix.apache.org/docs/apisix/getting-started/).
+[Apache APISIX](https://apisix.apache.org/) is an open-source  **API Gateway** under [Apache Software Foundation](https://www.apache.org/) that is lightweight, independently deployable, and scalable that can run anywhere that allows developers to manage API endpoints. You can also leverage APISIX as [Kubernetes Ingress Controller](https://apisix.apache.org/ingress-controller/) to deliver high performance and get the benefits of stateful load balancing, traffic split, hot reloading, and expansion capabilities by means of its offered diverse plug-ins to satisfy your specific needs.  You can read more about the use cases and features offered by Apache APISIX in the [documentation](https://apisix.apache.org/docs/apisix/getting-started/).
 
 ![Apache APISIX](https://static.apiseven.com/2022/10/17/634d545743b1a.jpg)
 
@@ -291,4 +291,4 @@ Up to now, we learnt how to deploy its Apache APISIX and Ingress Controller to S
 - 🙋 [Join the Apache APISIX Community](https://apisix.apache.org/docs/general/join/)
 - 🐦 [Follow us on Twitter](https://twitter.com/ApacheAPISIX)
 - 📝 [Find us on Slack](https://join.slack.com/t/the-asf/shared_invite/zt-vlfbf7ch-HkbNHiU_uDlcH_RvaHv9gQ)
-- 📧 [Mail to us](dev@apisix.apache.org) with your questions.
+- 📧 [Mail to us](mailto:dev@apisix.apache.org) with your questions.

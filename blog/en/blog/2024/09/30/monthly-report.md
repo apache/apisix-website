@@ -1,7 +1,7 @@
 ---
 title: "Monthly Report (September 01 - September 30)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Use a common request format for LLM providers with APISIX ai-proxy, add prompts before or after user input and manage multiple credentials per consumer.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/09/30/VW6dlYsu_sep-cover-en.png
 ---

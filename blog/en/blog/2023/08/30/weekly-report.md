@@ -5,7 +5,7 @@ keywords:
 - API Gateway
 - Weekly Report
 - Contributor
-description: The Apache APISIX Community Biweekly Report can help community members better grasp the progress of the Apache APISIX community so that everyone can participate in the Apache APISIX community.
+description: Configure a proxy for OpenID Connect in APISIX and pass native JSON data to WebAssembly plugins. The Admin API also gained schema validation.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/08/28/riVgERes_%E8%8B%B1%E6%96%87%E5%A4%B4%E5%9B%BE.png
 ---
@@ -48,7 +48,7 @@ We have recently fixed and improved some features, and the summary of the update
 
 - [Add proxy configuration item for `openid-connect` plugin](https://github.com/apache/apisix/pull/9948) (Contributor: [darkSheep404](https://github.com/darkSheep404))
 
-- [Fix DNS resolution issue for tencent-cloud-cls](https://github.com/apache/apisix/pull/9843) (Contributor: [jiangfucheng]((https://github.com/jiangfucheng))
+- [Fix DNS resolution issue for tencent-cloud-cls](https://github.com/apache/apisix/pull/9843) (Contributor: [jiangfucheng](https://github.com/jiangfucheng))
 
 - [Admin-API supports api schema validation](https://github.com/apache/apisix/pull/10065) (Contributor: [kingluo](https://github.com/kingluo))
 

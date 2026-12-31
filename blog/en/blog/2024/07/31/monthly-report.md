@@ -1,7 +1,7 @@
 ---
 title: "Monthly Report (July 01 - July 31)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: See why Apache APISIX moved default settings from config-default.yaml into Lua and how that separates built-in defaults from user settings in config.yaml.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/07/31/U3v43S1b_report-july-en.png
 ---

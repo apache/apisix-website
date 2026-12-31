@@ -62,12 +62,7 @@ Extending the above API speed limit scenario: the request is authenticated using
 
 See the following video on how to do it.
 
-<iframe
-    height="350"
-    width="100%"
-    src="https://api7-website-1301662268.file.myqcloud.com/202107/%E6%8F%92%E4%BB%B6%E7%BC%96%E6%8E%92.mp4"
-    frameborder="0">
-</iframe>
+<video controls preload="none" src="https://api7-website-1301662268.file.myqcloud.com/202107/%E6%8F%92%E4%BB%B6%E7%BC%96%E6%8E%92.mp4"></video>
 
 In this video, the Web interface lists the currently available plugins and drawing boards, and we can drag and drop the plugins onto the drawing boards to arrange them and fill in the data bound to the plugins, and then the whole process is completed. In the whole process.
 

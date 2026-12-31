@@ -1,5 +1,5 @@
 ---
-title: "当 Amazon Lambda 遇上 Apache APISIX 可以擦出什么火花？"
+title: "Serverless 架构中 API 网关如何连接 AWS Lambda"
 author: "程小兰"
 url: "https://github.com/Hazel6869"
 image_url: "https://github.com/Hazel6869.png"

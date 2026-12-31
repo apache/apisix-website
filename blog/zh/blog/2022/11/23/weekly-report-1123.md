@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: 云原生 API 网关 Apache APISIX 近两周新增了 `proxy-mirror` 插件支持解析 host 域名、`kafka-logger` 插件新增 brokers 属性，支持不同 broker 设置相同 host 等功能。
+description: APISIX 已可在启用 FIPS 特性的 OpenSSL 3.0 环境中运行。JWT 认证插件支持隐藏客户端凭据，避免将认证信息继续转发给上游。
 tags: [Community]
 image: https://static.apiseven.com/2022/11/24/637ed683ec3e0.png
 ---

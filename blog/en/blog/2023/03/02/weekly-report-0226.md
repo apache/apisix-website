@@ -1,11 +1,12 @@
 ---
 title: Biweekly Report (Feb 13 - Feb 26)
+translationKey: biweekly-report-2023-02-26
 keywords:
 - Apache APISIX
 - API Gateway
 - Weekly Report
 - Contributor
-description: The cloud-native API gateway Apache APISIX has added functions such as enabling opentelemetry plugin to support https upstream and adding 'range_id' algorithm for 'request-id' plugin.
+description: APISIX added HTTPS support for OpenTelemetry upstreams, HEAD requests to the Admin API and a way to read Vault tokens from environment variables.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/03/01/8dHeqsLZ_%E9%A3%9E%E4%B9%A620230301-134627.png
 ---

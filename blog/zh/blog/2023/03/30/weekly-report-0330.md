@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: “独行者速，众行者远”。Apache APISIX 社区周报希望可以帮助社区小伙伴们更好地掌握 Apache APISIX 社区的进展，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 调整了默认路由匹配模式，将主机名和 URI 一起纳入匹配。proxy-rewrite 插件还可保存正则改写过程中的中间变量，供后续引用。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/03/28/wszDNXP4_%E7%A4%BE%E5%8C%BA%E5%8F%8C%E5%91%A8%E6%8A%A5-%E5%A4%B4%E5%9B%BE-06%E6%9C%9F.png
 ---

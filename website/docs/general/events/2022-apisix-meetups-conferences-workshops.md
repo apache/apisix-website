@@ -6,7 +6,7 @@ keywords:
   - Conferences
   - Workshops
   - Meetups
-description: This page provides information about previous Apache APISIX's community events.
+description: Browse the 2022 Apache APISIX community calendar for meetups, conference talks, workshops and recordings from the API gateway project.
 ---
 
 ## Meetups

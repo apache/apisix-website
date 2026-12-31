@@ -11,10 +11,7 @@ keywords:
   - Web Developent
   - Cost optimization
   - imgproxy
-description: >
-  As a web architect, one of the many issues is asset management. And the most significant issue in assets is images. A naive approach would be to set an image and let the browser resize the image via CSS.
-  However, it means that you download the original image. It entails two problems: the size of the original image and the suboptimal browser-based resizing.
-  This post will cover two alternatives: traditional and brand-new solutions.
+description: Compare pregenerated image sizes with on-demand resizing using Apache APISIX and imgproxy, including the tradeoffs in storage, caching and delivery.
 tags: [Ecosystem]
 image: https://static.apiseven.com/uploads/2023/10/03/LuagzWfs_camera-514992.jpg
 ---

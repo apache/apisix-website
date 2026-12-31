@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: 云原生 API 网关 Apache APISIX 近两周新增了 `proxy-mirror` 插件支持解析 host 域名、`kafka-logger` 插件新增 brokers 属性，支持不同 broker 设置相同 host 等功能。
+description: 多个 Kafka 节点使用同一主机名时，可用 brokers 属性分别配置日志投递目标。APISIX 还为日志插件增加 SASL 配置，并支持消费者分组。
 tags: [Community]
 image: https://static.apiseven.com/2022/10/18/634e520868415.jpg
 ---

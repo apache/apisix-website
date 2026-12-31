@@ -1,7 +1,7 @@
 ---
 title: "社区双周报 (12.18 - 12.31)"
 keywords: ["Apache APISIX", "API 网关", "社区周报", "贡献者"]
-description: Apache APISIX 社区的双周报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: 处理 gzip 压缩的上游响应时，APISIX 的响应改写插件可使用正则过滤器。计数限流插件支持环境变量，OpenSSL 也从 1.1.1 升级至 3.0。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/01/03/pvWf13vV_CHN.png
 ---

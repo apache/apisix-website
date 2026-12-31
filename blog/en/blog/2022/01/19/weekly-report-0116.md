@@ -7,7 +7,7 @@ keywords:
 - APISIX
 - API Gateway
 - Apache
-description: The Apache APISIX Community Weekly Report hopes to help community members better understand the weekly progress of the Apache APISIX.
+description: Apache APISIX added MQTT load balancing by client ID, TLS for TCP upstreams, gRPC-Web proxying and a new forward-auth plugin.
 tags: [Community]
 ---
 

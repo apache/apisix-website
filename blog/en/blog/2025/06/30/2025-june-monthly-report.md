@@ -1,7 +1,7 @@
 ---
 title: "2025 Monthly Report (June 01 - June 30)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: The APISIX development image gained an embedded Dashboard. Operators can also filter routes by service or upstream ID and use JSON files in standalone mode.
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/06/30/hNrgfyse_june-monthly-report-cover-en.webp
 ---

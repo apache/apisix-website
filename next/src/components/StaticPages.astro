@@ -56,7 +56,7 @@ const zhCanonicalToEn = locale === 'zh' && kind === 'comparisons'
   ? `${SITE}${meta.path}`
   : undefined;
 ---
-<Base title={meta.title} description={meta.desc} locale={locale} path={meta.path} canonicalOverride={zhCanonicalToEn}>
+<Base title={meta.title} description={meta.desc} locale={locale} path={meta.path} hasAlternate={kind !== 'comparisons'} canonicalOverride={zhCanonicalToEn}>
   <div class="container">
     <div class="page-title"><h1>{meta.title}</h1><p>{meta.desc}</p></div>
 

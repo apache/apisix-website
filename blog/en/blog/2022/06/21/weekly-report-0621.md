@@ -6,7 +6,7 @@ keywords:
 - AWS
 - OIDC
 - Contributor
-description: The Apache APISIX Community Weekly Report hopes to help community members better understand the weekly progress of the Apache APISIX community.
+description: Monitor APISIX stream traffic with Prometheus and track Redis proxy metrics. Other changes include support for capturing OpenID Connect refresh tokens.
 tags: [Community]
 ---
 

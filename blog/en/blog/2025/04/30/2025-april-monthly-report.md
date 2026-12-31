@@ -1,7 +1,7 @@
 ---
 title: "2025 Monthly Report (April 01 - April 30)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Expose a stdio-based MCP server over HTTP with Server-Sent Events. The APISIX mcp-bridge plugin manages subprocesses, session IDs and message queues.
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/04/28/vsUkfrYC_april-monthly-report-cover-en.webp
 ---

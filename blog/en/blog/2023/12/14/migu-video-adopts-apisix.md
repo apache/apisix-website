@@ -1,5 +1,6 @@
 ---
 title: "Migu Video: APISIX at Large-Scale Streaming"
+translationKey: migu-video-adopts-apisix
 authors:
   - name: Yu Xia
     title: Author

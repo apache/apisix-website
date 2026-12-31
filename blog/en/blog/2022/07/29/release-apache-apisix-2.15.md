@@ -87,7 +87,7 @@ In the configuration below, the `http-logger` plugin will only be executed if th
 }
 ```
 
-At the same time, with the help of another function of APISIX [custom variables](https://apisix.apache.org/docs/apisix/next/plugin-develop/#register-custom-variable), you can play more tricks. For example, if the client-side address is an intranet address, skip a scene such as Logger.
+At the same time, with the help of another function of APISIX [custom variables](https://apisix.apache.org/docs/apisix/plugin-develop/#register-custom-variables), you can play more tricks. For example, if the client-side address is an intranet address, skip a scene such as Logger.
 
 ## Custom error response
 
@@ -113,7 +113,7 @@ As shown in the configuration below, whatever error message the `jwt-auth` plugi
 
 A major change in this release is to allow metrics to be collected on Stream Route and exposed through the Prometheus interface.
 
-This feature is turned off by default, if you need to enable it, build on the [APISIX-Base](https://apisix.apache.org/docs/apisix/FAQ/#how-do-i-build-the-apisix-base-environment) version and enable the `prometheus` plugin in config.yaml, an example is as follows:
+This feature is turned off by default, if you need to enable it, build on the [APISIX-Base](https://apisix.apache.org/docs/apisix/FAQ/#how-do-i-build-the-apisix-runtime-environment) version and enable the `prometheus` plugin in config.yaml, an example is as follows:
 
 ```yaml  title="./conf/config.yaml"
 stream_plugins:

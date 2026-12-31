@@ -1,7 +1,7 @@
 ---
 title: "2025 Monthly Report (July 01 - July 31)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Validate custom OpenID Connect claims in APISIX, match routes on JSON or form fields and track rate limiting and network delays in Datadog.
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/07/31/t62Fx9Uu_2025-july-monthly-report-cover-en.webp
 ---

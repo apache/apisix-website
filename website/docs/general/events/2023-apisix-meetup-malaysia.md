@@ -6,7 +6,7 @@ keywords:
   - Conferences
   - Workshops
   - Meetups
-description: This page provides information about previous Apache APISIX's community events.
+description: Explore the 2023 Malaysia meetup agenda, including Apache APISIX in banking, cloud deployments and the evolution of the API gateway.
 ---
 
 Apache APISIX Community Meetups are a place where APISIX users, contributors, and maintainers come together to discuss everything APISIX.

@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: “独行者速，众行者远”。Apache APISIX 社区周报希望可以帮助社区小伙伴们更好地掌握 Apache APISIX 社区的进展，方便大家参与到 Apache APISIX 社区中来。
+description: 通过 mock 插件模拟响应时可以添加响应头，管理接口也支持强制删除资源。社区还修复了四层代理模式下计数限流插件使用 HTTP 变量时报错的问题。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/07/17/luZ77X5W_%E4%B8%AD%E6%96%87%E5%A4%B4%E5%9B%BE.png
 ---

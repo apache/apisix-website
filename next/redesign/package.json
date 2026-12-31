@@ -27,6 +27,7 @@
     "typescript": "5.9.3"
   },
   "devDependencies": {
+    "mdast-util-from-markdown": "2.1.0",
     "negotiator": "1.0.0",
     "prettier": "3.6.2",
     "sirv": "3.0.2"

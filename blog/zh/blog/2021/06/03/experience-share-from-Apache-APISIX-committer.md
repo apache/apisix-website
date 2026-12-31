@@ -1,5 +1,6 @@
 ---
 title: "来自 Apache APISIX committer 的经验分享 —— 编程之夏专访"
+translationKey: ospp-2020-student-interview
 slug: 2021/06/03/experience-share-from-apache-apisix-committer
 author: "赵若妃"
 authorURL: "https://github.com/Serendipity96"

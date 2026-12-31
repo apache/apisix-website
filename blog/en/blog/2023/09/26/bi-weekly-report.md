@@ -1,5 +1,6 @@
 ---
 title: "Biweekly Report (September 11 - September 24)"
+translationKey: biweekly-report-2023-09-24
 keywords: 
 - Apache APISIX
 - API Gateway

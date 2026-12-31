@@ -1,7 +1,7 @@
 ---
 title: "Monthly Report (January 27 - February 28)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Balance requests across multiple LLM endpoints and retry calls with APISIX ai-proxy-multi. A new plugin hook runs custom code before each phase.
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/02/28/83pU2BtD_feb-monthly-report-cover-en.png
 ---

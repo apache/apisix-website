@@ -169,7 +169,7 @@ HTTP/1.1 200 OK
 
 从插件角度来看，它就是个平平无奇的 REST API。从技术角度上讲，这个思路并不难实现。毕竟在 2022 年的现在，REST API 也会提供 OpenAPI spec 来作为 schema，无非是 GraphQL schema 和 OpenAPI schema 之间的互转，外加 GraphQL 特有的字段筛选罢了（当然，我必须承认，我并没有亲自实践过，或者在一些细节上存在尚待克服的挑战）。
 
-细心的读者会发现，这种方式转换得来的 GraphQL API，每次只能操作一个模型，显然无法满足 GraphQL 灵活性的要求，无非是披着 GraphQL 外衣的 REST API。**且慢，我还没有把话说完呢！**GraphQL 有一个叫 [schema stitch](https://www.apollographql.com/blog/backend/graphql-schema-stitching/) 的概念，允许实现者把多个 schema 组合在一起。
+细心的读者会发现，这种方式转换得来的 GraphQL API，每次只能操作一个模型，显然无法满足 GraphQL 灵活性的要求，无非是披着 GraphQL 外衣的 REST API。**且慢，我还没有把话说完呢**！GraphQL 有一个叫 [schema stitch](https://www.apollographql.com/blog/backend/graphql-schema-stitching/) 的概念，允许实现者把多个 schema 组合在一起。
 
 举个例子，现在有两个 API。一个叫 GetEvent，另一个叫 GetLocation。他们返回的类型分别是 Event 和 Location。
 

@@ -6,7 +6,7 @@ keywords:
 - key auth
 - xRPC
 - 贡献者
-description: “独行者速，众行者远”。Apache APISIX 社区周报希望可以帮助社区小伙伴们更好地掌握 Apache APISIX 社区的每周进展，方便大家参与到 Apache APISIX 社区中来。
+description: 用 APISIX 代理 Redis 请求时，xRPC 框架支持管道操作，还可设置超时时间、过滤日志。本期也介绍了外部插件处理响应体的能力。
 tags: [Community]
 ---
 

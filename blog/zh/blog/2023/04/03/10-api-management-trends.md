@@ -1,5 +1,6 @@
 ---
 title: "2023 年十大 API 管理趋势"
+translationKey: 10-api-management-trends-2023
 authors:
   - name: "郑玩星"
     title: "Author"

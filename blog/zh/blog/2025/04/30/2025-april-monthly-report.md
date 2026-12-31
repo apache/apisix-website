@@ -1,7 +1,7 @@
 ---
 title: "2025 社区月报 (04.01 - 04.30)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: 借助 APISIX 的 mcp-bridge 插件，使用标准输入输出的 MCP 服务可通过 HTTP SSE 接入，跨工作进程的请求也能共享会话信息。
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/04/28/d6UbcQN4_april-monthly-report-cover-cn.webp
 ---

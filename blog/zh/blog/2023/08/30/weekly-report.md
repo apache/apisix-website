@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: “独行者速，众行者远”。Apache APISIX 社区周报希望可以帮助社区小伙伴们更好地掌握 Apache APISIX 社区的进展，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 的 OpenID Connect 插件新增代理配置，Wasm 插件可传递原生 JSON 数据。Ingress 用户也能配置转发给上游的主机名。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/08/28/OHAygjUI_%E4%B8%AD%E6%96%87%E5%A4%B4%E5%9B%BE.png
 ---

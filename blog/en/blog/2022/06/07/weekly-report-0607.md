@@ -6,7 +6,7 @@ keywords:
 - Kafka
 - pubsub
 - Contributor
-description: The Apache APISIX Community Weekly Report hopes to help community members better understand the weekly progress of the Apache APISIX community.
+description: APISIX added Kafka support with TLS and SASL/PLAIN authentication for publish/subscribe messaging. Its Ingress controller also began supporting HTTPRoute.
 tags: [Community]
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "社区双周报 (11.06 - 11.19)"
 keywords: ["Apache APISIX", "API 网关", "社区周报", "贡献者"]
-description: Apache APISIX 社区的双周报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 接入 Nacos 时可使用 AK/SK 进行身份验证。本期还收录了 3.7.0 发布说明，以及无需 etcd 的 Ingress 部署方案。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/11/20/pybWlRk1_11.20-Chn.png
 ---

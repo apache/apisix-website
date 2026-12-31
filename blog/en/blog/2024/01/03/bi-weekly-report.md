@@ -1,7 +1,7 @@
 ---
 title: "Biweekly Report (December 18 - December 31)"
 keywords: ["Apache APISIX", "API Gateway", "Weekly Report", "Contributor"]
-description: Our bi-weekly Apache APISIX community report is your window into the project's weekly developments. It is a tool to facilitate your seamless integration into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: APISIX moved to OpenSSL 3.0, added environment variables to limit-count settings and enabled regular expression filters on gzip-compressed responses.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/01/03/7NwLI3ky_ENG.png
 ---

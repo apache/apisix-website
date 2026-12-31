@@ -11,7 +11,7 @@ description: 该演讲主题主要是讲述 Apache APISIX 在中国移动公有�
 
 <!-- markdownlint-disable -->
 
-<iframe src="//player.bilibili.com/player.html?aid=717552749&bvid=BV1FQ4y117N9&cid=394700211&page=1" frameborder="0" scrolling="no" allowfullscreen="true" style={{width:"100%", maxHeight: "calc(100vw / 5 * 3)", height: "calc(100vh / 5 * 3)"}}></iframe>
+[在哔哩哔哩观看演讲视频](https://www.bilibili.com/video/BV1FQ4y117N9/)
 
 ## 分享人简介
 
@@ -25,4 +25,4 @@ description: 该演讲主题主要是讲述 Apache APISIX 在中国移动公有�
 
 关注 Apache APISIX 公众号，回复“ApacheCon”下载 PPT。
 
-<img src="https://static.apiseven.com/202108/1639468506819-7f829080-19de-4d94-b103-e1d967e0baea.png" alt="Apache APISIX WeChat" style={{width: "200px"}} />
+<img src="https://static.apiseven.com/202108/1639468506819-7f829080-19de-4d94-b103-e1d967e0baea.png" alt="Apache APISIX WeChat" width="200" />

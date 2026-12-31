@@ -1,11 +1,12 @@
 ---
 title: "社区双周报 (2.27 - 3.12)"
+translationKey: biweekly-report-2023-03-12
 keywords: 
 - Apache APISIX
 - API 网关
 - 社区周报
 - 贡献者
-description: “独行者速，众行者远”。Apache APISIX 社区周报希望可以帮助社区小伙伴们更好地掌握 Apache APISIX 社区的进展，方便大家参与到 Apache APISIX 社区中来。
+description: 借助 IngressClass，同一集群内的多套 APISIX Ingress 控制器可分别管理自定义资源。网关也支持将请求映射到固定的 GraphQL 查询。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/03/14/zSVpVOqk_%E7%A4%BE%E5%8C%BA%E5%8F%8C%E5%91%A8%E6%8A%A5-%E5%A4%B4%E5%9B%BE-05%E6%9C%9F.png
 ---

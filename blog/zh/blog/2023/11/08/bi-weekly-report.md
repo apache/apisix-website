@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: Apache APISIX 社区的双周报旨在帮助社区成员更全面了解项目的每周进展，更迅速便捷地融入 Apache APISIX 社区。
+description: 安装 APISIX 时，网关依赖的组件从 apisix-base 换成了 apisix-runtime。本期还介绍了 Zipkin 插件变量的导出功能。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/11/06/8NFMgXNt_%E7%A4%BE%E5%8C%BA%E5%8F%8C%E5%91%A8%E6%8A%A5-%E5%85%AC%E4%BC%97%E5%8F%B7%E5%A4%B4%E5%9B%BE-%E4%B8%AD%E6%96%87-11.06.png
 ---

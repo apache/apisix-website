@@ -1,5 +1,6 @@
 ---
 title: "分布式网关 APISIX 在大规模视频类业务中的落地实践"
+translationKey: migu-video-adopts-apisix
 authors:
   - name: 夏煜
     title: Author

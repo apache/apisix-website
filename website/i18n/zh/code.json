@@ -95,6 +95,18 @@
     "message": "功能强大，即插即用",
     "description": "Powerful Plugins and Easy Integrations"
   },
+  "Team": {
+    "message": "团队介绍",
+    "description": "Team page title"
+  },
+  "team.meta.description": {
+    "message": "认识 Apache APISIX 项目管理委员会（PMC）成员、Committer 和贡献者，了解如何参与 API 网关和 AI 网关的开发。",
+    "description": "Team page description"
+  },
+  "team.meta.ogDescription": {
+    "message": "认识 Apache APISIX 项目管理委员会（PMC）成员、Committer 和贡献者。",
+    "description": "Team page link preview"
+  },
   "team.webpage.title.Team": {
     "message": "团队介绍",
     "description": "Team"

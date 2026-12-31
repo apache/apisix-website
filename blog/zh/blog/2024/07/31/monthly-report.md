@@ -1,7 +1,7 @@
 ---
 title: "社区月报 (07.01 - 07.31)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: 自定义 APISIX 配置应该改哪个文件？网关把默认值从 config-default.yaml 迁移到 Lua，用户只需维护 config.yaml。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/07/31/3H1GYuE4_report-july-cn.png
 ---

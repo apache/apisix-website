@@ -1,7 +1,7 @@
 ---
 title: "2025 社区月报 (12.01 - 12.31)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 创建下级四层路由时会检查上级路由是否存在、协议是否一致，并阻止删除仍被引用的路由。日志插件也支持用嵌套结构组织字段。
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/12/31/lZRW4BcF_2025-dec-monthly-report-cover-cn.webp
 ---

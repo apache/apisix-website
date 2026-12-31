@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { load } from 'cheerio';
+import { fromMarkdown } from 'mdast-util-from-markdown';
 
 const site = 'https://apisix.apache.org';
 const read = (file) => readFileSync(file, 'utf8');
@@ -75,7 +76,102 @@ for (const { path } of entries) {
     assert.equal(after('#api-reference-container').length, 1, path);
 }
 
+// Read the final export, including pages owned by the other renderers.
+const alternatives = new Map();
+for (const prefix of ['', '/zh']) {
+  const xml = load(read('out' + prefix + '/sitemap.xml'), { xml: true });
+  const titles = new Map();
+  const descriptions = new Map();
+  for (const loc of xml('url > loc').toArray()) {
+    const url = new URL(xml(loc).text());
+    const path = decodeURIComponent(url.pathname);
+    assert.equal(url.origin, site, path);
+    assert.equal(path.startsWith('/zh/'), Boolean(prefix), path);
+    assert.ok(!alternatives.has(url.href), 'Duplicate sitemap URL ' + url.href);
+    const $ = page('out', path);
+    assert.deepEqual(tags($, 'link[rel=canonical]', 'href'), [url.href], path);
+    assert.doesNotMatch(
+      tags($, 'meta[name=robots]', 'content').join(),
+      /\b(noindex|none)\b/i,
+      path,
+    );
+    assert.equal($('h1').length, 1, path);
+    assert.equal($('title').length, 1, path);
+    assert.equal($('meta[name=description]').length, 1, path);
+    const title = $('title').text().trim();
+    const description = $('meta[name=description]').attr('content')?.trim();
+    assert.ok(title && description, 'Missing search metadata on ' + path);
+    if (prefix)
+      assert.match(description, /\p{Script=Han}/u, 'Missing Chinese description on ' + path);
+    assert.ok(!titles.has(title), path + ' repeats the title of ' + titles.get(title));
+    titles.set(title, path);
+    assert.ok(!descriptions.has(description), path + ' repeats ' + descriptions.get(description));
+    descriptions.set(description, path);
+    const links = $('link[hreflang]');
+    const targets = Object.fromEntries(
+      links.toArray().map((el) => [$(el).attr('hreflang'), $(el).attr('href')]),
+    );
+    if (links.length) {
+      assert.equal(links.filter('[rel~=alternate]').length, links.length, path);
+      assert.deepEqual(tags($, 'link[hreflang]', 'hreflang'), ['en', 'x-default', 'zh'], path);
+      assert.equal(targets[prefix ? 'zh' : 'en'], url.href, path);
+      assert.notEqual(targets.en, targets.zh, path);
+      assert.equal(targets['x-default'], targets.en, path);
+    }
+    alternatives.set(url.href, targets);
+  }
+  const edit = prefix + '/edit/';
+  assert.ok(!alternatives.has(site + edit), edit);
+  const robots = tags(page('out', edit), 'meta[name=robots]', 'content');
+  assert.equal(robots.length, 1, edit);
+  assert.match(robots[0], /^noindex(?:,\s*follow)?$/i, edit);
+}
+assert.ok(alternatives.has(site + '/blog/2023/04/07/apisix-unity-group-q&a/'));
+assert.equal(
+  alternatives.get(site + '/blog/2023/09/20/wecity-uses-apisix/')?.zh,
+  site + '/zh/blog/2023/10/09/wecity-uses-apisix/',
+);
+for (const [url, targets] of alternatives) {
+  for (const target of new Set(Object.values(targets))) {
+    assert.deepEqual(alternatives.get(target), targets, 'Mismatched alternates on ' + url);
+  }
+}
+
 const catalog = read('out/llms-full.txt');
+const records = new Set(catalog.split('\n'));
+for (const file of readdirSync('out', { recursive: true })) {
+  if (!/(^|\/)index\.md$/.test(file)) continue;
+  const md = read('out/' + file);
+  const $ = page('out/', file.slice(0, -'index.md'.length));
+  const headings = fromMarkdown(md).children.filter(
+    (node) => node.type === 'heading' && node.depth === 1,
+  );
+  assert.equal(headings.length, 1, file);
+  const [first, second, third] = md.split('\n\n', 3);
+  const title = first.slice(2);
+  // Marketing uses the page title. Plugin readers use a short ID for the H1.
+  const metaTitle = $('title').text().trim();
+  const titles = [
+    $('main h1').first().text().trim(),
+    metaTitle,
+    metaTitle.replace(/ \| Apache APISIX$/, ''),
+  ];
+  assert.ok(first.startsWith('# ') && title && titles.includes(title), file + ' title');
+  const description = $('meta[name=description]').attr('content')?.replace(/\s+/g, ' ').trim();
+  assert.doesNotMatch(description, /`[^`]+`/, file);
+  if (file.startsWith('blog/') || file.startsWith('zh/blog/')) {
+    const prose = $('article.prose');
+    prose.find('pre, code, kbd, script, style').remove();
+    assert.equal(prose.find('strong strong').length, 0, file + ' nested emphasis');
+    assert.doesNotMatch(prose.text(), /\*\*|\[[^\]\n]+\]\((?:https?:\/\/|\.\.?\/)/, file);
+  }
+  assert.ok(
+    description && [second, third].some((line) => line?.replace(/^> /, '') === description),
+    file + ' description',
+  );
+  const url = new URL(file, site).href;
+  assert.ok(records.has(`- [${title}](${url}) — ${description}`), file + ' catalog entry');
+}
 assert.equal(read('out/llms.txt').match(/^## Product guides$/gm)?.length, 1);
 for (const prefix of ['', '/zh']) {
   const xml = read('out' + prefix + '/sitemap.xml');

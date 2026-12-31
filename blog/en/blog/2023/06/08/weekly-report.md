@@ -5,7 +5,7 @@ keywords:
 - API Gateway
 - Weekly Report
 - Contributor
-description: The Apache APISIX Community Biweekly Report can help community members better grasp the progress of the Apache APISIX community so that everyone can participate in the Apache APISIX community.
+description: A single persistent HTTP connection now watches all APISIX resources. The report also covers logging to Loki and the APISIX 3.2.1 release.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/06/08/njsXFE15_%E7%A4%BE%E5%8C%BA%E5%8F%8C%E5%91%A8%E6%8A%A5%E5%A4%B4%E5%9B%BE-%E8%8B%B1%E6%96%87.png
 ---

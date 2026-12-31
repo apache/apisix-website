@@ -1,7 +1,7 @@
 ---
 title: "2025 社区月报 (05.01 - 05.30)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 可通过 Lago 按 API 调用次数或模型消耗的 Token 数量计费。独立模式支持增量更新配置，四层代理也新增了健康检查功能。
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/05/30/ss67zkrY_2025-may-monthly-report-cover-cn.webp
 ---

@@ -113,7 +113,7 @@ tags: [Community]
 
 本版本中还进行了一个较大的改动，就是允许在 Stream Route 上采集 metrics 的指标，并通过 Prometheus 的接口暴露出来。
 
-该功能默认为关闭状态，如果需要启用，请在 [APISIX-Base](https://apisix.apache.org/zh/docs/apisix/FAQ/#%E5%A6%82%E4%BD%95%E6%9E%84%E5%BB%BA-apisix-base-%E7%8E%AF%E5%A2%83) 版本上构建 APISIX，并在 `config.yaml` 中启用 `prometheus` 插件，示例如下：
+该功能默认为关闭状态，如果需要启用，请在 [APISIX-Base](https://apisix.apache.org/zh/docs/apisix/FAQ/#%E5%A6%82%E4%BD%95%E6%9E%84%E5%BB%BA-apisix-runtime-%E7%8E%AF%E5%A2%83) 版本上构建 APISIX，并在 `config.yaml` 中启用 `prometheus` 插件，示例如下：
 
 ```yaml  title="./conf/config.yaml"
 stream_plugins:

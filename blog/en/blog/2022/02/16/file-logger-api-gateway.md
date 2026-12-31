@@ -43,7 +43,7 @@ After introducing the features of file-logger, you will have a better understand
 
 ### Confirm the name and priority of the plugin
 
-Open the [Apache APISIX Plugin Development Guide](https://apisix.apache.org/docs/apisix/plugin-develop/#name-priority-and-the-others) and in order of priority you need to determine the following two things:
+Open the [Apache APISIX Plugin Development Guide](https://apisix.apache.org/docs/apisix/plugin-develop/#naming-and-priority) and in order of priority you need to determine the following two things:
 
 1. Determine the plugin category.
 2. prioritize the plugins and update the `conf/config-default.yaml` file.
@@ -61,7 +61,7 @@ After consulting with other plugin authors and enthusiastic members of the commu
 After confirming the plugin name and priority, you can create our plugin code file in `apisix/plugins/` directory . There are two points to note here:
 
 - If the plugin code file is created directly in the `apisix/plugins/` directory, there is no need to change the `Makefile` file.
-- If your plugin has its own code directory, you need to update the `Makefile` file, please refer to the [Apache APISIX Plugin Development Guide](https://apisix.apache.org/docs/apisix/plugin-develop/#name-priority-and-the-others) for detailed steps.
+- If your plugin has its own code directory, you need to update the `Makefile` file, please refer to the [Apache APISIX Plugin Development Guide](https://apisix.apache.org/docs/apisix/plugin-develop/#others) for detailed steps.
 
 1. Here we create the `file-logger.lua` file in the `apisix/plugins/ directory`.
 2. Then we will complete an initialized version based on the `example-plugin`.
@@ -356,7 +356,7 @@ Apache APISIX is also currently working on other plugins to support more integra
 
 - [Apache APISIX Plugin Development Guide](https://apisix.apache.org/docs/apisix/plugin-develop/)
 - [Lua - File I/O Usage Guide](https://www.tutorialspoint.com/lua/lua_file_io.htm)
-- [How to run Apache APISIX test cases](https://apisix.apache.org/docs/apisix/how-to-build/#step-4-run-test-cases)
-- [How to Write Test Cases](https://apisix.apache.org/docs/apisix/plugin-develop/#write-test-case)
+- [How to run Apache APISIX test cases](https://apisix.apache.org/docs/apisix/building-apisix/#running-tests)
+- [How to Write Test Cases](https://apisix.apache.org/docs/apisix/plugin-develop/#write-test-cases)
 - [Introduction to the Apache APISIX testing framework](https://apisix.apache.org/docs/apisix/internal/testing-framework/)
 - [Introduction to some APIs related to test-nginx](https://metacpan.org/pod/Test%3A%3ANginx%3A%3ASocket)

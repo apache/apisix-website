@@ -68,7 +68,7 @@ spec:
       port: 80
 ```
 
-通过使用此配置，客户端在对 [httpbin.org](httpbin.org) 进行请求时，将会添加 `"X-Api-Version": "v1"` 和 `"X-Api-Key": "api-value"` 的请求头，并将 `"X-Auth"` 请求头的值设置为 `filter` ，同时将移除 `"Remove-Header"` 这个请求头。
+通过使用此配置，客户端在对 [httpbin.org](https://httpbin.org/) 进行请求时，将会添加 `"X-Api-Version": "v1"` 和 `"X-Api-Key": "api-value"` 的请求头，并将 `"X-Auth"` 请求头的值设置为 `filter` ，同时将移除 `"Remove-Header"` 这个请求头。
 
 ## 支持与服务发现组件的集成
 

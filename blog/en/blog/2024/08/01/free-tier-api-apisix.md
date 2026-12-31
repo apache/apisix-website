@@ -10,8 +10,7 @@ keywords:
   - Free tier
   - Rate limiting
   - Consumer
-description: >
-  Lots of service providers offer a free tier of their service. The idea is to let you kick their service's tires freely. If you need to go above the free tier at any point, you'll likely stay on the service and pay. In this day and age, most services are online and accessible via an API. Today, we will implement a free tier with Apache APISIX.
+description: Build a free API tier with Apache APISIX route matching. Rate-limit anonymous requests and authenticate API key holders on a separate route.
 tags: [Ecosystem]
 image: https://static.apiseven.com/uploads/2024/08/03/9WL5vdEC_beer-2439237.jpg
 ---

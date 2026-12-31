@@ -5,7 +5,7 @@ keywords:
 - API Gateway
 - Weekly Report
 - Contributor
-description: The Apache APISIX Community Biweekly Report can help community members better grasp the progress of the Apache APISIX community so that everyone can participate in the Apache APISIX community.
+description: APISIX added gRPC traffic mirroring and reused etcd connections to improve throughput. Its Ingress controller dropped support for v2beta3 custom resources.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/05/21/Y0065svK_%E7%A4%BE%E5%8C%BA%E5%8F%8C%E5%91%A8%E6%8A%A5-%E5%85%AC%E4%BC%97%E5%8F%B7%E5%A4%B4%E5%9B%BE-%E8%8B%B1%E6%96%87.png
 ---

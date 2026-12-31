@@ -1,7 +1,8 @@
 ---
 title: "2025 社区月报 (03.01 - 03.31)"
+translationKey: 2025-march-monthly-report
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 新增提示词过滤、按 Token 限流和 AI 请求改写插件。3 月社区还为 OpenID Connect 插件增加了 JWT 受众校验。
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/03/28/FQ1r3FvO_march-monthly-report-cover-cn.webp
 ---

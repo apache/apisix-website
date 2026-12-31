@@ -1,7 +1,7 @@
 ---
 title: "社区月报 (04.01 - 04.30)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: 为降低日志处理的 CPU 开销，APISIX 可限制写入 Kafka 的请求体和响应体大小。社区还引入了自动生成管理接口密钥的机制。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/04/30/0133BTQL_monthly-report-apr-cn.png
 ---

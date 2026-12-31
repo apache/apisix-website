@@ -1,7 +1,7 @@
 ---
 title: "2025 Monthly Report (November 01 - November 30)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Validate standalone APISIX configuration without applying it. The new API lets the Ingress controller check plugin settings from Kubernetes custom resources.
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/12/05/wal292Og_2025-nov-monthly-report-cover-en.webp
 ---

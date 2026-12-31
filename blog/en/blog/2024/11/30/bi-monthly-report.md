@@ -1,7 +1,7 @@
 ---
 title: "Bi-Monthly Report (October 01 - November 30)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: APISIX added AI content moderation and retrieval-augmented generation plugins. A new Grafana panel tracks total requests per second across the gateway.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/11/29/skKTqZaH_nov-cover-en.png
 ---

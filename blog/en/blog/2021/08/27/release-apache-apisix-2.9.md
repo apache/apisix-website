@@ -26,7 +26,7 @@ Casbin is an open source access control framework that supports configuration to
 
 This control can be set either through a configuration file or through the APISIX Control Plane; it can take effect for a given route or set global defaults. It is very flexible.
 
-If you are interested in this plugin, you are welcome to read [Authorization with Casbin in Apache APISIX](https://apisix.apache.org/blog/2021/08/25/Auth-with-Casbin-in-Apache-APISIX).
+If you are interested in this plugin, you are welcome to read [Authorization with Casbin in Apache APISIX](https://apisix.apache.org/blog/2021/08/18/auth-with-casbin-in-apache-apisix/).
 
 ## New Feature: Dynamic Configuration of real-ip at Route Level
 

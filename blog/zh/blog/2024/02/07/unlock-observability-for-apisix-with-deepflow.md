@@ -22,7 +22,7 @@ image: https://static.apiseven.com/uploads/2024/02/07/9QAMhtmJ_deepflow-cover.jp
 
 ## 1. 安装 APISIX 和 DeepFlow
 
-基于 DeepFlow 建构 APISIX 的统一可观测性能力，需要先将 DeepFlow 及 APISIX 都部署起来。本文为了方便，将 DeepFlow 和 APISIX 都以 K8s 服务的形式部署在一个 All-in-One 的 K8s 集群中，整个部署过程大概 5 分钟左右完成。详细的部署过程，参考 [DeepFlow 官方部署文档](https://apisix.apache.org/docs/apisix/3.2/installation-guide/)及 [APISIX 官方部署文档](https://deepflow.io/docs/zh/ce-install/all-in-one/)。
+基于 DeepFlow 建构 APISIX 的统一可观测性能力，需要先将 DeepFlow 及 APISIX 都部署起来。本文为了方便，将 DeepFlow 和 APISIX 都以 K8s 服务的形式部署在一个 All-in-One 的 K8s 集群中，整个部署过程大概 5 分钟左右完成。详细的部署过程，参考 [DeepFlow 官方部署文档](https://deepflow.io/docs/zh/ce-install/all-in-one/)及 [APISIX 官方部署文档](https://apisix.apache.org/zh/docs/apisix/installation-guide/)。
 
 > 注意：为了发挥 DeepFlow 基于 eBPF 的可观测性能力，请确保服务器 Linux 操作系统内核在 4.14 之上。
 

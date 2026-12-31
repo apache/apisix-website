@@ -328,4 +328,4 @@ Apache APISIX 项目目前正在开发其他插件以支持集成更多服务，
 
 - [浅谈 Apache APISIX 的可观测性](https://apisix.apache.org/zh/blog/2021/11/04/skywalking)
 
-- [生态扩大进行中！API 网关集成 Splunk HTTP Event Collector](https://apisix.apache.org/zh/blog/2022/02/10/apisix-splunk-integration)
+- [生态扩大进行中！API 网关集成 Splunk HTTP Event Collector](https://apisix.apache.org/zh/blog/2022/02/10/splunk-apisix-integration/)

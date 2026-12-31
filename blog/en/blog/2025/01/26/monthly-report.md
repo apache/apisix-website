@@ -1,7 +1,7 @@
 ---
 title: "Monthly Report (January 01 - January 26)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: See how configuring an anonymous consumer in an APISIX authentication plugin lets a protected route serve callers who have no credentials.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2025/01/26/IW13p0Ux_monthly-report-cover-en-jan.png
 ---

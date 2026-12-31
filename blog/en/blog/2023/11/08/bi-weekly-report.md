@@ -5,7 +5,7 @@ keywords:
 - API Gateway
 - Weekly Report
 - Contributor
-description: Our bi-weekly Apache APISIX community report is your window into the project's weekly developments. It is a tool to facilitate your seamless integration into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: The APISIX Zipkin plugin can export variables. This report also covers the switch from apisix-base to apisix-runtime when installing dependencies.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/11/06/Y2rfyA4R_%E7%A4%BE%E5%8C%BA%E5%8F%8C%E5%91%A8%E6%8A%A5-%E5%85%AC%E4%BC%97%E5%8F%B7%E5%A4%B4%E5%9B%BE-%E8%8B%B1%E6%96%87-11.06.png
 ---

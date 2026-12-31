@@ -1,5 +1,6 @@
 ---
 title: "社区双周报 (9.11 - 9.24)"
+translationKey: biweekly-report-2023-09-24
 keywords: 
 - Apache APISIX
 - API 网关

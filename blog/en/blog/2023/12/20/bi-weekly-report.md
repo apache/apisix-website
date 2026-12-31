@@ -1,7 +1,7 @@
 ---
 title: "Biweekly Report (December 04 - December 17)"
 keywords: ["Apache APISIX", "API Gateway", "Weekly Report", "Contributor"]
-description: Our bi-weekly Apache APISIX community report is your window into the project's weekly developments. It is a tool to facilitate your seamless integration into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Brotli compression and JWE decryption joined the APISIX plugin catalog. The CORS plugin also gained support for the Timing-Allow-Origin header.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/12/20/XSUtxSaY_EN.png
 ---

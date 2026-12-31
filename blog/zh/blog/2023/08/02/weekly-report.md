@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: “独行者速，众行者远”。Apache APISIX 社区周报希望可以帮助社区小伙伴们更好地掌握 Apache APISIX 社区的进展，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 可以把 OPA 返回的请求头转发给上游。配置用户代理访问限制时，允许名单和拒绝名单只能选用一个，避免两套规则同时生效。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/07/31/roJS3E1h_%E4%B8%AD%E6%96%87%E5%A4%B4%E5%9B%BE.png
 ---

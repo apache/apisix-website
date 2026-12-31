@@ -1,7 +1,8 @@
 ---
 title: "2025 Monthly Report (March 01 - March 31)"
+translationKey: 2025-march-monthly-report
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: In March 2025, Apache APISIX added plugins for AI prompt filtering, token rate limiting and request rewriting, plus JWT audience checks in OpenID Connect.
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/03/28/226yQ3dc_march-monthly-report-cover-en.webp
 ---

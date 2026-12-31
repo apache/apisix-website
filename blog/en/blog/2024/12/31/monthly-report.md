@@ -1,7 +1,7 @@
 ---
 title: "Monthly Report (December 01 - December 31)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Customize the names of rate limit headers in APISIX responses, use system CA certificates for TLS and define a default match in the workflow plugin.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/12/31/edSe3URN_monthly-report-cover-en.png
 ---

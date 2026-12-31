@@ -5,7 +5,7 @@ keywords:
 - API Gateway
 - Weekly Report
 - Contributor
-description: The Apache APISIX Community Biweekly Report can help community members better grasp the progress of the Apache APISIX community so that everyone can participate in the Apache APISIX community.
+description: APISIX 3.4.1 addressed a JWT security issue. The gateway also gained support for forwarding headers from Open Policy Agent to upstream services.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/07/31/zId2YcIt_%E8%8B%B1%E6%96%87%E5%A4%B4%E5%9B%BE.png
 ---

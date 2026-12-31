@@ -5,7 +5,7 @@ keywords:
 - API Gateway
 - Weekly Report
 - Contributor
-description: Our bi-weekly Apache APISIX community report is your window into the project's weekly developments. It is a tool to facilitate your seamless integration into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Stream routes in APISIX gained support for services. Other updates include custom OpenID Connect authorization parameters and lua-resty-healthcheck 3.2.0.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/10/23/yNWWMWEF_EN-1023.png
 ---

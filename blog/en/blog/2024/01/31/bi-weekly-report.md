@@ -1,7 +1,7 @@
 ---
 title: "Biweekly Report (January 15 - January 28)"
 keywords: ["Apache APISIX", "API Gateway", "Weekly Report", "Contributor"]
-description: Our bi-weekly Apache APISIX community report is your window into the project's weekly developments. It is a tool to facilitate your seamless integration into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Discover the APISIX OCSP stapling plugin, read about the 3.8.0 release and see how DataVisor used the gateway to improve security and performance.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/01/30/CeII2ZiX_20240130_EG_Cover.png
 ---

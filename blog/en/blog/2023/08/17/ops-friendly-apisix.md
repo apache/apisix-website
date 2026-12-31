@@ -10,10 +10,7 @@ keywords:
   - Ops
   - DevOps
   - Configuration
-description: >
-  Though I always worked on the Dev side of IT, I was also interested in the Ops side. I even had a short experience being a WebSphere admin: I used it several times, helping Ops deal with the Admin console while being a developer.
-  Providing a single package that Ops can configure and deploy in different environments is very important. As a JVM developer, I've been happy using Spring Boot and its wealth of configuration options: command-line parameters, JVM parameters, files, profiles, environment variables, etc.
-  In this short post, I'd like to describe how you can do the same with Apache APISIX in the context of containers.
+description: Deploy the same Apache APISIX container across environments with mounted configuration files, environment variables and defaults for missing values.
 tags: [Ecosystem]
 image: https://static.apiseven.com/2022/10/19/634f6677742a1.png
 ---

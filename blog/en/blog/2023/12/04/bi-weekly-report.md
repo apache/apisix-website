@@ -1,7 +1,7 @@
 ---
 title: "Biweekly Report (November 20 - December 03)"
 keywords: ["Apache APISIX", "API Gateway", "Weekly Report", "Contributor"]
-description: Our bi-weekly Apache APISIX community report is your window into the project's weekly developments. It is a tool to facilitate your seamless integration into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Combine authentication methods with the APISIX multi-auth plugin and specify which scopes OpenID Connect requires for access to an API.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/12/04/ZD3OVqNc_1204-ENG.png
 ---

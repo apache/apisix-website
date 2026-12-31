@@ -210,4 +210,4 @@ After the test, use your browser to access "http:/127.0.0.1:9080/logout" to logo
 
 This article shows the procedure of using OpenID-Connect protocol and Keycloak for authentication in Apache APISIX. By integrating with Keycloak, Apache APISIX can be configured to authenticate and authenticate users and application services, which greatly reduces the development work involved.
 
-For more information about the implementation of authentication in Apache APISIX with Okta, see [this article](https://apisix.apache.org/zh/blog/2021/08/16/Using-the-Apache-APISIX-OpenID-Connect-Plugin-for-Centralized-Authentication/).
+For more information about the implementation of authentication in Apache APISIX with Okta, see [this article](https://apisix.apache.org/blog/2021/08/16/using-the-apache-apisix-openid-connect-plugin-for-centralized-authentication/).

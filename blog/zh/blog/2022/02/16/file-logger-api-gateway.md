@@ -45,7 +45,7 @@ tags: [Plugins, Ecosystem]
 
 ### 确定插件名称及优先级
 
-打开 [Apache APISIX 插件开发指南](https://apisix.apache.org/zh/docs/apisix/plugin-develop/#%E6%8F%92%E4%BB%B6%E5%91%BD%E5%90%8D%EF%BC%8C%E4%BC%98%E5%85%88%E7%BA%A7%E5%92%8C%E5%85%B6%E4%BB%96)，按照先后顺序需要确定以下几项：
+打开 [Apache APISIX 插件开发指南](https://apisix.apache.org/zh/docs/apisix/plugin-develop/#%E5%91%BD%E5%90%8D%E5%92%8C%E4%BC%98%E5%85%88%E7%BA%A7)，按照先后顺序需要确定以下几项：
 
 1. 确定插件分类。
 2. 确定插件优先级，并更新 `conf/config-default.yaml` 文件。
@@ -63,7 +63,7 @@ tags: [Plugins, Ecosystem]
 确认好插件名称和优先级后，便可在 `apisix/plugins/` 目录下创建我们的插件代码文件，这里有两点需要注意：
 
 - 如果是直接在 `apisix/plugins/` 目录下直接创建插件代码文件，就无需更改 `Makefile` 文件。
-- 如果你的插件有新建自己的代码目录，那么就需要更新 `Makefile 文件`，详细步骤可参考 [Apache APISIX 插件开发指南](https://apisix.apache.org/zh/docs/apisix/plugin-develop/#%E6%8F%92%E4%BB%B6%E5%91%BD%E5%90%8D%EF%BC%8C%E4%BC%98%E5%85%88%E7%BA%A7%E5%92%8C%E5%85%B6%E4%BB%96)。
+- 如果你的插件有新建自己的代码目录，那么就需要更新 `Makefile 文件`，详细步骤可参考 [Apache APISIX 插件开发指南](https://apisix.apache.org/zh/docs/apisix/plugin-develop/#%E5%85%B6%E5%AE%83%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)。
   
 1. 下面我们在 `apisix/plugins/` 目录下创建 `file-logger.lua` 文件。
 2. 然后根据官方给出的 `example-plugin` 的例子做参考，来完成一个初始化版本。
@@ -358,7 +358,7 @@ property "path" is required
 
 - [Apache APISIX 插件开发指南](https://apisix.apache.org/zh/docs/apisix/plugin-develop/)
 - [Lua - File I/O 使用指南](https://www.tutorialspoint.com/lua/lua_file_io.htm)
-- [如何运行 Apache APISIX 测试案例](https://apisix.apache.org/zh/docs/apisix/how-to-build/#%E6%AD%A5%E9%AA%A44%EF%BC%9A%E8%BF%90%E8%A1%8C%E6%B5%8B%E8%AF%95%E6%A1%88%E4%BE%8B)
+- [如何运行 Apache APISIX 测试案例](https://apisix.apache.org/zh/docs/apisix/building-apisix/#%E8%BF%90%E8%A1%8C%E6%B5%8B%E8%AF%95%E7%94%A8%E4%BE%8B)
 - [如何编写测试用例](https://apisix.apache.org/zh/docs/apisix/plugin-develop/#%E7%BC%96%E5%86%99%E6%B5%8B%E8%AF%95%E7%94%A8%E4%BE%8B)
 - [Apache APISIX 测试框架介绍](https://apisix.apache.org/zh/docs/apisix/internal/testing-framework/)
 - [test-nginx 相关的一些 API 介绍](https://metacpan.org/pod/Test%3A%3ANginx%3A%3ASocket)

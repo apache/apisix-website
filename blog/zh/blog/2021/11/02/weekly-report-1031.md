@@ -6,7 +6,7 @@ keywords:
 - APISIX
 - API Gateway
 - 贡献者
-description: “独行者速，众行者远”。Apache APISIX 社区周报希望可以帮助社区小伙伴们更好地掌握 Apache APISIX 社区的每周进展，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX Ingress 将 CRD 升级至 v1，以适配 Kubernetes 1.22 及以上版本。新版路由资源还弃用了 backend 字段。
 tags: [Community]
 ---
 
@@ -117,7 +117,7 @@ Apache APISIX 的项目官网和 Github 上的 issue 上已经积累了比较丰
 
 ## 近期博文推荐
 
-- [Apache APISIX 扩展指南](https://apisix.apache.org/zh/blog/2021/10/29/Extension-guide/)：
+- [Apache APISIX 扩展指南](https://apisix.apache.org/zh/blog/2021/10/26/extension-guide/)：
 
   本文提供了 Apache APISIX 的拓展指南，旨在为用户提供拓展 Apache APISIX 的一些思路。
 

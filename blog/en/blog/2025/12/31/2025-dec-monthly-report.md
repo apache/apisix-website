@@ -1,7 +1,7 @@
 ---
 title: "2025 Monthly Report (December 01 - December 31)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Group related fields in nested APISIX logs, set a default file path for file-logger and prevent deletion of stream routes that other routes reference.
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/12/31/dfvpJ7gF_2025-dec-monthly-report-cover-en.webp
 ---

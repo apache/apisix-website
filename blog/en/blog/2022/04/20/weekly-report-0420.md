@@ -5,7 +5,7 @@ keywords:
 - API Gateway
 - Weekly Report
 - Contributor
-description: The Apache APISIX Community Weekly Report hopes to help community members better understand the weekly progress of the Apache APISIX community.
+description: Discover services through ZooKeeper and generate request IDs with Nano ID in APISIX. The key-auth plugin can also hide API key headers from upstreams.
 tags: [Community]
 ---
 

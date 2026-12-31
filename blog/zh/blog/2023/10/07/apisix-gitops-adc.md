@@ -178,7 +178,7 @@ Summary: created 2, updated 0, deleted 0
 curl localhost:9080/anything -H "host:api7.ai"
 ```
 
-如果一切都正确，我们将收到 [httpbin.org]((https://httpbin.org)) 的回复。
+如果一切都正确，我们将收到 [httpbin.org](https://httpbin.org/) 的回复。
 
 ### 比较本地配置和运行配置
 
@@ -313,7 +313,7 @@ adc completion zsh
 
 然后，你可以将输出复制粘贴到你的 `.zshrc` 文件中，之后在你使用 `adc` 时，它将显示提示。
 
-ADC 仍处于初级阶段，并且正在不断改进。要了解有关该项目的更多信息、报告错误或建议功能，请访问 [github.com/api7/adc](github.com/api7/adc)。
+ADC 仍处于初级阶段，并且正在不断改进。要了解有关该项目的更多信息、报告错误或建议功能，请访问 [github.com/api7/adc](https://github.com/api7/adc)。
 
 ## 总结
 

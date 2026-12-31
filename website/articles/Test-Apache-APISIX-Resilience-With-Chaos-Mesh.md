@@ -12,7 +12,7 @@ description: Apache APISIX 是领先的 API 网关 OSS 之一。APISIX 使用了
 
 <!-- markdownlint-disable -->
 
-<iframe src="//player.bilibili.com/player.html?aid=334774886&bvid=BV1JA411w7w8&cid=388417850&page=1" frameborder="0" scrolling="no" allowfullscreen="true" style={{width:"100%", maxHeight: "calc(100vw / 5 * 3)", height: "calc(100vh / 5 * 3)"}}></iframe>
+[在哔哩哔哩观看演讲视频](https://www.bilibili.com/video/BV1JA411w7w8/)
 
 ## 分享人简介
 
@@ -28,4 +28,4 @@ Apache APISIX 是领先的 API 网关 OSS 之一。为了确保一切按计划�
 
 关注 Apache APISIX 公众号，回复“ApacheCon”下载 PPT。
 
-<img src="https://static.apiseven.com/202108/1639468506819-7f829080-19de-4d94-b103-e1d967e0baea.png" alt="Apache APISIX WeChat" style={{width: "200px"}} />
+<img src="https://static.apiseven.com/202108/1639468506819-7f829080-19de-4d94-b103-e1d967e0baea.png" alt="Apache APISIX WeChat" width="200" />

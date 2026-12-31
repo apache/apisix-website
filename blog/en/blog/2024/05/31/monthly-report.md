@@ -1,7 +1,7 @@
 ---
 title: "Monthly Report (May 01 - May 31)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report generates insights into the project's monthly developments. The reports provide a pathway into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: Use HashiCorp Vault namespaces with APISIX and add headers to token introspection requests. A guide also compares five ways to pass parameters to the gateway.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/05/31/cYKGTnFs_may-cover-en.png
 ---

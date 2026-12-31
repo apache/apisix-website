@@ -1,5 +1,6 @@
 ---
 title: "Charting the Future of Urban Connectivity: WeCity Collaborates with APISIX"
+translationKey: wecity-uses-apisix
 authors:
   - name: Arjen Hof
     title: Author

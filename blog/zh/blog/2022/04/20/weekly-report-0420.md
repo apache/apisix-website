@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: “独行者速，众行者远”。Apache APISIX 社区周报希望可以帮助社区小伙伴们更好地掌握 Apache APISIX 社区的每周进展，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 新增 ZooKeeper 服务发现。API 网关可通过过滤器改写响应体，也能在密钥认证后隐藏请求头中的凭据，避免将其转发给上游。
 tags: [Community]
 ---
 

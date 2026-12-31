@@ -75,7 +75,7 @@ Apache APISIX 的项目官网和 Github 上的 issue 上已经积累了比较丰
 
 ## 近期博文推荐
 
-- [生态扩大进行中！Apache APISIX 集成 Splunk HTTP Event Collector](https://apisix.apache.org/zh/blog/2022/02/10/apisix-splunk-integration)：
+- [生态扩大进行中！Apache APISIX 集成 Splunk HTTP Event Collector](https://apisix.apache.org/zh/blog/2022/02/10/splunk-apisix-integration/)：
 
   本文将为大家介绍如何在 Apache APISIX 中配置和使用 Splunk HEC 服务。
 

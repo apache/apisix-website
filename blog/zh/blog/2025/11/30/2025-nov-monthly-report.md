@@ -1,7 +1,7 @@
 ---
 title: "2025 社区月报 (11.01 - 11.30)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 独立模式新增 Validate API。Ingress 控制器可在应用配置前校验由自定义资源转换出的插件配置，校验过程不会将配置存入内存。
 tags: [Community]
 image: https://static.api7.ai/uploads/2025/12/05/xPuUiOxS_2025-nov-monthly-report-cover-cn.webp
 ---

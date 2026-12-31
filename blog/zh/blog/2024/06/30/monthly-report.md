@@ -1,7 +1,7 @@
 ---
 title: "社区月报 (06.01 - 06.30)"
 keywords: ["Apache APISIX", "API 网关", "社区月报", "贡献者"]
-description: Apache APISIX 社区的月报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 支持通过密钥管理服务保存 SSL 证书和私钥。网关读取 YAML 配置的方式也有变化，解析器从 tinyyaml 换成了 lyaml。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/06/28/4EByOVsn_june-monthly-report-cn.png
 ---

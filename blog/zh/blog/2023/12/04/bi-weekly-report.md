@@ -1,7 +1,7 @@
 ---
 title: "社区双周报 (11.20 - 12.03)"
 keywords: ["Apache APISIX", "API 网关", "社区周报", "贡献者"]
-description: Apache APISIX 社区的双周报旨在帮助社区成员更全面地了解社区的最新动态，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 新增 multi-auth 插件，可在网关上组合多种认证方式。OpenID Connect 插件也能指定访问资源所需的授权范围。
 tags: [Community]
 image: https://static.apiseven.com/uploads/2023/12/04/ZgiF2B5y_1204-ZH.png
 ---

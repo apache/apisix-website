@@ -157,4 +157,4 @@ AI 网关已成为企业高效利用 AI 的关键基础设施。它们通过**�
 
 - [APISIX 的 AI Gateway 功能一览：LLM 代理、Token 限流、安全防护](https://apisix.apache.org/zh/blog/2025/02/24/apisix-ai-gateway-features/)
 
-- [AI 网关解析：与传统 API 网关的核心差异](https://apisix.apache.org/zh/blog/2025/02/24/ai-gateway-vs-api-gateway-differences-explained/)
+- [AI 网关解析：与传统 API 网关的核心差异](https://apisix.apache.org/zh/blog/2025/03/21/ai-gateway-vs-api-gateway-differences-explained/)

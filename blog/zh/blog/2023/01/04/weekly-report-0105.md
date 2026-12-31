@@ -5,7 +5,7 @@ keywords:
 - API 网关
 - 社区周报
 - 贡献者
-description: “独行者速，众行者远”。Apache APISIX 社区周报希望可以帮助社区小伙伴们更好地掌握 Apache APISIX 社区的进展，方便大家参与到 Apache APISIX 社区中来。
+description: APISIX 可在 NGINX 启动前通过 gRPC 与 etcd 交互。更多插件开始支持数据加密，网关还能按消费者组 ID 限制访问。
 tags: [Community]
 image: https://static.apiseven.com/2023/01/05/63b66c8388a6c.png
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Monthly Report (March 01 - March 31)"
 keywords: ["Apache APISIX", "API Gateway", "Monthly Report", "Contributor"]
-description: Our monthly Apache APISIX community report is your window into the project's monthly developments. It is a tool to facilitate your seamless integration into the Apache APISIX community, ensuring that you stay well-informed and actively involved.
+description: The March report covers the APISIX 3.9.0 release, encryption of sensitive fields by default, QUIC support and OpenID Connect session cookie settings.
 tags: [Community]
 image: https://static.apiseven.com/uploads/2024/04/01/5Uvc7aZb_en-cover-202403.png
 ---

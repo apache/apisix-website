@@ -9,7 +9,7 @@ keywords:
 - etcd
 - HTTP
 - gRPC
-Description: When Apache APISIX synchronizes etcd data in full, if there is enough configuration, the data size that can be read by a single request, which is the default limit of gRPC, is reached.
+description: See why an APISIX configuration sync over the etcd 3 HTTP API can hit a 4 MiB gRPC limit and how certificate usage affects TLS connections.
 tags: [Ecosystem]
 ---
 

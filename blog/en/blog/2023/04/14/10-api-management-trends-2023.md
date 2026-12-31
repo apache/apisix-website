@@ -1,5 +1,6 @@
 ---
 title: Top 10 API Management Trends in 2023
+translationKey: 10-api-management-trends-2023
 authors:
   - name: API7.ai
     title: Author

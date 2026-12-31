@@ -7,7 +7,7 @@ keywords:
 - APISIX
 - API Gateway
 - Apache
-description: The Apache APISIX Community Weekly Report hopes to help community members better understand the weekly progress of the Apache APISIX community.
+description: APISIX Ingress adopted v1 custom resource definitions for Kubernetes 1.22 and later. The Dashboard also gained an API for managing Protobuf definitions.
 tags: [Community]
 ---
 

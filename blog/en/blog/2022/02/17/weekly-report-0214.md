@@ -82,7 +82,7 @@ The Apache APISIX project website and the Github issue have accumulated a wealth
 
 ## Recent Blog Recommendations
 
-- [Integrating Splunk HTTP Event Collector with Apache APISIX](https://apisix.apache.org/blog/2022/02/10/apisix-splunk-integration)：
+- [Integrating Splunk HTTP Event Collector with Apache APISIX](https://apisix.apache.org/blog/2022/02/10/splunk-apisix-integration/)：
 
   This article explains how to configure and use the Splunk HEC service in Apache APISIX.
 
