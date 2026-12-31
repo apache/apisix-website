@@ -59,6 +59,10 @@ export function excerpt(mod: MdModule): string {
     .find((block) => block.length >= 40) ?? '';
 }
 
+function plainDescription(mod: MdModule): string {
+  return (mod.frontmatter.description ?? excerpt(mod)).replace(/`([^`\n]+)`/g, '$1');
+}
+
 export interface Post {
   url: string;
   slug: string;
@@ -149,7 +153,7 @@ function blogPost(path: string, mod: MdModule, locale: Locale): Post | null {
     url: `${localePrefix(locale)}/blog/${urlPath}/`,
     slug: urlPath,
     title: mod.frontmatter.title ?? name,
-    description: (mod.frontmatter.description ?? excerpt(mod)).replace(/`([^`\n]+)`/g, '$1'),
+    description: plainDescription(mod),
     date: new Date(`${y}-${mo}-${d}T00:00:00Z`),
     dateStr: `${y}-${mo}-${d}`,
     dateHuman: humanDate(new Date(`${y}-${mo}-${d}T00:00:00Z`), locale),
@@ -173,7 +177,7 @@ function flatPost(path: string, mod: MdModule, urlBase: string, locale: Locale):
     url: `${localePrefix(locale)}${urlBase}/${slug}/`,
     slug,
     title: mod.frontmatter.title ?? slug,
-    description: mod.frontmatter.description ?? excerpt(mod),
+    description: plainDescription(mod),
     date,
     // Undated posts sort last (epoch) but must not DISPLAY "1970-01-01".
     dateStr: mod.frontmatter.date ? date.toISOString().slice(0, 10) : '',
@@ -429,7 +433,7 @@ function docMetadata(
 ): { title: string; description: string } {
   const authored = {
     title: docTitle(mod, id),
-    description: mod.frontmatter.description ?? excerpt(mod),
+    description: plainDescription(mod),
   };
   // A translated page owns its own title and description. If Chinese falls
   // back to English, use the English SEO mapping rather than the raw filename.
@@ -450,7 +454,7 @@ export function getGeneralDocs(locale: Locale): DocEntry[] {
         hasTranslation: false,
         url: `${localePrefix(locale)}/docs/general/${id}/`,
         title: docTitle(mod, id),
-        description: mod.frontmatter.description ?? excerpt(mod),
+        description: plainDescription(mod),
         mod,
       };
     });

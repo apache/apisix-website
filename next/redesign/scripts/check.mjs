@@ -158,12 +158,12 @@ for (const file of readdirSync('out', { recursive: true })) {
   ];
   assert.ok(first.startsWith('# ') && title && titles.includes(title), file + ' title');
   const description = $('meta[name=description]').attr('content')?.replace(/\s+/g, ' ').trim();
+  assert.doesNotMatch(description, /`[^`]+`/, file);
   if (file.startsWith('blog/') || file.startsWith('zh/blog/')) {
     const prose = $('article.prose');
     prose.find('pre, code, kbd, script, style').remove();
     assert.equal(prose.find('strong strong').length, 0, file + ' nested emphasis');
     assert.doesNotMatch(prose.text(), /\*\*|\[[^\]\n]+\]\((?:https?:\/\/|\.\.?\/)/, file);
-    assert.doesNotMatch(description, /`[^`]+`/, file);
   }
   assert.ok(
     description && [second, third].some((line) => line?.replace(/^> /, '') === description),
