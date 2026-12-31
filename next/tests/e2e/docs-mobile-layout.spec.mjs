@@ -945,6 +945,20 @@ test('archived plugin table overflow remains local and keyboard accessible on mo
   });
 });
 
+test('monthly report cards show the full cover in both locales', async ({ page }) => {
+  for (const prefix of ['', '/zh']) {
+    await page.goto(`${prefix}/blog/tags/community/`, { waitUntil: 'domcontentloaded' });
+    const covers = page.locator('a.post-card[href$="monthly-report/"] img.cover');
+    await expect(covers.first()).toHaveCSS('object-fit', 'contain');
+    const fits = await covers.evaluateAll((images) => images.map((image) => getComputedStyle(image).objectFit));
+    expect(fits.every((fit) => fit === 'contain')).toBe(true);
+
+    await page.goto(`${prefix}/blog/tags/ecosystem/`, { waitUntil: 'domcontentloaded' });
+    const otherCover = page.locator('a.post-card:not([href$="monthly-report/"]) img.cover').first();
+    await expect(otherCover).toHaveCSS('object-fit', 'cover');
+  }
+});
+
 test('blog posts keep their horizontal padding', async ({ page }) => {
   await page.goto(await firstBlogPost(page));
   const pad = await inlinePadding(page, '.article-wrap');

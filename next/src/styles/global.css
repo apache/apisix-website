@@ -189,6 +189,10 @@ a.card:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 
 .post-card:hover h3 { color: var(--color-primary); }
 .post-card:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
 .post-card img.cover { aspect-ratio: 16/9; object-fit: cover; width: 100%; }
+/* Monthly report covers put the title and dates near opposite edges. */
+.post-card:is([href^="/blog/"], [href^="/zh/blog/"])[href$="monthly-report/"] img.cover {
+  object-fit: contain;
+}
 .post-card .cover-fallback { aspect-ratio: 16/9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; background: linear-gradient(135deg, #fdf3f3 0%, #fcebeb 60%, #f8f8fa 100%); }
 .post-card .cover-fallback img { width: 64px; height: 64px; }
 .post-card .cover-fallback span { font-size: .8125rem; font-weight: 600; letter-spacing: .04em; color: var(--color-badge-text); text-transform: uppercase; }
