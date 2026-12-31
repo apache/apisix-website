@@ -100,6 +100,8 @@ for (const prefix of ['', '/zh']) {
     const title = $('title').text().trim();
     const description = $('meta[name=description]').attr('content')?.trim();
     assert.ok(title && description, 'Missing search metadata on ' + path);
+    if (prefix)
+      assert.match(description, /\p{Script=Han}/u, 'Missing Chinese description on ' + path);
     assert.ok(!titles.has(title), path + ' repeats the title of ' + titles.get(title));
     titles.set(title, path);
     assert.ok(!descriptions.has(description), path + ' repeats ' + descriptions.get(description));
@@ -109,6 +111,7 @@ for (const prefix of ['', '/zh']) {
       links.toArray().map((el) => [$(el).attr('hreflang'), $(el).attr('href')]),
     );
     if (links.length) {
+      assert.equal(links.filter('[rel~=alternate]').length, links.length, path);
       assert.deepEqual(tags($, 'link[hreflang]', 'hreflang'), ['en', 'x-default', 'zh'], path);
       assert.equal(targets[prefix ? 'zh' : 'en'], url.href, path);
       assert.notEqual(targets.en, targets.zh, path);
@@ -123,6 +126,10 @@ for (const prefix of ['', '/zh']) {
   assert.match(robots[0], /^noindex(?:,\s*follow)?$/i, edit);
 }
 assert.ok(alternatives.has(site + '/blog/2023/04/07/apisix-unity-group-q&a/'));
+assert.equal(
+  alternatives.get(site + '/blog/2023/09/20/wecity-uses-apisix/')?.zh,
+  site + '/zh/blog/2023/10/09/wecity-uses-apisix/',
+);
 for (const [url, targets] of alternatives) {
   for (const target of new Set(Object.values(targets))) {
     assert.deepEqual(alternatives.get(target), targets, 'Mismatched alternates on ' + url);

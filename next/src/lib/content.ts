@@ -334,6 +334,12 @@ const SEO_DOC_OVERRIDES: { [key: string]: { title?: string; description: string 
   'java-plugin-runner/hot-reloading': {
     description: 'Reload Java plugin filters in Apache APISIX as source files change. Configure the runner paths, update a filter and check the next request.',
   },
+  'zh/apisix/tutorials/cache-api-responses': {
+    description: '在 Apache APISIX 路由上配置 proxy-cache 插件，只缓存 GET 请求的 HTTP 200 响应。重复请求同一接口，查看 Apisix-Cache-Status 响应头，了解 MISS、HIT 和 EXPIRED 分别代表什么。',
+  },
+  'zh/apisix/tutorials/manage-api-consumers': {
+    description: '在 Apache APISIX 中创建 API 消费者和消费者组，使用 key-auth 插件验证身份，通过 limit-count 插件为单个消费者和不同套餐的消费者组设置请求次数上限。切换 API 密钥，验证超限请求是否返回 HTTP 403。',
+  },
   'zh/apisix/tutorials/protect-api': {
     description: '学习如何在 Apache APISIX API 网关上为已发布的路由启用限流插件，控制单位时间内的请求量，并通过实际请求验证超限处理和响应结果。',
   },
