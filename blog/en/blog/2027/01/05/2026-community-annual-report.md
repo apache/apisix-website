@@ -13,13 +13,13 @@ imageAlt: "Apache APISIX 2026 Year in Review, with 109 contributors and 1,182 co
 
 You may have used their work the last time you installed APISIX with Helm, edited a route in the Dashboard, or changed a timeout in Kubernetes.
 
-The community shipped seven gateway releases this year. In February, we gave developers more ways to call AI models from their applications. By September, teams could use APISIX to make their existing APIs available to AI agents. Along the way, we found better ways to trace slow requests, measure the cost of a GraphQL query, and bring servers back into rotation after an outage.
+The community shipped seven gateway releases in 2026. If you already use APISIX to route traffic to your services, you can use the same gateway to send requests to AI models and give agents access to existing APIs through the Model Context Protocol (MCP).
 
 ## The year in numbers
 
-We counted **1,182 commits** on the default branches of six repositories. The core gateway accounted for 776. The other 406 came from the website, Ingress Controller, Dashboard, Helm chart, and Docker repositories. Of the 109 contributors, **85** made their first recorded commit to any of the six repositories this year, and **19** contributed to more than one.
+We counted **1,182 commits** on the default branches of six repositories. The core gateway accounted for 776. The other 406 came from the website, Ingress Controller, Dashboard, Helm chart, and Docker repositories. Of the 109 contributors, **85** made their first recorded commit to one of these repositories in 2026, and **19** contributed to more than one.
 
-Across all branches of [apache/apisix](https://github.com/apache/apisix), we merged **815 pull requests**, up 176.3% from 295 in 2025. We shipped seven stable releases, from [3.15.0](/blog/2026/02/05/release-apache-apisix-3.15.0/) in February to [3.21.0](/blog/2026/11/20/release-apache-apisix-3.21.0/) in November.
+Across all branches of [apache/apisix](https://github.com/apache/apisix), we merged **815 pull requests**, up 176.3% from 295 in 2025. The average gap between stable releases was about 48 days, from [3.15.0](/blog/2026/02/05/release-apache-apisix-3.15.0/) in February to [3.21.0](/blog/2026/11/20/release-apache-apisix-3.21.0/) in November. In September, 3.19.0 let developers turn existing APIs into MCP tools and gave operators a way to set quotas based on the cost of GraphQL queries.
 
 <p align="center">
   <a href="https://static.api7.ai/uploads/2026/12/31/AoZH4LqG_2026-annual-report-data-en.webp">
@@ -45,9 +45,9 @@ With several models available, how do you pick one for each question? In [3.18.0
 
 That still leaves the jacket. If your team already has an order lookup API and an OpenAPI document describing it, how much more work does it take to let the assistant look up the order?
 
-In September, [3.19.0](/blog/2026/09/28/release-apache-apisix-3.19.0/) shipped with AlinsRan's [`openapi-to-mcp` plugin](https://github.com/apache/apisix/pull/13942). APISIX can turn that operation into a Model Context Protocol (MCP) tool, validate the arguments the agent supplies, and call the order API. Your team can use the existing API without running a separate MCP server.
+In September, [3.19.0](/blog/2026/09/28/release-apache-apisix-3.19.0/) shipped with AlinsRan's [`openapi-to-mcp` plugin](https://github.com/apache/apisix/pull/13942). APISIX can turn that operation into an MCP tool, validate the arguments the agent supplies, and call the order API. Your team can use the existing API without running a separate MCP server.
 
-## Four questions we worked on this year
+## Four questions we worked on in 2026
 
 ### Q1 · 127 commits
 
@@ -61,8 +61,6 @@ Some problems were easier to catch before the first request arrived. In March, s
 
 In GraphQL, fetching a customer's name counts as one request. So does fetching their entire order history. [3.17.0](/blog/2026/06/15/release-apache-apisix-3.17.0/) introduced limits based on query depth. By September, teams could assign weights to fields and account for page size when calculating the cost of a query.
 
-Shortly after 3.17.0 shipped, the community spotted a packaging problem. The new SAML authentication plugin couldn't load in the Docker image because two libraries were missing. On June 30, shreemaan-abhishek [added both dependencies](https://github.com/apache/apisix-docker/pull/627).
-
 ### Q3 · 366 commits
 
 **What happens after the handshake?** In August, new [stream metrics](https://github.com/apache/apisix/pull/13796) let operators see how many connections were open, how much bandwidth they used in each direction, and whether they closed normally, timed out, or were reset.
@@ -74,8 +72,6 @@ In September, 3.19.0 gave plugin authors a closer look at WebSocket traffic. Wit
 **How much traffic should a recovering server get?** In November, [3.20.0](/blog/2026/11/11/release-apache-apisix-3.20.0/) let teams discover endpoints for a single upstream across multiple Kubernetes clusters. A server returning to that pool might still be warming its caches. With slow start enabled on a round-robin upstream, 3.21.0 lets a recovering server take a smaller share of traffic at first and gradually work back up to its usual share.
 
 In December, NiuBlibing [updated the Helm chart](https://github.com/apache/apisix-helm-chart/pull/1039) so teams could deploy the control plane and data plane separately in a single Helm release.
-
-*Session revocation, the [Coraza WAF plugin](https://github.com/apache/apisix/pull/14288), and the [updated Dashboard](https://github.com/apache/apisix/pull/14318) all landed on the gateway's main development branch in December, after 3.21.0 shipped.*
 
 ## Three stories behind the numbers
 
@@ -111,6 +107,27 @@ When a user set a timeout of `500ms` in Kubernetes, the controller converted it 
 
 In November, efegokdemir [fixed the conversion and added regression tests](https://github.com/apache/apisix-ingress-controller/pull/2894). The same `500ms` setting now reaches APISIX as `0.5` seconds.
 
+## Planning an upgrade to 3.21.0?
+
+Start with the [breaking changes in 3.21.0](/blog/2026/11/20/release-apache-apisix-3.21.0/#breaking-changes). Check your APISIX Runtime version, the roles on your Admin API keys, and the rollback requirements for encrypted plugin fields. If you're skipping releases, review the intervening release notes as well.
+
+All six features below are available in 3.21.0. The first column shows when each one shipped.
+
+| Since | What to try in staging |
+| --- | --- |
+| 3.16.0 | [Trace a slow request](/docs/apisix/plugins/opentelemetry/#enable-comprehensive-request-lifecycle-tracing) with OpenTelemetry. Compare the time spent matching a route and running each plugin. |
+| 3.18.0 | [Route prompts by meaning](/docs/apisix/plugins/ai-proxy-multi/#route-by-semantic-similarity). Rephrase a sample question and check which model handles it. |
+| 3.18.0 | [Cache answers to public FAQs](/docs/apisix/plugins/ai-cache/). Ask the same question twice and check for a cache hit. |
+| 3.19.0 | [Expose an API as an MCP tool](/docs/apisix/plugins/openapi-to-mcp/#example-usage). Ask an agent to look up a test order. |
+| 3.19.0 | [Set GraphQL query costs](/docs/apisix/plugins/graphql-limit-count/#cost-strategies). Compare the quota used to fetch 10 records and 1,000 records. |
+| 3.19.0 | [Enable TLS passthrough](/docs/apisix/stream-proxy/#tls-passthrough). Check that each server name routes to the right backend. |
+
+### What to watch in 2027
+
+In December 2026, we merged three changes into the main branch. **None of them shipped in 3.21.0.** Check the [release notes](https://github.com/apache/apisix/releases) for availability before planning a rollout.
+
+The [Coraza WAF plugin](https://github.com/apache/apisix/pull/14288) inspects HTTP requests inside the gateway process. You can review rule matches in monitor mode before deciding whether to block requests. The [redesigned Dashboard](https://github.com/apache/apisix/pull/14318) adds search and filters to resource lists and groups related resources on Service and Consumer detail pages. Teams using OpenID Connect can also follow Hockenba's work on [Redis-backed session revocation](https://github.com/apache/apisix/pull/14242).
+
 ## Thank you to everyone who contributed
 
 **efegokdemir is one of the 41 people we'd have missed** if we'd counted only commits to the gateway. For anyone who needed that timeout to work, the Ingress Controller fix was the APISIX change that mattered.
@@ -123,4 +140,6 @@ In November, efegokdemir [fixed the conversion and added regression tests](https
 
 A commit tells us who made a change. It rarely tells us who first spotted the bug, who figured out how to reproduce it, or who came back after an upgrade to say, "That fixed it."
 
-Thank you for writing code and docs, reviewing pull requests, testing releases, and telling us what happened when you tried them. If something in APISIX surprises you in 2027, [tell us what you expected and what happened instead](https://github.com/apache/apisix/issues). That's how the next fix gets started.
+Thank you for writing code and docs, reviewing pull requests, testing releases, and telling us what happened when you tried them.
+
+New to APISIX? Follow the [getting started guide](/docs/apisix/getting-started/README/) and [create and test your first route](/docs/apisix/getting-started/configure-routes/). If something goes wrong, [open a GitHub issue](https://github.com/apache/apisix/issues) with steps to reproduce it. To compare deployment options with other users, [join the mailing list or Slack](/docs/general/join/).
