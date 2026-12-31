@@ -3,7 +3,7 @@ title: "Apache APISIX 2026 Year in Review"
 keywords: ["Apache APISIX", "Community", "Year in Review", "API Gateway", "AI Gateway", "MCP", "Open Source"]
 description: "In 2026, 109 people contributed to Apache APISIX across six repositories. Explore seven gateway releases and the stories behind TLS passthrough, session revocation, and a missing half second."
 tags: [Community]
-image: https://static.api7.ai/uploads/2026/12/31/XJIVBiNh_2026-annual-report-en.webp
+image: https://static.api7.ai/uploads/2026/12/31/b8MA9Wkf_2026-annual-report-cover-en.webp
 imageAlt: "Apache APISIX 2026 Year in Review, with 109 contributors and 1,182 commits across six repositories"
 ---
 
@@ -21,7 +21,7 @@ We counted **1,182 commits** on the default branches of six repositories. The co
 
 Across all branches of [apache/apisix](https://github.com/apache/apisix), we merged **815 pull requests**, up 176.3% from 295 in 2025. We shipped seven stable releases, from [3.15.0](/blog/2026/02/05/release-apache-apisix-3.15.0/) in February to [3.21.0](/blog/2026/11/20/release-apache-apisix-3.21.0/) in November.
 
-![Monthly commits across six APISIX repositories, commits by repository, and the seven gateway releases in 2026](https://static.api7.ai/uploads/2026/12/31/nuY5guN2_2026-annual-data-en.webp)
+![Monthly commits across six APISIX repositories, commits by repository, and the seven gateway releases in 2026](https://static.api7.ai/uploads/2026/12/31/AoZH4LqG_2026-annual-report-data-en.webp)
 
 *Dates in the chart come from [GitHub Releases](https://github.com/apache/apisix/releases) in UTC and may differ by a day from the release announcements.*
 
@@ -111,7 +111,7 @@ In November, efegokdemir [fixed the conversion and added regression tests](https
 
 **efegokdemir is one of the 41 people we'd have missed** if we'd counted only commits to the gateway. For anyone who needed that timeout to work, the Ingress Controller fix was the APISIX change that mattered.
 
-![The 109 Apache APISIX contributors in 2026, in alphabetical order by GitHub username](https://static.api7.ai/uploads/2026/12/31/ZifoRRRL_2026-contributors-wall-en.webp)
+![The 109 Apache APISIX contributors in 2026, in alphabetical order by GitHub username](https://static.api7.ai/uploads/2026/12/31/95CwVGS8_2026-annual-report-contributors-en.webp)
 
 A commit tells us who made a change. It rarely tells us who first spotted the bug, who figured out how to reproduce it, or who came back after an upgrade to say, "That fixed it."
 
