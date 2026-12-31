@@ -18,9 +18,9 @@ From December 1 to 31, 22 contributors made 124 commits. Twelve of them contribu
 
 ## Contributor Statistics
 
-<a href="https://static.api7.ai/uploads/2026/12/31/k2h9Ifcq_2026-12-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/k2h9Ifcq_2026-12-contributors.webp" alt="Apache APISIX Contributors List" width="1400" height="2412" loading="lazy" /></a>
+<p align="center"><a href="https://static.api7.ai/uploads/2026/12/31/k2h9Ifcq_2026-12-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/k2h9Ifcq_2026-12-contributors.webp" alt="Apache APISIX Contributors List" width="420" height="724" loading="lazy" /></a></p>
 
-<a href="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp" alt="New Contributors List" width="2160" height="3840" loading="lazy" /></a>
+<p align="center"><a href="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp" alt="New Contributors List" width="360" height="640" loading="lazy" /></a></p>
 
 ## Feature Highlights
 

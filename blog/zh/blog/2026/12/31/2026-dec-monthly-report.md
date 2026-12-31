@@ -18,9 +18,9 @@ image: https://static.api7.ai/uploads/2026/12/31/pFwhkWSs_2026-12-monthly-report
 
 ## 贡献者统计
 
-<a href="https://static.api7.ai/uploads/2026/12/31/k2h9Ifcq_2026-12-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/k2h9Ifcq_2026-12-contributors.webp" alt="贡献者名单" width="1400" height="2412" loading="lazy" /></a>
+<p align="center"><a href="https://static.api7.ai/uploads/2026/12/31/k2h9Ifcq_2026-12-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/k2h9Ifcq_2026-12-contributors.webp" alt="贡献者名单" width="420" height="724" loading="lazy" /></a></p>
 
-<a href="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp" alt="新晋贡献者" width="2160" height="3840" loading="lazy" /></a>
+<p align="center"><a href="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp"><img src="https://static.api7.ai/uploads/2026/12/31/UGAw0idY_2026-12-new-contributors.webp" alt="新晋贡献者" width="360" height="640" loading="lazy" /></a></p>
 
 ## 近期亮点功能
 
