@@ -148,5 +148,5 @@ const markdownUrl = `${SITE}${locale === 'zh' && entry.hasTranslation ? '/zh' : 
 
 <style>
   /* Long file paths in prose can otherwise push the entire reader off screen. */
-  .docs-content { overflow-wrap: anywhere; }
+  .docs-content > :global(p) { overflow-wrap: anywhere; }
 </style>
