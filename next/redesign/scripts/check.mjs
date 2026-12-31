@@ -89,27 +89,43 @@ for (const prefix of ['', '/zh']) {
     assert.ok(!alternatives.has(url.href), 'Duplicate sitemap URL ' + url.href);
     const $ = page('out', path);
     assert.deepEqual(tags($, 'link[rel=canonical]', 'href'), [url.href], path);
-    assert.doesNotMatch($('meta[name=robots]').attr('content') ?? '', /\b(noindex|none)\b/i, path);
+    assert.doesNotMatch(
+      tags($, 'meta[name=robots]', 'content').join(),
+      /\b(noindex|none)\b/i,
+      path,
+    );
     assert.equal($('h1').length, 1, path);
     assert.equal($('title').length, 1, path);
+    assert.equal($('meta[name=description]').length, 1, path);
     const title = $('title').text().trim();
     const description = $('meta[name=description]').attr('content')?.trim();
     assert.ok(title && description, 'Missing search metadata on ' + path);
     assert.ok(!titles.has(title), path + ' repeats the title of ' + titles.get(title));
     titles.set(title, path);
-    if (path.includes('/blog/')) {
-      assert.ok(!descriptions.has(description), path + ' repeats ' + descriptions.get(description));
-      descriptions.set(description, path);
-    }
-    alternatives.set(url.href, tags($, 'link[hreflang]', 'href'));
-  }
-}
-for (const [url, targets] of alternatives) {
-  for (const target of targets) {
-    assert.ok(
-      alternatives.get(target)?.includes(url),
-      'Missing return link ' + target + ' → ' + url,
+    assert.ok(!descriptions.has(description), path + ' repeats ' + descriptions.get(description));
+    descriptions.set(description, path);
+    const links = $('link[hreflang]');
+    const targets = Object.fromEntries(
+      links.toArray().map((el) => [$(el).attr('hreflang'), $(el).attr('href')]),
     );
+    if (links.length) {
+      assert.deepEqual(tags($, 'link[hreflang]', 'hreflang'), ['en', 'x-default', 'zh'], path);
+      assert.equal(targets[prefix ? 'zh' : 'en'], url.href, path);
+      assert.notEqual(targets.en, targets.zh, path);
+      assert.equal(targets['x-default'], targets.en, path);
+    }
+    alternatives.set(url.href, targets);
+  }
+  const edit = prefix + '/edit/';
+  assert.ok(!alternatives.has(site + edit), edit);
+  const robots = tags(page('out', edit), 'meta[name=robots]', 'content');
+  assert.equal(robots.length, 1, edit);
+  assert.match(robots[0], /^noindex(?:,\s*follow)?$/i, edit);
+}
+assert.ok(alternatives.has(site + '/blog/2023/04/07/apisix-unity-group-q&a/'));
+for (const [url, targets] of alternatives) {
+  for (const target of new Set(Object.values(targets))) {
+    assert.deepEqual(alternatives.get(target), targets, 'Mismatched alternates on ' + url);
   }
 }
 

@@ -22,9 +22,11 @@ test('readers can follow a translated article and view legacy media', async ({ p
   await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', site + en);
   await page.goto('/articles/Apache-APISIX-From-OpenSource-Commercialization-by-Apache-Way/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
-  await expect(page.locator('article img[alt="Apache APISIX WeChat"]')).toHaveAttribute(
-    'width',
-    '200',
+  const image = page.locator('article img[alt="Apache APISIX WeChat"]');
+  await expect(image).toHaveAttribute('width', '200');
+  await expect(image).toHaveAttribute(
+    'src',
+    'https://static.apiseven.com/202108/1639468506819-7f829080-19de-4d94-b103-e1d967e0baea.png',
   );
   await expect(page.locator('article a[href*="bilibili.com"]')).toHaveAttribute(
     'href',
@@ -33,7 +35,7 @@ test('readers can follow a translated article and view legacy media', async ({ p
   await page.goto('/blog/2021/06/21/use-java-to-write-apache-apisix-plugins/');
   await expect(page.locator('article video[controls]')).toHaveAttribute(
     'src',
-    /use-Java-to-write-Apache-APISIX-plugins\.mp4$/,
+    'https://api7-website-1301662268.file.myqcloud.com/2021-06-21-use-Java-to-write-Apache-APISIX-plugins.mp4',
   );
 });
 
