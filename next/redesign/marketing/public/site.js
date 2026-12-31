@@ -1,5 +1,4 @@
 (() => {
-  const cn = document.documentElement.lang.startsWith('zh');
   const one = (s) => document.querySelector(s);
   const all = (s) => Array.from(document.querySelectorAll(s));
   const nav = one('#nav');
@@ -18,6 +17,7 @@
       setNav(false);
   });
   const dialog = one('dialog');
+  const cn = (dialog.lang || document.documentElement.lang).startsWith('zh');
   const query = one('dialog input');
   const results = one('.results');
   const status = one('dialog .lookup-empty');

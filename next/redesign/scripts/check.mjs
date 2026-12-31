@@ -162,11 +162,7 @@ for (const file of readdirSync('out', { recursive: true })) {
     const prose = $('article.prose');
     prose.find('pre, code, kbd, script, style').remove();
     assert.equal(prose.find('strong strong').length, 0, file + ' nested emphasis');
-    assert.doesNotMatch(
-      prose.text(),
-      /\*\*[^*\n]+\*\*|\[[^\]\n]+\]\((?:https?:\/\/|\.\.?\/)/,
-      file,
-    );
+    assert.doesNotMatch(prose.text(), /\*\*|\[[^\]\n]+\]\((?:https?:\/\/|\.\.?\/)/, file);
     assert.doesNotMatch(description, /`[^`]+`/, file);
   }
   assert.ok(

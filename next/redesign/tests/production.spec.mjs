@@ -58,6 +58,16 @@ test('readers can follow a translated article and view legacy media', async ({ p
   await expect(article.locator('strong').filter({ hasText: '无停机缓冲垫' })).toHaveCount(1);
   await page.goto('/articles/Apache-APISIX-From-OpenSource-Commercialization-by-Apache-Way/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Site search' });
+  await expect(dialog).toHaveAttribute('lang', 'en');
+  await dialog.getByRole('combobox').fill('CAS');
+  await expect(dialog.locator('.lookup-scopes span')).toHaveText('Top matches');
+  await expect(dialog.getByRole('option').first()).toHaveAttribute(
+    'href',
+    '/docs/apisix/plugins/cas-auth/',
+  );
+  await page.keyboard.press('Escape');
   const image = page.locator('article img[alt="Apache APISIX WeChat"]');
   await expect(image).toHaveAttribute('width', '200');
   await expect(image).toHaveAttribute(

@@ -156,6 +156,8 @@ function frame($, config) {
   $('header.site-header').replaceWith(navigation(config));
   $('main').attr('id', 'main').after($('.announcement').remove());
   decorateFooter($, config);
+  // A translated talk can use a different language from its navigation.
+  $('.skip, header.mast, dialog.lookup, footer').attr('lang', config.t('en', 'zh-CN'));
   $('#nav a')
     .filter((_, a) => $(a).attr('href') === path)
     .attr('aria-current', 'page')
