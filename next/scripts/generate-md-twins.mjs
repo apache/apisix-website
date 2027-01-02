@@ -42,6 +42,7 @@ const COLLECTIONS = [
   ['cookbooks-en', ['/cookbooks']],
   ['cookbooks-zh', ['/zh/cookbooks']],
   ['docs-general', ['/docs/general']],
+  ['docs-general-zh', ['/zh/docs/general'], 'docs-general'],
   ['docs-apisix-en', ['/docs/apisix']],
   ['docs-apisix-zh', ['/zh/docs/apisix'], 'docs-apisix-en'],
 ];
