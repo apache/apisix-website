@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chaos Mesh Helps Apache APISIX Improve Stability | Apache APISIX</title><meta name="description" content="This article introduces how to use Chaos Mesh to test the related processes and scenarios of API gateway Apache APISIX to improve the stability of APISIX."><meta name="robots" content="index,follow"><link rel="canonical" href="https://apisix.apache.org/blog/2021/06/16/chaos-mesh-helps-apache-apisix-improve-stability/"><link rel="alternate" hreflang="en" href="https://apisix.apache.org/blog/2021/06/16/chaos-mesh-helps-apache-apisix-improve-stability/"><link rel="alternate" hreflang="zh" href="https://apisix.apache.org/zh/blog/2021/06/16/chaos-mesh-helps-apache-apisix-improve-stability/"><link rel="alternate" hreflang="x-default" href="https://apisix.apache.org/blog/2021/06/16/chaos-mesh-helps-apache-apisix-improve-stability/"><link rel="alternate" type="text/markdown" href="https://apisix.apache.org/blog/2021/06/16/chaos-mesh-helps-apache-apisix-improve-stability/index.md"><link rel="icon" href="https://static.apiseven.com/202202/favicon.png"><link rel="sitemap" type="application/xml" href="/sitemap.xml"><meta property="og:type" content="article"><meta property="og:title" content="Chaos Mesh Helps Apache APISIX Improve Stability | Apache APISIX"><meta property="og:description" content="This article introduces how to use Chaos Mesh to test the related processes and scenarios of API gateway Apache APISIX to improve the stability of APISIX."><meta property="og:url" content="https://apisix.apache.org/blog/2021/06/16/chaos-mesh-helps-apache-apisix-improve-stability/"><meta property="og:site_name" content="Apache APISIX"><meta property="og:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apacheapisix"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"BlogPosting","headline":"Chaos Mesh Helps Apache APISIX Improve Stability","description":"This article introduces how to use Chaos Mesh to test the related processes and scenarios of API gateway Apache APISIX to improve the stability of APISIX.","datePublished":"2021-06-16","author":{"@type":"Person","name":"Shuyang Wu"},"publisher":{"@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org"},"mainEntityOfPage":"https://apisix.apache.org/blog/2021/06/16/chaos-mesh-helps-apache-apisix-improve-stability/"}]</script><script data-analytics="matomo">/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+</script><link rel="stylesheet" href="/_astro/Base.B_OgBLQo.css"><link rel="stylesheet" href="/marketing/site.css"><link rel="stylesheet" href="/marketing/resources.css"><script defer="" src="/marketing/site.js"></script></head> <body>  <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="logo" href="/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+        <nav aria-label="Main navigation" id="nav">
+          <details class="menu">
+            <summary>Gateway<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/api-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 20v-2c0-3 2-5 5-5h4c3 0 5-1 5-5V4M15 8l4-4 4 4M5 13V4M1 8l4-4 4 4"></path>
+  </svg>API Gateway</a><a href="/ai-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 1v6m-3-3h6M20 17v4m-2-2h4"></path>
+  </svg>AI Gateway</a><a href="/ingress-controller/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Ingress Controller</a><a href="/integrations/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"></path>
+  </svg>Integrations</a>
+            </div>
+          </details>
+          <a href="/docs/">Docs</a><a href="/plugins/">Plugins</a><a href="/comparisons/">Compare</a>
+          <details class="menu">
+            <summary>Resources<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/learning-center/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Learning Center</a><a href="/blog/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6c-4-2-7-2-10-1v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6-1-10 1Zm0 0v14"></path>
+  </svg>Blog</a><a href="/cookbooks/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 6 6 6-6 6m9 0h7"></path>
+  </svg>Cookbooks</a><a href="/downloads/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>Downloads</a><a href="/team/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20v-1a6 6 0 0 1 6-6h1a6 6 0 0 1 6 6v1M9.5 3a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8ZM16 3c4 0 4 7 0 7m1 3q5 1 5 7"></path>
+  </svg>Team</a><a href="/contribute/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg>Contribute</a>
+            </div>
+          </details>
+        </nav>
+        <div class="tools">
+          <button aria-label="Search" aria-haspopup="dialog" class="search" data-search="" disabled="">
+            <svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg><span>Search</span><kbd>⌘ K</kbd>
+          </button>
+          <details class="menu lang">
+            <summary>
+              <svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm0 0C6.6 7 6.6 17 12 22 17.4 17 17.4 7 12 2ZM2 12h20"></path>
+  </svg><span class="sr">Language</span><svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg>
+            </summary>
+            <div>
+              <a href="/blog/2021/06/16/chaos-mesh-helps-apache-apisix-improve-stability/" lang="en">English</a><a href="/zh/blog/2021/06/16/chaos-mesh-helps-apache-apisix-improve-stability/" lang="zh-CN">简体中文</a>
+            </div>
+          </details>
+          <a aria-label="GitHub" class="source-link" href="https://github.com/apache/apisix"><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg></a><a class="download" href="/downloads/"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>Downloads</a><button aria-controls="nav" aria-expanded="false" aria-label="Menu" class="toggle">
+            <svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6h18M3 12h18M3 18h18"></path>
+  </svg><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 5l14 14M19 5 5 19"></path>
+  </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <dialog class="lookup" aria-label="Site search">
+      <div class="lookup-input">
+        <svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg>
+        <input aria-label="Search pages" role="combobox" aria-controls="site-search-list" aria-autocomplete="list" aria-expanded="false" maxlength="120" autocomplete="off" placeholder="Search guides, plugins and comparisons" type="search"><button aria-label="Close">Esc</button>
+      </div>
+      <div class="lookup-scopes" role="group" aria-label="Search scope">
+        <button data-scope="all" aria-pressed="true">Full site</button><button data-scope="apisix" aria-pressed="false">APISIX</button><button data-scope="ingress" aria-pressed="false">Ingress</button><button data-scope="plugin" aria-pressed="false">Plugins</button>
+        <span aria-live="polite"></span>
+      </div>
+      <div class="results" id="site-search-list" role="listbox" aria-label="Search results"></div>
+      <div role="status" class="lookup-empty" hidden=""></div>
+      <div class="lookup-footer">
+        <kbd>↑</kbd><kbd>↓</kbd>Navigate <kbd>↵</kbd>Open
+        <kbd>Esc</kbd>Close
+      </div>
+    </dialog> <main id="main">  <div class="container article-wrap with-rails"> <aside class="article-side">  <p class="side-title">Tags</p> <div class="tag-row"> <a class="tag" href="/blog/tags/ecosystem/">Ecosystem</a> </div>  <a class="cta-link side-back" href="/blog/">← All posts</a> </aside> <article class="prose"> <header class="article-header"><a class="article-md" href="/blog/2021/06/16/chaos-mesh-helps-apache-apisix-improve-stability/index.md">Markdown<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg></a> <h1>Chaos Mesh Helps Apache APISIX Improve Stability</h1> <p class="article-meta"> <time datetime="2021-06-16">Jun 16, 2021</time> · Shuyang Wu  · 5 min read </p> <div class="tag-row header-tags"> <a class="tag" href="/blog/tags/ecosystem/">Ecosystem</a> </div> <details class="toc-inline"> <summary>On this page</summary> <ul> <li class=""><a href="#scenario-1">Scenario 1</a></li><li class=""><a href="#scenario-2">Scenario 2</a></li><li class=""><a href="#how-to-apply-chaos-engineering-on-apisix">How to Apply Chaos Engineering on APISIX</a></li><li class="d3"><a href="#scenario-1-1">Scenario 1</a></li><li class="d3"><a href="#scenario-2-1">Scenario 2</a></li><li class=""><a href="#future-plans">Future plans</a></li><li class="d3"><a href="#1-chaos-testing-with-e2e-simulation-scenarios">1. Chaos testing with e2e simulation scenarios</a></li><li class="d3"><a href="#2-adding-chaos-testing-to-more-apache-apisix-projects">2. Adding Chaos Testing to More Apache APISIX Projects</a></li><li class="d3"><a href="#3-adding-features-to-chaos-mesh">3. Adding Features to Chaos Mesh</a></li> </ul> </details> </header>  <blockquote>
+<p>This article describes how to use Chaos Mesh in a variety of scenarios to improve stability for Apache APISIX.</p>
+</blockquote>
+<!--truncate-->
+<p>Apache APISIX is a top-level project under the Apache Foundation and has been tested in production environments with tens of billions of requests per day. As the community has grown, Apache APISIX has become more and more powerful, requiring more and more interactions with external components, and the uncertainty that comes with it has grown exponentially. We have received some feedback from users in the community, and here are two examples.</p>
+<h2 id="scenario-1">Scenario 1</h2>
+<p>In the Apache APISIX configuration center, when there is unexpectedly high network latency between etcd and Apache APISIX, can Apache APISIX still operate normally for traffic filtering and forwarding?</p>
+<h2 id="scenario-2">Scenario 2</h2>
+<p>User feedback in an issue reports errors interacting with the Apache APISIX admin API when a node in the etcd cluster fails while the cluster is still operational.</p>
+<p>While Apache APISIX covers most scenarios in CI with unit / e2e / fuzz testing, it does not yet cover interactions with external components. Can Apache APISIX give appropriate error messages when network fluctuations, hard disk failures, or unpredictable abnormal behavior such as process kill occurs, and can it maintain or restore itself to a normal state of operation? In order to test the coverage of the scenarios proposed by users and to proactively identify similar issues before putting it into production, the community decided to use Chaos Mesh, PingCAP’s open source chaos engineering platform, for testing.</p>
+<p>Chaos engineering is a method of experimenting on the system infrastructure to proactively identify vulnerabilities in the system, thus ensuring that the system is resilient to runaway environments in production. Chaos engineering was first proposed by Netflix to simulate and thus counteract the instability of early cloud services. As the technology has evolved, chaos engineering platforms now offer a wider variety of faults to inject and rely on Kubernetes to more easily control the fault radius. These are all important reasons why Apache APISIX chose Chaos Mesh, but as an open source community, Apache APISIX understands that only an active community can ensure stable use and rapid iteration of the software, and this is what makes Chaos Mesh even more appealing.</p>
+<h2 id="how-to-apply-chaos-engineering-on-apisix">How to Apply Chaos Engineering on APISIX</h2>
+<p>Chaos Engineering has evolved into a complete methodology beyond the mere injection of faults. According to the recommendations of Principle of Chaos Engineering, deploying chaos engineering experiments requires five steps.</p>
+<ol>
+<li>define the steady state, i.e., find a quantifiable metric that proves proper operation.</li>
+<li>make a hypothesis that the metric always remains in steady state in both the experimental and control groups.</li>
+<li>design the experiment to introduce possible failures in operation.</li>
+<li>test the hypothesis, i.e., falsify the hypothesis by comparing the results of the experimental and control groups.</li>
+<li>fix the problem.</li>
+</ol>
+<p>The next two user feedback scenarios are used as examples to introduce the process of applying chaos engineering to Apache APISIX according to these five steps.</p>
+<h3 id="scenario-1-1">Scenario 1</h3>
+<p><img src="https://static.apiseven.com/202108/1639462804552-8d51872f-3419-4e64-b365-4ef7cbb2a388.png" alt="2021-06-16-1" loading="lazy" decoding="async"></p>
+<p>Describe this scenario in a diagram. Against the five steps above, you first need to find quantifiable metrics that measure the proper functioning of Apache APISIX. The primary method of testing is to use Grafana to monitor Apache APISIX performance metrics. Once measurable metrics are found, the data can be extracted separately from Prometheus in the CI for comparison. Another point is that the logs need to be analyzed. Another point is the need to analyze logs, which for Apache APISIX is to look at Nginx error.log to determine whether errors are reported and whether they are expected.</p>
+<p>In the control group, before Chaos was introduced, we tested that set/get route was successful, etcd was connectable, and recorded the RPS at that time. There is no significant change in RPS compared to before. The experiment is as expected.</p>
+<h3 id="scenario-2-1">Scenario 2</h3>
+<p><img src="https://static.apiseven.com/202108/1639462935848-b87400d3-e59b-4e6d-84f9-25c2771d48d3.png" alt="2021-06-16-2" loading="lazy" decoding="async"></p>
+<p>Introducing pod-kill chaos after performing the same control group experiment reproduces the expected error. In the case of randomly deleting a few etcd nodes in the cluster, etcd connectivity exhibited sporadic behavior, and the logs printed a large number of connection denied errors. More interestingly, the setup route returned normally when deleting the first or third node in the etcd endpoint list, and only when deleting the second node in the etcd endpoint list did the setup route report the error “connection refused”.</p>
+<p>The reason for this is that the etcd lua API used by Apache APISIX does not select endpoints randomly, but sequentially, so the operation performed by the new etcd client is equivalent to binding to only one etcd endpoint, resulting in a persistent failure. After fixing this issue, a health check was added to the etcd lua API to ensure that it does not duplicate a lot on a disconnected etcd, and a fallback check was added for when an etcd cluster is completely disconnected to avoid blowing up the log with a lot of errors.</p>
+<h2 id="future-plans">Future plans</h2>
+<h3 id="1-chaos-testing-with-e2e-simulation-scenarios">1. Chaos testing with e2e simulation scenarios</h3>
+<p>Currently in Apache APISIX, it still relies heavily on people to identify possible vulnerabilities in the system for testing fixes. For the open source community, unlike the previously mentioned Netflix application of chaos engineering in the enterprise, while testing in CI without worrying about the impact of the failure radius of chaos engineering on the production environment, it also does not cover the complex and comprehensive scenarios in the production environment.</p>
+<p>In order to cover more scenarios, the future community plans to simulate more complete scenarios using the existing e2e tests for a larger and more randomized chaos testing.</p>
+<h3 id="2-adding-chaos-testing-to-more-apache-apisix-projects">2. Adding Chaos Testing to More Apache APISIX Projects</h3>
+<p>In addition to finding more possible vulnerabilities for Apache APISIX, the community plans to add chaos testing to more projects such as Apache APISIX Dashboard and Apache APISIX Ingress Controller.</p>
+<h3 id="3-adding-features-to-chaos-mesh">3. Adding Features to Chaos Mesh</h3>
+<p>When deploying Chaos Mesh, we have encountered some features that are not supported at the moment, including the target of network latency does not support the selection of service, network chaos can not specify the container port injection, etc. The Apache APISIX community will also help Chaos Mesh to add related features in the future. We hope that the open source community will get better and better.</p>  <footer class="article-footer"> <a class="cta-link" href="/blog/">
+← All posts </a> </footer> <nav class="post-nav" aria-label="More posts"> <a class="post-nav-card" href="/blog/2021/06/17/apache-apisix-dashboard-access-control-bypass-vulnerability-announcement/"> <span class="post-nav-label">← Newer post</span> <span class="post-nav-title">CVE-2021-33190: APISIX Dashboard Access Bypass</span> </a> <a class="post-nav-card older" href="/blog/2021/06/10/apache-apisix-and-envoy-performance-comparison/"> <span class="post-nav-label">Older post →</span> <span class="post-nav-title">APISIX vs Envoy: Performance Benchmark Comparison</span> </a> </nav> </article> <nav class="toc" aria-label="On this page"> <p class="side-title">On this page</p> <ul> <li class=""><a href="#scenario-1">Scenario 1</a></li><li class=""><a href="#scenario-2">Scenario 2</a></li><li class=""><a href="#how-to-apply-chaos-engineering-on-apisix">How to Apply Chaos Engineering on APISIX</a></li><li class="d3"><a href="#scenario-1-1">Scenario 1</a></li><li class="d3"><a href="#scenario-2-1">Scenario 2</a></li><li class=""><a href="#future-plans">Future plans</a></li><li class="d3"><a href="#1-chaos-testing-with-e2e-simulation-scenarios">1. Chaos testing with e2e simulation scenarios</a></li><li class="d3"><a href="#2-adding-chaos-testing-to-more-apache-apisix-projects">2. Adding Chaos Testing to More Apache APISIX Projects</a></li><li class="d3"><a href="#3-adding-features-to-chaos-mesh">3. Adding Features to Chaos Mesh</a></li> </ul> </nav> </div> <div class="container"> <section class="related-posts" aria-label="Related articles"> <h2>Related articles</h2> <div class="post-list"> <a class="post-card" href="/blog/2026/12/30/ai-attacks-and-runtime-defense/"> <img class="cover" src="/img/blog/ai-speed-attacks-api-gateways.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"> <div class="body"> <h3>When AI Attacks Cost $30: Why Legacy Security Fails—and Why Defense Must Move to Runtime</h3> <p class="desc">Analyze how December 2026 AI cyberattacks and surging CVE velocity broke enterprise patching and blind signing—and five controls API and AI gateways must add.</p> <p class="meta">Dec 30, 2026 · Ming Wen</p> </div> </a><a class="post-card" href="/blog/2026/12/13/ai-gateway-opentelemetry-tracing/"> <img class="cover" src="/img/ai-gateway/jaeger-chat.png" alt="" loading="lazy" decoding="async" width="640" height="360"> <div class="body"> <h3>AI Gateway Tracing with OpenTelemetry</h3> <p class="desc">Trace an AI Gateway request in Apache APISIX. Use Prometheus to find a slow chat route, then look up one request in Jaeger with a W3C trace ID.</p> <p class="meta">Dec 13, 2026</p> </div> </a><a class="post-card" href="/blog/2026/12/05/post-quantum-cryptography-in-apache-apisix/"> <div class="cover cover-fallback" aria-hidden="true"> <img src="/img/logo2.svg" alt="" width="64" height="64" loading="lazy"> <span>Ecosystem</span> </div> <div class="body"> <h3>API Gateway Post-Quantum TLS: X25519MLKEM768</h3> <p class="desc">Apache APISIX 3.20.0+ brings hybrid post-quantum TLS 1.3 (X25519MLKEM768) to the API gateway via OpenSSL 3.5.9. Verify, log, and roll out safely.</p> <p class="meta">Dec 5, 2026 · Ming Wen</p> </div> </a> </div> </section> </div> </main><div class="announcement" data-astro-cid-3ef6ksr2="">
+🤔 Introducing APISIX AI Gateway<span class="ann-detail" data-astro-cid-3ef6ksr2=""> – Built for LLMs and AI workloads</span>. <a href="/ai-gateway/" data-astro-cid-3ef6ksr2="">Learn More</a> </div> <footer class="site-footer"> <div class="container"> <div class="footer-cols"><div>
+      <a class="logo" href="/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+      <p>
+        An open source project of the Apache Software Foundation.
+      </p>
+    </div> <div> <p class="footer-title">ASF</p> <ul> <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li> </ul> </div><div> <p class="footer-title">Community</p> <ul> <li><a href="https://github.com/apache/apisix">GitHub</a></li><li><a href="https://apisix.apache.org/docs/general/join/#join-the-slack-channel">Slack</a></li><li><a href="https://twitter.com/ApacheAPISIX">Twitter</a></li><li><a href="https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g">YouTube</a></li> </ul> </div><div> <p class="footer-title">Resources</p> <ul> <li><a href="/blog/">Blog</a></li><li><a href="/learning-center/">Learning Center</a></li><li><a href="/comparisons/">Comparisons</a></li><li><a href="/integrations/">Integrations</a></li><li><a href="/cookbooks/">Cookbooks</a></li><li><a href="/docs/general/events/">Events</a></li><li><a href="/blog/tags/case-studies/">Case Studies</a></li> </ul> </div><div> <p class="footer-title">More</p> <ul> <li><a href="/plugins/">Plugin Hub</a></li><li><a href="/downloads/">Downloads</a></li><li><a href="/team/">Team</a></li><li><a href="/contribute/">Contribute</a></li> </ul> </div> <div>
+      <p class="footer-title">Documentation</p>
+      <ul>
+        <li><a href="/docs/apisix/getting-started/README/">Apache APISIX®</a></li>
+        <li><a href="/docs/ingress-controller/overview/">Ingress Controller</a></li>
+      </ul>
+    </div></div> <p class="footer-legal">Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation.</p> </div> </footer> </body></html>

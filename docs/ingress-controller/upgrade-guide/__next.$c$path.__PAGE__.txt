@@ -1,0 +1,275 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+8:"static/chunks/345-f7d5e45af562f4b6.js"
+9:"static/chunks/215-db5032698b9fbc81.js"
+a:"static/chunks/126-7fb0ba6aafa85f00.js"
+b:"static/chunks/app/%5B...path%5D/page-18e9867ea5fe1d20.js"
+c:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Providers"]
+10:I[8765,["345","$8","215","$9","126","$a","180","$b"],"LayoutBody"]
+1b:"ViewportBoundary"
+1c:I[484,[],"$1b"]
+1d:"MetadataBoundary"
+1e:I[484,[],"$1d"]
+1f:"$Sreact.suspense"
+20:I[6869,[],"IconMark"]
+:HL["/_next/static/css/24ad36ec4aa6bf26.css","style"]
+:HL["/_next/static/css/94e7c9a8a5cd4a1e.css","style"]
+5:X
+5:C
+6:X
+d:T43f,/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L10",null,{"tree":{"name":"Ingress Controller","children":[{"type":"page","name":"Overview","url":"/docs/ingress-controller/overview"},{"type":"folder","name":"Getting Started","children":[{"type":"page","name":"Get APISIX and APISIX Ingress Controller","url":"/docs/ingress-controller/getting-started/get-apisix-ingress-controller"},{"type":"page","name":"Configure Routes","url":"/docs/ingress-controller/getting-started/configure-routes"},{"type":"page","name":"Load Balancing","url":"/docs/ingress-controller/getting-started/load-balancing"},{"type":"page","name":"Key Authentication","url":"/docs/ingress-controller/getting-started/key-authentication"},{"type":"page","name":"Rate Limiting","url":"/docs/ingress-controller/getting-started/rate-limiting"}]},{"type":"folder","name":"Concepts","children":[{"type":"page","name":"APISIX Ingress Controller Resources","url":"/docs/ingress-controller/concepts/resources"},{"type":"page","name":"Kubernetes Gateway API with APISIX Ingress Controller","url":"/docs/ingress-controller/concepts/gateway-api"},{"type":"page","name":"Deployment Architecture","url":"/docs/ingress-controller/concepts/deployment-architecture"}]},{"type":"page","name":"Install with Helm","url":"/docs/ingress-controller/install"},{"type":"page","name":"Configuration","url":"/docs/ingress-controller/configure"},{"type":"page","name":"Developer Guide","url":"/docs/ingress-controller/developer-guide"},{"type":"folder","name":"Reference","children":[{"type":"page","name":"Custom Resource Definitions API Reference","url":"/docs/ingress-controller/reference/apisix-ingress-controller/api-reference"},{"type":"page","name":"Configuration Examples","url":"/docs/ingress-controller/reference/apisix-ingress-controller/examples"},{"type":"page","name":"Configuration Troubleshooting","url":"/docs/ingress-controller/reference/apisix-ingress-controller/configuration-troubleshoot"},{"type":"page","name":"Configuration File","url":"/docs/ingress-controller/reference/apisix-ingress-controller/configuration-file"},{"type":"page","name":"APISIX Ingress Controller Annotation Reference","url":"/docs/ingress-controller/reference/apisix-ingress-controller/annotation"}]},{"type":"page","name":"Upgrade Guide","url":"/docs/ingress-controller/upgrade-guide"},{"type":"page","name":"FAQ","url":"/docs/ingress-controller/FAQ"}],"$id":"/Ingress Controller"},"tabs":[],"containerProps":{"className":"article-layout"},"links":[{"type":"icon","label":"GitHub","text":"GitHub","url":"https://github.com/apache/apisix-ingress-controller","icon":"$L11"}],"nav":{"title":"$L12","url":"/docs/"},"sidebar":{"defaultOpenLevel":0,"banner":["$L13","$L14","$L15"],"prefetch":false,"footer":"$L16"},"children":["$L17","$L18"]}],null,"$L19"]}],"p":"$@1a","v":null,"s":"$6"}}]]
+7:[["children",{"s":{"n":"path","t":"c","k":"docs/ingress-controller/upgrade-guide","s":["_not-found","_global-error"]},"h":131184,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/24ad36ec4aa6bf26.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/94e7c9a8a5cd4a1e.css","precedence":"next"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$Lc",null,{"zh":false,"categories":{},"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}],["$","script",null,{"data-analytics":"matomo","dangerouslySetInnerHTML":{"__html":"$d"}}]]}]}]]}],"p":"$@e","v":null,"s":"$6"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@4","v":"$5","s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Upgrade Guide | Apache APISIX"}],["$","meta","1",{"name":"description","content":"This document outlines the major updates, configuration compatibility changes, API behavior differences, and critical considerations when upgrading the APISIX Ingress Controller from version 1.x.x to 2.0.0. Please read carefully and assess the impact on your existing system before proceeding with the upgrade."}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"/docs/ingress-controller/upgrade-guide/index.md"}],["$","meta","4",{"property":"og:title","content":"Upgrade Guide | Apache APISIX"}],["$","meta","5",{"property":"og:description","content":"This document outlines the major updates, configuration compatibility changes, API behavior differences, and critical considerations when upgrading the APISIX Ingress Controller from version 1.x.x to 2.0.0. Please read carefully and assess the impact on your existing system before proceeding with the upgrade."}],["$","meta","6",{"property":"og:url","content":"https://apisix.apache.org/docs/ingress-controller/upgrade-guide/"}],["$","meta","7",{"property":"og:site_name","content":"Apache APISIX"}],["$","meta","8",{"property":"og:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","meta","9",{"property":"og:type","content":"article"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:site","content":"@apacheapisix"}],["$","meta","12",{"name":"twitter:title","content":"Upgrade Guide | Apache APISIX"}],["$","meta","13",{"name":"twitter:description","content":"This document outlines the major updates, configuration compatibility changes, API behavior differences, and critical considerations when upgrading the APISIX Ingress Controller from version 1.x.x to 2.0.0. Please read carefully and assess the impact on your existing system before proceeding with the upgrade."}],["$","meta","14",{"name":"twitter:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","link","15",{"rel":"icon","href":"/assets/apisix.svg"}],["$","$L20","16",{}]]}]}],null]}],null]}],"p":"$@21","v":null,"s":"$6"}},"u":"$@22","b":"-EiRsMi9yxGBYtkNQEQao"}
+23:I[209,["345","$8","215","$9","126","$a","180","$b"],"default"]
+24:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Versions"]
+25:I[2126,["345","$8","215","$9","126","$a","180","$b"],"SiteMenu"]
+26:I[2126,["345","$8","215","$9","126","$a","180","$b"],"LanguageLink"]
+27:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Progress"]
+28:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsPage"]
+2f:I[484,[],"OutletBoundary"]
+:HL["/assets/apisix.svg","image"]
+11:["$","svg",null,{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"}]}]
+12:["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/assets/apisix.svg","width":25,"height":21,"alt":""}],"Apache ",["$","strong",null,{"children":"APISIX"}],["$","span",null,{"children":"Docs"}]]}]
+13:["$","a",null,{"className":"docs-root","href":"/docs/","children":[["$","$L23",null,{"icon":{"name":"house","size":24,"node":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8","key":"5wwlr5"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","key":"r6nss1"}]],"aliases":["home"]},"size":16}],"Overview"]}]
+14:["$","nav",null,{"className":"doc-links","aria-label":"Documentation","children":[["$","a","/docs/apisix/getting-started/README/",{"href":"/docs/apisix/getting-started/README/","children":[["$","$L23",null,{"icon":{"name":"layers","size":24,"node":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z","key":"zw3jo"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12","key":"1wduqc"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17","key":"kqbvx6"}]],"aliases":["layers-3"]},"size":16}],"APISIX"]}],["$","a","/docs/ingress-controller/overview/",{"href":"/docs/ingress-controller/overview/","aria-current":"location","children":[["$","$L23",null,{"icon":{"name":"network","size":24,"node":[["rect",{"x":"16","y":"16","width":"6","height":"6","rx":"1","key":"4q2zg0"}],["rect",{"x":"2","y":"16","width":"6","height":"6","rx":"1","key":"8cvhb9"}],["rect",{"x":"9","y":"2","width":"6","height":"6","rx":"1","key":"1egb70"}],["path",{"d":"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3","key":"1jsf9p"}],["path",{"d":"M12 12V8","key":"2874zd"}]]},"size":16}],"Ingress Controller"]}],["$","a","/plugins/",{"href":"/plugins/","children":[["$","$L23",null,{"icon":{"name":"blocks","size":24,"node":[["path",{"d":"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2","key":"1ah6g2"}],["rect",{"x":"14","y":"2","width":"8","height":"8","rx":"1","key":"88lufb"}]]},"size":16}],"Plugin Hub"]}]]}]
+15:["$","$L24",null,{"items":[{"title":"v2.3.0","url":"/docs/ingress-controller/upgrade-guide/"},{"title":"Next (unreleased)","url":"/docs/ingress-controller/next/upgrade-guide/"}],"zh":false}]
+16:["$","div",null,{"className":"side-links","children":[["$","$L25",null,{"zh":false}],["$","$L26",null,{"href":"/zh/docs/ingress-controller/upgrade-guide/","zh":false,"sections":{"upgrading-from-1xx-to-200-key-changes-and-considerations":"upgrading-from-1xx-to-200-key-changes-and-considerations","apisix-version-dependency-data-plane":"apisix-version-dependency-data-plane","architecture-changes":"architecture-changes","architecture-in-1xx":"architecture-in-1xx","architecture-in-200":"architecture-in-200","mock-etcd-mode-deprecated":"mock-etcd-mode-deprecated","controller-only-configuration-source":"controller-only-configuration-source","apisix-with-etcd-admin-api-synchronization-performance":"apisix-with-etcd-admin-api-synchronization-performance","ingress-configuration-changes":"ingress-configuration-changes","configuration-path-changes":"configuration-path-changes","removed-configuration-fields":"removed-configuration-fields","namespace-selector":"namespace-selector","example-legacy-configuration-removed-in-200":"example-legacy-configuration-removed-in-200","new-configuration-via-gatewayproxy-crd":"new-configuration-via-gatewayproxy-crd","api-changes":"api-changes","apisixclusterconfig":"apisixclusterconfig","apisixconsumer---hmac-auth":"apisixconsumer---hmac-auth","ingress":"ingress","api-version-support":"api-version-support","summary":"summary"}}]]}]
+17:["$","$L27",null,{"zh":false}]
+29:T498,[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"TechArticle","headline":"Upgrade Guide","description":"This document outlines the major updates, configuration compatibility changes, API behavior differences, and critical considerations when upgrading the APISIX Ingress Controller from version 1.x.x to 2.0.0. Please read carefully and assess the impact on your existing system before proceeding with the upgrade.","author":{"@type":"Organization","name":"Apache APISIX"},"mainEntityOfPage":"https://apisix.apache.org/docs/ingress-controller/upgrade-guide/"}]18:["$","$L28",null,{"full":false,"toc":[{"title":"Upgrading from 1.x.x to 2.0.0: Key Changes and Considerations","url":"#upgrading-from-1xx-to-200-key-changes-and-considerations","depth":2},{"title":"APISIX Version Dependency (Data Plane)","url":"#apisix-version-dependency-data-plane","depth":3},{"title":"Architecture Changes","url":"#architecture-changes","depth":3},{"title":"Ingress Configuration Changes","url":"#ingress-configuration-changes","depth":3},{"title":"API Changes","url":"#api-changes","depth":3},{"title":"Summary","url":"#summary","depth":3}],"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true,"style":"clerk"},"tableOfContentPopover":{"enabled":true},"footer":{"className":"page-nav","children":["$","footer",null,{"className":"docs-legal","children":[["$","nav",null,{"aria-label":"Apache Software Foundation","children":[["$","a","https://www.apache.org/",{"href":"https://www.apache.org/","children":"Foundation"}],["$","a","https://www.apache.org/licenses/",{"href":"https://www.apache.org/licenses/","children":"License"}],["$","a","https://www.apache.org/events/current-event",{"href":"https://www.apache.org/events/current-event","children":"Events"}],["$","a","https://www.apache.org/security/",{"href":"https://www.apache.org/security/","children":"Security"}],["$","a","https://www.apache.org/foundation/sponsorship.html",{"href":"https://www.apache.org/foundation/sponsorship.html","children":"Sponsorship"}],["$","a","https://www.apache.org/foundation/thanks.html",{"href":"https://www.apache.org/foundation/thanks.html","children":"Thanks"}]]}],["$","p",null,{"children":"Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation."}]]}],"items":{"previous":{"name":"APISIX Ingress Controller Annotation Reference","url":"/docs/ingress-controller/reference/apisix-ingress-controller/annotation/"},"next":{"name":"FAQ","url":"/docs/ingress-controller/FAQ/"}}},"children":[["$","link",null,{"rel":"sitemap","type":"application/xml","href":"/sitemap.xml"}],["$","link",null,{"rel":"canonical","href":"https://apisix.apache.org/docs/ingress-controller/upgrade-guide/"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$29"}}],[["$","div",null,{"className":"reading-bar","children":[["$","a",null,{"href":"/docs/","children":[["$","$L23",null,{"icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"size":15}],"Docs"]}],"$L2a","$L2b",false]}],"$L2c","$L2d",false,"$L2e"]]}]
+19:["$","$L2f",null,{"children":["$","$1f",null,{"name":"Next.MetadataOutlet","children":"$@30"}]}]
+31:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsTitle"]
+32:I[2126,["345","$8","215","$9","126","$a","180","$b"],"ArticleTools"]
+33:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsBody"]
+6:300
+2a:["$","span",null,{"children":"/"}]
+2b:["$","a",null,{"href":"/docs/ingress-controller/overview/","children":["Ingress Controller"," ","$undefined"]}]
+2c:["$","$L31",null,{"children":"Upgrade Guide"}]
+2d:["$","$L32",null,{"markdown":"/docs/ingress-controller/upgrade-guide/index.md","zh":false}]
+34:T475a,  <!--
+#
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+-->
+<h2 id="upgrading-from-1xx-to-200-key-changes-and-considerations">Upgrading from 1.x.x to 2.0.0: Key Changes and Considerations<a class="heading-link" href="#upgrading-from-1xx-to-200-key-changes-and-considerations" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>This document outlines the major updates, configuration compatibility changes, API behavior differences, and critical considerations when upgrading the APISIX Ingress Controller from version 1.x.x to 2.0.0. Please read carefully and assess the impact on your existing system before proceeding with the upgrade.</p>
+<h3 id="apisix-version-dependency-data-plane">APISIX Version Dependency (Data Plane)<a class="heading-link" href="#apisix-version-dependency-data-plane" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The <code>apisix-standalone</code> mode is supported only with <strong>APISIX 3.13.0</strong>. When using this mode, it is mandatory to upgrade the data plane APISIX instance along with the Ingress Controller.</p>
+<h3 id="architecture-changes">Architecture Changes<a class="heading-link" href="#architecture-changes" title="Copy section link" aria-label="Copy section link"></a></h3>
+<h4 id="architecture-in-1xx">Architecture in 1.x.x<a class="heading-link" href="#architecture-in-1xx" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>There were two main deployment architectures in 1.x.x:</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Architecture in 1.x.x"><div class="table-scroll" role="region" tabindex="0" aria-label="Architecture in 1.x.x">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Mode</th><th>Description</th><th>Issue</th></tr></thead><tbody><tr><td>Admin API Mode</td><td>Runs a separate etcd instance, with APISIX Admin API managing data plane configuration</td><td>Complex to deploy; high maintenance overhead for etcd</td></tr><tr><td>Mock-ETCD Mode</td><td>APISIX and the Ingress Controller are deployed in the same Pod, mocking etcd endpoints</td><td>Stateless Ingress cannot persist revision info; may lead to data inconsistency</td></tr></tbody></table></div></div>
+<h4 id="architecture-in-200">Architecture in 2.0.0<a class="heading-link" href="#architecture-in-200" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p><img src="https://raw.githubusercontent.com/apache/apisix-ingress-controller/master/docs/assets/images/upgrade-to-architecture.png" alt="upgrade to 2.0.0 architecture" loading="lazy" decoding="async"></p>
+<h5 id="mock-etcd-mode-deprecated">Mock-ETCD Mode Deprecated<a class="heading-link" href="#mock-etcd-mode-deprecated" title="Copy section link" aria-label="Copy section link"></a></h5>
+<p>The mock-etcd architecture is no longer supported. This mode introduced significant reliability issues: stateless ingress controllers could not persist revision metadata, leading to memory pollution in the data plane and data inconsistencies.</p>
+<p>The following configuration block has been removed:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">etcdserver</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  enabled</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">false</span></span>
+<span class="line"><span style="color:#7EE787">  listen_address</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">":12379"</span></span>
+<span class="line"><span style="color:#7EE787">  prefix</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/apisix</span></span>
+<span class="line"><span style="color:#7EE787">  ssl_key_encrypt_salt</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">edd1c9f0985e76a2</span></span></code></pre></div>
+<h5 id="controller-only-configuration-source">Controller-Only Configuration Source<a class="heading-link" href="#controller-only-configuration-source" title="Copy section link" aria-label="Copy section link"></a></h5>
+<p>Starting with APISIX Ingress Controller 2.0.0, the controller is the single source of truth. Manual Admin API changes will be overwritten on the next full sync. The prior approach, which allowed controller-managed and manually added configurations to coexist, was incorrect and is now deprecated.</p>
+<h4 id="apisix-with-etcd-admin-api-synchronization-performance">APISIX With Etcd (Admin API) synchronization performance<a class="heading-link" href="#apisix-with-etcd-admin-api-synchronization-performance" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>In APISIX Ingress Controller 2.0.0, ADC performs scheduled resource synchronization by comparing resources against the admin API response.</p>
+<p>Because the Admin API fills in default values, the submitted content may differ from the returned result. This breaks the diff, triggering full updates to data plane resources, causing cache invalidation and significant performance impact.</p>
+<h3 id="ingress-configuration-changes">Ingress Configuration Changes<a class="heading-link" href="#ingress-configuration-changes" title="Copy section link" aria-label="Copy section link"></a></h3>
+<h4 id="configuration-path-changes">Configuration Path Changes<a class="heading-link" href="#configuration-path-changes" title="Copy section link" aria-label="Copy section link"></a></h4>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Configuration Path Changes"><div class="table-scroll" role="region" tabindex="0" aria-label="Configuration Path Changes">
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Old Path</th><th>New Path</th></tr></thead><tbody><tr><td><code>kubernetes.election_id</code></td><td><code>leader_election_id</code></td></tr></tbody></table></div></div>
+<h4 id="removed-configuration-fields">Removed Configuration Fields<a class="heading-link" href="#removed-configuration-fields" title="Copy section link" aria-label="Copy section link"></a></h4>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Removed Configuration Fields"><div class="table-scroll" role="region" tabindex="0" aria-label="Removed Configuration Fields">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Configuration Path</th><th>Description</th></tr></thead><tbody><tr><td><code>kubernetes.*</code></td><td>Multi-namespace control / sync interval</td></tr><tr><td><code>plugin_metadata_cm</code></td><td>Plugin metadata ConfigMap</td></tr><tr><td><code>log_rotation_*</code></td><td>Log rotation settings</td></tr><tr><td><code>apisix.*</code></td><td>Static Admin API configuration</td></tr><tr><td><code>etcdserver.*</code></td><td>Configuration for mock-etcd (deprecated)</td></tr></tbody></table></div></div>
+<h4 id="namespace-selector">Namespace Selector<a class="heading-link" href="#namespace-selector" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p><code>kubernetes.namespace_selector</code> is replaced by the top-level <code>namespace_selector</code>. Entries written for 1.x keep their meaning: every entry must match, and the values given for the same key are ORed. Each entry also accepts the full Kubernetes label selector syntax, such as <code>env in (prod,staging)</code> or <code>!legacy</code>. The command line flag <code>--namespace-selector</code> is not available, set the option in the configuration file.</p>
+<p>It behaves differently from 1.x in the following ways:</p>
+<ul>
+<li>When a namespace stops matching, 2.x removes the configuration of its resources from the data plane, while 1.x left the synced routes in place. Before upgrading, check for namespaces that were unlabeled in 1.x but still have routes in service, since those routes disappear after the upgrade.</li>
+<li>Only Ingress and <code>apisix.apache.org/v2</code> resources are filtered. Gateway API resources, which 1.x also filtered, are not; use the <code>allowedRoutes</code> of the Gateway listeners to limit their namespaces.</li>
+</ul>
+<h4 id="example-legacy-configuration-removed-in-200">Example: Legacy Configuration Removed in 2.0.0<a class="heading-link" href="#example-legacy-configuration-removed-in-200" title="Copy section link" aria-label="Copy section link"></a></h4>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apisix</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  admin_api_version</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">v3</span></span>
+<span class="line"><span style="color:#7EE787">  default_cluster_base_url</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"http://127.0.0.1:9180/apisix/admin"</span></span>
+<span class="line"><span style="color:#7EE787">  default_cluster_admin_key</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">""</span></span>
+<span class="line"><span style="color:#7EE787">  default_cluster_name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"default"</span></span></code></pre></div>
+<h4 id="new-configuration-via-gatewayproxy-crd">New Configuration via <code>GatewayProxy</code> CRD<a class="heading-link" href="#new-configuration-via-gatewayproxy-crd" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>From version 2.0.0, the data plane must be connected via the <code>GatewayProxy</code> CRD:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">IngressClass</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  controller</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"apisix.apache.org/apisix-ingress-controller"</span></span>
+<span class="line"><span style="color:#7EE787">  parameters</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    apiGroup</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"apisix.apache.org"</span></span>
+<span class="line"><span style="color:#7EE787">    kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"GatewayProxy"</span></span>
+<span class="line"><span style="color:#7EE787">    name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"apisix-proxy-config"</span></span>
+<span class="line"><span style="color:#7EE787">    namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"ingress-apisix"</span></span>
+<span class="line"><span style="color:#7EE787">    scope</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"Namespace"</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">GatewayProxy</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-proxy-config</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  provider</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ControlPlane</span></span>
+<span class="line"><span style="color:#7EE787">    controlPlane</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      endpoints</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#A5D6FF">https://127.0.0.1:9180</span></span>
+<span class="line"><span style="color:#7EE787">      auth</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">AdminKey</span></span>
+<span class="line"><span style="color:#7EE787">        adminKey</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          value</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">""</span></span></code></pre></div>
+<h3 id="api-changes">API Changes<a class="heading-link" href="#api-changes" title="Copy section link" aria-label="Copy section link"></a></h3>
+<h4 id="apisixclusterconfig"><code>ApisixClusterConfig</code><a class="heading-link" href="#apisixclusterconfig" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>The <code>ApisixClusterConfig</code> CRD has been removed in 2.0.0. global rules and configurations should now be managed through the <code>ApisixGlobalRule</code> CRDs.</p>
+<h4 id="apisixconsumer---hmac-auth"><code>ApisixConsumer</code> - <code>hmac-auth</code><a class="heading-link" href="#apisixconsumer---hmac-auth" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>In apisix &gt;= 3.11, most of the hmac-auth related configuration has been deprecated from consumer and moved to service/route level. The name of a <code>required</code> field has also been changed from <code>access_key</code> to <code>key_id</code>. If you have ApisixConsumer configuration with hmac-auth plugin compatible with &lt;3.11, they will not be compatible with newer versions of APISIX. Since all 3+ versions of apisix are supported by ingress controller, if you dont upgrade APISIX, you don’t need to change your ApisixConsumer configuration. But when using &gt;3.11, pass all configurations other than <code>key_id</code>(previously <code>access_key</code>) via PluginConfig or ApisixRoute.</p>
+<h4 id="ingress">Ingress<a class="heading-link" href="#ingress" title="Copy section link" aria-label="Copy section link"></a></h4>
+<h5 id="api-version-support">API Version Support<a class="heading-link" href="#api-version-support" title="Copy section link" aria-label="Copy section link"></a></h5>
+<p>Currently supports networking.k8s.io/v1 only. Support for other Ingress API versions (networking.k8s.io/v1beta1 and extensions/v1beta1) is not yet available in 2.0.0.</p>
+<h3 id="summary">Summary<a class="heading-link" href="#summary" title="Copy section link" aria-label="Copy section link"></a></h3>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Summary"><div class="table-scroll" role="region" tabindex="0" aria-label="Summary">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Category</th><th>Description</th></tr></thead><tbody><tr><td>Architecture</td><td>The <code>mock-etcd</code> component has been removed. Configuration is now centralized through the Controller.</td></tr><tr><td>Configuration</td><td>Static configuration fields have been removed. Use <code>GatewayProxy</code> CRD to configure the data plane.</td></tr><tr><td>Data Plane</td><td>The Admin API configuration method is still supported. Support for the Standalone API-driven mode was introduced in APISIX 3.13.0 and later.</td></tr><tr><td>API</td><td>Removed <code>ApisixClusterConfig</code></td></tr><tr><td>Upgrade Strategy</td><td>Blue-green deployment or canary release is recommended before full switchover.</td></tr></tbody></table></div></div> <div class="docs-meta"> <a href="https://github.com/apache/apisix-ingress-controller/edit/v2.3.0/docs/en/latest/upgrade-guide.md">Edit this page on GitHub</a> <a href="https://github.com/apache/apisix/issues">Report an issue</a> </div> 2e:["$","$L33",null,{"className":"reader","children":["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$34"}}]}]
+30:null
+22:true
+6:C
+e:"$undefined"
+4:"$undefined"
+21:"$undefined"
+1a:"$undefined"

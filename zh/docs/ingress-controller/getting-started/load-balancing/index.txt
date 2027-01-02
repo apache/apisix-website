@@ -1,0 +1,261 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+9:I[484,[],"OutletBoundary"]
+a:"$Sreact.suspense"
+c:"ViewportBoundary"
+d:I[484,[],"$c"]
+f:"MetadataBoundary"
+10:I[484,[],"$f"]
+12:I[7123,[],"default",1]
+:HL["/_next/static/css/24ad36ec4aa6bf26.css","style"]
+:HL["/_next/static/css/94e7c9a8a5cd4a1e.css","style"]
+4:X
+7:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$L8",null,["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]]}],"p":false,"v":null}}]]
+5:[["children",{"s":{"n":"path","t":"c","k":"zh/docs/ingress-controller/getting-started/load-balancing","s":["_not-found","_global-error"]},"h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/24ad36ec4aa6bf26.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/94e7c9a8a5cd4a1e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L6"]}],"p":false,"v":null},"c":"$Q7"}]]
+0:{"P":null,"c":["","zh","docs","ingress-controller","getting-started","load-balancing",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Ld",null,{"children":"$Le"}],["$","$L10",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$a",null,{"name":"Next.Metadata","children":"$L11"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$12",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"-EiRsMi9yxGBYtkNQEQao"}
+13:"static/chunks/345-f7d5e45af562f4b6.js"
+14:"static/chunks/215-db5032698b9fbc81.js"
+15:"static/chunks/126-7fb0ba6aafa85f00.js"
+16:"static/chunks/app/%5B...path%5D/page-18e9867ea5fe1d20.js"
+17:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Providers"]
+4:C
+18:T43f,/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+6:["$","html",null,{"lang":"zh-CN","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$L17",null,{"zh":true,"categories":{},"children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","script",null,{"data-analytics":"matomo","dangerouslySetInnerHTML":{"__html":"$18"}}]]}]}]
+19:I[8765,["345","$13","215","$14","126","$15","180","$16"],"LayoutBody"]
+1a:I[209,["345","$13","215","$14","126","$15","180","$16"],"default"]
+:HL["/assets/apisix.svg","image"]
+8:["$","$L19",null,{"tree":{"name":"Ingress Controller","children":[{"type":"page","name":"Overview","url":"/zh/docs/ingress-controller/overview"},{"type":"folder","name":"快速入门","children":[{"type":"page","name":"Get APISIX and APISIX Ingress Controller","url":"/zh/docs/ingress-controller/getting-started/get-apisix-ingress-controller"},{"type":"page","name":"Configure Routes","url":"/zh/docs/ingress-controller/getting-started/configure-routes"},{"type":"page","name":"Load Balancing","url":"/zh/docs/ingress-controller/getting-started/load-balancing"},{"type":"page","name":"Key Authentication","url":"/zh/docs/ingress-controller/getting-started/key-authentication"},{"type":"page","name":"Rate Limiting","url":"/zh/docs/ingress-controller/getting-started/rate-limiting"}]},{"type":"folder","name":"核心概念","children":[{"type":"page","name":"APISIX Ingress Controller Resources","url":"/zh/docs/ingress-controller/concepts/resources"},{"type":"page","name":"Kubernetes Gateway API with APISIX Ingress Controller","url":"/zh/docs/ingress-controller/concepts/gateway-api"},{"type":"page","name":"Deployment Architecture","url":"/zh/docs/ingress-controller/concepts/deployment-architecture"}]},{"type":"page","name":"Install with Helm","url":"/zh/docs/ingress-controller/install"},{"type":"page","name":"控制器配置","url":"/zh/docs/ingress-controller/configure"},{"type":"page","name":"Developer Guide","url":"/zh/docs/ingress-controller/developer-guide"},{"type":"folder","name":"参考资料","children":[{"type":"page","name":"Custom Resource Definitions API Reference","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/api-reference"},{"type":"page","name":"Configuration Examples","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/examples"},{"type":"page","name":"Configuration Troubleshooting","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/configuration-troubleshoot"},{"type":"page","name":"Configuration File","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/configuration-file"},{"type":"page","name":"APISIX Ingress Controller Annotation Reference","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/annotation"}]},{"type":"page","name":"Upgrade Guide","url":"/zh/docs/ingress-controller/upgrade-guide"},{"type":"page","name":"FAQ","url":"/zh/docs/ingress-controller/FAQ"}],"$id":"/zh/Ingress Controller"},"tabs":[],"containerProps":{"className":"article-layout"},"links":[{"type":"icon","label":"GitHub","text":"GitHub","url":"https://github.com/apache/apisix-ingress-controller","icon":["$","svg",null,{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"}]}]}],"nav":{"title":["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/assets/apisix.svg","width":25,"height":21,"alt":""}],"Apache ",["$","strong",null,{"children":"APISIX"}],["$","span",null,{"children":"Docs"}]]}],"url":"/zh/docs/"},"sidebar":{"defaultOpenLevel":0,"banner":[["$","a",null,{"className":"docs-root","aria-current":"$undefined","href":"/zh/docs/","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"house","size":24,"node":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8","key":"5wwlr5"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","key":"r6nss1"}]],"aliases":["home"]},"className":"$undefined","size":16}],"文档首页"]}],["$","nav",null,{"className":"doc-links","aria-label":"文档导航","children":[["$","a","/zh/docs/apisix/getting-started/README/",{"href":"/zh/docs/apisix/getting-started/README/","aria-current":"$undefined","children":["$L1b","APISIX"]}],"$L1c","$L1d"]}],"$L1e"],"prefetch":false,"footer":"$L1f"},"children":["$L20","$L21"]}]
+22:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Versions"]
+23:I[2126,["345","$13","215","$14","126","$15","180","$16"],"SiteMenu"]
+24:I[2126,["345","$13","215","$14","126","$15","180","$16"],"LanguageLink"]
+25:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Progress"]
+26:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsPage"]
+28:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsTitle"]
+29:I[2126,["345","$13","215","$14","126","$15","180","$16"],"ArticleTools"]
+1b:["$","$L1a",null,{"ref":"$undefined","icon":{"name":"layers","size":24,"node":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z","key":"zw3jo"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12","key":"1wduqc"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17","key":"kqbvx6"}]],"aliases":["layers-3"]},"className":"$undefined","size":16}]
+1c:["$","a","/zh/docs/ingress-controller/overview/",{"href":"/zh/docs/ingress-controller/overview/","aria-current":"location","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"network","size":24,"node":[["rect",{"x":"16","y":"16","width":"6","height":"6","rx":"1","key":"4q2zg0"}],["rect",{"x":"2","y":"16","width":"6","height":"6","rx":"1","key":"8cvhb9"}],["rect",{"x":"9","y":"2","width":"6","height":"6","rx":"1","key":"1egb70"}],["path",{"d":"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3","key":"1jsf9p"}],["path",{"d":"M12 12V8","key":"2874zd"}]]},"className":"$undefined","size":16}],"Ingress Controller"]}]
+1d:["$","a","/zh/plugins/",{"href":"/zh/plugins/","aria-current":"$undefined","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"blocks","size":24,"node":[["path",{"d":"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2","key":"1ah6g2"}],["rect",{"x":"14","y":"2","width":"8","height":"8","rx":"1","key":"88lufb"}]]},"className":"$undefined","size":16}],"插件中心"]}]
+1e:["$","$L22",null,{"items":[{"title":"v2.3.0","url":"/zh/docs/ingress-controller/getting-started/load-balancing/"},{"title":"开发版 (next)","url":"/zh/docs/ingress-controller/next/getting-started/load-balancing/"}],"zh":true}]
+1f:["$","div",null,{"className":"side-links","children":[["$","$L23",null,{"zh":true}],["$","$L24",null,{"href":"/docs/ingress-controller/getting-started/load-balancing/","zh":true,"sections":{"prerequisite":"prerequisite","configure-load-balancing":"configure-load-balancing","verify":"verify"}}]]}]
+20:["$","$L25",null,{"zh":true}]
+27:T405,[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"TechArticle","headline":"Load Balancing","description":"Learn how to implement load balancing in APISIX using APISIX Ingress Controller, distributing clients requests across multiple upstream nodes.","author":{"@type":"Organization","name":"Apache APISIX"},"mainEntityOfPage":"https://apisix.apache.org/zh/docs/ingress-controller/getting-started/load-balancing/"}]21:["$","$L26",null,{"full":false,"toc":[{"title":"Prerequisite","url":"#prerequisite","depth":2},{"title":"Configure Load Balancing","url":"#configure-load-balancing","depth":2},{"title":"Verify","url":"#verify","depth":2}],"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true,"style":"clerk"},"tableOfContentPopover":{"enabled":true},"footer":{"className":"page-nav","children":["$","footer",null,{"className":"docs-legal","children":[["$","nav",null,{"aria-label":"Apache Software Foundation","children":[["$","a","https://www.apache.org/",{"href":"https://www.apache.org/","children":"Foundation"}],["$","a","https://www.apache.org/licenses/",{"href":"https://www.apache.org/licenses/","children":"License"}],["$","a","https://www.apache.org/events/current-event",{"href":"https://www.apache.org/events/current-event","children":"Events"}],["$","a","https://www.apache.org/security/",{"href":"https://www.apache.org/security/","children":"Security"}],["$","a","https://www.apache.org/foundation/sponsorship.html",{"href":"https://www.apache.org/foundation/sponsorship.html","children":"Sponsorship"}],["$","a","https://www.apache.org/foundation/thanks.html",{"href":"https://www.apache.org/foundation/thanks.html","children":"Thanks"}]]}],["$","p",null,{"children":"Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation."}]]}],"items":{"previous":{"name":"Configure Routes","url":"/zh/docs/ingress-controller/getting-started/configure-routes/"},"next":{"name":"Key Authentication","url":"/zh/docs/ingress-controller/getting-started/key-authentication/"}}},"children":[["$","link",null,{"rel":"sitemap","type":"application/xml","href":"/zh/sitemap.xml"}],["$","link",null,{"rel":"canonical","href":"https://apisix.apache.org/docs/ingress-controller/getting-started/load-balancing/"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$27"}}],[["$","div",null,{"className":"reading-bar","children":[["$","a",null,{"href":"/zh/docs/","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"$undefined","size":15}],"文档"]}],["$","span",null,{"children":"/"}],["$","a",null,{"href":"/zh/docs/ingress-controller/overview/","children":["Ingress Controller"," ","$undefined"]}],false]}],["$","$L28",null,{"id":"$undefined","children":"Load Balancing"}],["$","$L29",null,{"markdown":"/docs/ingress-controller/getting-started/load-balancing/index.md","zh":true}],["$","div",null,{"className":"translation-note","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"globe","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20","key":"13o1zl"}],["path",{"d":"M2 12h20","key":"9i4pu4"}]]},"className":"$undefined","size":15}],"本页正文沿用英文版。","$L2a"]}],"$L2b"]]}]
+2c:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsBody"]
+2a:["$","a",null,{"href":"/docs/ingress-controller/getting-started/load-balancing/","children":["查看英文原页 ",["$","$L1a",null,{"ref":"$undefined","icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"className":"$undefined","size":14}]]}]
+2d:T6fc5,  <!--
+#
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+-->
+<p>Load balancing is a technique used to distribute network request loads. It is a key consideration in designing systems that need to handle a large volume of traffic, allowing for improved system performance, scalability, and reliability.</p>
+<p>In this tutorial, you will create a route using APISIX Ingress Controller with two upstream services and uses the round-robin load balancing algorithm to load balance requests.</p>
+<h2 id="prerequisite">Prerequisite<a class="heading-link" href="#prerequisite" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<ol>
+<li>Complete <a href="/zh/docs/ingress-controller/getting-started/get-apisix-ingress-controller/">Get APISIX and APISIX Ingress Controller</a>.</li>
+</ol>
+<h2 id="configure-load-balancing">Configure Load Balancing<a class="heading-link" href="#configure-load-balancing" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>For demonstration purpose, you will be creating a route to the <a href="https://httpbin.org">publicly hosted httpbin services</a> and <a href="https://mock.api7.ai">mock.api7.ai</a>. If you would like to proxy requests to services on Kubernetes, please modify accordingly.</p>
+<div class="admonition admonition-important"><p class="admonition-title">IMPORTANT</p><p>If you are using Gateway API, you should first configure the GatewayClass and Gateway resources:</p><details><summary>Show configuration</summary><div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">gateway.networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">GatewayClass</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  controllerName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/apisix-ingress-controller</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">gateway.networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Gateway</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  gatewayClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  listeners</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http</span></span>
+<span class="line"><span style="color:#7EE787">    protocol</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">HTTP</span></span>
+<span class="line"><span style="color:#7EE787">    port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span>
+<span class="line"><span style="color:#7EE787">  infrastructure</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    parametersRef</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      group</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org</span></span>
+<span class="line"><span style="color:#7EE787">      kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">GatewayProxy</span></span>
+<span class="line"><span style="color:#7EE787">      name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-config</span></span></code></pre></div><p>The <code>port</code> in the Gateway listener can be used for route matching based on <a href="/zh/docs/ingress-controller/reference/apisix-ingress-controller/configuration-file/"><code>listener_port_match_mode</code></a> (<code>off</code> by default; <code>auto</code> or <code>explicit</code> opt in). The controller cannot dynamically open new ports on the data plane, so ensure APISIX is configured to listen on the port.</p></details><p>If you are using Ingress or APISIX custom resources, you can proceed without additional configuration, as the IngressClass resource below is already applied with installation:</p><details><summary>Show configuration</summary><div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">IngressClass</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  controller</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/apisix-ingress-controller</span></span>
+<span class="line"><span style="color:#7EE787">  parameters</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    apiGroup</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org</span></span>
+<span class="line"><span style="color:#7EE787">    kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">GatewayProxy</span></span>
+<span class="line"><span style="color:#7EE787">    name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-config</span></span>
+<span class="line"><span style="color:#7EE787">    namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">    scope</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Namespace</span></span></code></pre></div></details><p>See <a href="/zh/docs/ingress-controller/reference/apisix-ingress-controller/examples/#define-controller-and-gateway">Define Controller and Gateway</a> for more information on parameters.</p></div>
+<p>Create a Kubernetes manifest file for a route that proxy requests to two upstream services for load balancing:</p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway-api" data-default="">
+<p><strong>Gateway API</strong></p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">lb-route.yaml</div><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Service</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ExternalName</span></span>
+<span class="line"><span style="color:#7EE787">  externalName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.org</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Service</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">mockapi7-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ExternalName</span></span>
+<span class="line"><span style="color:#7EE787">  externalName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">mock.api7.ai</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">BackendTrafficPolicy</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">passhost-node</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  targetRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">    kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Service</span></span>
+<span class="line"><span style="color:#7EE787">    group</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">""</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">mockapi7-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">    kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Service</span></span>
+<span class="line"><span style="color:#7EE787">    group</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">""</span></span>
+<span class="line"><span style="color:#7EE787">  passHost</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">node</span></span>
+<span class="line"><span style="color:#7EE787">  scheme</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">https</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">gateway.networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">HTTPRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">lb-route</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  parentRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">matches</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Exact</span></span>
+<span class="line"><span style="color:#7EE787">        value</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/headers</span></span>
+<span class="line"><span style="color:#7EE787">    backendRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">      port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">443</span></span>
+<span class="line"><span style="color:#7EE787">      weight</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">1</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">mockapi7-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">      port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">443</span></span>
+<span class="line"><span style="color:#7EE787">      weight</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">1</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">lb-route.yaml</div><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixUpstream</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  scheme</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">https</span></span>
+<span class="line"><span style="color:#7EE787">  passHost</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">node</span></span>
+<span class="line"><span style="color:#7EE787">  externalNodes</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Domain</span></span>
+<span class="line"><span style="color:#7EE787">    name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.org</span></span>
+<span class="line"><span style="color:#7EE787">    weight</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">1</span></span>
+<span class="line"><span style="color:#7EE787">    port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">443</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixUpstream</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">mockapi7-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  scheme</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">https</span></span>
+<span class="line"><span style="color:#7EE787">  passHost</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">node</span></span>
+<span class="line"><span style="color:#7EE787">  externalNodes</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Domain</span></span>
+<span class="line"><span style="color:#7EE787">    name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">mock.api7.ai</span></span>
+<span class="line"><span style="color:#7EE787">    weight</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">1</span></span>
+<span class="line"><span style="color:#7EE787">    port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">443</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">lb-route</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">lb-route</span></span>
+<span class="line"><span style="color:#7EE787">      match</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">/headers</span></span>
+<span class="line"><span style="color:#7EE787">      upstreams</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-external-domain</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">mockapi7-external-domain</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<p>Apply the configuration to your cluster:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">kubectl</span><span style="color:#A5D6FF"> apply</span><span style="color:#79C0FF"> -f</span><span style="color:#A5D6FF"> lb-route.yaml</span></span></code></pre></div>
+<h2 id="verify">Verify<a class="heading-link" href="#verify" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>Expose the service port to your local machine by port forwarding:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">kubectl</span><span style="color:#A5D6FF"> port-forward</span><span style="color:#A5D6FF"> svc/apisix-gateway</span><span style="color:#A5D6FF"> 9080:80</span><span style="color:#E6EDF3"> &amp;</span></span></code></pre></div>
+<p>Generate 50 consecutive requests to the route to see the load-balancing effect:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#E6EDF3">resp</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">$(</span><span style="color:#FFA657">seq</span><span style="color:#79C0FF"> 50</span><span style="color:#FF7B72"> |</span><span style="color:#FFA657"> xargs</span><span style="color:#79C0FF"> -I</span><span style="color:#E6EDF3">{} curl "http://127.0.0.1:9080/headers" -sL) &amp;&amp; \</span></span>
+<span class="line"><span style="color:#E6EDF3">  count_httpbin</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">$(</span><span style="color:#79C0FF">echo</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$resp</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72"> |</span><span style="color:#FFA657"> grep</span><span style="color:#A5D6FF"> "httpbin.org"</span><span style="color:#FF7B72"> |</span><span style="color:#FFA657"> wc</span><span style="color:#79C0FF"> -l</span><span style="color:#E6EDF3">) &amp;&amp; </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#E6EDF3">  count_mockapi7</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">$(</span><span style="color:#79C0FF">echo</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$resp</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72"> |</span><span style="color:#FFA657"> grep</span><span style="color:#A5D6FF"> "mock.api7.ai"</span><span style="color:#FF7B72"> |</span><span style="color:#FFA657"> wc</span><span style="color:#79C0FF"> -l</span><span style="color:#E6EDF3">) &amp;&amp; </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">  echo</span><span style="color:#A5D6FF"> httpbin.org:</span><span style="color:#E6EDF3"> $count_httpbin</span><span style="color:#A5D6FF">,</span><span style="color:#A5D6FF"> mock.api7.ai:</span><span style="color:#E6EDF3"> $count_mockapi7</span></span></code></pre></div>
+<p>The command keeps count of the number of requests that was handled by the two services respectively. The output shows that requests were distributed over to the two services:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>httpbin.org: 23, mock.api7.ai: 27</span></span></code></pre></div>
+<p>The distribution of requests across services should be close to 1</p><div></div> but might not always result in a perfect 1<div></div> ratio. The slight deviation is due to APISIX operates with multiple workers.<p></p> <div class="docs-meta"> <a href="https://github.com/apache/apisix-ingress-controller/edit/v2.3.0/docs/en/latest/getting-started/load-balancing.md">在 GitHub 上编辑本页</a> <a href="https://github.com/apache/apisix/issues">反馈问题</a> </div> 2b:["$","$L2c",null,{"className":"reader","children":["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$2d"}}]}]
+e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+2e:I[6869,[],"IconMark"]
+b:null
+11:[["$","title","0",{"children":"Load Balancing | Apache APISIX"}],["$","meta","1",{"name":"description","content":"Learn how to implement load balancing in APISIX using APISIX Ingress Controller, distributing clients requests across multiple upstream nodes."}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"/docs/ingress-controller/getting-started/load-balancing/index.md"}],["$","meta","4",{"property":"og:title","content":"Load Balancing | Apache APISIX"}],["$","meta","5",{"property":"og:description","content":"Learn how to implement load balancing in APISIX using APISIX Ingress Controller, distributing clients requests across multiple upstream nodes."}],["$","meta","6",{"property":"og:url","content":"https://apisix.apache.org/zh/docs/ingress-controller/getting-started/load-balancing/"}],["$","meta","7",{"property":"og:site_name","content":"Apache APISIX"}],["$","meta","8",{"property":"og:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","meta","9",{"property":"og:type","content":"article"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:site","content":"@apacheapisix"}],["$","meta","12",{"name":"twitter:title","content":"Load Balancing | Apache APISIX"}],["$","meta","13",{"name":"twitter:description","content":"Learn how to implement load balancing in APISIX using APISIX Ingress Controller, distributing clients requests across multiple upstream nodes."}],["$","meta","14",{"name":"twitter:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","link","15",{"rel":"icon","href":"/assets/apisix.svg"}],["$","$L2e","16",{}]]

@@ -1,0 +1,768 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Apache APISIX - Open Source API Gateway &amp; AI Gateway</title><meta name="description" content="Route, secure and monitor APIs and LLM traffic with Apache APISIX, an open source API gateway and AI gateway with 100+ plugins and Kubernetes support."><meta name="robots" content="index,follow"><link rel="canonical" href="https://apisix.apache.org/"><link rel="icon" href="/assets/apisix.svg"><link rel="sitemap" type="application/xml" href="/sitemap.xml"><meta property="og:type" content="website"><meta property="og:title" content="Apache APISIX - Open Source API Gateway &amp; AI Gateway"><meta property="og:description" content="Route, secure and monitor APIs and LLM traffic with Apache APISIX, an open source API gateway and AI gateway with 100+ plugins and Kubernetes support."><meta property="og:url" content="https://apisix.apache.org/"><meta property="og:site_name" content="Apache APISIX"><meta property="og:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apacheapisix"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://apisix.apache.org/#software","name":"Apache APISIX","applicationCategory":"DeveloperApplication","applicationSubCategory":"API Gateway","operatingSystem":"Linux, Docker, Kubernetes","description":"Route, secure and monitor APIs and LLM traffic with Apache APISIX, an open source API gateway and AI gateway with 100+ plugins and Kubernetes support.","url":"https://apisix.apache.org/","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"license":"https://www.apache.org/licenses/LICENSE-2.0","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Apache APISIX","codeRepository":"https://github.com/apache/apisix","license":"https://www.apache.org/licenses/LICENSE-2.0","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"targetProduct":{"@id":"https://apisix.apache.org/#software"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Apache APISIX?","acceptedAnswer":{"@type":"Answer","text":"Apache APISIX is an open source API gateway and AI gateway. It matches each request to a route, runs plugins such as authentication and rate limiting, then forwards the request to an upstream service or model. Follow a request through APISIX"}},{"@type":"Question","name":"How can I try APISIX locally?","acceptedAnswer":{"@type":"Answer","text":"Start APISIX with Docker, create a route through the Admin API on port 9180, then send a request to port 9080 to check that it reaches your service. Docker quickstart"}},{"@type":"Question","name":"Does APISIX require etcd?","acceptedAnswer":{"@type":"Answer","text":"No. In standalone mode, APISIX can read local YAML or JSON files or receive the full configuration through the Standalone Admin API. Traditional and decoupled deployments use etcd. Configure standalone mode"}},{"@type":"Question","name":"Does APISIX support Kubernetes Ingress and Gateway API?","acceptedAnswer":{"@type":"Answer","text":"Yes. APISIX Ingress Controller translates Kubernetes Ingress, Gateway API HTTPRoute and ApisixRoute resources into gateway configuration. APISIX then routes requests to the matching services. Compare Kubernetes routing options"}},{"@type":"Question","name":"Can APISIX act as a load balancer?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add your service instances to an upstream and select a load balancing algorithm. Round robin with equal weights sends requests to each instance in turn. Set up load balancing"}},{"@type":"Question","name":"How do I protect an API with an API key?","acceptedAnswer":{"@type":"Answer","text":"Create a consumer with a key credential and enable the key-auth plugin on the route. By default, clients can send the key in the apikey request header. Configure key authentication"}},{"@type":"Question","name":"How do I rate limit API requests per client?","acceptedAnswer":{"@type":"Answer","text":"On an authenticated route, set the limit-count plugin’s key to consumer_name. Each consumer gets a separate request quota. Use Redis to share those counters across gateway nodes. See per-client rate limits"}},{"@type":"Question","name":"How do I run a canary release with APISIX?","acceptedAnswer":{"@type":"Answer","text":"Use the traffic-split plugin to send a share of requests to a new version. For example, start with weights of 9 and 1 for the stable and new versions. That sends about 10% of traffic to the new version. See a weighted rollout"}},{"@type":"Question","name":"Can HTTP clients call a gRPC service through APISIX?","acceptedAnswer":{"@type":"Answer","text":"Yes. Register the Protobuf definition and map an HTTP route to a gRPC service and method with grpc-transcode. APISIX converts the request to gRPC and returns the response as JSON. Explore gRPC transcoding"}},{"@type":"Question","name":"Can the same gateway handle APIs and LLMs?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use regular routes for your services and enable ai-proxy or ai-proxy-multi on model routes. Both can share authentication policies while you set separate request and token limits. Explore the AI gateway"}},{"@type":"Question","name":"How do I limit LLM token usage?","acceptedAnswer":{"@type":"Answer","text":"Set a token budget and a time window with ai-rate-limiting. By default, the plugin counts both prompt and completion tokens. You can also limit just the input or the output. Set a token budget"}},{"@type":"Question","name":"Can APISIX switch models when a token quota runs out?","acceptedAnswer":{"@type":"Answer","text":"Yes. In ai-proxy-multi, assign a lower priority to the backup model and enable the rate_limiting fallback strategy. When the primary model exhausts its quota, APISIX routes subsequent requests to the backup. See model fallback in action"}}]}]</script><script data-analytics="matomo">/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+</script><link rel="stylesheet" href="/marketing/site.css"><link rel="stylesheet" href="/marketing/landing.css"><script defer="" src="/marketing/site.js"></script><link rel="alternate" hreflang="en" href="https://apisix.apache.org/"><link rel="alternate" hreflang="zh" href="https://apisix.apache.org/zh/"><link rel="alternate" hreflang="x-default" href="https://apisix.apache.org/"><link rel="alternate" type="text/markdown" href="https://apisix.apache.org/index.md"></head> <body class="page-home">  <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="logo" href="/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+        <nav aria-label="Main navigation" id="nav">
+          <details class="menu">
+            <summary>Gateway<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/api-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 20v-2c0-3 2-5 5-5h4c3 0 5-1 5-5V4M15 8l4-4 4 4M5 13V4M1 8l4-4 4 4"></path>
+  </svg>API Gateway</a><a href="/ai-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 1v6m-3-3h6M20 17v4m-2-2h4"></path>
+  </svg>AI Gateway</a><a href="/ingress-controller/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Ingress Controller</a><a href="/integrations/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"></path>
+  </svg>Integrations</a>
+            </div>
+          </details>
+          <a href="/docs/">Docs</a><a href="/plugins/">Plugins</a><a href="/comparisons/">Compare</a>
+          <details class="menu">
+            <summary>Resources<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/learning-center/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Learning Center</a><a href="/blog/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6c-4-2-7-2-10-1v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6-1-10 1Zm0 0v14"></path>
+  </svg>Blog</a><a href="/cookbooks/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 6 6 6-6 6m9 0h7"></path>
+  </svg>Cookbooks</a><a href="/downloads/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>Downloads</a><a href="/team/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20v-1a6 6 0 0 1 6-6h1a6 6 0 0 1 6 6v1M9.5 3a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8ZM16 3c4 0 4 7 0 7m1 3q5 1 5 7"></path>
+  </svg>Team</a><a href="/contribute/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg>Contribute</a>
+            </div>
+          </details>
+        </nav>
+        <div class="tools">
+          <button aria-label="Search" aria-haspopup="dialog" class="search" data-search="" disabled="">
+            <svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg><span>Search</span><kbd>⌘ K</kbd>
+          </button>
+          <details class="menu lang">
+            <summary>
+              <svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm0 0C6.6 7 6.6 17 12 22 17.4 17 17.4 7 12 2ZM2 12h20"></path>
+  </svg><span class="sr">Language</span><svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg>
+            </summary>
+            <div>
+              <a href="/" lang="en">English</a><a href="/zh/" lang="zh-CN">简体中文</a>
+            </div>
+          </details>
+          <a aria-label="GitHub" class="source-link" href="https://github.com/apache/apisix"><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg></a><a class="download" href="/downloads/"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>Downloads</a><button aria-controls="nav" aria-expanded="false" aria-label="Menu" class="toggle">
+            <svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6h18M3 12h18M3 18h18"></path>
+  </svg><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 5l14 14M19 5 5 19"></path>
+  </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <dialog class="lookup" aria-label="Site search">
+      <div class="lookup-input">
+        <svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg>
+        <input aria-label="Search pages" role="combobox" aria-controls="site-search-list" aria-autocomplete="list" aria-expanded="false" maxlength="120" autocomplete="off" placeholder="Search guides, plugins and comparisons" type="search"><button aria-label="Close">Esc</button>
+      </div>
+      <div class="lookup-scopes" role="group" aria-label="Search scope">
+        <button data-scope="all" aria-pressed="true">Full site</button><button data-scope="apisix" aria-pressed="false">APISIX</button><button data-scope="ingress" aria-pressed="false">Ingress</button><button data-scope="plugin" aria-pressed="false">Plugins</button>
+        <span aria-live="polite"></span>
+      </div>
+      <div class="results" id="site-search-list" role="listbox" aria-label="Search results"></div>
+      <div role="status" class="lookup-empty" hidden=""></div>
+      <div class="lookup-footer">
+        <kbd>↑</kbd><kbd>↓</kbd>Navigate <kbd>↵</kbd>Open
+        <kbd>Esc</kbd>Close
+      </div>
+    </dialog> <main id="main"><section class="hero wrap" id="overview">
+      <div class="intro">
+        <h1>
+          The open-source <em>API Gateway</em> &amp; <em>AI Gateway</em>
+        </h1>
+        <p class="lead">
+          Update routes without restarting Apache APISIX. Use one gateway to authenticate API and AI traffic, limit requests to services and set token budgets for models.
+        </p>
+        <div class="buttons">
+          <a class="btn red" href="/docs/apisix/getting-started/README/">Get started<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+          <a class="btn line" href="/plugins/"><svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 4h6a2.5 2.5 0 1 1 5 0h5v6a2.5 2.5 0 1 1 0 5v5h-6a2.5 2.5 0 1 0-5 0H4v-6a2.5 2.5 0 1 0 0-5Z"></path>
+  </svg>Browse 100+ plugins</a>
+        </div>
+      </div>
+      <figure class="topology">
+        <div class="network" role="img" aria-labelledby="deployment-flow">
+          <p class="sr" id="deployment-flow">
+            In a decoupled deployment, the APISIX control plane accepts configuration through the Admin API and stores it in etcd. Data plane nodes watch for changes and update routes without restarting. They apply plugins to requests from clients and AI agents, forward traffic to services and AI models, and provide metrics and traces.
+          </p>
+          <div class="peers sources">
+            <span><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 4h18v16H3z M3 9h18 M6 6.5h.5m3 0h.5 M8 13l-2 2 2 2m5-4 2 2-2 2"></path>
+  </svg>Clients</span>
+            <span><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2v4 M6 6h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3 M8 11v3m8-3v3 M1 12v3m22-3v3"></path>
+  </svg>AI agents</span>
+          </div>
+
+          <div class="plane dataplane">
+            <strong>
+              <img src="/assets/apisix.svg" width="25" height="22" alt="">
+              APISIX data plane
+            </strong>
+            <div class="core">Dynamic routing · Load balancing</div>
+            <b>100+ plugins</b>
+            <div class="plugin-grid">
+              <span><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5Z M8 11l3 3 5-5"></path>
+  </svg>Authentication</span>
+              <span><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 18a10 10 0 1 1 17 0z M12 14l5-6 M5 12h1m12 0h1M12 5v1"></path>
+  </svg>Rate limiting</span>
+              <span><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 1v6m-3-3h6M20 17v4m-2-2h4"></path>
+  </svg>AI proxy</span>
+              <span><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Token quotas</span>
+            </div>
+            <div class="runtime">NGINX + LuaJIT</div>
+          </div>
+          <div class="peers targets">
+            <span><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"></path>
+  </svg>Services</span>
+            <span><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2Q12 12 2 12q10 0 10 10 0-10 10-10Q12 12 12 2Z"></path>
+  </svg>AI models</span>
+          </div>
+
+          <div class="operators"><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2 M6 9l3 3-3 3m6 0h5"></path>
+  </svg>CLI &amp; CI/CD</div>
+          <div class="plane controlplane">
+            <strong>Control plane</strong>
+            <div>Admin API</div>
+            <div><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0 M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0"></path>
+  </svg>etcd cluster</div>
+          </div>
+          <span class="config-flow">Config sync</span>
+
+          <div class="plane telemetry">
+            <strong>Observability</strong>
+            <span><img src="/img/integrations/icon-prometheus.svg" width="20" height="20" alt="">Prometheus</span><span><img src="/img/integrations/opentelemetry.svg" width="20" height="20" alt="">OpenTelemetry</span><span><img src="/img/integrations/grafana.svg" width="20" height="20" alt="">Grafana</span>
+          </div>
+          <span class="signals">Telemetry</span>
+        </div>
+        <figcaption>
+          <a href="/docs/apisix/deployment-modes/#decoupled">Decoupled deployment<svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="stack">
+      <div class="wrap">
+        <div class="caption">Works with your stack</div>
+        <div class="brands">
+          <a href="/docs/apisix/discovery/kubernetes/" title="Kubernetes">
+            <img alt="" height="32" src="/img/integrations/kubernetes.svg" width="32">
+            <span>Kubernetes</span> </a><a href="/docs/apisix/plugins/prometheus/" title="Prometheus">
+            <img alt="" height="32" src="/img/integrations/icon-prometheus.svg" width="32">
+            <span>Prometheus</span> </a><a href="/integrations/grafana/" title="Grafana">
+            <img alt="" height="32" src="/img/integrations/grafana.svg" width="32">
+            <span>Grafana</span> </a><a href="/docs/apisix/plugins/kafka-logger/" title="Apache Kafka">
+            <img alt="" height="32" src="/img/integrations/icon-kafka-logger.svg" width="32">
+            <span>Apache Kafka</span> </a><a href="/integrations/redis/" title="Redis">
+            <img alt="" height="32" src="/img/integrations/redis.svg" width="32">
+            <span>Redis</span> </a><a href="/docs/apisix/plugins/opentelemetry/" title="OpenTelemetry">
+            <img alt="" height="32" src="/img/integrations/opentelemetry.svg" width="32">
+            <span>OpenTelemetry</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="workloads">
+      <span class="kicker">Use cases</span>
+      <h2 id="what-are-you-routing">
+        What are you routing?
+      </h2>
+      <p class="sub">
+        Choose a workload to see how APISIX routes an API request, limits token usage or connects a Kubernetes service.
+      </p>
+      <div class="switcher">
+        <button aria-controls="mode-0" aria-pressed="true" data-panel="mode-0">
+          <svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 20v-2c0-3 2-5 5-5h4c3 0 5-1 5-5V4M15 8l4-4 4 4M5 13V4M1 8l4-4 4 4"></path>
+  </svg>API Gateway</button><button aria-controls="mode-1" aria-pressed="false" data-panel="mode-1">
+          <svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 1v6m-3-3h6M20 17v4m-2-2h4"></path>
+  </svg>AI Gateway</button><button aria-controls="mode-2" aria-pressed="false" data-panel="mode-2" aria-label="Kubernetes Ingress">
+          <svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg><span>Kubernetes</span> Ingress
+        </button>
+      </div>
+      <div class="example" id="mode-0">
+        <div>
+          <h3>Route a request to a service</h3>
+          <p>
+            Requests to /get go to httpbin.org on port 80. Add more upstream nodes to distribute requests using round robin.
+          </p>
+          <a class="more" href="/api-gateway/">Explore API Gateway<svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+          <a class="more" href="/docs/apisix/getting-started/README/#configure-your-first-route">Create your first route<svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+        </div>
+        <div class="code">
+          <div>
+            <svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 6 6 6-6 6m9 0h7"></path>
+  </svg> Route · JSON<button data-copy="" type="button">
+              <svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 8h11v13H9zM5 16H3V3h11v2"></path>
+  </svg><span>Copy</span>
+            </button>
+          </div>
+          <pre><code class="language-json">{
+  <span class="field">"uri"</span>: <span class="value">"/get"</span>,
+  <span class="field">"upstream"</span>: {
+    <span class="field">"type"</span>: <span class="value">"roundrobin"</span>,
+    <span class="field">"nodes"</span>: {
+      <span class="field">"httpbin.org:80"</span>: 1
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+      <div class="example" hidden="" id="mode-1">
+        <div>
+          <h3>Set a token budget</h3>
+          <p>
+            Add this plugin to an ai-proxy route. Each gateway node has a budget of 1,000 tokens per 60 seconds. Once the budget is spent, later requests receive HTTP 429 until the window resets.
+          </p>
+          <a class="more" href="/ai-gateway/">Explore AI Gateway<svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+          <a class="more" href="/docs/apisix/plugins/ai-rate-limiting/#apply-rate-limiting-with-ai-proxy">See the full configuration<svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+        </div>
+        <div class="code">
+          <div>
+            <svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 6 6 6-6 6m9 0h7"></path>
+  </svg> Plugin excerpt · JSON<button data-copy="" type="button">
+              <svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 8h11v13H9zM5 16H3V3h11v2"></path>
+  </svg><span>Copy</span>
+            </button>
+          </div>
+          <pre><code class="language-json">{
+  <span class="field">"ai-rate-limiting"</span>: {
+    <span class="field">"limit"</span>: 1000,
+    <span class="field">"time_window"</span>: 60,
+    <span class="field">"limit_strategy"</span>: <span class="value">"total_tokens"</span>,
+    <span class="field">"rejected_code"</span>: 429
+  }
+}</code></pre>
+        </div>
+      </div>
+      <div class="example" hidden="" id="mode-2">
+        <div>
+          <h3>Route traffic with HTTPRoute</h3>
+          <p>
+            Define the path and backend in a Kubernetes resource. The Ingress Controller translates those rules for APISIX.
+          </p>
+          <a class="more" href="/ingress-controller/">Explore Ingress Controller<svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+        </div>
+        <div class="code">
+          <div>
+            <svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 6 6 6-6 6m9 0h7"></path>
+  </svg> HTTPRoute · rules excerpt<button data-copy="" type="button">
+              <svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 8h11v13H9zM5 16H3V3h11v2"></path>
+  </svg><span>Copy</span>
+            </button>
+          </div>
+          <pre><code class="language-yaml">rules:
+  - matches:
+      - path:
+          type: PathPrefix
+          value: /get
+    backendRefs:
+      - name: httpbin
+        port: 80</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section proof-band">
+      <div class="wrap stories">
+        <span class="kicker">Case studies</span>
+        <h2 id="apisix-in-production">APISIX in production</h2>
+        <div>
+          <a href="https://blog.flipkart.tech/unifying-the-gates-building-flipkarts-centralized-api-gateway-for-10x-scale-d2023feec352"><strong>Flipkart</strong><span>How Flipkart unified seller authentication and sessions across web and mobile</span><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><a href="/blog/2021/11/03/airwallex-usercase/"><strong>Airwallex</strong><span>How Airwallex routes sign-in requests to the region that holds each user’s data</span><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><a href="/blog/2023/12/19/datavisor-uses-apisix/"><strong>DataVisor</strong><span>How DataVisor shifts traffic between Kubernetes clusters during upgrades</span><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><a href="/blog/2025/05/07/apisix-gateway-practice-in-tencent-timi/"><strong>Tencent Games</strong><span>How TiMi Studio Group deploys game gateways on Kubernetes with GitOps</span><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><a href="/blog/2025/04/27/apisix-honor-gateway-practice-in-massive-business/"><strong>HONOR</strong><span>How HONOR reached 1 million QPS on one gateway cluster in Q4 2024</span><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><a href="/blog/2023/06/02/lenovo-uses-apisix/"><strong>Lenovo</strong><span>How Lenovo combined decentralized gateways with a shared developer portal</span><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt ai-gateway" id="ai-gateway">
+      <div class="container">
+        <p class="badge">AI Gateway</p>
+        <h2 id="the-same-gateway-now-for-your-llm-traffic">
+          The same gateway, now for your LLM traffic
+        </h2>
+        <p class="sub">
+          Route requests to OpenAI, Anthropic and OpenAI-compatible endpoints. Reuse your API authentication and monitoring for model traffic.
+        </p>
+        <p class="chip-row">
+          <span class="flow-step"><span class="chip flow">AI apps &amp; agents</span><span class="arrow">→</span></span>
+          <span class="flow-step"><span class="chip flow strong">Apache APISIX</span><span class="arrow">→</span></span>
+          <span class="chip">OpenAI</span><span class="chip">Anthropic</span><span class="chip">AWS Bedrock</span><span class="chip">DeepSeek</span><span class="chip">Ollama</span><span class="chip">and more</span>
+        </p>
+        <div class="grid-3">
+          <a class="card" href="/docs/apisix/plugins/ai-proxy/"><svg class="ico" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 1v6m-3-3h6M20 17v4m-2-2h4"></path>
+  </svg>
+            <h3>Multi-LLM proxy</h3>
+            <p>
+              Connect cloud and self-hosted models through one gateway.
+            </p></a><a class="card" href="/docs/apisix/plugins/ai-proxy-multi/"><svg class="ico" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 20v-2c0-3 2-5 5-5h4c3 0 5-1 5-5V4M15 8l4-4 4 4M5 13V4M1 8l4-4 4 4"></path>
+  </svg>
+            <h3>LLM load balancing</h3>
+            <p>
+              Distribute traffic across providers and models for throughput and resilience.
+            </p></a><a class="card" href="/docs/apisix/plugins/ai-proxy-multi/"><svg class="ico" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>
+            <h3>Retry &amp; fallback</h3>
+            <p>
+              Choose which upstream failures trigger a retry or a switch to a backup model.
+            </p></a><a class="card" href="/docs/apisix/plugins/ai-rate-limiting/#load-balance-and-rate-limit-by-consumers"><svg class="ico" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2c3 2 5 3 9 3v6q0 7-9 11-9-4-9-11V5q4 0 9-3ZM8 12l3 3 5-6"></path>
+  </svg>
+            <h3>Token rate limiting</h3>
+            <p>
+              Set a token allowance for each consumer and track provider-reported usage.
+            </p></a><a class="card" href="/docs/apisix/plugins/ai-prompt-guard/"><svg class="ico" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 4h6a2.5 2.5 0 1 1 5 0h5v6a2.5 2.5 0 1 1 0 5v5h-6a2.5 2.5 0 1 0-5 0H4v-6a2.5 2.5 0 1 0 0-5Z"></path>
+  </svg>
+            <h3>Prompt security</h3>
+            <p>
+              Check prompts against allow and deny patterns before forwarding them to the model.
+            </p></a><a class="card" href="/docs/apisix/plugins/ai-prompt-template/"><svg class="ico" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"></path>
+  </svg>
+            <h3>Prompt transformation</h3>
+            <p>
+              Apply predefined prompt templates before requests reach the configured LLM provider.
+            </p></a>
+        </div>
+        <p style="margin-top:2rem">
+          <a class="cta-link" href="/ai-gateway/">Explore the AI Gateway →</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section arch" id="architecture">
+      <div class="container">
+        <div>
+          <p class="kicker">Architecture</p>
+          <h2 id="dynamic-by-design-built-on-nginx-and-etcd">
+            How does APISIX update routes without a restart?
+          </h2>
+          <p class="sub">
+            In a decoupled deployment, NGINX continues to handle connections while APISIX updates routing rules across the cluster.
+          </p>
+        </div>
+        <div class="update-flow">
+          <ol>
+            <li>
+              Submit a route change through the Admin API.
+            </li>
+            <li>
+              The control plane writes the new configuration to etcd.
+            </li>
+            <li>
+              Data plane nodes pick up the change and update routes in memory.
+            </li>
+          </ol>
+          <a class="more" href="/docs/apisix/deployment-modes/">Compare deployment modes<svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+          <a class="more" href="/img/architecture.svg">View the full architecture diagram (SVG)<svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why-apisix">
+      <div class="container">
+        <h2 id="building-for-large-scale-high-value-systems">
+          What can you extend with APISIX plugins?
+        </h2>
+        <p class="sub">
+          Authenticate requests on a route, set rate limits per consumer and trace calls to upstream services. Write custom plugins for your own policies.
+        </p>
+        <div class="why-block">
+          <h3>Explore the plugin catalog</h3>
+          <p>
+            Look up a plugin by name or filter by category to find configuration examples.
+          </p>
+          <a class="cta-link" href="/plugins/">Browse plugins →</a>
+          <p>
+             Evaluating open-source options?   <a class="cta-link" href="/learning-center/open-source-api-gateway-comparison/"> Compare open source API gateways → </a>
+          </p>
+        </div>
+        <div class="measures">
+          <ul class="stat-row" role="list">
+            <li class="stat">
+              <strong>120</strong>
+              <span>open-source plugins</span>
+            </li>
+            <li class="stat">
+              <strong>13</strong><span>AI plugins</span>
+            </li>
+            <li class="stat foundation">
+              <strong>Apache Software Foundation</strong>
+              <span>Top-level project</span>
+            </li>
+          </ul>
+          <p>
+            Compare throughput and latency with the same hardware, plugins and traffic profile. <a href="/learning-center/apisix-vs-kong/#how-to-compare-performance">APISIX vs Kong performance testing ↗</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt integrations">
+      <div class="container">
+        <h2 id="integrates-with-your-stack">
+          Integrates with your stack
+        </h2>
+        <p class="sub">
+          Connect APISIX to your observability, security, service discovery, and AI tools through 100+ plugins.
+        </p>
+        <div class="chip-row logos">
+          <a class="chip" href="/docs/apisix/plugins/prometheus/" title="Prometheus">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/icon-prometheus.svg" width="30">
+            <span>Prometheus</span> </a><a class="chip" href="/integrations/grafana/" title="Grafana">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/grafana.svg" width="30">
+            <span>Grafana</span> </a><a class="chip" href="/docs/apisix/plugins/datadog/" title="Datadog">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/icon-datadog.svg" width="30">
+            <span>Datadog</span> </a><a class="chip" href="/docs/apisix/plugins/opentelemetry/" title="OpenTelemetry">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/opentelemetry.svg" width="30">
+            <span>OpenTelemetry</span> </a><a class="chip" href="/docs/apisix/plugins/skywalking/" title="Apache SkyWalking">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/icon-skywalking.svg" width="30">
+            <span>Apache SkyWalking</span> </a><a class="chip" href="/docs/apisix/plugins/zipkin/" title="Zipkin">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/icon-zipkin.svg" width="30">
+            <span>Zipkin</span> </a><a class="chip" href="/docs/apisix/plugins/elasticsearch-logger/" title="Elasticsearch">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/elasticsearch.svg" width="30">
+            <span>Elasticsearch</span> </a><a class="chip" href="/docs/apisix/plugins/clickhouse-logger/" title="ClickHouse">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/clickhouse.svg" width="30">
+            <span>ClickHouse</span> </a><a class="chip" href="/docs/apisix/plugins/google-cloud-logging/" title="Google Cloud">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/icon-google-cloud-logging.svg" width="30">
+            <span>Google Cloud</span> </a><a class="chip" href="/docs/apisix/plugins/kafka-logger/" title="Apache Kafka">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/icon-kafka-logger.svg" width="30">
+            <span>Apache Kafka</span> </a><a class="chip" href="/docs/apisix/plugins/grpc-transcode/" title="gRPC">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/icon-grpc-transcode.svg" width="30">
+            <span>gRPC</span> </a><a class="chip" href="/docs/apisix/discovery/kubernetes/" title="Kubernetes">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/kubernetes.svg" width="30">
+            <span>Kubernetes</span> </a><a class="chip" href="/docs/apisix/discovery/consul/" title="Consul">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/consul.svg" width="30">
+            <span>Consul</span> </a><a class="chip" href="/docs/apisix/architecture-design/apisix/" title="NGINX">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/nginx.svg" width="30">
+            <span>NGINX</span> </a><a class="chip" href="/integrations/redis/" title="Redis">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/redis.svg" width="30">
+            <span>Redis</span> </a><a class="chip" href="/docs/apisix/plugins/openid-connect/" title="OpenID Connect">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/icon-openid-connect.svg" width="30">
+            <span>OpenID Connect</span> </a><a class="chip" href="/docs/apisix/plugins/authz-keycloak/" title="Keycloak">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/icon-authz-keycloak.svg" width="30">
+            <span>Keycloak</span> </a><a class="chip" href="/docs/apisix/plugins/authz-casbin/" title="Casbin">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/casbin.png" width="30">
+            <span>Casbin</span> </a><a class="chip" href="/docs/apisix/terminology/secret/" title="HashiCorp Vault">
+            <img alt="" height="30" loading="lazy" src="/img/integrations/vault.svg" width="30">
+            <span>HashiCorp Vault</span> </a><a class="chip" href="/docs/apisix/plugins/ai-proxy/" title="OpenAI">
+            <span>OpenAI</span> </a><a class="chip" href="/docs/apisix/plugins/ai-proxy/" title="Anthropic">
+            <span>Anthropic</span> </a><a class="chip" href="/docs/apisix/plugins/ai-proxy/" title="AWS Bedrock">
+            <span>AWS Bedrock</span> </a><a class="chip" href="/docs/apisix/plugins/ai-proxy/" title="DeepSeek">
+            <span>DeepSeek</span> </a><a class="chip" href="/docs/apisix/plugins/ai-proxy/" title="Ollama">
+            <span>Ollama</span>
+          </a>
+        </div>
+        <p style="margin-top:2rem">
+          <a class="cta-link" href="/integrations/">Explore integrations →</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="wrap section capabilities">
+      <h2>API gateway capabilities</h2>
+      <div class="pillar">
+        <div>
+          <p class="kicker">Performance</p>
+          <h3 id="ultimate-performance">
+            Match routes quickly
+          </h3>
+        </div>
+        <p>
+          APISIX uses a radix tree to match requests to routes. An etcd watch keeps routing rules in sync across gateway nodes.
+        </p>
+        <a class="more" href="/docs/apisix/router-radixtree/">Route matching<svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+      </div>
+      <div class="pillar">
+        <div>
+          <p class="kicker">Security</p>
+          <h3 id="shield-against-the-malicious">
+            Control access to each API
+          </h3>
+        </div>
+        <p>
+          Authenticate callers with API keys, JWTs or OpenID Connect. Use Keycloak for authorization and configure CORS for browser access.
+        </p>
+        <a class="more" href="/docs/apisix/plugins/openid-connect/">OpenID Connect<svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+      </div>
+      <div class="pillar">
+        <div>
+          <p class="kicker">Extensibility</p>
+          <h3 id="scales-with-your-users">
+            Customize load balancing
+          </h3>
+        </div>
+        <p>
+          Extend APISIX with custom plugins, match requests with your own routing logic and choose how to balance traffic across service instances.
+        </p>
+        <a class="more" href="/docs/apisix/terminology/upstream/">Upstreams<svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+      </div>
+      <div class="pillar">
+        <div>
+          <p class="kicker">Traffic management</p>
+          <h3 id="save-dev-time-design-what-matters">
+            Update routing rules as traffic flows
+          </h3>
+        </div>
+        <p>
+          Adjust traffic weights and reload plugins while APISIX serves requests. Health checks and circuit breakers help protect upstream services.
+        </p>
+        <a class="more" href="/docs/apisix/plugins/traffic-split/">Traffic splitting<svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+      </div>
+      <div class="pillar">
+        <div>
+          <p class="kicker">Multi-platform and protocol</p>
+          <h3 id="create-once-run-anywhere">
+            Connect different protocols
+          </h3>
+        </div>
+        <p>
+          Apache APISIX can run on bare metal or Kubernetes, giving teams deployment flexibility across infrastructure environments. It supports HTTP-to-gRPC transcoding, WebSocket, gRPC, Dubbo, MQTT proxy, and ARM64.
+        </p>
+        <a class="more" href="/docs/apisix/plugins/grpc-transcode/">gRPC transcoding<svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <h2 class="visually-hidden" id="get-started-with-apache-apisix">
+        Get started with Apache APISIX
+      </h2>
+      <div class="container grid-3 pathways">
+        <a class="card" href="/api-gateway/#case-rollout"><svg class="ico" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 20v-2c0-3 2-5 5-5h4c3 0 5-1 5-5V4M15 8l4-4 4 4M5 13V4M1 8l4-4 4 4"></path>
+  </svg>
+          <h3>Try a canary release</h3>
+          <p>
+            Start with 10% of traffic on a new version and adjust the split between releases.
+          </p>
+          <p class="card-link">Adjust the traffic split →</p></a><a class="card" href="/learning-center/what-is-an-api-gateway/"><svg class="ico" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6c-4-2-7-2-10-1v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6-1-10 1Zm0 0v14"></path>
+  </svg>
+          <h3>Understand API gateways</h3>
+          <p>
+            Learn how an API gateway routes, secures, and observes traffic, and where Apache APISIX fits.
+          </p>
+          <p class="card-link">Read the API gateway guide →</p></a><a class="card" href="/blog/tags/case-studies/"><svg class="ico" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20v-1a6 6 0 0 1 6-6h1a6 6 0 0 1 6 6v1M9.5 3a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8ZM16 3c4 0 4 7 0 7m1 3q5 1 5 7"></path>
+  </svg>
+          <h3>Case studies</h3>
+          <p>
+            See how teams run Apache APISIX in production at scale.
+          </p>
+          <p class="card-link">Read case studies →</p></a>
+      </div>
+    </section>
+
+    <section class="wrap section questions" id="common-questions">
+      <div>
+        <span class="kicker">FAQ</span>
+        <h2 id="frequently-asked-questions">
+          Frequently asked questions
+        </h2>
+      </div>
+      <div class="answers">
+        <details>
+              <summary>What is Apache APISIX?<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+              <p>Apache APISIX is an open source API gateway and AI gateway. It matches each request to a route, runs plugins such as authentication and rate limiting, then forwards the request to an upstream service or model. <a href="/docs/apisix/architecture-design/apisix/">Follow a request through APISIX</a></p>
+            </details><details>
+              <summary>How can I try APISIX locally?<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+              <p>Start APISIX with Docker, create a route through the Admin API on port 9180, then send a request to port 9080 to check that it reaches your service. <a href="/docs/apisix/getting-started/README/">Docker quickstart</a></p>
+            </details><details>
+              <summary>Does APISIX require etcd?<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+              <p>No. In standalone mode, APISIX can read local YAML or JSON files or receive the full configuration through the Standalone Admin API. Traditional and decoupled deployments use etcd. <a href="/docs/apisix/deployment-modes/#standalone">Configure standalone mode</a></p>
+            </details><details>
+              <summary>Does APISIX support Kubernetes Ingress and Gateway API?<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+              <p>Yes. APISIX Ingress Controller translates Kubernetes Ingress, Gateway API HTTPRoute and ApisixRoute resources into gateway configuration. APISIX then routes requests to the matching services. <a href="/ingress-controller/#case-formats">Compare Kubernetes routing options</a></p>
+            </details><details>
+              <summary>Can APISIX act as a load balancer?<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+              <p>Yes. Add your service instances to an upstream and select a load balancing algorithm. Round robin with equal weights sends requests to each instance in turn. <a href="/docs/apisix/getting-started/load-balancing/">Set up load balancing</a></p>
+            </details><details>
+              <summary>How do I protect an API with an API key?<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+              <p>Create a consumer with a key credential and enable the key-auth plugin on the route. By default, clients can send the key in the apikey request header. <a href="/docs/apisix/getting-started/key-authentication/">Configure key authentication</a></p>
+            </details><details>
+              <summary>How do I rate limit API requests per client?<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+              <p>On an authenticated route, set the limit-count plugin’s key to consumer_name. Each consumer gets a separate request quota. Use Redis to share those counters across gateway nodes. <a href="/api-gateway/#case-limits">See per-client rate limits</a></p>
+            </details><details>
+              <summary>How do I run a canary release with APISIX?<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+              <p>Use the traffic-split plugin to send a share of requests to a new version. For example, start with weights of 9 and 1 for the stable and new versions. That sends about 10% of traffic to the new version. <a href="/api-gateway/#case-rollout">See a weighted rollout</a></p>
+            </details><details>
+              <summary>Can HTTP clients call a gRPC service through APISIX?<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+              <p>Yes. Register the Protobuf definition and map an HTTP route to a gRPC service and method with grpc-transcode. APISIX converts the request to gRPC and returns the response as JSON. <a href="/api-gateway/#case-protocol">Explore gRPC transcoding</a></p>
+            </details><details>
+              <summary>Can the same gateway handle APIs and LLMs?<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+              <p>Yes. Use regular routes for your services and enable ai-proxy or ai-proxy-multi on model routes. Both can share authentication policies while you set separate request and token limits. <a href="/ai-gateway/">Explore the AI gateway</a></p>
+            </details><details>
+              <summary>How do I limit LLM token usage?<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+              <p>Set a token budget and a time window with ai-rate-limiting. By default, the plugin counts both prompt and completion tokens. You can also limit just the input or the output. <a href="/docs/apisix/plugins/ai-rate-limiting/">Set a token budget</a></p>
+            </details><details>
+              <summary>Can APISIX switch models when a token quota runs out?<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+              <p>Yes. In ai-proxy-multi, assign a lower priority to the backup model and enable the rate_limiting fallback strategy. When the primary model exhausts its quota, APISIX routes subsequent requests to the backup. <a href="/ai-gateway/#case-backup">See model fallback in action</a></p>
+            </details>
+      </div>
+    </section>
+
+    <section class="section alt endcta">
+      <div class="container" style="text-align:center">
+        <div aria-hidden="true" class="rocket">🚀</div>
+        <h2 id="try-apache-apisix-today">
+          Try <span class="brand-mark">Apache APISIX</span> today.
+        </h2>
+        <p style="margin-top:1.25rem">
+          <a class="btn red" href="/docs/apisix/getting-started/README/">Getting Started<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+        </p>
+      </div>
+    </section></main><div class="announcement" data-astro-cid-3ef6ksr2="">
+🤔 Introducing APISIX AI Gateway<span class="ann-detail" data-astro-cid-3ef6ksr2=""> – Built for LLMs and AI workloads</span>. <a href="/ai-gateway/" data-astro-cid-3ef6ksr2="">Learn More</a> </div> <footer class="site-footer"> <div class="container"> <div class="footer-cols"><div>
+      <a class="logo" href="/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+      <p>
+        An open source project of the Apache Software Foundation.
+      </p>
+    </div> <div> <p class="footer-title">ASF</p> <ul> <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li> </ul> </div><div> <p class="footer-title">Community</p> <ul> <li><a href="https://github.com/apache/apisix">GitHub</a></li><li><a href="https://apisix.apache.org/docs/general/join/#join-the-slack-channel">Slack</a></li><li><a href="https://twitter.com/ApacheAPISIX">Twitter</a></li><li><a href="https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g">YouTube</a></li> </ul> </div><div> <p class="footer-title">Resources</p> <ul> <li><a href="/blog/">Blog</a></li><li><a href="/learning-center/">Learning Center</a></li><li><a href="/comparisons/">Comparisons</a></li><li><a href="/integrations/">Integrations</a></li><li><a href="/cookbooks/">Cookbooks</a></li><li><a href="/docs/general/events/">Events</a></li><li><a href="/blog/tags/case-studies/">Case Studies</a></li> </ul> </div><div> <p class="footer-title">More</p> <ul> <li><a href="/plugins/">Plugin Hub</a></li><li><a href="/downloads/">Downloads</a></li><li><a href="/team/">Team</a></li><li><a href="/contribute/">Contribute</a></li> </ul> </div> <div>
+      <p class="footer-title">Documentation</p>
+      <ul>
+        <li><a href="/docs/apisix/getting-started/README/">Apache APISIX®</a></li>
+        <li><a href="/docs/ingress-controller/overview/">Ingress Controller</a></li>
+      </ul>
+    </div></div> <p class="footer-legal">Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation.</p> </div> </footer> </body></html>

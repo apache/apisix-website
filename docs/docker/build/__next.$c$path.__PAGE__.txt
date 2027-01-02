@@ -1,0 +1,124 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+8:"static/chunks/345-f7d5e45af562f4b6.js"
+9:"static/chunks/215-db5032698b9fbc81.js"
+a:"static/chunks/126-7fb0ba6aafa85f00.js"
+b:"static/chunks/app/%5B...path%5D/page-18e9867ea5fe1d20.js"
+c:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Providers"]
+10:I[8765,["345","$8","215","$9","126","$a","180","$b"],"LayoutBody"]
+1a:"ViewportBoundary"
+1b:I[484,[],"$1a"]
+1c:"MetadataBoundary"
+1d:I[484,[],"$1c"]
+1e:"$Sreact.suspense"
+1f:I[6869,[],"IconMark"]
+:HL["/_next/static/css/24ad36ec4aa6bf26.css","style"]
+:HL["/_next/static/css/94e7c9a8a5cd4a1e.css","style"]
+5:X
+5:C
+6:X
+d:T43f,/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L10",null,{"tree":{"name":"Docker","children":[{"type":"folder","name":"Installation","children":[{"type":"page","name":"Build an image from the source codes","url":"/docs/docker/build"},{"type":"page","name":"Deploy Apache APISIX with Docker","url":"/docs/docker/manual"},{"type":"page","name":"Example","url":"/docs/docker/example"}]}],"$id":"/Docker"},"tabs":[],"containerProps":{"className":"article-layout"},"links":[{"type":"icon","label":"GitHub","text":"GitHub","url":"https://github.com/apache/apisix-docker","icon":["$","svg",null,{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"}]}]}],"nav":{"title":"$L11","url":"/docs/"},"sidebar":{"defaultOpenLevel":0,"banner":["$L12","$L13","$L14"],"prefetch":false,"footer":"$L15"},"children":["$L16","$L17"]}],null,"$L18"]}],"p":"$@19","v":null,"s":"$6"}}]]
+7:[["children",{"s":{"n":"path","t":"c","k":"docs/docker/build","s":["_not-found","_global-error"]},"h":131184,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/24ad36ec4aa6bf26.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/94e7c9a8a5cd4a1e.css","precedence":"next"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$Lc",null,{"zh":false,"categories":{},"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}],["$","script",null,{"data-analytics":"matomo","dangerouslySetInnerHTML":{"__html":"$d"}}]]}]}]]}],"p":"$@e","v":null,"s":"$6"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@4","v":"$5","s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Build an image from the source codes | Apache APISIX"}],["$","meta","1",{"name":"description","content":"Docker images are not official ASF releases but provided for convenience. Recommended usage is always to build the source."}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"/docs/docker/build/index.md"}],["$","meta","4",{"property":"og:title","content":"Build an image from the source codes | Apache APISIX"}],["$","meta","5",{"property":"og:description","content":"Docker images are not official ASF releases but provided for convenience. Recommended usage is always to build the source."}],["$","meta","6",{"property":"og:url","content":"https://apisix.apache.org/docs/docker/build/"}],["$","meta","7",{"property":"og:site_name","content":"Apache APISIX"}],["$","meta","8",{"property":"og:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","meta","9",{"property":"og:type","content":"article"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:site","content":"@apacheapisix"}],["$","meta","12",{"name":"twitter:title","content":"Build an image from the source codes | Apache APISIX"}],["$","meta","13",{"name":"twitter:description","content":"Docker images are not official ASF releases but provided for convenience. Recommended usage is always to build the source."}],["$","meta","14",{"name":"twitter:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","link","15",{"rel":"icon","href":"/assets/apisix.svg"}],["$","$L1f","16",{}]]}]}],null]}],null]}],"p":"$@20","v":null,"s":"$6"}},"u":"$@21","b":"-EiRsMi9yxGBYtkNQEQao"}
+22:I[209,["345","$8","215","$9","126","$a","180","$b"],"default"]
+23:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Versions"]
+24:I[2126,["345","$8","215","$9","126","$a","180","$b"],"SiteMenu"]
+25:I[2126,["345","$8","215","$9","126","$a","180","$b"],"LanguageLink"]
+26:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Progress"]
+27:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsPage"]
+28:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsTitle"]
+29:I[2126,["345","$8","215","$9","126","$a","180","$b"],"ArticleTools"]
+2b:I[484,[],"OutletBoundary"]
+:HL["/assets/apisix.svg","image"]
+11:["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/assets/apisix.svg","width":25,"height":21,"alt":""}],"Apache ",["$","strong",null,{"children":"APISIX"}],["$","span",null,{"children":"Docs"}]]}]
+12:["$","a",null,{"className":"docs-root","href":"/docs/","children":[["$","$L22",null,{"icon":{"name":"house","size":24,"node":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8","key":"5wwlr5"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","key":"r6nss1"}]],"aliases":["home"]},"size":16}],"Overview"]}]
+13:["$","nav",null,{"className":"doc-links","aria-label":"Documentation","children":[["$","a","/docs/apisix/getting-started/README/",{"href":"/docs/apisix/getting-started/README/","children":[["$","$L22",null,{"icon":{"name":"layers","size":24,"node":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z","key":"zw3jo"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12","key":"1wduqc"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17","key":"kqbvx6"}]],"aliases":["layers-3"]},"size":16}],"APISIX"]}],["$","a","/docs/ingress-controller/overview/",{"href":"/docs/ingress-controller/overview/","children":[["$","$L22",null,{"icon":{"name":"network","size":24,"node":[["rect",{"x":"16","y":"16","width":"6","height":"6","rx":"1","key":"4q2zg0"}],["rect",{"x":"2","y":"16","width":"6","height":"6","rx":"1","key":"8cvhb9"}],["rect",{"x":"9","y":"2","width":"6","height":"6","rx":"1","key":"1egb70"}],["path",{"d":"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3","key":"1jsf9p"}],["path",{"d":"M12 12V8","key":"2874zd"}]]},"size":16}],"Ingress Controller"]}],["$","a","/plugins/",{"href":"/plugins/","children":[["$","$L22",null,{"icon":{"name":"blocks","size":24,"node":[["path",{"d":"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2","key":"1ah6g2"}],["rect",{"x":"14","y":"2","width":"8","height":"8","rx":"1","key":"88lufb"}]]},"size":16}],"Plugin Hub"]}]]}]
+14:["$","$L23",null,{"items":[{"title":"v1","url":"/docs/docker/build/"},{"title":"Next (unreleased)","url":"/docs/docker/next/build/"}],"zh":false}]
+15:["$","div",null,{"className":"side-links","children":[["$","$L24",null,{"zh":false}],["$","$L25",null,{"href":"/zh/docs/docker/build/","zh":false,"sections":{"clone-the-repository":"clone-the-repository","build-a-docker-image":"build-a-docker-image","build-an-image-from-a-release":"build-an-image-from-a-release","build-an-image-from-master-branch":"build-an-image-from-master-branch","build-an-image-from-locally-customizedpatched-source-code":"build-an-image-from-locally-customizedpatched-source-code","check-docker-image":"check-docker-image"}}]]}]
+16:["$","$L26",null,{"zh":false}]
+17:["$","$L27",null,{"full":false,"toc":[{"title":"Clone the repository","url":"#clone-the-repository","depth":2},{"title":"Build a Docker image","url":"#build-a-docker-image","depth":2},{"title":"Build an image from a release","url":"#build-an-image-from-a-release","depth":3},{"title":"Build an image from master branch","url":"#build-an-image-from-master-branch","depth":3},{"title":"Build an image from locally customized/patched source code","url":"#build-an-image-from-locally-customizedpatched-source-code","depth":3},{"title":"Check Docker image","url":"#check-docker-image","depth":2}],"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true,"style":"clerk"},"tableOfContentPopover":{"enabled":true},"footer":{"className":"page-nav next-only","children":["$","footer",null,{"className":"docs-legal","children":[["$","nav",null,{"aria-label":"Apache Software Foundation","children":[["$","a","https://www.apache.org/",{"href":"https://www.apache.org/","children":"Foundation"}],["$","a","https://www.apache.org/licenses/",{"href":"https://www.apache.org/licenses/","children":"License"}],["$","a","https://www.apache.org/events/current-event",{"href":"https://www.apache.org/events/current-event","children":"Events"}],["$","a","https://www.apache.org/security/",{"href":"https://www.apache.org/security/","children":"Security"}],["$","a","https://www.apache.org/foundation/sponsorship.html",{"href":"https://www.apache.org/foundation/sponsorship.html","children":"Sponsorship"}],["$","a","https://www.apache.org/foundation/thanks.html",{"href":"https://www.apache.org/foundation/thanks.html","children":"Thanks"}]]}],["$","p",null,{"children":"Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation."}]]}],"items":{"next":{"name":"Deploy Apache APISIX with Docker","url":"/docs/docker/manual/"}}},"children":[["$","link",null,{"rel":"sitemap","type":"application/xml","href":"/sitemap.xml"}],["$","link",null,{"rel":"canonical","href":"https://apisix.apache.org/docs/docker/build/"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"[{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\"},{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\",\"logo\":\"https://apisix.apache.org/img/logo2.svg\",\"sameAs\":[\"https://github.com/apache/apisix\",\"https://www.wikidata.org/wiki/Q89693754\",\"https://projects.apache.org/project.html?apisix\",\"https://twitter.com/ApacheAPISIX\",\"https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g\"],\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"The Apache Software Foundation\",\"url\":\"https://www.apache.org/\"}},{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Build an image from the source codes\",\"description\":\"Docker images are not official ASF releases but provided for convenience. Recommended usage is always to build the source.\",\"author\":{\"@type\":\"Organization\",\"name\":\"Apache APISIX\"},\"mainEntityOfPage\":\"https://apisix.apache.org/docs/docker/build/\"}]"}}],[["$","div",null,{"className":"reading-bar","children":[["$","a",null,{"href":"/docs/","children":[["$","$L22",null,{"icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"size":15}],"Docs"]}],["$","span",null,{"children":"/"}],["$","a",null,{"href":"/docs/docker/build/","children":["Docker"," ","$undefined"]}],false]}],["$","$L28",null,{"children":"Build an image from the source codes"}],["$","$L29",null,{"markdown":"/docs/docker/build/index.md","zh":false}],false,"$L2a"]]}]
+18:["$","$L2b",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]
+2d:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsBody"]
+6:300
+2e:T1a65,  <!--
+#
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+-->
+<p><strong>Docker images are not official ASF releases but provided for convenience. Recommended usage is always to build the source.</strong></p>
+<h2 id="clone-the-repository">Clone the repository<a class="heading-link" href="#clone-the-repository" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>Clone the <a href="https://github.com/apache/apisix-docker">apisix-docker</a> repository and navigate into the project directory:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">git</span><span style="color:#A5D6FF"> clone</span><span style="color:#A5D6FF"> https://github.com/apache/apisix-docker.git</span></span>
+<span class="line"><span style="color:#79C0FF">cd</span><span style="color:#A5D6FF"> apisix-docker</span></span></code></pre></div>
+<h2 id="build-a-docker-image">Build a Docker image<a class="heading-link" href="#build-a-docker-image" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>Choose one of the following approaches to build a Docker image based on your requirements.</p>
+<h3 id="build-an-image-from-a-release">Build an image from a release<a class="heading-link" href="#build-an-image-from-a-release" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The release Dockerfiles in this checkout install APISIX 3.21.0. Build the Debian image with the following command.</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">make</span><span style="color:#A5D6FF"> build-on-debian</span></span></code></pre></div>
+<p>Use <code>make build-on-ubuntu</code> or <code>make build-on-redhat</code> for the other distributions.</p>
+<h3 id="build-an-image-from-master-branch">Build an image from master branch<a class="heading-link" href="#build-an-image-from-master-branch" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>This is provided for developer’s convenience.</p>
+<p>Build a Docker image from the master branch:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#E6EDF3">APISIX_VERSION</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">master</span><span style="color:#8B949E">   # master branch</span></span>
+<span class="line"><span style="color:#E6EDF3">DISTRO</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">debian</span><span style="color:#8B949E">           # debian, redhat</span></span>
+<span class="line"><span style="color:#FFA657">make</span><span style="color:#A5D6FF"> build-on-</span><span style="color:#E6EDF3">$DISTRO</span></span></code></pre></div>
+<h3 id="build-an-image-from-locally-customizedpatched-source-code">Build an image from locally customized/patched source code<a class="heading-link" href="#build-an-image-from-locally-customizedpatched-source-code" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>Build a Docker image from locally customized/patched source code with this <a href="https://github.com/apache/apisix-docker/blob/master/debian-dev/Dockerfile.local">Dockerfile</a>:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">docker</span><span style="color:#A5D6FF"> build</span><span style="color:#79C0FF"> -t</span><span style="color:#A5D6FF"> apisix-dev-local</span><span style="color:#79C0FF"> -f</span><span style="color:#A5D6FF"> /path/to/debian-dev/Dockerfile.local</span><span style="color:#A5D6FF">  .</span></span></code></pre></div>
+<h2 id="check-docker-image">Check Docker image<a class="heading-link" href="#check-docker-image" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>Check the built Docker images:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">docker</span><span style="color:#A5D6FF"> images</span></span></code></pre></div>
+<p>If the image was built successfully, you should see the image listed, similar to the following:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>REPOSITORY        TAG            IMAGE ID       CREATED              SIZE</span></span>
+<span class="line"><span>apache/apisix     3.5.0-debian   5c3b6ffdef06   About a minute ago   337MB</span></span></code></pre></div> <div class="docs-meta"> <a href="https://github.com/apache/apisix-docker/edit/release/apisix-3.21.0/docs/en/latest/build.md">Edit this page on GitHub</a> <a href="https://github.com/apache/apisix/issues">Report an issue</a> </div> 2a:["$","$L2d",null,{"className":"reader","children":["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$2e"}}]}]
+2c:null
+21:true
+6:C
+e:"$undefined"
+4:"$undefined"
+20:"$undefined"
+19:"$undefined"

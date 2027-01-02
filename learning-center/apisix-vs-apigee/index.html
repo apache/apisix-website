@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>APISIX vs Apigee: Gateway vs Full APIM | Apache APISIX</title><meta name="description" content="Compare the Apache APISIX gateway with Google Cloud’s Apigee API gateway and management platform across scope, cost, deployment, and portability."><meta name="robots" content="index,follow"><link rel="canonical" href="https://apisix.apache.org/learning-center/apisix-vs-apigee/"><link rel="alternate" type="text/markdown" href="https://apisix.apache.org/learning-center/apisix-vs-apigee/index.md"><link rel="icon" href="https://static.apiseven.com/202202/favicon.png"><link rel="sitemap" type="application/xml" href="/sitemap.xml"><meta property="og:type" content="article"><meta property="og:title" content="APISIX vs Apigee: Gateway vs Full APIM | Apache APISIX"><meta property="og:description" content="Compare the Apache APISIX gateway with Google Cloud’s Apigee API gateway and management platform across scope, cost, deployment, and portability."><meta property="og:url" content="https://apisix.apache.org/learning-center/apisix-vs-apigee/"><meta property="og:site_name" content="Apache APISIX"><meta property="og:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apacheapisix"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"TechArticle","headline":"APISIX vs Apigee: Gateway vs Full APIM","description":"Compare the Apache APISIX gateway with Google Cloud’s Apigee API gateway and management platform across scope, cost, deployment, and portability.","datePublished":"2026-06-24","author":{"@type":"Organization","name":"Apache APISIX"},"publisher":{"@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org"},"mainEntityOfPage":"https://apisix.apache.org/learning-center/apisix-vs-apigee/"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Apache APISIX a full API management platform like Apigee?","acceptedAnswer":{"@type":"Answer","text":"Not on its own. APISIX is a high-performance API gateway focused on the runtime: routing, authentication, rate limiting, traffic management, observability, and AI gateway features. Apigee is a broader API management platform that also includes a developer portal, deep API analytics, monetization, and lifecycle governance. To build a full API management program around APISIX, you pair it with complementary tooling for those higher-level functions."}},{"@type":"Question","name":"How do the costs of Apache APISIX and Apigee compare?","acceptedAnswer":{"@type":"Answer","text":"APISIX is free and open source under the Apache 2.0 license; your cost is the infrastructure you run it on. Apigee is a commercial enterprise platform with pricing based on API calls and capabilities, which can be substantial at scale. Organizations focused primarily on gateway functionality often find APISIX far more cost-effective, while those needing Apigee's full management suite weigh that against its platform cost."}},{"@type":"Question","name":"Does Apache APISIX offer a developer portal and analytics like Apigee?","acceptedAnswer":{"@type":"Answer","text":"APISIX provides strong runtime observability through integrations with Prometheus, OpenTelemetry, Datadog, SkyWalking, and others, but the open-source project does not bundle a polished developer portal, business-level API analytics, or monetization the way Apigee does. Teams that need those capabilities integrate additional tools alongside APISIX, whereas Apigee delivers them as part of one platform."}},{"@type":"Question","name":"How do I migrate from Apigee to Apache APISIX?","acceptedAnswer":{"@type":"Answer","text":"Migration usually starts with the gateway runtime: map Apigee API proxies to APISIX routes and upstreams, and translate Apigee policies (for authentication, quotas, spike arrest, and transformation) to the equivalent APISIX plugins. Higher-level Apigee features such as the developer portal and monetization are addressed separately with complementary tooling. Running both in parallel and shifting traffic incrementally allows a controlled, low-risk migration."}}]}]</script><script data-analytics="matomo">/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+</script><link rel="stylesheet" href="/_astro/Base.B_OgBLQo.css"><link rel="stylesheet" href="/marketing/site.css"><link rel="stylesheet" href="/marketing/resources.css"><script defer="" src="/marketing/site.js"></script></head> <body>  <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="logo" href="/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+        <nav aria-label="Main navigation" id="nav">
+          <details class="menu">
+            <summary>Gateway<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/api-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 20v-2c0-3 2-5 5-5h4c3 0 5-1 5-5V4M15 8l4-4 4 4M5 13V4M1 8l4-4 4 4"></path>
+  </svg>API Gateway</a><a href="/ai-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 1v6m-3-3h6M20 17v4m-2-2h4"></path>
+  </svg>AI Gateway</a><a href="/ingress-controller/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Ingress Controller</a><a href="/integrations/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"></path>
+  </svg>Integrations</a>
+            </div>
+          </details>
+          <a href="/docs/">Docs</a><a href="/plugins/">Plugins</a><a href="/comparisons/">Compare</a>
+          <details class="menu">
+            <summary>Resources<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/learning-center/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Learning Center</a><a href="/blog/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6c-4-2-7-2-10-1v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6-1-10 1Zm0 0v14"></path>
+  </svg>Blog</a><a href="/cookbooks/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 6 6 6-6 6m9 0h7"></path>
+  </svg>Cookbooks</a><a href="/downloads/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>Downloads</a><a href="/team/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20v-1a6 6 0 0 1 6-6h1a6 6 0 0 1 6 6v1M9.5 3a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8ZM16 3c4 0 4 7 0 7m1 3q5 1 5 7"></path>
+  </svg>Team</a><a href="/contribute/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg>Contribute</a>
+            </div>
+          </details>
+        </nav>
+        <div class="tools">
+          <button aria-label="Search" aria-haspopup="dialog" class="search" data-search="" disabled="">
+            <svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg><span>Search</span><kbd>⌘ K</kbd>
+          </button>
+          <details class="menu lang">
+            <summary>
+              <svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm0 0C6.6 7 6.6 17 12 22 17.4 17 17.4 7 12 2ZM2 12h20"></path>
+  </svg><span class="sr">Language</span><svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg>
+            </summary>
+            <div>
+              <a href="/learning-center/apisix-vs-apigee/" lang="en">English</a><a href="/zh/learning-center/" lang="zh-CN">简体中文</a>
+            </div>
+          </details>
+          <a aria-label="GitHub" class="source-link" href="https://github.com/apache/apisix"><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg></a><a class="download" href="/downloads/"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>Downloads</a><button aria-controls="nav" aria-expanded="false" aria-label="Menu" class="toggle">
+            <svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6h18M3 12h18M3 18h18"></path>
+  </svg><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 5l14 14M19 5 5 19"></path>
+  </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <dialog class="lookup" aria-label="Site search">
+      <div class="lookup-input">
+        <svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg>
+        <input aria-label="Search pages" role="combobox" aria-controls="site-search-list" aria-autocomplete="list" aria-expanded="false" maxlength="120" autocomplete="off" placeholder="Search guides, plugins and comparisons" type="search"><button aria-label="Close">Esc</button>
+      </div>
+      <div class="lookup-scopes" role="group" aria-label="Search scope">
+        <button data-scope="all" aria-pressed="true">Full site</button><button data-scope="apisix" aria-pressed="false">APISIX</button><button data-scope="ingress" aria-pressed="false">Ingress</button><button data-scope="plugin" aria-pressed="false">Plugins</button>
+        <span aria-live="polite"></span>
+      </div>
+      <div class="results" id="site-search-list" role="listbox" aria-label="Search results"></div>
+      <div role="status" class="lookup-empty" hidden=""></div>
+      <div class="lookup-footer">
+        <kbd>↑</kbd><kbd>↓</kbd>Navigate <kbd>↵</kbd>Open
+        <kbd>Esc</kbd>Close
+      </div>
+    </dialog> <main id="main">  <div class="container article-wrap with-rails"> <aside class="article-side">  <p class="side-title">Tags</p> <div class="tag-row"> <a class="tag" href="/learning-center/tags/comparison/">comparison</a><a class="tag" href="/learning-center/tags/apisix/">apisix</a><a class="tag" href="/learning-center/tags/apigee/">apigee</a><a class="tag" href="/learning-center/tags/api-gateway/">api-gateway</a> </div>  <a class="cta-link side-back" href="/learning-center/">← All posts</a> </aside> <article class="prose"> <header class="article-header"><a class="article-md" href="/learning-center/apisix-vs-apigee/index.md">Markdown<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg></a> <h1>APISIX vs Apigee: Gateway vs Full APIM</h1> <p class="article-meta"> <time datetime="2026-06-24">Jun 24, 2026</time>  · 5 min read </p> <div class="tag-row header-tags"> <a class="tag" href="/learning-center/tags/comparison/">comparison</a><a class="tag" href="/learning-center/tags/apisix/">apisix</a><a class="tag" href="/learning-center/tags/apigee/">apigee</a><a class="tag" href="/learning-center/tags/api-gateway/">api-gateway</a> </div> <details class="toc-inline"> <summary>On this page</summary> <ul> <li class=""><a href="#overview">Overview</a></li><li class=""><a href="#scope-gateway-vs-platform">Scope: Gateway vs Platform</a></li><li class=""><a href="#architecture-and-deployment">Architecture and Deployment</a></li><li class="d3"><a href="#apache-apisix">Apache APISIX</a></li><li class="d3"><a href="#apigee">Apigee</a></li><li class=""><a href="#cost">Cost</a></li><li class=""><a href="#feature-comparison">Feature Comparison</a></li><li class=""><a href="#when-to-choose-apache-apisix">When to Choose Apache APISIX</a></li><li class=""><a href="#when-to-choose-apigee">When to Choose Apigee</a></li><li class=""><a href="#faq">FAQ</a></li><li class="d3"><a href="#is-apache-apisix-a-full-api-management-platform-like-apigee">Is Apache APISIX a full API management platform like Apigee?</a></li><li class="d3"><a href="#how-do-the-costs-of-apache-apisix-and-apigee-compare">How do the costs of Apache APISIX and Apigee compare?</a></li><li class="d3"><a href="#does-apache-apisix-offer-a-developer-portal-and-analytics-like-apigee">Does Apache APISIX offer a developer portal and analytics like Apigee?</a></li><li class="d3"><a href="#how-do-i-migrate-from-apigee-to-apache-apisix">How do I migrate from Apigee to Apache APISIX?</a></li><li class=""><a href="#related">Related</a></li> </ul> </details> </header>  <p>Apache APISIX and Apigee are often compared, but they sit at different layers. APISIX is a high-performance, open-source API gateway focused on moving and governing traffic. The Apigee API gateway is one part of a comprehensive commercial API management platform that also provides business and lifecycle tooling. The practical choice depends on whether you need a focused, portable gateway or the broader managed platform.</p>
+<h2 id="overview">Overview</h2>
+<p>Apigee is Google Cloud’s enterprise API management platform. Beyond the gateway runtime, it provides a developer portal, detailed API analytics, monetization, and full API lifecycle management, with policies configured through a console and an XML-based policy model. It is offered as Apigee X (fully managed on Google Cloud) and Apigee hybrid (runtime in your own Kubernetes, management plane in Google Cloud). It targets large organizations running formal API programs.</p>
+<p>Apache APISIX is an Apache Software Foundation top-level project: a gateway built on NGINX and LuaJIT, with etcd-backed dynamic configuration and 100+ plugins. It is free, self-hosted, and focused on the data plane, prioritizing performance, flexibility, and low cost.</p>
+<h2 id="scope-gateway-vs-platform">Scope: Gateway vs Platform</h2>
+<p>The most important distinction is scope.</p>
+<p>APISIX is a <strong>gateway</strong>. It excels at routing, authentication, rate limiting, traffic shaping, protocol support, observability, and AI proxying. It is the runtime layer that sits in front of your services.</p>
+<p>Apigee is a <strong>platform</strong>. It includes a gateway, but its value proposition extends to the full API business: onboarding external developers through a portal, analyzing API usage for product decisions, monetizing APIs, and governing them across their lifecycle.</p>
+<p>This means the comparison is rarely feature-for-feature. The real question is whether you need a focused, high-performance gateway you can run anywhere, or an end-to-end managed API management suite, and whether you are willing to trade cost and portability for that breadth. See <a href="/learning-center/api-gateway-vs-api-management/">API gateway vs API management</a> for a vendor-neutral breakdown of these categories.</p>
+<h2 id="architecture-and-deployment">Architecture and Deployment</h2>
+<h3 id="apache-apisix">Apache APISIX</h3>
+<p>APISIX is self-hosted on any cloud, on-premises, or in Kubernetes. The data plane and control plane (Admin API plus etcd) deploy together, configuration changes propagate in real time, and you retain full control over where traffic flows and what it costs. There is no dependency on a specific cloud provider.</p>
+<h3 id="apigee">Apigee</h3>
+<p>Apigee X is fully managed within Google Cloud, removing operational burden but coupling you to that environment. Apigee hybrid lets you run the runtime in your own Kubernetes clusters while the management plane remains in Google Cloud, offering more deployment flexibility while retaining the platform’s management capabilities and its commercial model.</p>
+<h2 id="cost">Cost</h2>
+<p>Cost is frequently decisive. APISIX has no license fee; you pay only for the compute it runs on, and a single node sustains very high throughput, so cost per request stays low as traffic grows. Apigee is priced as an enterprise platform, typically based on API call volume and the capabilities you enable, which can become a major line item at scale. For teams whose primary need is a capable gateway, APISIX delivers that at a fraction of the platform cost.</p>
+<h2 id="feature-comparison">Feature Comparison</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Feature</th><th>Apache APISIX</th><th>Apigee</th></tr></thead><tbody><tr><td>Category</td><td>Open-source API gateway</td><td>Enterprise API management platform</td></tr><tr><td>Deployment</td><td>Self-hosted anywhere</td><td>Apigee X (managed) or hybrid on Google Cloud</td></tr><tr><td>Cost</td><td>Free + infrastructure</td><td>Commercial, volume-based</td></tr><tr><td>Gateway runtime</td><td>NGINX + LuaJIT, 100+ plugins</td><td>Managed runtime, XML policies</td></tr><tr><td>Developer portal</td><td>Via complementary tooling</td><td>Built in</td></tr><tr><td>API analytics</td><td>Runtime observability (Prometheus, OTel, etc.)</td><td>Built-in business analytics</td></tr><tr><td>Monetization</td><td>Not built in</td><td>Built in</td></tr><tr><td>AI gateway capabilities</td><td>ai-proxy plugin, multi-LLM routing</td><td>Via platform features</td></tr><tr><td>Portability</td><td>Runs anywhere, no lock-in</td><td>Coupled to Google Cloud</td></tr><tr><td>Governance / lifecycle</td><td>Gateway-level</td><td>Full lifecycle management</td></tr></tbody></table>
+<h2 id="when-to-choose-apache-apisix">When to Choose Apache APISIX</h2>
+<ul>
+<li><strong>You need a high-performance gateway</strong>, not a full management platform.</li>
+<li><strong>Cost efficiency</strong> matters and per-call platform pricing is unattractive.</li>
+<li><strong>Multi-cloud, hybrid, or on-premises</strong> deployment and no vendor lock-in.</li>
+<li><strong>Flexibility</strong> to assemble your own management tooling around a focused, open-source core.</li>
+</ul>
+<h2 id="when-to-choose-apigee">When to Choose Apigee</h2>
+<ul>
+<li><strong>You need a complete API management program</strong>: developer portal, analytics, monetization, and lifecycle governance in one product.</li>
+<li><strong>A fully managed platform</strong> is preferred and Google Cloud is your environment.</li>
+<li><strong>Enterprise governance</strong> and a polished external developer experience are priorities.</li>
+<li><strong>Budget exists</strong> for an enterprise platform in exchange for that breadth.</li>
+</ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-apache-apisix-a-full-api-management-platform-like-apigee">Is Apache APISIX a full API management platform like Apigee?</h3>
+<p>Not on its own. APISIX is a high-performance API gateway focused on the runtime: routing, authentication, rate limiting, traffic management, observability, and AI gateway features. Apigee is a broader API management platform that also includes a developer portal, deep API analytics, monetization, and lifecycle governance. To build a full API management program around APISIX, you pair it with complementary tooling for those higher-level functions.</p>
+<h3 id="how-do-the-costs-of-apache-apisix-and-apigee-compare">How do the costs of Apache APISIX and Apigee compare?</h3>
+<p>APISIX is free and open source under the Apache 2.0 license; your cost is the infrastructure you run it on. Apigee is a commercial enterprise platform with pricing based on API calls and capabilities, which can be substantial at scale. Organizations focused primarily on gateway functionality often find APISIX far more cost-effective, while those needing Apigee’s full management suite weigh that against its platform cost.</p>
+<h3 id="does-apache-apisix-offer-a-developer-portal-and-analytics-like-apigee">Does Apache APISIX offer a developer portal and analytics like Apigee?</h3>
+<p>APISIX provides strong runtime observability through integrations with Prometheus, OpenTelemetry, Datadog, SkyWalking, and others, but the open-source project does not bundle a polished developer portal, business-level API analytics, or monetization the way Apigee does. Teams that need those capabilities integrate additional tools alongside APISIX, whereas Apigee delivers them as part of one platform.</p>
+<h3 id="how-do-i-migrate-from-apigee-to-apache-apisix">How do I migrate from Apigee to Apache APISIX?</h3>
+<p>Migration usually starts with the gateway runtime: map Apigee API proxies to APISIX routes and upstreams, and translate Apigee policies (for authentication, quotas, spike arrest, and transformation) to the equivalent APISIX plugins. Higher-level Apigee features such as the developer portal and monetization are addressed separately with complementary tooling. Running both in parallel and shifting traffic incrementally allows a controlled, low-risk migration.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/comparisons/">All API gateway comparisons</a></li>
+<li><a href="/learning-center/what-is-an-api-gateway/">What is an API gateway?</a></li>
+<li><a href="/learning-center/apisix-vs-aws-api-gateway/">Apache APISIX vs AWS API Gateway</a></li>
+<li><a href="/learning-center/apisix-vs-kong/">Apache APISIX vs Kong</a></li>
+<li><a href="/docs/apisix/getting-started/">Get started with Apache APISIX</a></li>
+</ul>  <footer class="article-footer"> <a class="cta-link" href="/learning-center/">
+← All posts </a> </footer> <nav class="post-nav" aria-label="More posts"> <a class="post-nav-card" href="/learning-center/apisix-vs-aisix/"> <span class="post-nav-label">← Newer post</span> <span class="post-nav-title">APISIX vs AISIX: API vs AI-Native Gateway</span> </a> <a class="post-nav-card older" href="/learning-center/apisix-vs-aws-api-gateway/"> <span class="post-nav-label">Older post →</span> <span class="post-nav-title">APISIX vs AWS API Gateway: OSS vs Cloud</span> </a> </nav> </article> <nav class="toc" aria-label="On this page"> <p class="side-title">On this page</p> <ul> <li class=""><a href="#overview">Overview</a></li><li class=""><a href="#scope-gateway-vs-platform">Scope: Gateway vs Platform</a></li><li class=""><a href="#architecture-and-deployment">Architecture and Deployment</a></li><li class="d3"><a href="#apache-apisix">Apache APISIX</a></li><li class="d3"><a href="#apigee">Apigee</a></li><li class=""><a href="#cost">Cost</a></li><li class=""><a href="#feature-comparison">Feature Comparison</a></li><li class=""><a href="#when-to-choose-apache-apisix">When to Choose Apache APISIX</a></li><li class=""><a href="#when-to-choose-apigee">When to Choose Apigee</a></li><li class=""><a href="#faq">FAQ</a></li><li class="d3"><a href="#is-apache-apisix-a-full-api-management-platform-like-apigee">Is Apache APISIX a full API management platform like Apigee?</a></li><li class="d3"><a href="#how-do-the-costs-of-apache-apisix-and-apigee-compare">How do the costs of Apache APISIX and Apigee compare?</a></li><li class="d3"><a href="#does-apache-apisix-offer-a-developer-portal-and-analytics-like-apigee">Does Apache APISIX offer a developer portal and analytics like Apigee?</a></li><li class="d3"><a href="#how-do-i-migrate-from-apigee-to-apache-apisix">How do I migrate from Apigee to Apache APISIX?</a></li><li class=""><a href="#related">Related</a></li> </ul> </nav> </div> <div class="container"> <section class="related-posts" aria-label="Related articles"> <h2>Related articles</h2> <div class="post-list"> <a class="post-card" href="/learning-center/api-gateway-vs-api-management/"> <div class="cover cover-fallback" aria-hidden="true"> <img src="/img/logo2.svg" alt="" width="64" height="64" loading="lazy"> <span>api-gateway</span> </div> <div class="body"> <h3>API Gateway vs API Management Compared</h3> <p class="desc">Compare API gateways and API management across runtime traffic control, API lifecycle, governance, developer experience, and when teams need both.</p> <p class="meta">Aug 20, 2026</p> </div> </a><a class="post-card" href="/learning-center/apisix-vs-aws-api-gateway/"> <div class="cover cover-fallback" aria-hidden="true"> <img src="/img/logo2.svg" alt="" width="64" height="64" loading="lazy"> <span>comparison</span> </div> <div class="body"> <h3>APISIX vs AWS API Gateway: OSS vs Cloud</h3> <p class="desc">Compare Apache APISIX and AWS API Gateway: self-hosted open source vs a managed cloud service, pricing at scale, vendor lock-in, and performance.</p> <p class="meta">Jun 24, 2026</p> </div> </a><a class="post-card" href="/learning-center/apisix-vs-kong/"> <div class="cover cover-fallback" aria-hidden="true"> <img src="/img/logo2.svg" alt="" width="64" height="64" loading="lazy"> <span>comparison</span> </div> <div class="body"> <h3>APISIX vs Kong: Architecture &amp; Tradeoffs</h3> <p class="desc">Compare Apache APISIX and Kong across deployment topology, configuration, plugins, Kubernetes integration, performance testing, and migration tradeoffs.</p> <p class="meta">Apr 14, 2026</p> </div> </a> </div> </section> </div> </main><div class="announcement" data-astro-cid-3ef6ksr2="">
+🤔 Introducing APISIX AI Gateway<span class="ann-detail" data-astro-cid-3ef6ksr2=""> – Built for LLMs and AI workloads</span>. <a href="/ai-gateway/" data-astro-cid-3ef6ksr2="">Learn More</a> </div> <footer class="site-footer"> <div class="container"> <div class="footer-cols"><div>
+      <a class="logo" href="/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+      <p>
+        An open source project of the Apache Software Foundation.
+      </p>
+    </div> <div> <p class="footer-title">ASF</p> <ul> <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li> </ul> </div><div> <p class="footer-title">Community</p> <ul> <li><a href="https://github.com/apache/apisix">GitHub</a></li><li><a href="https://apisix.apache.org/docs/general/join/#join-the-slack-channel">Slack</a></li><li><a href="https://twitter.com/ApacheAPISIX">Twitter</a></li><li><a href="https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g">YouTube</a></li> </ul> </div><div> <p class="footer-title">Resources</p> <ul> <li><a href="/blog/">Blog</a></li><li><a href="/learning-center/">Learning Center</a></li><li><a href="/comparisons/">Comparisons</a></li><li><a href="/integrations/">Integrations</a></li><li><a href="/cookbooks/">Cookbooks</a></li><li><a href="/docs/general/events/">Events</a></li><li><a href="/blog/tags/case-studies/">Case Studies</a></li> </ul> </div><div> <p class="footer-title">More</p> <ul> <li><a href="/plugins/">Plugin Hub</a></li><li><a href="/downloads/">Downloads</a></li><li><a href="/team/">Team</a></li><li><a href="/contribute/">Contribute</a></li> </ul> </div> <div>
+      <p class="footer-title">Documentation</p>
+      <ul>
+        <li><a href="/docs/apisix/getting-started/README/">Apache APISIX®</a></li>
+        <li><a href="/docs/ingress-controller/overview/">Ingress Controller</a></li>
+      </ul>
+    </div></div> <p class="footer-legal">Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation.</p> </div> </footer> </body></html>

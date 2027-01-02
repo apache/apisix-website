@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>从 stdio 到 HTTP SSE：使用 APISIX 托管 MCP Server | Apache APISIX</title><meta name="description" content="探索 Apache APISIX 的 mcp-bridge 插件如何无缝地将基于 stdio 的 MCP Server 转换为可扩展的 HTTP SSE 服务。了解如何通过身份认证增强 API 安全性，通过限流提高系统可靠性，同时为云原生架构优化 MCP 服务。"><meta name="robots" content="index,follow"><link rel="canonical" href="https://apisix.apache.org/zh/blog/2025/04/21/host-mcp-server-with-api-gateway/"><link rel="alternate" hreflang="en" href="https://apisix.apache.org/blog/2025/04/21/host-mcp-server-with-api-gateway/"><link rel="alternate" hreflang="zh" href="https://apisix.apache.org/zh/blog/2025/04/21/host-mcp-server-with-api-gateway/"><link rel="alternate" hreflang="x-default" href="https://apisix.apache.org/blog/2025/04/21/host-mcp-server-with-api-gateway/"><link rel="alternate" type="text/markdown" href="https://apisix.apache.org/zh/blog/2025/04/21/host-mcp-server-with-api-gateway/index.md"><link rel="icon" href="https://static.apiseven.com/202202/favicon.png"><link rel="sitemap" type="application/xml" href="/zh/sitemap.xml"><meta property="og:type" content="article"><meta property="og:title" content="从 stdio 到 HTTP SSE：使用 APISIX 托管 MCP Server | Apache APISIX"><meta property="og:description" content="探索 Apache APISIX 的 mcp-bridge 插件如何无缝地将基于 stdio 的 MCP Server 转换为可扩展的 HTTP SSE 服务。了解如何通过身份认证增强 API 安全性，通过限流提高系统可靠性，同时为云原生架构优化 MCP 服务。"><meta property="og:url" content="https://apisix.apache.org/zh/blog/2025/04/21/host-mcp-server-with-api-gateway/"><meta property="og:site_name" content="Apache APISIX"><meta property="og:image" content="https://static.api7.ai/uploads/2025/04/21/yR6mkJHI_0-apisix-mcp-server-cover.webp"><meta name="twitter:image" content="https://static.api7.ai/uploads/2025/04/21/yR6mkJHI_0-apisix-mcp-server-cover.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apacheapisix"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"BlogPosting","headline":"从 stdio 到 HTTP SSE：使用 APISIX 托管 MCP Server","description":"探索 Apache APISIX 的 mcp-bridge 插件如何无缝地将基于 stdio 的 MCP Server 转换为可扩展的 HTTP SSE 服务。了解如何通过身份认证增强 API 安全性，通过限流提高系统可靠性，同时为云原生架构优化 MCP 服务。","datePublished":"2025-04-21","image":"https://static.api7.ai/uploads/2025/04/21/yR6mkJHI_0-apisix-mcp-server-cover.webp","author":{"@type":"Person","name":"Ming Wen"},"publisher":{"@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org"},"mainEntityOfPage":"https://apisix.apache.org/zh/blog/2025/04/21/host-mcp-server-with-api-gateway/"}]</script><script data-analytics="matomo">/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+</script><link rel="stylesheet" href="/_astro/Base.B_OgBLQo.css"><link rel="stylesheet" href="/marketing/site.css"><link rel="stylesheet" href="/marketing/resources.css"><script defer="" src="/marketing/site.js"></script></head> <body>  <a class="skip" href="#main">跳到主要内容</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="logo" href="/zh/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+        <nav aria-label="主导航" id="nav">
+          <details class="menu">
+            <summary>网关<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/zh/api-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 20v-2c0-3 2-5 5-5h4c3 0 5-1 5-5V4M15 8l4-4 4 4M5 13V4M1 8l4-4 4 4"></path>
+  </svg>API 网关</a><a href="/zh/ai-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 1v6m-3-3h6M20 17v4m-2-2h4"></path>
+  </svg>AI 网关</a><a href="/zh/ingress-controller/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Ingress Controller</a><a href="/zh/integrations/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"></path>
+  </svg>集成</a>
+            </div>
+          </details>
+          <a href="/zh/docs/">文档</a><a href="/zh/plugins/">插件</a><a href="/zh/comparisons/">对比</a>
+          <details class="menu">
+            <summary>资源<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/zh/learning-center/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>学习中心</a><a href="/zh/blog/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6c-4-2-7-2-10-1v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6-1-10 1Zm0 0v14"></path>
+  </svg>博客</a><a href="/zh/cookbooks/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 6 6 6-6 6m9 0h7"></path>
+  </svg>实践指南</a><a href="/zh/downloads/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>下载</a><a href="/zh/team/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20v-1a6 6 0 0 1 6-6h1a6 6 0 0 1 6 6v1M9.5 3a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8ZM16 3c4 0 4 7 0 7m1 3q5 1 5 7"></path>
+  </svg>团队</a><a href="/zh/contribute/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg>参与贡献</a>
+            </div>
+          </details>
+        </nav>
+        <div class="tools">
+          <button aria-label="搜索" aria-haspopup="dialog" class="search" data-search="" disabled="">
+            <svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg><span>搜索</span><kbd>⌘ K</kbd>
+          </button>
+          <details class="menu lang">
+            <summary>
+              <svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm0 0C6.6 7 6.6 17 12 22 17.4 17 17.4 7 12 2ZM2 12h20"></path>
+  </svg><span class="sr">语言</span><svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg>
+            </summary>
+            <div>
+              <a href="/blog/2025/04/21/host-mcp-server-with-api-gateway/" lang="en">English</a><a href="/zh/blog/2025/04/21/host-mcp-server-with-api-gateway/" lang="zh-CN">简体中文</a>
+            </div>
+          </details>
+          <a aria-label="GitHub" class="source-link" href="https://github.com/apache/apisix"><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg></a><a class="download" href="/zh/downloads/"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>下载</a><button aria-controls="nav" aria-expanded="false" aria-label="菜单" class="toggle">
+            <svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6h18M3 12h18M3 18h18"></path>
+  </svg><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 5l14 14M19 5 5 19"></path>
+  </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <dialog class="lookup" aria-label="站内搜索">
+      <div class="lookup-input">
+        <svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg>
+        <input aria-label="搜索页面" role="combobox" aria-controls="site-search-list" aria-autocomplete="list" aria-expanded="false" maxlength="120" autocomplete="off" placeholder="搜索文档、插件与对比文章" type="search"><button aria-label="关闭">Esc</button>
+      </div>
+      <div class="lookup-scopes" role="group" aria-label="搜索范围">
+        <button data-scope="all" aria-pressed="true">全站</button><button data-scope="apisix" aria-pressed="false">APISIX</button><button data-scope="ingress" aria-pressed="false">Ingress</button><button data-scope="plugin" aria-pressed="false">插件</button>
+        <span aria-live="polite"></span>
+      </div>
+      <div class="results" id="site-search-list" role="listbox" aria-label="搜索结果"></div>
+      <div role="status" class="lookup-empty" hidden=""></div>
+      <div class="lookup-footer">
+        <kbd>↑</kbd><kbd>↓</kbd>选择 <kbd>↵</kbd>打开
+        <kbd>Esc</kbd>关闭
+      </div>
+    </dialog> <main id="main">  <div class="container article-wrap with-rails"> <aside class="article-side">  <p class="side-title">标签</p> <div class="tag-row"> <a class="tag" href="/zh/blog/tags/ecosystem/">Ecosystem</a> </div>  <a class="cta-link side-back" href="/zh/blog/">← 所有文章</a> </aside> <article class="prose"> <header class="article-header"><a class="article-md" href="/zh/blog/2025/04/21/host-mcp-server-with-api-gateway/index.md">Markdown<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg></a> <h1>从 stdio 到 HTTP SSE：使用 APISIX 托管 MCP Server</h1> <p class="article-meta"> <time datetime="2025-04-21">2025年4月21日</time> · Ming Wen  · 约 4 分钟 </p> <div class="tag-row header-tags"> <a class="tag" href="/zh/blog/tags/ecosystem/">Ecosystem</a> </div> <details class="toc-inline"> <summary>本页目录</summary> <ul> <li class=""><a href="#引言">引言</a></li><li class=""><a href="#model-context-protocol-mcp-协议介绍">Model Context Protocol (MCP) 协议介绍</a></li><li class=""><a href="#mcp-bridge-插件是什么">mcp-bridge 插件是什么</a></li><li class=""><a href="#工作机制与架构图">工作机制与架构图</a></li><li class=""><a href="#应用场景与优势">应用场景与优势</a></li><li class=""><a href="#使用-apache-apisix-的身份认证与限流限速插件">使用 Apache APISIX 的身份认证与限流限速插件</a></li><li class="d3"><a href="#身份认证插件">身份认证插件</a></li><li class="d3"><a href="#限流限速插件">限流限速插件</a></li><li class=""><a href="#为-mcp-server-增加身份认证与限流限速">为 MCP Server 增加身份认证与限流限速</a></li><li class=""><a href="#路线图">路线图</a></li><li class=""><a href="#总结">总结</a></li> </ul> </details> </header> <figure class="article-hero"> <img src="https://static.api7.ai/uploads/2025/04/21/yR6mkJHI_0-apisix-mcp-server-cover.webp" alt="" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720"> </figure> <blockquote>
+<p>探索 Apache APISIX 的 mcp-bridge 插件如何无缝地将基于 stdio 的 MCP Server 转换为可扩展的 HTTP SSE 服务。</p>
+</blockquote>
+<!--truncate-->
+<h2 id="引言">引言</h2>
+<p>在现代 API 基础设施中，HTTP 协议和流式通信（如 SSE、WebSocket）已成为构建实时、交互式应用的主流方式。最近几个月， Model Context Protocol (MCP) 变得越来越流行，不过大部分 MCP Server 都是通过 stdio 实现，用于本地环境使用，不能让外部服务和开发者调用。</p>
+<p>为了打通这类服务与现代 API 架构的桥梁，Apache APISIX 新推出了 <code>mcp-bridge</code> 插件，助你将 基于 stdio 的 MCP 服务无缝转换为基于 HTTP SSE 流式接口，并通过 API 网关进行托管、路由和流量管理。</p>
+<h2 id="model-context-protocol-mcp-协议介绍">Model Context Protocol (MCP) 协议介绍</h2>
+<p>MCP 是一种开放的协议，旨在标准化 AI 应用如何为大语言模型（LLMs）提供上下文信息。它允许开发者在不同 LLM 提供商之间进行切换，同时确保数据安全，便于与本地或远程数据源进行集成。MCP 支持客户端-服务器架构，MCP Server 暴露特定功能，客户端可以通过它访问所需的数据源。</p>
+<h2 id="mcp-bridge-插件是什么"><code>mcp-bridge</code> 插件是什么</h2>
+<p>Apache APISIX <code>mcp-bridge</code> 插件通过启动子进程托管 MCP Server，接管其 stdio 通道，将客户端 HTTP SSE 请求转化为 MCP 协议调用，再将响应通过 SSE 推送给客户端。</p>
+<p><strong>核心功能：</strong></p>
+<ul>
+<li>📡 将 MCP RPC 调用包装成 SSE 消息流</li>
+<li>🔄 子进程 stdio 生命周期与队列式 RPC 调度</li>
+<li>🗂️ 轻量 MCP Session 管理（含 session id、ping 保活、队列）</li>
+<li>🧰 支持多 worker 间共享 session，保障 APISIX 多 worker 环境稳定</li>
+</ul>
+<h2 id="工作机制与架构图">工作机制与架构图</h2>
+<p>以下是 <code>mcp-bridge</code> 插件工作机制的顺序图，帮助理解 stdio 到 SSE 的数据流转过程：</p>
+<p><img src="https://static.api7.ai/uploads/2025/04/21/7gnb0QrW_1-mcp-bridge-sequence-diagram.webp" alt="MCP-Bridge Architecture Diagram" loading="lazy" decoding="async"></p>
+<p><strong>✅ 亮点：</strong></p>
+<ul>
+<li>APISIX 托管 SSE 长连接</li>
+<li><code>mcp-bridge</code> 插件管理子进程 + stdio + 调度队列</li>
+<li>客户端实时接收子进程输出，构成流式 SSE 响应</li>
+</ul>
+<h2 id="应用场景与优势">应用场景与优势</h2>
+<p><strong>✅ 典型应用场景</strong></p>
+<ul>
+<li>🛠️ 旧有 MCP / stdio 服务接入 Web 平台</li>
+<li>🖥️ 跨语言、跨平台子进程服务托管</li>
+</ul>
+<p><strong>✅ 优势</strong></p>
+<ul>
+<li>🌐 现代化： stdio 服务秒变 HTTP SSE API</li>
+<li>🕹️ 托管式： 子进程启动、IO 生命周期统一托管</li>
+<li>📈 扩展性： 多 worker 环境 session 共享，支持大规模部署</li>
+<li>🔄 流控集成： 配合 APISIX 流量控制、认证、限速插件，无缝融入 API 管理体系</li>
+</ul>
+<h2 id="使用-apache-apisix-的身份认证与限流限速插件">使用 Apache APISIX 的身份认证与限流限速插件</h2>
+<p>Apache APISIX 提供了强大的身份认证插件（如 OAuth 2.0、JWT 和 OIDC）和限流限速插件（如速率限制和熔断机制），可以进一步增强 <code>mcp-bridge</code> 插件的功能。使用这些插件，您可以确保对接的 MCP 服务得到安全认证并控制流量，保证系统的可靠性和稳定性。</p>
+<h3 id="身份认证插件">身份认证插件</h3>
+<ul>
+<li>OAuth 2.0、JWT 和 OIDC 插件支持，帮助保护 API 和 MCP 服务。</li>
+<li>在请求通过 API 网关时自动验证客户端身份，防止未经授权的访问。</li>
+</ul>
+<h3 id="限流限速插件">限流限速插件</h3>
+<ul>
+<li>速率限制：限制每个客户端的请求速率，避免系统过载。</li>
+<li>熔断器：自动切换或返回错误，当流量过大或系统出现故障时避免系统崩溃。</li>
+</ul>
+<h2 id="为-mcp-server-增加身份认证与限流限速">为 MCP Server 增加身份认证与限流限速</h2>
+<p><img src="https://static.api7.ai/uploads/2025/04/21/ffwep58W_2-add-auth-and-rate-limiting-to-mcp-server.webp" alt="Add Authentication and Rate Limiting to MCP Servers" loading="lazy" decoding="async"></p>
+<p>通过将身份认证和限流限速插件与 <code>mcp-bridge</code> 插件结合，您可以增强 API 安全性，并确保高并发环境下的系统稳定性。</p>
+<h2 id="路线图">路线图</h2>
+<p>当前版本仍是 prototype，未来将新增以下功能：</p>
+<ul>
+<li>
+<p>现在，MCP 会话不会在多个 APISIX 实例之间共享，如果你的 APISIX 集群由多个节点组成，你必须在前端 LB 上正确配置会话粘性，以确保来自同一客户端的请求始终转发到同一个 APISIX 实例，只有这样它才能正常工作。</p>
+</li>
+<li>
+<p>当前的 MCP SSE 连接是循环驱动的，虽然循环不会占用太多资源（读取和写入 stdio 将是同步的非阻塞调用），但这效率不高，我们需要连接到一些消息队列，使其以集群的方式由事件驱动和可扩展。</p>
+</li>
+<li>
+<p>MCP 会话管理模块只是一个原型，我们还应该抽象出另一个 MCP 代理服务器模块，以支持在 APISIX 内启动 MCP Server，以支持高级场景。代理服务器模块应该是事件驱动的，而不是循环驱动的。</p>
+</li>
+</ul>
+<h2 id="总结">总结</h2>
+<p>Apache APISIX <code>mcp-bridge</code> 插件极大简化了 Model Context Protocol (MCP) 服务与 HTTP API 世界的对接，为传统服务提供了现代流式接口托管方式。</p>  <footer class="article-footer"> <a class="cta-link" href="/zh/blog/">
+← 所有文章 </a> </footer> <nav class="post-nav" aria-label="更多文章"> <a class="post-nav-card" href="/zh/blog/2025/04/27/apisix-honor-gateway-practice-in-massive-business/"> <span class="post-nav-label">← 较新文章</span> <span class="post-nav-title">APISIX 在荣耀海量业务下的网关实践</span> </a> <a class="post-nav-card older" href="/zh/blog/2025/04/08/introducing-apisix-ai-gateway/"> <span class="post-nav-label">较早文章 →</span> <span class="post-nav-title">APISIX AI 网关介绍</span> </a> </nav> </article> <nav class="toc" aria-label="本页目录"> <p class="side-title">本页目录</p> <ul> <li class=""><a href="#引言">引言</a></li><li class=""><a href="#model-context-protocol-mcp-协议介绍">Model Context Protocol (MCP) 协议介绍</a></li><li class=""><a href="#mcp-bridge-插件是什么">mcp-bridge 插件是什么</a></li><li class=""><a href="#工作机制与架构图">工作机制与架构图</a></li><li class=""><a href="#应用场景与优势">应用场景与优势</a></li><li class=""><a href="#使用-apache-apisix-的身份认证与限流限速插件">使用 Apache APISIX 的身份认证与限流限速插件</a></li><li class="d3"><a href="#身份认证插件">身份认证插件</a></li><li class="d3"><a href="#限流限速插件">限流限速插件</a></li><li class=""><a href="#为-mcp-server-增加身份认证与限流限速">为 MCP Server 增加身份认证与限流限速</a></li><li class=""><a href="#路线图">路线图</a></li><li class=""><a href="#总结">总结</a></li> </ul> </nav> </div> <div class="container"> <section class="related-posts" aria-label="相关文章"> <h2>相关文章</h2> <div class="post-list"> <a class="post-card" href="/zh/blog/2026/12/30/ai-attacks-and-runtime-defense/"> <img class="cover" src="/img/blog/ai-speed-attacks-api-gateways.jpg" alt="" loading="lazy" decoding="async" width="640" height="360"> <div class="body"> <h3>当 AI 攻击成本跌到几十美元：传统安全为何集体失效，运行时防线如何重建？</h3> <p class="desc">复盘 2026 年底全球金融业 AI 自动化攻击潮与 CVE 井喷：剖析传统补丁与“验签即信任”模型为何失效，以及 API 网关与 AI 网关在 2027 年的演进方向。</p> <p class="meta">2026年12月30日 · 温铭</p> </div> </a><a class="post-card" href="/zh/blog/2026/12/13/ai-gateway-opentelemetry-tracing/"> <img class="cover" src="/img/ai-gateway/jaeger-chat.png" alt="" loading="lazy" decoding="async" width="640" height="360"> <div class="body"> <h3>用 OpenTelemetry 追踪 AI 网关的聊天请求</h3> <p class="desc">用 Prometheus 找出 AI 网关中延迟升高的路由，再用 OpenTelemetry 和 Jaeger 追踪经过 APISIX 的聊天请求。</p> <p class="meta">2026年12月13日</p> </div> </a><a class="post-card" href="/zh/blog/2026/12/05/post-quantum-cryptography-in-apache-apisix/"> <div class="cover cover-fallback" aria-hidden="true"> <img src="/img/logo2.svg" alt="" width="64" height="64" loading="lazy"> <span>Ecosystem</span> </div> <div class="body"> <h3>API 网关抗量子 TLS：X25519MLKEM768 实践</h3> <p class="desc">Apache APISIX 3.20.0+ 内置 OpenSSL 3.5.9，默认开启抗量子 TLS 1.3（X25519MLKEM768），详解验证。</p> <p class="meta">2026年12月5日 · 温铭</p> </div> </a> </div> </section> </div> </main><div class="announcement" data-astro-cid-3ef6ksr2="">
+🤔 Introducing APISIX AI Gateway<span class="ann-detail" data-astro-cid-3ef6ksr2=""> – Built for LLMs and AI workloads</span>. <a href="/zh/ai-gateway/" data-astro-cid-3ef6ksr2="">Learn More</a> </div> <footer class="site-footer"> <div class="container"> <div class="footer-cols"><div>
+      <a class="logo" href="/zh/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+      <p>
+        Apache 软件基金会的开源项目。
+      </p>
+    </div> <div> <p class="footer-title">ASF</p> <ul> <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li> </ul> </div><div> <p class="footer-title">Community</p> <ul> <li><a href="https://github.com/apache/apisix">GitHub</a></li><li><a href="https://apisix.apache.org/docs/general/join/#join-the-slack-channel">Slack</a></li><li><a href="https://twitter.com/ApacheAPISIX">Twitter</a></li><li><a href="https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g">YouTube</a></li> </ul> </div><div> <p class="footer-title">Resources</p> <ul> <li><a href="/zh/blog/">Blog</a></li><li><a href="/zh/learning-center/">Learning Center</a></li><li><a href="/zh/comparisons/">Comparisons</a></li><li><a href="/zh/integrations/">Integrations</a></li><li><a href="/zh/cookbooks/">Cookbooks</a></li><li><a href="/zh/docs/general/events/">Events</a></li><li><a href="/zh/blog/tags/case-studies/">Case Studies</a></li> </ul> </div><div> <p class="footer-title">More</p> <ul> <li><a href="/zh/plugins/">Plugin Hub</a></li><li><a href="/zh/downloads/">Downloads</a></li><li><a href="/zh/team/">Team</a></li><li><a href="/zh/contribute/">Contribute</a></li> </ul> </div> <div>
+      <p class="footer-title">文档</p>
+      <ul>
+        <li><a href="/zh/docs/apisix/getting-started/README/">Apache APISIX®</a></li>
+        <li><a href="/zh/docs/ingress-controller/overview/">Ingress Controller</a></li>
+      </ul>
+    </div></div> <p class="footer-legal">Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation.</p> </div> </footer> </body></html>

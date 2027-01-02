@@ -1,0 +1,176 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+9:I[484,[],"OutletBoundary"]
+a:"$Sreact.suspense"
+c:"ViewportBoundary"
+d:I[484,[],"$c"]
+f:"MetadataBoundary"
+10:I[484,[],"$f"]
+12:I[7123,[],"default",1]
+:HL["/_next/static/css/24ad36ec4aa6bf26.css","style"]
+:HL["/_next/static/css/94e7c9a8a5cd4a1e.css","style"]
+4:X
+7:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$L8",null,["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]]}],"p":false,"v":null}}]]
+5:[["children",{"s":{"n":"path","t":"c","k":"docs/general/how-to-contribute","s":["_not-found","_global-error"]},"h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/24ad36ec4aa6bf26.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/94e7c9a8a5cd4a1e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L6"]}],"p":false,"v":null},"c":"$Q7"}]]
+0:{"P":null,"c":["","docs","general","how-to-contribute",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Ld",null,{"children":"$Le"}],["$","$L10",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$a",null,{"name":"Next.Metadata","children":"$L11"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$12",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"-EiRsMi9yxGBYtkNQEQao"}
+13:"static/chunks/345-f7d5e45af562f4b6.js"
+14:"static/chunks/215-db5032698b9fbc81.js"
+15:"static/chunks/126-7fb0ba6aafa85f00.js"
+16:"static/chunks/app/%5B...path%5D/page-18e9867ea5fe1d20.js"
+17:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Providers"]
+4:C
+18:T43f,/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+6:["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$L17",null,{"zh":false,"categories":{},"children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","script",null,{"data-analytics":"matomo","dangerouslySetInnerHTML":{"__html":"$18"}}]]}]}]
+19:I[8765,["345","$13","215","$14","126","$15","180","$16"],"LayoutBody"]
+1a:I[209,["345","$13","215","$14","126","$15","180","$16"],"default"]
+1b:I[2126,["345","$13","215","$14","126","$15","180","$16"],"SiteMenu"]
+1c:I[2126,["345","$13","215","$14","126","$15","180","$16"],"LanguageLink"]
+:HL["/assets/apisix.svg","image"]
+8:["$","$L19",null,{"tree":{"name":"Community","children":[{"type":"page","name":"Contribute a blog post","url":"/docs/general/blog"},{"type":"page","name":"Project management structure","url":"/docs/general/committer-guide"},{"type":"page","name":"Contributing flow","url":"/docs/general/contributor-guide"},{"type":"page","name":"Documentation style guide","url":"/docs/general/documentation-style-guide"},{"type":"page","name":"How to Contribute","url":"/docs/general/how-to-contribute"},{"type":"page","name":"Join the conversation","url":"/docs/general/join"},{"type":"page","name":"Release Guide","url":"/docs/general/release-guide"},{"type":"page","name":"Report a security vulnerability","url":"/docs/general/security"},{"type":"page","name":"Submitting an issue","url":"/docs/general/submit-issue"}],"$id":"/Community"},"tabs":[],"containerProps":{"className":"article-layout"},"links":[{"type":"icon","label":"GitHub","text":"GitHub","url":"https://github.com/apache/apisix-website","icon":["$","svg",null,{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"}]}]}],"nav":{"title":["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/assets/apisix.svg","width":25,"height":21,"alt":""}],"Apache ",["$","strong",null,{"children":"APISIX"}],["$","span",null,{"children":"Docs"}]]}],"url":"/docs/"},"sidebar":{"defaultOpenLevel":0,"banner":[["$","a",null,{"className":"docs-root","aria-current":"$undefined","href":"/docs/","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"house","size":24,"node":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8","key":"5wwlr5"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","key":"r6nss1"}]],"aliases":["home"]},"className":"$undefined","size":16}],"Overview"]}],["$","nav",null,{"className":"doc-links","aria-label":"Documentation","children":[["$","a","/docs/apisix/getting-started/README/",{"href":"/docs/apisix/getting-started/README/","aria-current":"$undefined","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"layers","size":24,"node":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z","key":"zw3jo"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12","key":"1wduqc"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17","key":"kqbvx6"}]],"aliases":["layers-3"]},"className":"$undefined","size":16}],"APISIX"]}],["$","a","/docs/ingress-controller/overview/",{"href":"/docs/ingress-controller/overview/","aria-current":"$undefined","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"network","size":24,"node":[["rect",{"x":"16","y":"16","width":"6","height":"6","rx":"1","key":"4q2zg0"}],["rect",{"x":"2","y":"16","width":"6","height":"6","rx":"1","key":"8cvhb9"}],["rect",{"x":"9","y":"2","width":"6","height":"6","rx":"1","key":"1egb70"}],["path",{"d":"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3","key":"1jsf9p"}],["path",{"d":"M12 12V8","key":"2874zd"}]]},"className":"$undefined","size":16}],"Ingress Controller"]}],["$","a","/plugins/",{"href":"/plugins/","aria-current":"$undefined","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"blocks","size":24,"node":[["path",{"d":"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2","key":"1ah6g2"}],["rect",{"x":"14","y":"2","width":"8","height":"8","rx":"1","key":"88lufb"}]]},"className":"$undefined","size":16}],"Plugin Hub"]}]]}],false],"prefetch":false,"footer":["$","div",null,{"className":"side-links","children":[["$","$L1b",null,{"zh":false}],["$","$L1c",null,{"href":"/zh/docs/general/how-to-contribute/","zh":false,"sections":{"are-you-new-to-apache-apisix":"are-you-new-to-apache-apisix","what-are-the-benefits-for-you":"what-are-the-benefits-for-you","ways-you-can-contribute":"ways-you-can-contribute","become-a-committer":"become-a-committer","become-a-project-management-committee-pmc-member":"become-a-project-management-committee-pmc-member"}}]]}]},"children":["$L1d","$L1e"]}]
+1f:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Progress"]
+20:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsPage"]
+21:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsTitle"]
+22:I[2126,["345","$13","215","$14","126","$15","180","$16"],"ArticleTools"]
+23:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsBody"]
+1d:["$","$L1f",null,{"zh":false}]
+24:T2914,  <p><strong>• Engage with the Community • Build Connections • Earn Rewards</strong></p>
+<p>Apache APISIX is an open-source project developed and maintained by a friendly community of users, contributors, committers, and project management committee (PMC) members.</p>
+<p>Everyone is welcome to join and contribute to the project in multiple ways, not only with code contributions. Contributions like asking questions, reporting bugs, proposing new features, improving documentation, adding to the website, organizing events, or writing blog posts among other contributions, are welcome and recognized.</p>
+<p>This document is a guide for new members of the APISIX community to get started with contributing to the projects.</p>
+<h3 id="are-you-new-to-apache-apisix">Are you new to Apache APISIX?<a class="heading-link" href="#are-you-new-to-apache-apisix" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>This <a href="https://boburmirzo.github.io/apisix-workshop/">step-by-step guide</a> helps you get started with APISIX and you will learn core concepts like Route, Upstream, and Plugins in the API Gateway and try some features with examples yourself. It will also show you how to use Apache APISIX to deploy, configure, and securely publish APIs from both CLI and APISIX Dashboard.</p>
+<h3 id="what-are-the-benefits-for-you">What are the benefits for you?<a class="heading-link" href="#what-are-the-benefits-for-you" title="Copy section link" aria-label="Copy section link"></a></h3>
+<ul>
+<li>
+<p>Become a part of the world’s fastest-growing, most welcoming open-source community.</p>
+</li>
+<li>
+<p>Build your personal brand recognition and thought leadership in the API world.</p>
+</li>
+<li>
+<p>Drive innovation for connecting the world with APIs.</p>
+</li>
+<li>
+<p>Receive recognition to become a Committer or PMC member.</p>
+</li>
+</ul>
+<h3 id="ways-you-can-contribute">Ways You Can Contribute<a class="heading-link" href="#ways-you-can-contribute" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>Here’s a list of activities you can do to get started contributing:</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Ways You Can Contribute"><div class="table-scroll" role="region" tabindex="0" aria-label="Ways You Can Contribute">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th align="left">CONTRIBUTION TYPE</th><th align="left">HOW TO CONTRIBUTE</th></tr></thead><tbody><tr><td align="left">Be a part of the Slack channel</td><td align="left">Join the <a href="/docs/general/join/#join-the-slack-channel">Slack channel</a> to enlarge your network and help to address questions from the community.</td></tr><tr><td align="left">Share on Social</td><td align="left">Reshare or retweet our latest <a href="https://twitter.com/ApacheAPISIX">Twitter</a>, <a href="https://www.instagram.com/apache_apisix/">Instagram</a>, or <a href="https://www.linkedin.com/company/apache-apisix/">LinkedIn</a> posts</td></tr><tr><td align="left">Produce a social media publication</td><td align="left">Share the use cases that APISIX helps empower or the data processing performance you achieved. Spread the word about the upcoming APISIX <a href="/docs/general/events/">events</a>: summits, conferences, and meetups.</td></tr><tr><td align="left">Participate and share ideas</td><td align="left">1. Subscribe to our <a href="/docs/general/join/#subscribe-to-the-mailing-list">mailing lists</a>.<br>2. Stay in the loop of our <a href="https://github.com/apache/apisix/issues">Issues on GitHub</a>, participate in discussions to brainstorm solutions, and help the community solve their mailing list questions.</td></tr><tr><td align="left">Write a Blog</td><td align="left">1. Follow this guide while writing/updating blog posts on the Apache APISIX website.<br>2. Submit your post on our following 3rd party posting channels.<br> Dev.to - <a href="https://dev.to/apisix">https://dev.to/apisix</a><br>Hashnode - <a href="https://apisix.hashnode.dev/">https://apisix.hashnode.dev/</a><br>Medium - <a href="https://medium.com/apache-apisix">https://medium.com/apache-apisix</a><br></td></tr><tr><td align="left">Create a Video</td><td align="left">Record a video tutorial about Apache APISIX and publish it on our <a href="https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g">YouTube channel</a>.</td></tr><tr><td align="left">Present at an APISIX meetup</td><td align="left">Propose a talk topic by emailing <a href="mailto:dev@apisix.apache.org">dev@apisix.apache.org</a> and we schedule it for the next monthly meeting.</td></tr><tr><td align="left">Present at Another event</td><td align="left">1. Once your talk is accepted, notify us <a href="mailto:dev@apisix.apache.org">dev@apisix.apache.org</a> of the speaking date &amp; time.<br>2. Share the event on your social media.<br>3. Send us a link (if recorded) to your session recording. We can help with further promotion.</td></tr><tr><td align="left">Organize an event</td><td align="left">Send an email to <a href="mailto:dev@apisix.apache.org">dev@apisix.apache.org</a> to share your idea about the APISIX event you want to organize. We are looking for local community organizers who will help us grow our APISIX community</td></tr><tr><td align="left">File a bug</td><td align="left">Create a <a href="https://github.com/apache/apisix/issues">GitHub issue</a> and mark it as a bug<br>OR<br>Send an email to <a href="mailto:dev@apisix.apache.org">dev@apisix.apache.org</a> with the subject: [Bug] &lt;bug summary&gt; and include as much detail as possible.</td></tr><tr><td align="left">Propose a feature</td><td align="left">Create a <a href="https://github.com/apache/apisix/issues">GitHub issue</a> and mark it as a bug<br>OR<br>Send an email to <a href="mailto:dev@apisix.apache.org">dev@apisix.apache.org</a> with the subject: [Feature Proposal] &lt;your idea&gt;.</td></tr><tr><td align="left">Fix an open issue</td><td align="left">To start, you can go through this <a href="https://apisix.apache.org/contribute/">curated list of “good first issues”</a>.<br>Fix issues tagged with “<a href="/docs/general/contributor-guide/#good-first-issues">good first issue</a>” or “<a href="https://github.com/apache/apisix/issues?q=is%3Aopen+label%3A%22help+wanted%22+sort%3Aupdated-desc">help wanted</a>” labels on GitHub.</td></tr><tr><td align="left">Improve documentation</td><td align="left">Find the documentation on the <a href="https://apisix.apache.org/">Apache APISIX</a> website you would like to update/improve, follow the <a href="/docs/general/documentation-style-guide/">documentation style guide</a> and <a href="/docs/general/contributor-guide/#open-a-pull-request">submit a new Pull request</a> with a semantic doc.</td></tr><tr><td align="left">Help Prepare/Test a Release</td><td align="left">Anybody can propose a release via the <a href="mailto:dev@apisix.apache.org">dev@apisix.apache.org</a> mailing list. Try Apache APISIX releases in your projects, vote for release candidates, and inform the community about the results and any issues found via <a href="mailto:ev@apisix.apache.org">ev@apisix.apache.org</a>. Learn more about the Apache APISIX <a href="/docs/general/release-guide/">release guide</a>.</td></tr><tr><td align="left">Other ideas?</td><td align="left">If you want to contribute in another way and you’re not sure how to get started, send a proposal to <a href="mailto:dev@apisix.apache.org">dev@apisix.apache.org</a></td></tr></tbody></table></div></div>
+<p>Have you already contributed to some of the above activities during the last 2 months?
+Please, claim your <a href="https://forms.gle/yHpP9oWKmjxxkFvX6">Recognition of Valuable Contribution</a> Certification from the Apache APISIX PMC Chair.</p>
+<p><img src="https://static.apiseven.com/uploads/2023/02/09/5ZjlxCPK_Certificate111.psd.png" alt="Certification Apache APISIX" loading="lazy" decoding="async"></p>
+<h2 id="become-a-committer">Become a Committer<a class="heading-link" href="#become-a-committer" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>If you become a valuable contributor to the project you may be invited to become a Committer. A Committer is a term used at the <a href="https://www.apache.org/">ASF</a> to mean someone who is committed to a particular project.</p>
+<p>Committers are community members that have a write access to the project’s repositories (i.e., they can modify the code, documentation, and website by themselves and also assist with code reviews and accept other contributions).</p>
+<p>Learn more about how to <a href="/docs/general/committer-guide/#how-do-i-become-an-apache-apisix-committer">become an Apache APISIX committer</a>.</p>
+<p>Are you already contributing actively last 6 months?</p>
+<p>Please, claim to become a Committer here.</p>
+<h2 id="become-a-project-management-committee-pmc-member">Become a Project Management Committee (PMC) Member<a class="heading-link" href="#become-a-project-management-committee-pmc-member" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>The PMC is the official managing body of the project as per the Apache Software Foundation governance model: “The Apache Way”. PMC members vote to set Apache Apisix’s community and technical direction and are directly responsible for overseeing releases and the healthy development of the community.</p>
+<p>PMC members are also responsible for ensuring their project follows certain core requirements set by the board or other corporate officers of the ASF, like following Legal, Branding, and Infrastructure related requirements, along with ensuring their community operates within the <a href="https://www.apache.org/foundation/policies/conduct#code-of-conduct">ASF Code of Conduct</a>.</p>
+<p>A PMC member is also a committer, so if they are not initiated already, they will automatically become committers when joining the PMC. Therefore, the traits of Apache APISIX committers also apply to PMC members.</p>
+<p>Learn more about how to <a href="/docs/general/committer-guide/#how-do-i-become-an-apache-apisix-pmc-member">become an Apache APISIX PMC member</a>.</p> <div class="docs-meta"> <a href="https://github.com/apache/apisix-website/edit/master/website/docs/general/how-to-contribute.md">Edit this page on GitHub</a> <a href="https://github.com/apache/apisix/issues">Report an issue</a> </div> 1e:["$","$L20",null,{"full":false,"toc":[{"title":"Are you new to Apache APISIX?","url":"#are-you-new-to-apache-apisix","depth":3},{"title":"What are the benefits for you?","url":"#what-are-the-benefits-for-you","depth":3},{"title":"Ways You Can Contribute","url":"#ways-you-can-contribute","depth":3},{"title":"Become a Committer","url":"#become-a-committer","depth":2},{"title":"Become a Project Management Committee (PMC) Member","url":"#become-a-project-management-committee-pmc-member","depth":2}],"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true,"style":"clerk"},"tableOfContentPopover":{"enabled":true},"footer":{"className":"page-nav","children":["$","footer",null,{"className":"docs-legal","children":[["$","nav",null,{"aria-label":"Apache Software Foundation","children":[["$","a","https://www.apache.org/",{"href":"https://www.apache.org/","children":"Foundation"}],["$","a","https://www.apache.org/licenses/",{"href":"https://www.apache.org/licenses/","children":"License"}],["$","a","https://www.apache.org/events/current-event",{"href":"https://www.apache.org/events/current-event","children":"Events"}],["$","a","https://www.apache.org/security/",{"href":"https://www.apache.org/security/","children":"Security"}],["$","a","https://www.apache.org/foundation/sponsorship.html",{"href":"https://www.apache.org/foundation/sponsorship.html","children":"Sponsorship"}],["$","a","https://www.apache.org/foundation/thanks.html",{"href":"https://www.apache.org/foundation/thanks.html","children":"Thanks"}]]}],["$","p",null,{"children":"Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation."}]]}],"items":{"previous":{"name":"Documentation style guide","url":"/docs/general/documentation-style-guide/"},"next":{"name":"Join the conversation","url":"/docs/general/join/"}}},"children":[["$","link",null,{"rel":"sitemap","type":"application/xml","href":"/sitemap.xml"}],["$","link",null,{"rel":"canonical","href":"https://apisix.apache.org/docs/general/how-to-contribute/"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"[{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\"},{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\",\"logo\":\"https://apisix.apache.org/img/logo2.svg\",\"sameAs\":[\"https://github.com/apache/apisix\",\"https://www.wikidata.org/wiki/Q89693754\",\"https://projects.apache.org/project.html?apisix\",\"https://twitter.com/ApacheAPISIX\",\"https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g\"],\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"The Apache Software Foundation\",\"url\":\"https://www.apache.org/\"}},{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"How to Contribute\",\"description\":\"Guidelines for Apache APISIX contributors.\",\"author\":{\"@type\":\"Organization\",\"name\":\"Apache APISIX\"},\"mainEntityOfPage\":\"https://apisix.apache.org/docs/general/how-to-contribute/\"}]"}}],[["$","div",null,{"className":"reading-bar","children":[["$","a",null,{"href":"/docs/","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"$undefined","size":15}],"Docs"]}],["$","span",null,{"children":"/"}],["$","a",null,{"href":"/docs/general/join/","children":["Community"," ","$undefined"]}],false]}],["$","$L21",null,{"id":"$undefined","children":"How to Contribute"}],["$","$L22",null,{"markdown":"/docs/general/how-to-contribute/index.md","zh":false}],false,["$","$L23",null,{"className":"reader","children":["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$24"}}]}]]]}]
+e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+25:I[6869,[],"IconMark"]
+b:null
+11:[["$","title","0",{"children":"How to Contribute | Apache APISIX"}],["$","meta","1",{"name":"description","content":"Guidelines for Apache APISIX contributors."}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"/docs/general/how-to-contribute/index.md"}],["$","meta","4",{"property":"og:title","content":"How to Contribute | Apache APISIX"}],["$","meta","5",{"property":"og:description","content":"Guidelines for Apache APISIX contributors."}],["$","meta","6",{"property":"og:url","content":"https://apisix.apache.org/docs/general/how-to-contribute/"}],["$","meta","7",{"property":"og:site_name","content":"Apache APISIX"}],["$","meta","8",{"property":"og:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","meta","9",{"property":"og:type","content":"article"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:site","content":"@apacheapisix"}],["$","meta","12",{"name":"twitter:title","content":"How to Contribute | Apache APISIX"}],["$","meta","13",{"name":"twitter:description","content":"Guidelines for Apache APISIX contributors."}],["$","meta","14",{"name":"twitter:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","link","15",{"rel":"icon","href":"/assets/apisix.svg"}],["$","$L25","16",{}]]

@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Release Apache APISIX 2.14.1 | Apache APISIX</title><meta name="description" content="2.14.1 is officially released! This release supports service discovery on CP and Web Socket-based pubsub proxy and non-HTTP Layer 7 protocols."><meta name="robots" content="index,follow"><link rel="canonical" href="https://apisix.apache.org/blog/2022/05/31/release-apache-apisix-2.14/"><link rel="alternate" hreflang="en" href="https://apisix.apache.org/blog/2022/05/31/release-apache-apisix-2.14/"><link rel="alternate" hreflang="zh" href="https://apisix.apache.org/zh/blog/2022/05/31/release-apache-apisix-2.14/"><link rel="alternate" hreflang="x-default" href="https://apisix.apache.org/blog/2022/05/31/release-apache-apisix-2.14/"><link rel="alternate" type="text/markdown" href="https://apisix.apache.org/blog/2022/05/31/release-apache-apisix-2.14/index.md"><link rel="icon" href="https://static.apiseven.com/202202/favicon.png"><link rel="sitemap" type="application/xml" href="/sitemap.xml"><meta property="og:type" content="article"><meta property="og:title" content="Release Apache APISIX 2.14.1 | Apache APISIX"><meta property="og:description" content="2.14.1 is officially released! This release supports service discovery on CP and Web Socket-based pubsub proxy and non-HTTP Layer 7 protocols."><meta property="og:url" content="https://apisix.apache.org/blog/2022/05/31/release-apache-apisix-2.14/"><meta property="og:site_name" content="Apache APISIX"><meta property="og:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apacheapisix"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"BlogPosting","headline":"Release Apache APISIX 2.14.1","description":"2.14.1 is officially released! This release supports service discovery on CP and Web Socket-based pubsub proxy and non-HTTP Layer 7 protocols.","datePublished":"2022-05-31","author":{"@type":"Person","name":"Zexuan Luo"},"publisher":{"@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org"},"mainEntityOfPage":"https://apisix.apache.org/blog/2022/05/31/release-apache-apisix-2.14/"}]</script><script data-analytics="matomo">/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+</script><link rel="stylesheet" href="/_astro/Base.B_OgBLQo.css"><link rel="stylesheet" href="/marketing/site.css"><link rel="stylesheet" href="/marketing/resources.css"><script defer="" src="/marketing/site.js"></script></head> <body>  <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="logo" href="/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+        <nav aria-label="Main navigation" id="nav">
+          <details class="menu">
+            <summary>Gateway<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/api-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 20v-2c0-3 2-5 5-5h4c3 0 5-1 5-5V4M15 8l4-4 4 4M5 13V4M1 8l4-4 4 4"></path>
+  </svg>API Gateway</a><a href="/ai-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 1v6m-3-3h6M20 17v4m-2-2h4"></path>
+  </svg>AI Gateway</a><a href="/ingress-controller/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Ingress Controller</a><a href="/integrations/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"></path>
+  </svg>Integrations</a>
+            </div>
+          </details>
+          <a href="/docs/">Docs</a><a href="/plugins/">Plugins</a><a href="/comparisons/">Compare</a>
+          <details class="menu">
+            <summary>Resources<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/learning-center/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Learning Center</a><a href="/blog/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6c-4-2-7-2-10-1v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6-1-10 1Zm0 0v14"></path>
+  </svg>Blog</a><a href="/cookbooks/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 6 6 6-6 6m9 0h7"></path>
+  </svg>Cookbooks</a><a href="/downloads/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>Downloads</a><a href="/team/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20v-1a6 6 0 0 1 6-6h1a6 6 0 0 1 6 6v1M9.5 3a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8ZM16 3c4 0 4 7 0 7m1 3q5 1 5 7"></path>
+  </svg>Team</a><a href="/contribute/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg>Contribute</a>
+            </div>
+          </details>
+        </nav>
+        <div class="tools">
+          <button aria-label="Search" aria-haspopup="dialog" class="search" data-search="" disabled="">
+            <svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg><span>Search</span><kbd>⌘ K</kbd>
+          </button>
+          <details class="menu lang">
+            <summary>
+              <svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm0 0C6.6 7 6.6 17 12 22 17.4 17 17.4 7 12 2ZM2 12h20"></path>
+  </svg><span class="sr">Language</span><svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg>
+            </summary>
+            <div>
+              <a href="/blog/2022/05/31/release-apache-apisix-2.14/" lang="en">English</a><a href="/zh/blog/2022/05/31/release-apache-apisix-2.14/" lang="zh-CN">简体中文</a>
+            </div>
+          </details>
+          <a aria-label="GitHub" class="source-link" href="https://github.com/apache/apisix"><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg></a><a class="download" href="/downloads/"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>Downloads</a><button aria-controls="nav" aria-expanded="false" aria-label="Menu" class="toggle">
+            <svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6h18M3 12h18M3 18h18"></path>
+  </svg><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 5l14 14M19 5 5 19"></path>
+  </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <dialog class="lookup" aria-label="Site search">
+      <div class="lookup-input">
+        <svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg>
+        <input aria-label="Search pages" role="combobox" aria-controls="site-search-list" aria-autocomplete="list" aria-expanded="false" maxlength="120" autocomplete="off" placeholder="Search guides, plugins and comparisons" type="search"><button aria-label="Close">Esc</button>
+      </div>
+      <div class="lookup-scopes" role="group" aria-label="Search scope">
+        <button data-scope="all" aria-pressed="true">Full site</button><button data-scope="apisix" aria-pressed="false">APISIX</button><button data-scope="ingress" aria-pressed="false">Ingress</button><button data-scope="plugin" aria-pressed="false">Plugins</button>
+        <span aria-live="polite"></span>
+      </div>
+      <div class="results" id="site-search-list" role="listbox" aria-label="Search results"></div>
+      <div role="status" class="lookup-empty" hidden=""></div>
+      <div class="lookup-footer">
+        <kbd>↑</kbd><kbd>↓</kbd>Navigate <kbd>↵</kbd>Open
+        <kbd>Esc</kbd>Close
+      </div>
+    </dialog> <main id="main">  <div class="container article-wrap with-rails"> <aside class="article-side">  <p class="side-title">Tags</p> <div class="tag-row"> <a class="tag" href="/blog/tags/community/">Community</a> </div>  <a class="cta-link side-back" href="/blog/">← All posts</a> </aside> <article class="prose"> <header class="article-header"><a class="article-md" href="/blog/2022/05/31/release-apache-apisix-2.14/index.md">Markdown<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg></a> <h1>Release Apache APISIX 2.14.1</h1> <p class="article-meta"> <time datetime="2022-05-31">May 31, 2022</time> · Zexuan Luo  · 6 min read </p> <div class="tag-row header-tags"> <a class="tag" href="/blog/tags/community/">Community</a> </div> <details class="toc-inline"> <summary>On this page</summary> <ul> <li class=""><a href="#pubsub-proxy-framework-based-on-websocket">Pubsub proxy framework based on WebSocket</a></li><li class=""><a href="#manage-non-http-layer-7-protocols-based-on-the-xrpc-framework">Manage non-HTTP layer 7 protocols based on the xRPC framework</a></li><li class=""><a href="#the-control-plane-supports-service-discovery">The Control Plane supports service discovery</a></li><li class=""><a href="#initial-support-for-istio">Initial support for Istio</a></li><li class=""><a href="#more-plugins-and-functions">More plugins and functions</a></li> </ul> </details> </header>  <blockquote>
+<p>Exploratory release - Apache APISIX 2.14.1 is officially released. This release supports not only service discovery on the control plane, but also Istio, a WebSocket-based pubsub proxy framework, and an xRPC-based framework for managing non-HTTP layer 7 protocols.</p>
+</blockquote>
+<!--truncate-->
+<p>It has been more than two months since the last APISIX v2.13 LTS version was released. In the past, each minor version release of APISIX will bring you new functions. However, the functions released in APISIX v2.14.1 will keep up with the forefront of technology, bringing you many exploratory new functions, and will explore the release of APISIX v3. Welcome to explore these new functions.</p>
+<p>Next, let’s take a look at what exploratory new features are supported by APISIX.</p>
+<p><img src="https://static.apiseven.com/202108/1653985197318-dfabcc34-29c5-4f51-a471-c37af73a3f29.png" alt="Apache APISIX 2.14.0 Features Preview" loading="lazy" decoding="async"></p>
+<h2 id="pubsub-proxy-framework-based-on-websocket">Pubsub proxy framework based on WebSocket</h2>
+<p>Before APISIX v2.14.1, whether it was proxying gRPC requests or ordinary HTTP requests, the upstream of APISIX was a docking application server, which could not meet the needs of diversified scenarios. For example, if users need to use other upstream types (such as Kafka), they can only achieve it through other means. However, in APISIX v2.14.1, APISIX has added a Websocket-based message subscription broker framework, which allows clients to subscribe to messages in a specified message queue (upstream) through APISIX. Now you can use APISIX to subscribe to Kafka messages.</p>
+<p>Taking Kafka as an example, we need to configure the following:</p>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#A5D6FF"> 'http://127.0.0.1:9080/apisix/admin/routes/kafka'</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">    -H</span><span style="color:#A5D6FF"> 'X-API-KEY: ${api-key}'</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">    -H</span><span style="color:#A5D6FF"> 'Content-Type: application/json'</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">    -d</span><span style="color:#A5D6FF"> '{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/kafka",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "upstream": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "nodes": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "kafka-server1:9092": 1,</span></span>
+<span class="line"><span style="color:#A5D6FF">            "kafka-server2:9092": 1,</span></span>
+<span class="line"><span style="color:#A5D6FF">            "kafka-server3:9092": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">        },</span></span>
+<span class="line"><span style="color:#A5D6FF">        "type": "none",</span></span>
+<span class="line"><span style="color:#A5D6FF">        "scheme": "kafka"</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">}'</span></span></code></pre>
+<p>The above example is to add a Kafka-type upstream to the route and include multiple Brokers.
+You can subscribe to this upstream by referring to the following steps:</p>
+<ol>
+<li>First, establish a connection via WebSocket.</li>
+<li>Get the current offset of a Partition in Topic. The following example uses Protobuf to encode the associated request and response:</li>
+</ol>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>message PubSubReq {</span></span>
+<span class="line"><span>    int64 sequence = 1;</span></span>
+<span class="line"><span>    oneof req {</span></span>
+<span class="line"><span>        CmdEmpty cmd_empty                       = 31;</span></span>
+<span class="line"><span>        CmdPing cmd_ping                         = 32;</span></span>
+<span class="line"><span>        CmdKafkaFetch      cmd_kafka_fetch       = 33;</span></span>
+<span class="line"><span>        CmdKafkaListOffset cmd_kafka_list_offset = 34;</span></span>
+<span class="line"><span>    };</span></span>
+<span class="line"><span>}</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>message PubSubResp {</span></span>
+<span class="line"><span>    int64 sequence = 1;</span></span>
+<span class="line"><span>    oneof resp {</span></span>
+<span class="line"><span>        ErrorResp error_resp                       = 31;</span></span>
+<span class="line"><span>        PongResp pong_resp                         = 32;</span></span>
+<span class="line"><span>        KafkaFetchResp kafka_fetch_resp            = 33;</span></span>
+<span class="line"><span>        KafkaListOffsetResp kafka_list_offset_resp = 34;</span></span>
+<span class="line"><span>    };</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<p>For example, the request to get the offset is:</p>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">message</span><span style="color:#A5D6FF"> CmdKafkaListOffset</span><span style="color:#A5D6FF"> {</span></span>
+<span class="line"><span style="color:#FFA657">    string</span><span style="color:#A5D6FF"> topic</span><span style="color:#A5D6FF"> =</span><span style="color:#79C0FF"> 1</span><span style="color:#E6EDF3">;</span></span>
+<span class="line"><span style="color:#FFA657">    int32</span><span style="color:#A5D6FF"> partition</span><span style="color:#A5D6FF"> =</span><span style="color:#79C0FF"> 2</span><span style="color:#E6EDF3">;</span></span>
+<span class="line"><span style="color:#FFA657">    int64</span><span style="color:#A5D6FF"> timestamp</span><span style="color:#A5D6FF"> =</span><span style="color:#79C0FF"> 3</span><span style="color:#E6EDF3">;</span></span>
+<span class="line"><span style="color:#E6EDF3">}</span></span></code></pre>
+<p>For the specific meaning of each field, please refer to <a href="https://github.com/apache/apisix/blob/master/apisix/include/apisix/model/pubsub.proto">pubsub.proto</a>.</p>
+<ol start="3">
+<li>Every subsequent subscription operation can obtain the latest message according to the current offset.
+Note: After the message is successfully obtained, the current offset needs to be updated, and the updated offset is the previously returned offset + 1.</li>
+</ol>
+<p>For specific operations, please refer to the source code and test cases:</p>
+<ul>
+<li><a href="https://github.com/apache/apisix/blob/master/t/pubsub/kafka.t">kafka.t</a></li>
+<li><a href="https://github.com/apache/apisix/blob/master/t/lib/pubsub.lua">pubsub.lua</a></li>
+</ul>
+<p>Although the current Pubsub framework only provides the low-level interface, it already fulfills the two most basic requirements:</p>
+<ul>
+<li>Expose Kafka service capabilities through commonly used <code>80/443</code> ports, without requiring an additional layer of application server encapsulation.</li>
+<li>Allows adding authentication plug-ins to add security protection to Kafka services like using a general Websocket framework.</li>
+</ul>
+<p>If you encounter problems during actual use, you can report to the Apache APISIX community by submitting an issue, and the community will continue to improve and enhance this function based on the feedback from users.</p>
+<h2 id="manage-non-http-layer-7-protocols-based-on-the-xrpc-framework">Manage non-HTTP layer 7 protocols based on the xRPC framework</h2>
+<p>APISIX supports proxy TCP protocol in early versions, but in some scenarios, pure TCP protocol proxy cannot meet user requirements. Because some functions can only be implemented after encoding and decoding the application protocol, users need a proxy for a specific application protocol, such as Redis Proxy, Kafka Proxy, etc.</p>
+<p>Beginning with APISIX v2.14.1, APISIX provides the xRPC framework, which allows developers to customize specific application protocols on the framework. Based on the xRPC framework, APISIX can provide proxy support for several major application protocols. At the same time, users can also support their own private TCP-based application protocols based on this framework, so that it has the precise granularity similar to HTTP protocol proxy and higher-level layer 7 control.</p>
+<p>At present, APISIX has implemented the proxy function of Redis on the xRPC framework, which supports injecting delays and selectively recording log content according to commands. Although APISIX needs to encode and decode the Redis protocol, in a simple SET/GET performance test, using APISIX with dual worker processes as a proxy, its performance can reach 80% of the direct connection to Redis.</p>
+<p>You can create a stream route that proxies the Redis protocol by referring to the following command:</p>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> http://127.0.0.1:9080/apisix/admin/stream_routes/1</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#E6EDF3">-H </span><span style="color:#A5D6FF">'X-API-KEY: ${api-key}'</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#79C0FF"> -d</span><span style="color:#A5D6FF"> '</span></span>
+<span class="line"><span style="color:#A5D6FF">{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "upstream": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "type": "none",</span></span>
+<span class="line"><span style="color:#A5D6FF">        "nodes": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "127.0.0.1:6379": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">        }</span></span>
+<span class="line"><span style="color:#A5D6FF">    },</span></span>
+<span class="line"><span style="color:#A5D6FF">    "protocol": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "name": "redis",</span></span>
+<span class="line"><span style="color:#A5D6FF">        "conf": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "faults": [{</span></span>
+<span class="line"><span style="color:#A5D6FF">                "commands": ["get", "ping"],</span></span>
+<span class="line"><span style="color:#A5D6FF">                "delay": 5</span></span>
+<span class="line"><span style="color:#A5D6FF">            }]</span></span>
+<span class="line"><span style="color:#A5D6FF">        },</span></span>
+<span class="line"><span style="color:#A5D6FF">        logger = {</span></span>
+<span class="line"><span style="color:#A5D6FF">            [</span></span>
+<span class="line"><span style="color:#A5D6FF">                "name": "syslog",</span></span>
+<span class="line"><span style="color:#A5D6FF">                "filter": [</span></span>
+<span class="line"><span style="color:#A5D6FF">                    ["rpc_time", "&gt;=", 1],</span></span>
+<span class="line"><span style="color:#A5D6FF">                ],</span></span>
+<span class="line"><span style="color:#A5D6FF">                "conf": {</span></span>
+<span class="line"><span style="color:#A5D6FF">                    "host": "127.0.0.1",</span></span>
+<span class="line"><span style="color:#A5D6FF">                    "port": 8125,</span></span>
+<span class="line"><span style="color:#A5D6FF">                    "sock_type": "udp",</span></span>
+<span class="line"><span style="color:#A5D6FF">                    "batch_max_size": 1,</span></span>
+<span class="line"><span style="color:#A5D6FF">                    "flush_limit": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">                }</span></span>
+<span class="line"><span style="color:#A5D6FF">            ]</span></span>
+<span class="line"><span style="color:#A5D6FF">        }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">}'</span></span></code></pre>
+<p>When the command is GET or ping, there will be a 5 second delay. At the same time, after each command is executed, it will judge whether it takes more than 1 second. If so, it will trigger the corresponding <code>logger</code> object and send the <code>syslog</code> UDP log to <code>127.0.0.1:8125</code>.</p>
+<h2 id="the-control-plane-supports-service-discovery">The Control Plane supports service discovery</h2>
+<p>Before v2.14.1, APISIX only supported service discovery on the data plane. In this case, each APISIX instance needs to obtain service discovery data, but users have reported the following problems in the actual application process:</p>
+<ol>
+<li>Each APISIX instance needs to pull data from the service discovery system, which complicates the network topology.</li>
+<li>Service discovery configuration needs to be configured on each APISIX instance. To change the password, you must modify the configuration file and publish it to each APISIX instance.</li>
+<li>Currently, many service discovery systems do not provide Lua SDK. If you want to use these service discovery systems, you need to directly connect to the HTTP API provided by the server (if it exists).</li>
+</ol>
+<p>Therefore, starting from v2.14.1, APISIX will support service discovery on the control plane. Service discovery will be implemented through the <a href="https://github.com/api7/apisix-seed/">APISIX-Seed</a> project.</p>
+<p>The principle of this function is to use <code>apisix-seed</code> to simultaneously monitor the Upstream-related resources in etcd and the corresponding upstream service resources in the service discovery component, and update the relevant Upstream information in etcd when the upstream service resources in the service discovery component change.</p>
+<p>The specific implementation process is as follows:</p>
+<p><img src="https://static.apiseven.com/202108/1653983575757-97b39a39-8bd1-4e1e-b708-a7b43976c342.png" alt="error/APISIX-Seed.png" loading="lazy" decoding="async"></p>
+<p>At present, the solution of the control plane service discovery also has shortcomings, such as the greater pressure on etcd. Therefore, APISIX will keep both service discovery schemes at the same time, and prove which scheme is better through more practical applications.</p>
+<h2 id="initial-support-for-istio">Initial support for Istio</h2>
+<p>In order to adapt to a wider range of application scenarios, starting from v2.14.1, APISIX will try to be compatible with Istio, and start to explore in the field of service mesh in the form of Istio as the control plane and APISIX as the Data Plane.</p>
+<p>Since the configuration of Istio is issued through the xDS protocol, the <a href="https://github.com/api7/amesh">Amesh</a> project was developed to convert the xDS issued by Istio into the configuration of APISIX. At present, APISIX has been able to run through the official Istio Simple Bookstore App demo. In subsequent releases, APISIX will continue to expand support for xDS, bringing the capabilities of Istio and APISIX closer together.</p>
+<h2 id="more-plugins-and-functions">More plugins and functions</h2>
+<p>In addition to the exploratory features mentioned above, this release also provides users with some more traditional features:</p>
+<ul>
+<li>Added <code>casdoor</code> plugin to improve the interaction experience with Casdoor.</li>
+<li>The <code>response-rewrite</code> plugin has added a replacement filter for Body.</li>
+</ul>
+<p>For more details on feature updates and bug fixes, please refer to the official <a href="https://github.com/apache/apisix/blob/master/CHANGELOG.md">Releases CHANGELOG</a>.</p>  <footer class="article-footer"> <a class="cta-link" href="/blog/">
+← All posts </a> </footer> <nav class="post-nav" aria-label="More posts"> <a class="post-nav-card" href="/blog/2022/06/07/weekly-report-0607/"> <span class="post-nav-label">← Newer post</span> <span class="post-nav-title">Biweekly Report (May 16th - May 31th)</span> </a> <a class="post-nav-card older" href="/blog/2022/05/19/weekly-report-0519/"> <span class="post-nav-label">Older post →</span> <span class="post-nav-title">Biweekly Report (May 1 - May 15)</span> </a> </nav> </article> <nav class="toc" aria-label="On this page"> <p class="side-title">On this page</p> <ul> <li class=""><a href="#pubsub-proxy-framework-based-on-websocket">Pubsub proxy framework based on WebSocket</a></li><li class=""><a href="#manage-non-http-layer-7-protocols-based-on-the-xrpc-framework">Manage non-HTTP layer 7 protocols based on the xRPC framework</a></li><li class=""><a href="#the-control-plane-supports-service-discovery">The Control Plane supports service discovery</a></li><li class=""><a href="#initial-support-for-istio">Initial support for Istio</a></li><li class=""><a href="#more-plugins-and-functions">More plugins and functions</a></li> </ul> </nav> </div> <div class="container"> <section class="related-posts" aria-label="Related articles"> <h2>Related articles</h2> <div class="post-list"> <a class="post-card" href="/blog/2026/12/31/2026-dec-monthly-report/"> <img class="cover" src="https://static.api7.ai/uploads/2026/12/31/dteAH7m6_2026-12-monthly-report-cover-en.webp" alt="" loading="lazy" decoding="async" width="640" height="360"> <div class="body"> <h3>2026 Monthly Report (December 01 - December 31)</h3> <p class="desc">Apache APISIX adds Coraza WAF to block attacks at the gateway, Redis-backed cookie revocation at logout, and TLS session resumption across nodes.</p> <p class="meta">Dec 31, 2026</p> </div> </a><a class="post-card" href="/blog/2026/11/30/2026-nov-monthly-report/"> <img class="cover" src="https://static.api7.ai/uploads/2026/12/01/cbVHDtsb_2026-nov-monthly-report-cover-en.webp" alt="" loading="lazy" decoding="async" width="640" height="360"> <div class="body"> <h3>2026 Monthly Report (November 01 - November 30)</h3> <p class="desc">Apache APISIX adds configurable request-header reading, self-describing encrypted plugin values, and certificate verification for Eureka and logging integrations.</p> <p class="meta">Nov 30, 2026</p> </div> </a><a class="post-card" href="/blog/2026/11/20/release-apache-apisix-3.21.0/"> <div class="cover cover-fallback" aria-hidden="true"> <img src="/img/logo2.svg" alt="" width="64" height="64" loading="lazy"> <span>Community</span> </div> <div class="body"> <h3>Release Apache APISIX 3.21.0</h3> <p class="desc">Apache APISIX 3.21.0 was released on Nov 20, 2026. This security-focused release incorporates ten NGINX fixes, strengthens Admin API key validation, removes sensitive values from configuration-validation and plugin-execution logs, and improves upstream and logger reliability.</p> <p class="meta">Nov 20, 2026 · Ming Wen</p> </div> </a> </div> </section> </div> </main><div class="announcement" data-astro-cid-3ef6ksr2="">
+🤔 Introducing APISIX AI Gateway<span class="ann-detail" data-astro-cid-3ef6ksr2=""> – Built for LLMs and AI workloads</span>. <a href="/ai-gateway/" data-astro-cid-3ef6ksr2="">Learn More</a> </div> <footer class="site-footer"> <div class="container"> <div class="footer-cols"><div>
+      <a class="logo" href="/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+      <p>
+        An open source project of the Apache Software Foundation.
+      </p>
+    </div> <div> <p class="footer-title">ASF</p> <ul> <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li> </ul> </div><div> <p class="footer-title">Community</p> <ul> <li><a href="https://github.com/apache/apisix">GitHub</a></li><li><a href="https://apisix.apache.org/docs/general/join/#join-the-slack-channel">Slack</a></li><li><a href="https://twitter.com/ApacheAPISIX">Twitter</a></li><li><a href="https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g">YouTube</a></li> </ul> </div><div> <p class="footer-title">Resources</p> <ul> <li><a href="/blog/">Blog</a></li><li><a href="/learning-center/">Learning Center</a></li><li><a href="/comparisons/">Comparisons</a></li><li><a href="/integrations/">Integrations</a></li><li><a href="/cookbooks/">Cookbooks</a></li><li><a href="/docs/general/events/">Events</a></li><li><a href="/blog/tags/case-studies/">Case Studies</a></li> </ul> </div><div> <p class="footer-title">More</p> <ul> <li><a href="/plugins/">Plugin Hub</a></li><li><a href="/downloads/">Downloads</a></li><li><a href="/team/">Team</a></li><li><a href="/contribute/">Contribute</a></li> </ul> </div> <div>
+      <p class="footer-title">Documentation</p>
+      <ul>
+        <li><a href="/docs/apisix/getting-started/README/">Apache APISIX®</a></li>
+        <li><a href="/docs/ingress-controller/overview/">Ingress Controller</a></li>
+      </ul>
+    </div></div> <p class="footer-legal">Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation.</p> </div> </footer> </body></html>

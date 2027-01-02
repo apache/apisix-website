@@ -1,0 +1,503 @@
+# API Gateway plugins
+
+Source: https://apisix.apache.org/plugins/
+
+Explore 100+ Apache APISIX plugins for authentication, security, traffic control, observability, serverless, and AI.
+
+## Traffic
+
+### [limit-req](https://apisix.apache.org/docs/apisix/plugins/limit-req/)
+
+The plugin limits request rate using the leaky bucket method
+
+### [limit-conn](https://apisix.apache.org/docs/apisix/plugins/limit-conn/)
+
+The plugin limits request concurrency
+
+### [limit-count](https://apisix.apache.org/docs/apisix/plugins/limit-count/)
+
+The plugin Limits request rate by a fixed number of requests in a given time window
+
+### [proxy-cache](https://apisix.apache.org/docs/apisix/plugins/proxy-cache/)
+
+The proxy-cache Plugin can be used to cache the response from the Upstream
+
+### [request-validation](https://apisix.apache.org/docs/apisix/plugins/request-validation/)
+
+The request-validation Plugin can be used to validate the requests before forwarding them to an Upstream service
+
+### [proxy-mirror](https://apisix.apache.org/docs/apisix/plugins/proxy-mirror/)
+
+The proxy-mirror Plugin can be used to mirror client requests
+
+### [api-breaker](https://apisix.apache.org/docs/apisix/plugins/api-breaker/)
+
+The api-breaker Plugin implements circuit breaker functionality to protect Upstream services
+
+### [traffic-split](https://apisix.apache.org/docs/apisix/plugins/traffic-split/)
+
+The traffic split plugin allows users to incrementally direct percentages of traffic between various upstreams
+
+### [request-id](https://apisix.apache.org/docs/apisix/plugins/request-id/)
+
+The request-id Plugin adds a unique ID to each request proxied through APISIX
+
+### [proxy-control](https://apisix.apache.org/docs/apisix/plugins/proxy-control/)
+
+The proxy-control Plugin dynamically controls the behavior of the NGINX proxy
+
+### [client-control](https://apisix.apache.org/docs/apisix/plugins/client-control/)
+
+The client-control Plugin can be used to dynamically control the behavior of NGINX to handle a client request, by setting the max size of the request body
+
+### [traffic-label](https://apisix.apache.org/docs/apisix/plugins/traffic-label/)
+
+The traffic-label Plugin evaluates labels on requests for traffic governance and routing
+
+### [graphql-limit-count](https://apisix.apache.org/docs/apisix/plugins/graphql-limit-count/)
+
+The graphql-limit-count Plugin limits GraphQL requests based on query complexity
+
+### [graphql-proxy-cache](https://apisix.apache.org/docs/apisix/plugins/graphql-proxy-cache/)
+
+The graphql-proxy-cache Plugin caches GraphQL query responses in memory or on disk
+
+### [oas-validator](https://apisix.apache.org/docs/apisix/plugins/oas-validator/)
+
+The oas-validator Plugin validates requests against an OpenAPI specification
+
+### [proxy-buffering](https://apisix.apache.org/docs/apisix/plugins/proxy-buffering/)
+
+The proxy-buffering Plugin disables NGINX proxy buffering per Route for streaming responses
+
+### [workflow](https://apisix.apache.org/docs/apisix/plugins/workflow/)
+
+The workflow plugin is used to introduce lua-resty-expr to provide complex traffic control features
+
+## Transformation
+
+### [response-rewrite](https://apisix.apache.org/docs/apisix/plugins/response-rewrite/)
+
+The response-rewrite Plugin rewrites the content returned by the Upstream and APISIX
+
+### [proxy-rewrite](https://apisix.apache.org/docs/apisix/plugins/proxy-rewrite/)
+
+The proxy-rewrite Plugin rewrites Upstream proxy information such as scheme, uri and host
+
+### [grpc-transcode](https://apisix.apache.org/docs/apisix/plugins/grpc-transcode/)
+
+The grpc-transcode Plugin converts between HTTP and gRPC requests
+
+### [grpc-web](https://apisix.apache.org/docs/apisix/plugins/grpc-web/)
+
+The grpc-web Plugin is a proxy Plugin that can process gRPC Web requests from JavaScript clients to a gRPC service
+
+### [body-transformer](https://apisix.apache.org/docs/apisix/plugins/body-transformer/)
+
+The body-transformer Plugin transforms request and response bodies between structured formats
+
+### [degraphql](https://apisix.apache.org/docs/apisix/plugins/degraphql/)
+
+The degraphql Plugin translates GraphQL queries into upstream REST requests
+
+### [exit-transformer](https://apisix.apache.org/docs/apisix/plugins/exit-transformer/)
+
+The exit-transformer Plugin transforms response bodies before APISIX sends them to the client
+
+### [fault-injection](https://apisix.apache.org/docs/apisix/plugins/fault-injection/)
+
+The fault-injection Plugin can be used to test the resiliency of your application. This Plugin will be executed before the other configured Plugins
+
+### [mocking](https://apisix.apache.org/docs/apisix/plugins/mocking/)
+
+The mocking Plugin is used for mocking an API. When executed, it returns random mock data in the format specified and the request is not forwarded to the Upstream
+
+### [error-page](https://apisix.apache.org/docs/apisix/plugins/error-page/)
+
+The error-page Plugin customizes response bodies for HTTP errors generated by APISIX
+
+### [request-decompress](https://apisix.apache.org/docs/apisix/plugins/request-decompress/)
+
+The request-decompress Plugin decompresses gzip or deflate request bodies before other Plugins process them
+
+### [attach-consumer-label](https://apisix.apache.org/docs/apisix/plugins/attach-consumer-label/)
+
+The attach-consumer-label Plugin injects labels from the authenticated consumer into the request context
+
+## Authentication
+
+### [key-auth](https://apisix.apache.org/docs/apisix/plugins/key-auth/)
+
+An authentication plugin that needs to work with a Consumer to add key authentication to your Services
+
+### [jwt-auth](https://apisix.apache.org/docs/apisix/plugins/jwt-auth/)
+
+An authentication plugin that needs to work with a Consumer to securely authenticate a valid user requesting access
+
+### [basic-auth](https://apisix.apache.org/docs/apisix/plugins/basic-auth/)
+
+An authentication plugin that needs to work with a Consumer to add Basic Authentication to a Service or a Route
+
+### [authz-keycloak](https://apisix.apache.org/docs/apisix/plugins/authz-keycloak/)
+
+An authorization plugin that can be used to add authentication with Keycloak Identity Server
+
+### [authz-casdoor](https://apisix.apache.org/docs/apisix/plugins/authz-casdoor/)
+
+An authorization plugin that can be used to add centralized authentication with Casdoor
+
+### [wolf-rbac](https://apisix.apache.org/docs/apisix/plugins/wolf-rbac/)
+
+An authorization plugin providing a role-based access control system with wolf to a Route or a Service
+
+### [openid-connect](https://apisix.apache.org/docs/apisix/plugins/openid-connect/)
+
+An authentication plugin that provides authentication and introspection capability to APISIX
+
+### [cas-auth](https://apisix.apache.org/docs/apisix/plugins/cas-auth/)
+
+An authorization plugin can be used to access CAS (Central Authentication Service 2.0) IdP (Identity Provider) to do authentication, from the SP (service provider) perspective
+
+### [hmac-auth](https://apisix.apache.org/docs/apisix/plugins/hmac-auth/)
+
+An authentication plugin that needs to work with a Consumer to establish the integrity of incoming requests
+
+### [authz-casbin](https://apisix.apache.org/docs/apisix/plugins/authz-casbin/)
+
+An authorization plugin based on Lua Casbin supporting various access control models
+
+### [ldap-auth](https://apisix.apache.org/docs/apisix/plugins/ldap-auth/)
+
+An authorization plugin can be used to add LDAP authentication to a Route or a Service
+
+### [jwe-decrypt](https://apisix.apache.org/docs/apisix/plugins/jwe-decrypt/)
+
+The jwe-decrypt Plugin decrypts JWE tokens in incoming requests
+
+### [multi-auth](https://apisix.apache.org/docs/apisix/plugins/multi-auth/)
+
+The multi-auth Plugin supports multiple authentication methods on the same Route or Service
+
+### [opa](https://apisix.apache.org/docs/apisix/plugins/opa/)
+
+An authorization plugin can be used to integrate with Open Policy Agent
+
+### [forward-auth](https://apisix.apache.org/docs/apisix/plugins/forward-auth/)
+
+The forward-auth Plugin implements a classic external authentication model
+
+### [dingtalk-auth](https://apisix.apache.org/docs/apisix/plugins/dingtalk-auth/)
+
+The dingtalk-auth Plugin authenticates requests through the DingTalk OAuth 2.0 flow
+
+### [feishu-auth](https://apisix.apache.org/docs/apisix/plugins/feishu-auth/)
+
+The feishu-auth Plugin authenticates requests through the Feishu OAuth 2.0 flow
+
+### [ldap-auth-advanced](https://apisix.apache.org/docs/apisix/plugins/ldap-auth-advanced/)
+
+The ldap-auth-advanced Plugin authenticates users against LDAP using search-then-bind
+
+### [saml-auth](https://apisix.apache.org/docs/apisix/plugins/saml-auth/)
+
+The saml-auth Plugin enables SAML 2.0 authentication for API Routes
+
+## Security
+
+### [cors](https://apisix.apache.org/docs/apisix/plugins/cors/)
+
+The plugin can help you enable CORS easily
+
+### [uri-blocker](https://apisix.apache.org/docs/apisix/plugins/uri-blocker/)
+
+The plugin intercepts user requests with a set of block_rules
+
+### [ip-restriction](https://apisix.apache.org/docs/apisix/plugins/ip-restriction/)
+
+The plugin allows you to restrict access to a Service or a Route by either whitelisting or blacklisting IP addresses
+
+### [ua-restriction](https://apisix.apache.org/docs/apisix/plugins/ua-restriction/)
+
+The plugin allows you to restrict access to a Route or Service based on the User-Agent header with an allowlist and a denylist
+
+### [referer-restriction](https://apisix.apache.org/docs/apisix/plugins/referer-restriction/)
+
+The plugin can be used to restrict access to a Service or a Route by whitelisting/blacklisting the Referer request header
+
+### [consumer-restriction](https://apisix.apache.org/docs/apisix/plugins/consumer-restriction/)
+
+The plugin makes corresponding access restrictions based on different objects selected
+
+### [csrf](https://apisix.apache.org/docs/apisix/plugins/csrf/)
+
+Based on the Double Submit Cookie way, protect your API from CSRF attacks
+
+### [chaitin-waf](https://apisix.apache.org/docs/apisix/plugins/chaitin-waf/)
+
+The chaitin-waf Plugin integrates Chaitin SafeLine WAF inspection with APISIX
+
+### [public-api](https://apisix.apache.org/docs/apisix/plugins/public-api/)
+
+The public-api Plugin is used for exposing an API endpoint through a general HTTP API router
+
+### [acl](https://apisix.apache.org/docs/apisix/plugins/acl/)
+
+The acl Plugin applies label-based access control to API routes using Consumer labels or external user attributes
+
+### [gm](https://apisix.apache.org/docs/apisix/plugins/gm/)
+
+The gm Plugin enables Guomi cryptographic algorithms in APISIX TLS processing
+
+### [data-mask](https://apisix.apache.org/docs/apisix/plugins/data-mask/)
+
+The data-mask Plugin redacts sensitive request fields before they appear in access logs or logger plugins
+
+## AI
+
+### [ai-proxy](https://apisix.apache.org/docs/apisix/plugins/ai-proxy/)
+
+The ai-proxy Plugin simplifies proxying requests to LLM providers compatible with the OpenAI API format
+
+### [ai-proxy-multi](https://apisix.apache.org/docs/apisix/plugins/ai-proxy-multi/)
+
+The ai-proxy-multi Plugin extends ai-proxy with load balancing, retries, fallbacks, and health checks for LLM providers
+
+### [ai-request-rewrite](https://apisix.apache.org/docs/apisix/plugins/ai-request-rewrite/)
+
+The ai-request-rewrite Plugin rewrites client requests with LLM-generated content before proxying upstream
+
+### [ai-rate-limiting](https://apisix.apache.org/docs/apisix/plugins/ai-rate-limiting/)
+
+The ai-rate-limiting Plugin limits LLM usage by tracking and throttling token consumption
+
+### [ai-prompt-decorator](https://apisix.apache.org/docs/apisix/plugins/ai-prompt-decorator/)
+
+The ai-prompt-decorator Plugin prepends and appends predefined prompts to user input
+
+### [ai-prompt-template](https://apisix.apache.org/docs/apisix/plugins/ai-prompt-template/)
+
+The ai-prompt-template Plugin applies predefined prompt templates and accepts values for declared variables
+
+### [ai-prompt-guard](https://apisix.apache.org/docs/apisix/plugins/ai-prompt-guard/)
+
+The ai-prompt-guard Plugin validates prompts against allow and deny patterns before forwarding them to LLM services
+
+### [ai-aws-content-moderation](https://apisix.apache.org/docs/apisix/plugins/ai-aws-content-moderation/)
+
+The ai-aws-content-moderation Plugin uses AWS Comprehend to detect and block toxic request content
+
+### [ai-aliyun-content-moderation](https://apisix.apache.org/docs/apisix/plugins/ai-aliyun-content-moderation/)
+
+The ai-aliyun-content-moderation Plugin uses Alibaba Cloud content moderation to inspect and block unsafe requests
+
+### [ai-rag](https://apisix.apache.org/docs/apisix/plugins/ai-rag/)
+
+The ai-rag Plugin adds retrieval-augmented generation by fetching relevant context from external data sources
+
+### [openapi-to-mcp](https://apisix.apache.org/docs/apisix/plugins/openapi-to-mcp/)
+
+The openapi-to-mcp Plugin exposes operations from an OpenAPI document as MCP tools served by APISIX
+
+### [ai-cache](https://apisix.apache.org/docs/apisix/plugins/ai-cache/)
+
+The ai-cache Plugin caches LLM responses in Redis to reduce repeated upstream token cost and latency
+
+### [ai-lakera-guard](https://apisix.apache.org/docs/apisix/plugins/ai-lakera-guard/)
+
+The ai-lakera-guard Plugin scans LLM traffic with Lakera Guard and blocks or alerts on unsafe content
+
+## Observability
+
+### [zipkin](https://apisix.apache.org/docs/apisix/plugins/zipkin/)
+
+Zipkin is an OpenTracing plugin
+
+### [skywalking](https://apisix.apache.org/docs/apisix/plugins/skywalking/)
+
+Skywalking uses its native Nginx LUA tracer to provide tracing, topology analysis, and metrics from service and URI perspective
+
+### [opentelemetry](https://apisix.apache.org/docs/apisix/plugins/opentelemetry/)
+
+The opentelemetry Plugin can be used to report tracing data according to the OpenTelemetry specification
+
+### [prometheus](https://apisix.apache.org/docs/apisix/plugins/prometheus/)
+
+The plugin exposes metrics in Prometheus Exposition format
+
+### [node-status](https://apisix.apache.org/docs/apisix/plugins/node-status/)
+
+The node-status Plugin can be used to get the status of requests to APISIX by exposing an API endpoint
+
+### [datadog](https://apisix.apache.org/docs/apisix/plugins/datadog/)
+
+Datadog is a monitoring plugin built into Apache APISIX to push metrics of different services into DatadogHQ via a locally run Datadog agent.
+
+### [http-logger](https://apisix.apache.org/docs/apisix/plugins/http-logger/)
+
+The http-logger Plugin pushes log data to HTTP and HTTPS servers
+
+### [skywalking-logger](https://apisix.apache.org/docs/apisix/plugins/skywalking-logger/)
+
+The skywalking-logger Plugin can be used to push access log data to SkyWalking OAP server of HTTP
+
+### [tcp-logger](https://apisix.apache.org/docs/apisix/plugins/tcp-logger/)
+
+Tcp-logger pushes Log data requests to TCP servers
+
+### [kafka-logger](https://apisix.apache.org/docs/apisix/plugins/kafka-logger/)
+
+Kafka-logger is a plugin which works as a Kafka client driver for the ngx_lua nginx module
+
+### [rocketmq-logger](https://apisix.apache.org/docs/apisix/plugins/rocketmq-logger/)
+
+The rocketmq-logger Plugin provides the ability to push logs as JSON objects to your RocketMQ clusters
+
+### [udp-logger](https://apisix.apache.org/docs/apisix/plugins/udp-logger/)
+
+Udp-logger pushes Log data requests to UDP servers
+
+### [clickhouse-logger](https://apisix.apache.org/docs/apisix/plugins/clickhouse-logger/)
+
+The clickhouse-logger Plugin is used to push logs to ClickHouse database
+
+### [syslog](https://apisix.apache.org/docs/apisix/plugins/syslog/)
+
+The syslog Plugin pushes log data to Syslog
+
+### [log-rotate](https://apisix.apache.org/docs/apisix/plugins/log-rotate/)
+
+The log-rotate Plugin is used to keep rotating access and error log files in the log directory at regular intervals
+
+### [error-log-logger](https://apisix.apache.org/docs/apisix/plugins/error-log-logger/)
+
+Error-log-logger is a plugin which pushes the log data of APISIX's error.log to TCP servers
+
+### [sls-logger](https://apisix.apache.org/docs/apisix/plugins/sls-logger/)
+
+The sls-logger Plugin pushes log data to Alibaba Cloud Log Service with RFC 5424
+
+### [google-cloud-logging](https://apisix.apache.org/docs/apisix/plugins/google-cloud-logging/)
+
+google-cloud-logging plugin is used to send the access log of Apache APISIX to the Google Cloud Logging Service
+
+### [splunk-hec-logging](https://apisix.apache.org/docs/apisix/plugins/splunk-hec-logging/)
+
+The splunk-hec-logging Plugin is used to forward logs to Splunk HTTP Event Collector (HEC) for analysis and storage
+
+### [file-logger](https://apisix.apache.org/docs/apisix/plugins/file-logger/)
+
+The file-logger Plugin is used to push log streams to a specific location
+
+### [loggly](https://apisix.apache.org/docs/apisix/plugins/loggly/)
+
+The loggly Plugin is used to forward logs to SolarWinds Loggly for analysis and storage
+
+### [loki-logger](https://apisix.apache.org/docs/apisix/plugins/loki-logger/)
+
+The loki-logger Plugin pushes access logs to Grafana Loki
+
+### [elasticsearch-logger](https://apisix.apache.org/docs/apisix/plugins/elasticsearch-logger/)
+
+The elasticsearch-logger Plugin is used to forward logs to Elasticsearch for analysis and storage
+
+### [tencent-cloud-cls](https://apisix.apache.org/docs/apisix/plugins/tencent-cloud-cls/)
+
+The tencent-cloud-cls Plugin uses TencentCloud CLSAPI to forward APISIX logs to your topic
+
+### [lago](https://apisix.apache.org/docs/apisix/plugins/lago/)
+
+The lago Plugin reports usage and billing events to Lago
+
+## Serverless
+
+### [serverless](https://apisix.apache.org/docs/apisix/plugins/serverless/)
+
+There are two serverless Plugins in APISIX: serverless-pre-function and serverless-post-function.
+
+### [azure-functions](https://apisix.apache.org/docs/apisix/plugins/azure-functions/)
+
+The azure-functions Plugin is used to integrate APISIX with Azure Serverless Function as a dynamic upstream to proxy all requests for a particular URI to the Microsoft Azure Cloud
+
+### [openwhisk](https://apisix.apache.org/docs/apisix/plugins/openwhisk/)
+
+The openwhisk Plugin is used to integrate APISIX with the Apache OpenWhisk serverless platform
+
+### [aws-lambda](https://apisix.apache.org/docs/apisix/plugins/aws-lambda/)
+
+The aws-lambda Plugin is used for integrating APISIX with AWS Lambda as a dynamic upstream to proxy all requests for a particular URI to the AWS Cloud
+
+### [openfunction](https://apisix.apache.org/docs/apisix/plugins/openfunction/)
+
+The openfunction Plugin is used to integrate APISIX with CNCF OpenFunction serverless platform
+
+## Other protocols
+
+### [dubbo-proxy](https://apisix.apache.org/docs/apisix/plugins/dubbo-proxy/)
+
+The dubbo-proxy Plugin allows you to proxy HTTP requests to Apache Dubbo
+
+### [http-dubbo](https://apisix.apache.org/docs/apisix/plugins/http-dubbo/)
+
+The http-dubbo Plugin proxies HTTP requests to Apache Dubbo services
+
+### [mqtt-proxy](https://apisix.apache.org/docs/apisix/plugins/mqtt-proxy/)
+
+The mqtt-proxy Plugin is used for dynamic load balancing with client_id of MQTT. It only works in stream mode
+
+### [kafka-proxy](https://apisix.apache.org/docs/apisix/plugins/kafka-proxy/)
+
+The kafka-proxy plugin can be used to configure advanced parameters for the kafka upstream of Apache APISIX, such as SASL authentication
+
+### [websocket-proxy](https://apisix.apache.org/docs/apisix/plugins/websocket-proxy/)
+
+The websocket-proxy Plugin controls the maximum WebSocket frame size for ws and wss Routes
+
+## General
+
+### [batch-requests](https://apisix.apache.org/docs/apisix/plugins/batch-requests/)
+
+The batch-requests plugin accepts multiple requests, sends them from APISIX via HTTP pipelining, and returns an aggregated response to the client
+
+### [redirect](https://apisix.apache.org/docs/apisix/plugins/redirect/)
+
+The redirect Plugin can be used to configure redirects
+
+### [echo](https://apisix.apache.org/docs/apisix/plugins/echo/)
+
+The echo Plugin is to help users understand how they can develop an APISIX Plugin
+
+### [gzip](https://apisix.apache.org/docs/apisix/plugins/gzip/)
+
+The gzip Plugin dynamically sets the behavior of gzip in Nginx
+
+### [brotli](https://apisix.apache.org/docs/apisix/plugins/brotli/)
+
+The brotli Plugin dynamically configures Brotli compression in NGINX
+
+### [real-ip](https://apisix.apache.org/docs/apisix/plugins/real-ip/)
+
+The real-ip Plugin is used to dynamically change the client's IP address and port as seen by APISIX
+
+### [server-info](https://apisix.apache.org/docs/apisix/plugins/server-info/)
+
+The server-info Plugin periodically reports basic server information to etcd
+
+### [inspect](https://apisix.apache.org/docs/apisix/plugins/inspect/)
+
+The inspect Plugin exposes runtime inspection information for APISIX
+
+### [ext-plugin-pre-req](https://apisix.apache.org/docs/apisix/plugins/ext-plugin-pre-req/)
+
+The ext-plugin-pre-req Plugin is for running specific external Plugins in the Plugin Runner before executing the built-in Lua Plugins
+
+### [ext-plugin-post-req](https://apisix.apache.org/docs/apisix/plugins/ext-plugin-post-req/)
+
+ext-plugin-post-req differs from the ext-plugin-pre-req Plugin in that it runs after executing the built-in Lua Plugins and before proxying to the Upstream
+
+### [ext-plugin-post-resp](https://apisix.apache.org/docs/apisix/plugins/ext-plugin-post-resp/)
+
+The ext-plugin-post-resp Plugin is for running specific external Plugins in the Plugin Runner before executing the built-in Lua Plugins
+
+### [ocsp-stapling](https://apisix.apache.org/docs/apisix/plugins/ocsp-stapling/)
+
+The ocsp-stapling Plugin enables dynamic OCSP stapling for TLS certificates

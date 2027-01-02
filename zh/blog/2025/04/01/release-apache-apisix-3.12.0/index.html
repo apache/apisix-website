@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Apache APISIX 3.12.0 正式发布 | Apache APISIX</title><meta name="description" content="Apache APISIX 3.12.0 版本于 2025 年 4 月 1 日发布。该版本带来了一系列新功能、修复、以及相关用户体验优化。"><meta name="robots" content="index,follow"><link rel="canonical" href="https://apisix.apache.org/zh/blog/2025/04/01/release-apache-apisix-3.12.0/"><link rel="alternate" hreflang="en" href="https://apisix.apache.org/blog/2025/04/01/release-apache-apisix-3.12.0/"><link rel="alternate" hreflang="zh" href="https://apisix.apache.org/zh/blog/2025/04/01/release-apache-apisix-3.12.0/"><link rel="alternate" hreflang="x-default" href="https://apisix.apache.org/blog/2025/04/01/release-apache-apisix-3.12.0/"><link rel="alternate" type="text/markdown" href="https://apisix.apache.org/zh/blog/2025/04/01/release-apache-apisix-3.12.0/index.md"><link rel="icon" href="https://static.apiseven.com/202202/favicon.png"><link rel="sitemap" type="application/xml" href="/zh/sitemap.xml"><meta property="og:type" content="article"><meta property="og:title" content="Apache APISIX 3.12.0 正式发布 | Apache APISIX"><meta property="og:description" content="Apache APISIX 3.12.0 版本于 2025 年 4 月 1 日发布。该版本带来了一系列新功能、修复、以及相关用户体验优化。"><meta property="og:url" content="https://apisix.apache.org/zh/blog/2025/04/01/release-apache-apisix-3.12.0/"><meta property="og:site_name" content="Apache APISIX"><meta property="og:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apacheapisix"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"BlogPosting","headline":"Apache APISIX 3.12.0 正式发布","description":"Apache APISIX 3.12.0 版本于 2025 年 4 月 1 日发布。该版本带来了一系列新功能、修复、以及相关用户体验优化。","datePublished":"2025-04-01","author":{"@type":"Person","name":"Ashish Tiwari"},"publisher":{"@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org"},"mainEntityOfPage":"https://apisix.apache.org/zh/blog/2025/04/01/release-apache-apisix-3.12.0/"}]</script><script data-analytics="matomo">/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+</script><link rel="stylesheet" href="/_astro/Base.B_OgBLQo.css"><link rel="stylesheet" href="/marketing/site.css"><link rel="stylesheet" href="/marketing/resources.css"><script defer="" src="/marketing/site.js"></script></head> <body>  <a class="skip" href="#main">跳到主要内容</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="logo" href="/zh/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+        <nav aria-label="主导航" id="nav">
+          <details class="menu">
+            <summary>网关<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/zh/api-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 20v-2c0-3 2-5 5-5h4c3 0 5-1 5-5V4M15 8l4-4 4 4M5 13V4M1 8l4-4 4 4"></path>
+  </svg>API 网关</a><a href="/zh/ai-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 1v6m-3-3h6M20 17v4m-2-2h4"></path>
+  </svg>AI 网关</a><a href="/zh/ingress-controller/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Ingress Controller</a><a href="/zh/integrations/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"></path>
+  </svg>集成</a>
+            </div>
+          </details>
+          <a href="/zh/docs/">文档</a><a href="/zh/plugins/">插件</a><a href="/zh/comparisons/">对比</a>
+          <details class="menu">
+            <summary>资源<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/zh/learning-center/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>学习中心</a><a href="/zh/blog/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6c-4-2-7-2-10-1v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6-1-10 1Zm0 0v14"></path>
+  </svg>博客</a><a href="/zh/cookbooks/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 6 6 6-6 6m9 0h7"></path>
+  </svg>实践指南</a><a href="/zh/downloads/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>下载</a><a href="/zh/team/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20v-1a6 6 0 0 1 6-6h1a6 6 0 0 1 6 6v1M9.5 3a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8ZM16 3c4 0 4 7 0 7m1 3q5 1 5 7"></path>
+  </svg>团队</a><a href="/zh/contribute/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg>参与贡献</a>
+            </div>
+          </details>
+        </nav>
+        <div class="tools">
+          <button aria-label="搜索" aria-haspopup="dialog" class="search" data-search="" disabled="">
+            <svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg><span>搜索</span><kbd>⌘ K</kbd>
+          </button>
+          <details class="menu lang">
+            <summary>
+              <svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm0 0C6.6 7 6.6 17 12 22 17.4 17 17.4 7 12 2ZM2 12h20"></path>
+  </svg><span class="sr">语言</span><svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg>
+            </summary>
+            <div>
+              <a href="/blog/2025/04/01/release-apache-apisix-3.12.0/" lang="en">English</a><a href="/zh/blog/2025/04/01/release-apache-apisix-3.12.0/" lang="zh-CN">简体中文</a>
+            </div>
+          </details>
+          <a aria-label="GitHub" class="source-link" href="https://github.com/apache/apisix"><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg></a><a class="download" href="/zh/downloads/"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>下载</a><button aria-controls="nav" aria-expanded="false" aria-label="菜单" class="toggle">
+            <svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6h18M3 12h18M3 18h18"></path>
+  </svg><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 5l14 14M19 5 5 19"></path>
+  </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <dialog class="lookup" aria-label="站内搜索">
+      <div class="lookup-input">
+        <svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg>
+        <input aria-label="搜索页面" role="combobox" aria-controls="site-search-list" aria-autocomplete="list" aria-expanded="false" maxlength="120" autocomplete="off" placeholder="搜索文档、插件与对比文章" type="search"><button aria-label="关闭">Esc</button>
+      </div>
+      <div class="lookup-scopes" role="group" aria-label="搜索范围">
+        <button data-scope="all" aria-pressed="true">全站</button><button data-scope="apisix" aria-pressed="false">APISIX</button><button data-scope="ingress" aria-pressed="false">Ingress</button><button data-scope="plugin" aria-pressed="false">插件</button>
+        <span aria-live="polite"></span>
+      </div>
+      <div class="results" id="site-search-list" role="listbox" aria-label="搜索结果"></div>
+      <div role="status" class="lookup-empty" hidden=""></div>
+      <div class="lookup-footer">
+        <kbd>↑</kbd><kbd>↓</kbd>选择 <kbd>↵</kbd>打开
+        <kbd>Esc</kbd>关闭
+      </div>
+    </dialog> <main id="main">  <div class="container article-wrap with-rails"> <aside class="article-side">  <p class="side-title">标签</p> <div class="tag-row"> <a class="tag" href="/zh/blog/tags/community/">Community</a> </div>  <a class="cta-link side-back" href="/zh/blog/">← 所有文章</a> </aside> <article class="prose"> <header class="article-header"><a class="article-md" href="/zh/blog/2025/04/01/release-apache-apisix-3.12.0/index.md">Markdown<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg></a> <h1>Apache APISIX 3.12.0 正式发布</h1> <p class="article-meta"> <time datetime="2025-04-01">2025年4月1日</time> · Ashish Tiwari  · 约 6 分钟 </p> <div class="tag-row header-tags"> <a class="tag" href="/zh/blog/tags/community/">Community</a> </div> <details class="toc-inline"> <summary>本页目录</summary> <ul> <li class=""><a href="#重大变更">重大变更</a></li><li class="d3"><a href="#重构-ai-proxy-插件">重构 ai-proxy 插件</a></li><li class="d3"><a href="#用-plugin-metadata-替换-opentelemetry-插件属性">用 plugin metadata 替换 opentelemetry 插件属性</a></li><li class="d3"><a href="#为-prometheus-指标添加过期时间">为 Prometheus 指标添加过期时间</a></li><li class="d3"><a href="#删除-workflow-插件中-case-的要求">删除 workflow 插件中 case 的要求</a></li><li class=""><a href="#新功能">新功能</a></li><li class="d3"><a href="#在-ai-proxy-插件中支持代理到嵌入模型">在 ai-proxy 插件中支持代理到嵌入模型</a></li><li class="d3"><a href="#添加-ai-proxy-multi-插件">添加 ai-proxy-multi 插件</a></li><li class="d3"><a href="#添加-ai-rate-limiting-插件">添加 ai-rate-limiting 插件</a></li><li class="d3"><a href="#添加-ai-prompt-guard-插件">添加 ai-prompt-guard 插件</a></li><li class="d3"><a href="#添加-ai-rag-插件">添加 ai-rag 插件</a></li><li class="d3"><a href="#添加-ai-content-moderation-插件">添加 ai-content-moderation 插件</a></li><li class="d3"><a href="#支持在-ssl_trusted_certificate-中使用系统提供的证书">支持在 ssl_trusted_certificate 中使用系统提供的证书</a></li><li class="d3"><a href="#支持在插件中执行自定义逻辑">支持在插件中执行自定义逻辑</a></li><li class="d3"><a href="#支持匿名消费者">支持匿名消费者</a></li><li class="d3"><a href="#在-openid-connect-插件中添加-valid_issuers-属性">在 openid-connect 插件中添加 valid_issuers 属性</a></li><li class="d3"><a href="#在-jwt-auth-插件中将-jwt-存储在请求上下文中">在 jwt-auth 插件中将 JWT 存储在请求上下文中</a></li><li class="d3"><a href="#支持在-jwt-auth-插件中配置-key_claim_name">支持在 jwt-auth 插件中配置 key_claim_name</a></li><li class="d3"><a href="#自定义速率限制响应标头名称">自定义速率限制响应标头名称</a></li><li class="d3"><a href="#在-body-transformer-插件中支持多部分内容类型">在 body-transformer 插件中支持多部分内容类型</a></li><li class=""><a href="#其他变更">其他变更</a></li><li class=""><a href="#变更日志">变更日志</a></li> </ul> </details> </header>  <p>我们很高兴地宣布 Apache APISIX 3.12.0 版本已经发布，带来了一系列新功能、修复、以及相关用户体验优化。</p>
+<!--truncate-->
+<p>本次新版本增加了许多新功能，包括几个 AI 插件、<code>openid-connect</code> 插件中对有效发行者的支持、速率限制响应头名称自定义的支持等等。</p>
+<p>此外，该版本还包含了一些重要的变更。如果您发现这些变更会对您的使用产生影响，请进行相应的计划升级。</p>
+<h2 id="重大变更">重大变更</h2>
+<h3 id="重构-ai-proxy-插件">重构 <code>ai-proxy</code> 插件</h3>
+<p><code>ai-proxy</code> 插件已重构，以提高可维护性和性能。更改包括不需要上游配置、删除架构中的最大超时以及支持各种提供商，包括 <code>openai</code>、<code>deepseek</code> 和 <code>openai-compatible</code>。</p>
+<p>有关更多信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/12030">#12030</a>、<a href="https://github.com/apache/apisix/pull/12055">#12055</a> 和 <a href="https://github.com/apache/apisix/pull/12004">#12004</a>。</p>
+<h3 id="用-plugin-metadata-替换-opentelemetry-插件属性">用 plugin metadata 替换 <code>opentelemetry</code> 插件属性</h3>
+<p>插件属性 <code>batch_span_processor</code>、<code>collector</code>、<code>trace_id_source</code>、<code>resource</code> 和 <code>set_ngx_var</code> 配置现已从配置文件迁移到 plugin metadata。</p>
+<p>有关详细信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/11940">#11940</a>。</p>
+<h3 id="为-prometheus-指标添加过期时间">为 Prometheus 指标添加过期时间</h3>
+<p>在之前的版本中，Prometheus 指标不会过期。APISIX 现在确保所有 Prometheus 指标都有过期时间，以防止陈旧数据累积。您可以在配置文件中自定义指标过期时间。依赖 Prometheus 的用户应该会看到更高效的存储使用率。</p>
+<p>有关更多信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/11838">#11838</a>。</p>
+<h3 id="删除-workflow-插件中-case-的要求">删除 <code>workflow</code> 插件中 <code>case</code> 的要求</h3>
+<p><code>workflow</code> 插件现在不强制将 <code>case</code> 作为必需属性。</p>
+<p>有关更多信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/11787">#11787</a>。</p>
+<h2 id="新功能">新功能</h2>
+<h3 id="在-ai-proxy-插件中支持代理到嵌入模型">在 <code>ai-proxy</code> 插件中支持代理到嵌入模型</h3>
+<p>APISIX 现在除了代理到 LLM 模型外，还支持代理到嵌入模型。</p>
+<p>有关更多信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/12062">#12062</a>。</p>
+<h3 id="添加-ai-proxy-multi-插件">添加 <code>ai-proxy-multi</code> 插件</h3>
+<p>引入了 <code>ai-proxy-multi</code> 插件，以支持多个 LLM 实例之间的负载平衡，增强容错能力。该插件可与 <code>ai-rate-limiting</code> 一起使用，以实现特定实例的速率限制。</p>
+<p>有关更多信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/11986">#11986</a>。</p>
+<h3 id="添加-ai-rate-limiting-插件">添加 <code>ai-rate-limiting</code> 插件</h3>
+<p><code>ai-rate-limiting</code> 插件引入了 LLM 实例特定的速率限制策略，允许根据工作负载需求对 API 使用进行细粒度控制。这有助于防止过度资源消耗，同时保持最佳模型性能。</p>
+<p>有关更多信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/12037">#12037</a> 和 <a href="https://github.com/apache/apisix/pull/12047">#12047</a>。</p>
+<h3 id="添加-ai-prompt-guard-插件">添加 <code>ai-prompt-guard</code> 插件</h3>
+<p>新的 <code>ai-prompt-guard</code> 插件通过过滤有害或不需要的提示，为 LLM 生成的响应提供安全性和内容审核。此功能在需要输入清理以防止滥用 LLM 的应用程序中很有用。</p>
+<p>有关更多信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/12008">#12008</a>。</p>
+<h3 id="添加-ai-rag-插件">添加 <code>ai-rag</code> 插件</h3>
+<p><code>ai-rag</code> 插件通过将外部知识检索与 LLM 响应集成，支持检索增强生成 (RAG) 工作流。这通过合并相关事实数据来增强 LLM 生成的内容。</p>
+<p>有关更多信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/11568">#11568</a>。</p>
+<h3 id="添加-ai-content-moderation-插件">添加 <code>ai-content-moderation</code> 插件</h3>
+<p><code>ai-content-moderation</code> 插件与 AWS Comprehend 集成，通过过滤有害或不适当的 LLM 生成内容来帮助实施内容策略。这对于合规性和内容安全应用程序非常有用。</p>
+<p>有关更多信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/11541">#11541</a>。</p>
+<h3 id="支持在-ssl_trusted_certificate-中使用系统提供的证书">支持在 <code>ssl_trusted_certificate</code> 中使用系统提供的证书</h3>
+<p>APISIX 现在允许通过在配置文件中将 <code>ssl_trusted_certificate</code> 设置为系统来使用系统提供的 SSL 证书。这简化了使用系统提供的 CA 包的环境的证书管理。</p>
+<p>有关更多信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/11809">#11809</a>。</p>
+<h3 id="支持在插件中执行自定义逻辑">支持在插件中执行自定义逻辑</h3>
+<p>插件中引入了新的 <code>_meta.pre_function</code> 属性，允许在每个请求处理阶段之前执行自定义逻辑。此功能提供了对请求处理的更大控制，支持变量注册等预处理任务。</p>
+<p>有关更多信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/11793">#11793</a>。</p>
+<h3 id="支持匿名消费者">支持匿名消费者</h3>
+<p>APISIX 现在支持“匿名”消费者，可以在身份验证期间将其分配给与任何现有消费者都不匹配的请求。这对于某些端点需要允许未经身份验证的访问同时仍应用基于消费者的策略的场景特别有用。</p>
+<p>有关更多信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/11917">#11917</a>。</p>
+<h3 id="在-openid-connect-插件中添加-valid_issuers-属性">在 <code>openid-connect</code> 插件中添加 <code>valid_issuers</code> 属性</h3>
+<p><code>openid-connect</code> 插件现在支持 <code>valid_issuers</code> 属性，用于将受信任的 JWT 发行者列入白名单。如果未配置，插件将使用发现文档中返回的发行者进行验证。如果两者都缺失，则不会验证发行者。</p>
+<p>有关更多信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/12002">#12002</a>。</p>
+<h3 id="在-jwt-auth-插件中将-jwt-存储在请求上下文中">在 <code>jwt-auth</code> 插件中将 JWT 存储在请求上下文中</h3>
+<p>APISIX 现在支持在请求上下文中存储 JWT 令牌，允许其他插件访问令牌详细信息而无需重新解析它们。这提高了使用身份验证和授权插件时的效率。</p>
+<p>有关更多信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/11675">#11675</a>。</p>
+<h3 id="支持在-jwt-auth-插件中配置-key_claim_name">支持在 <code>jwt-auth</code> 插件中配置 <code>key_claim_name</code></h3>
+<p>JWT 身份验证插件现在允许自定义 <code>key_claim_name</code>，从而可以灵活地从 JWT 声明中提取用户标识符。</p>
+<p>有关更多信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/11772">#11772</a>。</p>
+<h3 id="自定义速率限制响应标头名称">自定义速率限制响应标头名称</h3>
+<p>用户现在可以自定义速率限制响应标头名称，从而可以灵活地向客户端公开速率限制信息。此更改有助于定制响应以满足特定的应用程序需求。</p>
+<p>有关更多信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/11831">#11831</a>。</p>
+<h3 id="在-body-transformer-插件中支持多部分内容类型">在 <code>body-transformer</code> 插件中支持多部分内容类型</h3>
+<p><code>body-transformer</code> 插件现在支持多部分请求，从而可以转换文件上传和其他多部分有效负载。</p>
+<p>有关详细信息，请参阅 PR <a href="https://github.com/apache/apisix/pull/11767">#11767</a>。</p>
+<h2 id="其他变更">其他变更</h2>
+<ul>
+<li>在 <code>multi-auth</code> 插件中，身份验证失败时返回错误而不是登录 (PR <a href="https://github.com/apache/apisix/pull/11775">#11775</a>)</li>
+<li>将每秒总请求数 (TPS) 面板添加到 Grafana 仪表板 (PR <a href="https://github.com/apache/apisix/pull/11692">#11692</a>)</li>
+<li>当检测到较低版本时重新同步 etcd 以确保数据一致性 (PR <a href="https://github.com/apache/apisix/pull/12015">#12015</a>)</li>
+<li>删除 <code>ai-proxy</code> 中的 <code>stream</code> 默认值以防止意外行为 (PR <a href="https://github.com/apache/apisix/pull/12013">#12013</a>)</li>
+<li>修复 <code>gRPC-web</code> 响应的两个尾部块，确保响应格式正确 (PR <a href="https://github.com/apache/apisix/pull/11988">#11988</a>)</li>
+<li>解决 <code>chaitin-waf</code> 插件中 <code>event_id</code> 为 nil 的问题，提高日志记录准确性 (PR <a href="https://github.com/apache/apisix/pull/11651">#11651</a>)</li>
+<li>修复更新 <code>upstream.nodes</code> 时的竞争条件，以防止出现意外行为 (PR <a href="https://github.com/apache/apisix/pull/11916">#11916</a>)</li>
+<li>确保 <code>upstream_obj.upstream</code> 不是字符串，以保持数据完整性 (PR <a href="https://github.com/apache/apisix/pull/11932">#11932</a>)</li>
+</ul>
+<h2 id="变更日志">变更日志</h2>
+<p>有关此版本的完整变更列表，请参阅 <a href="https://github.com/apache/apisix/blob/master/CHANGELOG.md#3120">CHANGELOG</a>。</p>  <footer class="article-footer"> <a class="cta-link" href="/zh/blog/">
+← 所有文章 </a> </footer> <nav class="post-nav" aria-label="更多文章"> <a class="post-nav-card" href="/zh/blog/2025/04/08/introducing-apisix-ai-gateway/"> <span class="post-nav-label">← 较新文章</span> <span class="post-nav-title">APISIX AI 网关介绍</span> </a> <a class="post-nav-card older" href="/zh/blog/2025/04/01/embrace-intelligent-api-management-with-ai-and-mcp/"> <span class="post-nav-label">较早文章 →</span> <span class="post-nav-title">APISIX-MCP：利用 AI + MCP 拥抱 API 智能化管理</span> </a> </nav> </article> <nav class="toc" aria-label="本页目录"> <p class="side-title">本页目录</p> <ul> <li class=""><a href="#重大变更">重大变更</a></li><li class="d3"><a href="#重构-ai-proxy-插件">重构 ai-proxy 插件</a></li><li class="d3"><a href="#用-plugin-metadata-替换-opentelemetry-插件属性">用 plugin metadata 替换 opentelemetry 插件属性</a></li><li class="d3"><a href="#为-prometheus-指标添加过期时间">为 Prometheus 指标添加过期时间</a></li><li class="d3"><a href="#删除-workflow-插件中-case-的要求">删除 workflow 插件中 case 的要求</a></li><li class=""><a href="#新功能">新功能</a></li><li class="d3"><a href="#在-ai-proxy-插件中支持代理到嵌入模型">在 ai-proxy 插件中支持代理到嵌入模型</a></li><li class="d3"><a href="#添加-ai-proxy-multi-插件">添加 ai-proxy-multi 插件</a></li><li class="d3"><a href="#添加-ai-rate-limiting-插件">添加 ai-rate-limiting 插件</a></li><li class="d3"><a href="#添加-ai-prompt-guard-插件">添加 ai-prompt-guard 插件</a></li><li class="d3"><a href="#添加-ai-rag-插件">添加 ai-rag 插件</a></li><li class="d3"><a href="#添加-ai-content-moderation-插件">添加 ai-content-moderation 插件</a></li><li class="d3"><a href="#支持在-ssl_trusted_certificate-中使用系统提供的证书">支持在 ssl_trusted_certificate 中使用系统提供的证书</a></li><li class="d3"><a href="#支持在插件中执行自定义逻辑">支持在插件中执行自定义逻辑</a></li><li class="d3"><a href="#支持匿名消费者">支持匿名消费者</a></li><li class="d3"><a href="#在-openid-connect-插件中添加-valid_issuers-属性">在 openid-connect 插件中添加 valid_issuers 属性</a></li><li class="d3"><a href="#在-jwt-auth-插件中将-jwt-存储在请求上下文中">在 jwt-auth 插件中将 JWT 存储在请求上下文中</a></li><li class="d3"><a href="#支持在-jwt-auth-插件中配置-key_claim_name">支持在 jwt-auth 插件中配置 key_claim_name</a></li><li class="d3"><a href="#自定义速率限制响应标头名称">自定义速率限制响应标头名称</a></li><li class="d3"><a href="#在-body-transformer-插件中支持多部分内容类型">在 body-transformer 插件中支持多部分内容类型</a></li><li class=""><a href="#其他变更">其他变更</a></li><li class=""><a href="#变更日志">变更日志</a></li> </ul> </nav> </div> <div class="container"> <section class="related-posts" aria-label="相关文章"> <h2>相关文章</h2> <div class="post-list"> <a class="post-card" href="/zh/blog/2026/12/31/2026-dec-monthly-report/"> <img class="cover" src="https://static.api7.ai/uploads/2026/12/31/pFwhkWSs_2026-12-monthly-report-cover-cn.webp" alt="" loading="lazy" decoding="async" width="640" height="360"> <div class="body"> <h3>2026 社区月报 (12.01 - 12.31)</h3> <p class="desc">Apache APISIX 新增 Coraza WAF 插件，支持在网关内检查请求并拦截攻击。用户退出登录时，OpenID Connect 插件可借助 Redis 撤销会话，使本次退出时提交的 Cookie 失效。新增的会话票据密钥共享功能还支持客户端切换节点后恢复 TLS 会话。</p> <p class="meta">2026年12月31日</p> </div> </a><a class="post-card" href="/zh/blog/2026/11/30/2026-nov-monthly-report/"> <img class="cover" src="https://static.api7.ai/uploads/2026/12/01/cKWe6rUv_2026-nov-monthly-report-cover-cn.webp" alt="" loading="lazy" decoding="async" width="640" height="360"> <div class="body"> <h3>2026 社区月报 (11.01 - 11.30)</h3> <p class="desc">Apache APISIX 2026 年 11 月支持配置请求头读取数量，为加密插件配置增加自描述标记，并强化 Eureka 服务发现和日志传输链路的证书校验。</p> <p class="meta">2026年11月30日</p> </div> </a><a class="post-card" href="/zh/blog/2026/11/20/release-apache-apisix-3.21.0/"> <div class="cover cover-fallback" aria-hidden="true"> <img src="/img/logo2.svg" alt="" width="64" height="64" loading="lazy"> <span>Community</span> </div> <div class="body"> <h3>Apache APISIX 3.21.0 正式发布</h3> <p class="desc">Apache APISIX 3.21.0 于 2026 年 11 月 20 日发布。该版本以安全为重点，包含 10 项 NGINX 安全修复，并加强 Admin API 密钥校验，避免配置校验和插件执行日志记录敏感值，同时提升上游恢复和日志投递的可靠性。</p> <p class="meta">2026年11月20日 · Ming Wen</p> </div> </a> </div> </section> </div> </main><div class="announcement" data-astro-cid-3ef6ksr2="">
+🤔 Introducing APISIX AI Gateway<span class="ann-detail" data-astro-cid-3ef6ksr2=""> – Built for LLMs and AI workloads</span>. <a href="/zh/ai-gateway/" data-astro-cid-3ef6ksr2="">Learn More</a> </div> <footer class="site-footer"> <div class="container"> <div class="footer-cols"><div>
+      <a class="logo" href="/zh/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+      <p>
+        Apache 软件基金会的开源项目。
+      </p>
+    </div> <div> <p class="footer-title">ASF</p> <ul> <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li> </ul> </div><div> <p class="footer-title">Community</p> <ul> <li><a href="https://github.com/apache/apisix">GitHub</a></li><li><a href="https://apisix.apache.org/docs/general/join/#join-the-slack-channel">Slack</a></li><li><a href="https://twitter.com/ApacheAPISIX">Twitter</a></li><li><a href="https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g">YouTube</a></li> </ul> </div><div> <p class="footer-title">Resources</p> <ul> <li><a href="/zh/blog/">Blog</a></li><li><a href="/zh/learning-center/">Learning Center</a></li><li><a href="/zh/comparisons/">Comparisons</a></li><li><a href="/zh/integrations/">Integrations</a></li><li><a href="/zh/cookbooks/">Cookbooks</a></li><li><a href="/zh/docs/general/events/">Events</a></li><li><a href="/zh/blog/tags/case-studies/">Case Studies</a></li> </ul> </div><div> <p class="footer-title">More</p> <ul> <li><a href="/zh/plugins/">Plugin Hub</a></li><li><a href="/zh/downloads/">Downloads</a></li><li><a href="/zh/team/">Team</a></li><li><a href="/zh/contribute/">Contribute</a></li> </ul> </div> <div>
+      <p class="footer-title">文档</p>
+      <ul>
+        <li><a href="/zh/docs/apisix/getting-started/README/">Apache APISIX®</a></li>
+        <li><a href="/zh/docs/ingress-controller/overview/">Ingress Controller</a></li>
+      </ul>
+    </div></div> <p class="footer-legal">Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation.</p> </div> </footer> </body></html>

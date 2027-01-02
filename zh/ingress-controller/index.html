@@ -1,0 +1,643 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kubernetes Ingress Controller | Apache APISIX</title><meta name="description" content="使用 Apache APISIX Ingress Controller，通过 Ingress、Gateway API 或 APISIX CRD 发布服务，共享插件策略，自动跟踪 Pod 变化。"><meta name="robots" content="index,follow"><link rel="canonical" href="https://apisix.apache.org/zh/ingress-controller/"><link rel="icon" href="/assets/apisix.svg"><link rel="sitemap" type="application/xml" href="/zh/sitemap.xml"><meta property="og:type" content="website"><meta property="og:title" content="Kubernetes Ingress Controller | Apache APISIX"><meta property="og:description" content="使用 Apache APISIX Ingress Controller，通过 Ingress、Gateway API 或 APISIX CRD 发布服务，共享插件策略，自动跟踪 Pod 变化。"><meta property="og:url" content="https://apisix.apache.org/zh/ingress-controller/"><meta property="og:site_name" content="Apache APISIX"><meta property="og:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apacheapisix"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"WebPage","description":"使用 Apache APISIX Ingress Controller，通过 Ingress、Gateway API 或 APISIX CRD 发布服务，共享插件策略，自动跟踪 Pod 变化。","url":"https://apisix.apache.org/zh/ingress-controller/","inLanguage":"zh","name":"Kubernetes Ingress Controller | Apache APISIX"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"哪个组件负责处理应用流量？","acceptedAnswer":{"@type":"Answer","text":"APISIX 接收客户端请求并转发到后端。控制器监听 Kubernetes 资源变化，向 APISIX 同步配置。"}},{"@type":"Question","name":"可以沿用现有的 Ingress 规则吗？","acceptedAnswer":{"@type":"Answer","text":"可以。为原生 Ingress v1 指定 APISIX 对应的 IngressClass，并将原控制器专有的注解逐项映射到 APISIX 策略。"}},{"@type":"Question","name":"支持哪些 Gateway API 路由？","acceptedAnswer":{"@type":"Answer","text":"支持 HTTPRoute、GRPCRoute、TLSRoute、TCPRoute 和 UDPRoute。四层路由要求 Gateway API 1.6 或更高版本。"}},{"@type":"Question","name":"新增 Pod 后，路由如何跟随变化？","acceptedAnswer":{"@type":"Answer","text":"控制器监听 EndpointSlice，随 Pod 增减更新上游节点。路由继续引用原有 Service。"}}]}]</script><script data-analytics="matomo">/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+</script>
+<link rel="stylesheet" href="/marketing/site.css"><link rel="stylesheet" href="/marketing/product.css"><link rel="stylesheet" href="/marketing/sibling.css"><script defer="" src="/marketing/site.js"></script><link rel="alternate" hreflang="en" href="https://apisix.apache.org/ingress-controller/"><link rel="alternate" hreflang="zh" href="https://apisix.apache.org/zh/ingress-controller/"><link rel="alternate" hreflang="x-default" href="https://apisix.apache.org/ingress-controller/"><link rel="alternate" type="text/markdown" href="https://apisix.apache.org/zh/ingress-controller/index.md"></head> <body class="page-ai page-kube">  <a class="skip" href="#main">跳到主要内容</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="logo" href="/zh/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+        <nav aria-label="主导航" id="nav">
+          <details class="menu current">
+            <summary>网关<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/zh/api-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 20v-2c0-3 2-5 5-5h4c3 0 5-1 5-5V4M15 8l4-4 4 4M5 13V4M1 8l4-4 4 4"></path>
+  </svg>API 网关</a><a href="/zh/ai-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 1v6m-3-3h6M20 17v4m-2-2h4"></path>
+  </svg>AI 网关</a><a href="/zh/ingress-controller/" aria-current="page"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Ingress Controller</a><a href="/zh/integrations/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"></path>
+  </svg>集成</a>
+            </div>
+          </details>
+          <a href="/zh/docs/">文档</a><a href="/zh/plugins/">插件</a><a href="/zh/comparisons/">对比</a>
+          <details class="menu">
+            <summary>资源<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/zh/learning-center/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>学习中心</a><a href="/zh/blog/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6c-4-2-7-2-10-1v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6-1-10 1Zm0 0v14"></path>
+  </svg>博客</a><a href="/zh/cookbooks/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 6 6 6-6 6m9 0h7"></path>
+  </svg>实践指南</a><a href="/zh/downloads/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>下载</a><a href="/zh/team/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20v-1a6 6 0 0 1 6-6h1a6 6 0 0 1 6 6v1M9.5 3a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8ZM16 3c4 0 4 7 0 7m1 3q5 1 5 7"></path>
+  </svg>团队</a><a href="/zh/contribute/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg>参与贡献</a>
+            </div>
+          </details>
+        </nav>
+        <div class="tools">
+          <button aria-label="搜索" aria-haspopup="dialog" class="search" data-search="" disabled="">
+            <svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg><span>搜索</span><kbd>⌘ K</kbd>
+          </button>
+          <details class="menu lang">
+            <summary>
+              <svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm0 0C6.6 7 6.6 17 12 22 17.4 17 17.4 7 12 2ZM2 12h20"></path>
+  </svg><span class="sr">语言</span><svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg>
+            </summary>
+            <div>
+              <a href="/ingress-controller/" lang="en">English</a><a href="/zh/ingress-controller/" lang="zh-CN">简体中文</a>
+            </div>
+          </details>
+          <a aria-label="GitHub" class="source-link" href="https://github.com/apache/apisix"><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg></a><a class="download" href="/zh/downloads/"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>下载</a><button aria-controls="nav" aria-expanded="false" aria-label="菜单" class="toggle">
+            <svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6h18M3 12h18M3 18h18"></path>
+  </svg><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 5l14 14M19 5 5 19"></path>
+  </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <dialog class="lookup" aria-label="站内搜索">
+      <div class="lookup-input">
+        <svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg>
+        <input aria-label="搜索页面" role="combobox" aria-controls="site-search-list" aria-autocomplete="list" aria-expanded="false" maxlength="120" autocomplete="off" placeholder="搜索文档、插件与对比文章" type="search"><button aria-label="关闭">Esc</button>
+      </div>
+      <div class="lookup-scopes" role="group" aria-label="搜索范围">
+        <button data-scope="all" aria-pressed="true">全站</button><button data-scope="apisix" aria-pressed="false">APISIX</button><button data-scope="ingress" aria-pressed="false">Ingress</button><button data-scope="plugin" aria-pressed="false">插件</button>
+        <span aria-live="polite"></span>
+      </div>
+      <div class="results" id="site-search-list" role="listbox" aria-label="搜索结果"></div>
+      <div role="status" class="lookup-empty" hidden=""></div>
+      <div class="lookup-footer">
+        <kbd>↑</kbd><kbd>↓</kbd>选择 <kbd>↵</kbd>打开
+        <kbd>Esc</kbd>关闭
+      </div>
+    </dialog> <main id="main"><section class="opening">
+      <div class="wrap front">
+        <div class="position">
+          <h1>
+            <span class="kicker">Apache APISIX Ingress Controller</span>K8s 声明路由，<br><em>APISIX 管流量。</em>
+          </h1>
+          <p class="pitch">
+            把路由和应用一起发布。通过 Ingress、Gateway API 或 APISIX 自定义资源暴露服务，复用认证和限流策略。Pod 扩缩容时，控制器自动更新后端列表。
+          </p>
+          <div class="buttons">
+            <a class="btn red" href="/zh/docs/ingress-controller/getting-started/get-apisix-ingress-controller/">安装控制器<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a><a class="btn line" href="#why-apisix">切换路由方式<svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 9l7 7 7-7"></path>
+  </svg></a>
+          </div>
+        </div>
+        <div aria-label="控制器将 Kubernetes 资源转换成 APISIX 配置。客户端请求经过 APISIX 转发至后端 Pod。" class="fabric cluster" role="img">
+          <svg aria-hidden="true" class="wiring" fill="none" viewBox="0 0 744 488"><path class="sync" d="M132 84 V107 Q132 150 175 150 H325 Q372 150 372 187"></path><path class="packet" d="M132 84 V107 Q132 150 175 150 H325 Q372 150 372 187" pathLength="100" style="animation-delay:-0.0s"></path><path class="sync" d="M372 84 V187"></path><path class="packet" d="M372 84 V187" pathLength="100" style="animation-delay:-0.35s"></path><path class="sync" d="M612 84 V107 Q612 150 569 150 H419 Q372 150 372 187"></path><path class="packet" d="M612 84 V107 Q612 150 569 150 H419 Q372 150 372 187" pathLength="100" style="animation-delay:-0.7s"></path><path class="sync" d="M372 232 V360"></path><path class="packet" d="M372 232 V360" pathLength="100" style="animation-delay:-1.0499999999999998s"></path><path class="trace" d="M87 352H657"></path><path class="trace" d="M87 357H657"></path><path class="packet" d="M87 357H657" pathLength="100" style="animation-delay:-1.0s"></path><path class="trace" d="M87 362H657"></path><path class="trace" d="M87 367H657"></path><path class="packet" d="M87 367H657" pathLength="100" style="animation-delay:0.0s"></path><path class="trace" d="M87 372H657"></path><path class="trace" d="M87 377H657"></path><path class="packet" d="M87 377H657" pathLength="100" style="animation-delay:1.0s"></path><path class="trace" d="M87 382H657"></path></svg>
+
+          <div class="sources">
+            <div class="source"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 4h18v16H3z M3 9h18 M6 6.5h.5m3 0h.5 M8 13l-2 2 2 2m5-4 2 2-2 2"></path>
+  </svg>Ingress</div>
+            <div class="source"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 18h3q6 0 6-6t6-6h3m-4-4 4 4-4 4 M3 6h3q2 0 3.5 2m5 8q1.5 2 3.5 2h3m-4-4 4 4-4 4"></path>
+  </svg>Gateway API</div>
+            <div class="source"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"></path>
+  </svg>APISIX CRDs</div>
+          </div>
+          <div class="controller">
+            <img alt="" height="39" src="/assets/kubernetes.svg" width="39">APISIX Ingress
+            Controller
+          </div>
+          <span class="config-flow">同步配置</span>
+          <div class="face lhs">
+            <div class="tile"><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 4h18v16H3z M3 9h18 M6 6.5h.5m3 0h.5 M8 13l-2 2 2 2m5-4 2 2-2 2"></path>
+  </svg></div>
+            <span>客户端</span>
+          </div>
+          <div class="processor">
+            <div class="plate">
+              <img alt="" height="25" src="/assets/apisix.svg" width="28">APISIX
+            </div>
+          </div>
+          <div class="face rhs">
+            <div class="tile pods"><svg class="ico" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5"></path>
+  </svg><svg class="ico" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5"></path>
+  </svg><svg class="ico" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5"></path>
+  </svg></div>
+            <span>后端 Pod</span>
+          </div>
+          <span class="request-flow">请求流量</span>
+        </div>
+      </div>
+      <div class="evidence wrap">
+        <a href="#case-formats"><b>3</b><span>种路由声明方式<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></span></a><a href="/zh/docs/ingress-controller/concepts/gateway-api/#supported-kubernetes-gateway-api-resources"><b>5</b><span>类 Gateway API 路由<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></span></a><a href="https://github.com/apache/apisix-ingress-controller/releases/tag/2.3.0"><b>v2.3.0</b><span>控制器版本说明<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></span></a><a href="https://www.apache.org/licenses/LICENSE-2.0"><b>Apache 2.0</b><span>开源许可证<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></span></a>
+      </div>
+    </section>
+
+    <section class="reuse" id="why-apisix">
+      <div class="wrap stage">
+        <div class="choices">
+          <p class="kicker">为什么选择 APISIX</p>
+          <h2>让应用团队<br>自己管理路由。</h2>
+          <div aria-label="应用场景" class="case-buttons" role="group">
+            <button aria-controls="case-formats" aria-pressed="true" data-view="formats" type="button">
+              <svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 18h3q6 0 6-6t6-6h3m-4-4 4 4-4 4 M3 6h3q2 0 3.5 2m5 8q1.5 2 3.5 2h3m-4-4 4 4-4 4"></path>
+  </svg>选择路由声明方式<svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></button><button aria-controls="case-share" aria-pressed="false" data-view="share" type="button">
+              <svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5Z M8 11l3 3 5-5"></path>
+  </svg>共享访问策略<svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></button><button aria-controls="case-scale" aria-pressed="false" data-view="scale" type="button">
+              <svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 4h18v6H3z M3 14h18v6H3z M6 7h.5m3 0h.5M6 17h.5m3 0h.5"></path>
+  </svg>跟随 Pod 扩缩容<svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></button><button aria-controls="case-status" aria-pressed="false" data-view="status" type="button">
+              <svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 12h5l3-9 4 18 3-9h5"></path>
+  </svg>定位配置同步失败<svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg>
+            </button>
+          </div>
+        </div>
+        <div class="scenes">
+          <article class="scene" id="case-formats">
+            <h3>一个服务，三种路由声明</h3>
+            <div aria-label="路由声明方式" class="change" role="group">
+              <button aria-controls="format-Ingress" aria-pressed="true" data-format="Ingress" type="button">
+                Ingress</button><button aria-controls="format-HTTPRoute" aria-pressed="false" data-format="HTTPRoute" type="button">
+                HTTPRoute</button><button aria-controls="format-ApisixRoute" aria-pressed="false" data-format="ApisixRoute" type="button">
+                ApisixRoute
+              </button>
+            </div>
+            <div aria-live="polite">
+              <div class="format" data-name="Ingress" id="format-Ingress">
+                <div class="format-name">Ingress</div>
+                <svg aria-hidden="true" class="binding" fill="none" preserveAspectRatio="none" viewBox="0 0 600 44">
+<path d="M100 0 Q100 20 120 20 H280 Q300 20 300 44"></path>
+</svg>
+
+                <div aria-hidden="true" class="journey">
+                  <b><svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 4h18v16H3z M3 9h18 M6 6.5h.5m3 0h.5 M8 13l-2 2 2 2m5-4 2 2-2 2"></path>
+  </svg>GET /ip</b><i></i><b><img alt="" height="21" src="/assets/apisix.svg" width="21">APISIX</b><i></i><b><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5"></path>
+  </svg>httpbin</b>
+                </div>
+                <p>
+                  用 Ingress v1 声明路径 /ip，选择 APISIX 管理的 IngressClass，将请求交给 httpbin 服务。
+                </p>
+              </div>
+              <div class="format" data-name="HTTPRoute" id="format-HTTPRoute">
+                <div class="format-name">HTTPRoute</div>
+                <svg aria-hidden="true" class="binding" fill="none" preserveAspectRatio="none" viewBox="0 0 600 44">
+<path d="M300 0 Q300 20 300 20 H300 Q300 20 300 44"></path>
+</svg>
+
+                <div aria-hidden="true" class="journey">
+                  <b><svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 4h18v16H3z M3 9h18 M6 6.5h.5m3 0h.5 M8 13l-2 2 2 2m5-4 2 2-2 2"></path>
+  </svg>GET /ip</b><i></i><b><img alt="" height="21" src="/assets/apisix.svg" width="21">APISIX</b><i></i><b><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5"></path>
+  </svg>httpbin</b>
+                </div>
+                <p>
+                  将 HTTPRoute 绑定到 Gateway。路径规则匹配 /ip，后端引用指向同一个 httpbin 服务。
+                </p>
+              </div>
+              <div class="format" data-name="ApisixRoute" id="format-ApisixRoute">
+                <div class="format-name">ApisixRoute</div>
+                <svg aria-hidden="true" class="binding" fill="none" preserveAspectRatio="none" viewBox="0 0 600 44">
+<path d="M500 0 Q500 20 480 20 H320 Q300 20 300 44"></path>
+</svg>
+
+                <div aria-hidden="true" class="journey">
+                  <b><svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 4h18v16H3z M3 9h18 M6 6.5h.5m3 0h.5 M8 13l-2 2 2 2m5-4 2 2-2 2"></path>
+  </svg>GET /ip</b><i></i><b><img alt="" height="21" src="/assets/apisix.svg" width="21">APISIX</b><i></i><b><svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5"></path>
+  </svg>httpbin</b>
+                </div>
+                <p>
+                  在 ApisixRoute 中匹配 /ip 并选择 httpbin 服务，还可以直接在这条规则上挂载 APISIX 插件。
+                </p>
+              </div>
+            </div>
+            <a href="/zh/docs/ingress-controller/getting-started/configure-routes/">对照三份资源清单<svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+          </article>
+          <article class="scene" id="case-share">
+            <h3>多条路由，共用一套策略</h3>
+            <div aria-hidden="true" class="chain">
+              <svg class="guide" fill="none" preserveAspectRatio="none" viewBox="0 0 600 148">
+<path d="M75 74H525"></path><path class="moving" d="M75 74H525"></path></svg>
+
+              <div class="point">
+                <div><svg class="ico" aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 3a5 5 0 1 0 .01 0 M12 12l-9 9 M4 20l-2-2 M7 17l-2-2 M17 7h.1"></path>
+  </svg></div>
+                <b>API 密钥</b><small>key-auth</small>
+              </div>
+              <div class="point">
+                <div><svg class="ico" aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"></path>
+  </svg></div>
+                <b>PluginConfig</b><small>共享策略</small>
+              </div>
+              <div class="point">
+                <div><svg class="ico" aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 18h3q6 0 6-6t6-6h3m-4-4 4 4-4 4 M3 6h3q2 0 3.5 2m5 8q1.5 2 3.5 2h3m-4-4 4 4-4 4"></path>
+  </svg></div>
+                <b>HTTPRoutes</b><small>/orders · /cart</small>
+              </div>
+            </div>
+            <p>
+              在 PluginConfig 中配置一次密钥认证。订单和购物车的 HTTPRoute 分别引用它，两个团队就能使用同一套访问策略。
+            </p>
+            <a href="/zh/docs/ingress-controller/reference/apisix-ingress-controller/examples/#configure-plugin-config">查看插件复用示例<svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+          </article>
+          <article class="scene" id="case-scale">
+            <h3>Pod 在变，服务名不变</h3>
+            <div aria-hidden="true" class="chain">
+              <svg class="guide" fill="none" preserveAspectRatio="none" viewBox="0 0 600 148">
+<path d="M75 74H525"></path><path class="moving" d="M75 74H525"></path></svg>
+
+              <div class="point">
+                <div><svg class="ico" aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2l9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5"></path>
+  </svg></div>
+                <b>Service</b><small>orders</small>
+              </div>
+              <div class="point">
+                <div><svg class="ico" aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"></path>
+  </svg></div>
+                <b>EndpointSlice</b><small>更新端点</small>
+              </div>
+              <div class="point">
+                <div><svg class="ico" aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 4h18v6H3z M3 14h18v6H3z M6 7h.5m3 0h.5M6 17h.5m3 0h.5"></path>
+  </svg></div>
+                <b>APISIX</b><small>更新后端</small>
+              </div>
+            </div>
+            <p>
+              订单服务新增 Pod 时，控制器监听 EndpointSlice 变化，更新 APISIX 的后端列表。路由仍然引用原来的 Service。
+            </p>
+            <a href="/zh/docs/ingress-controller/concepts/resources/">了解服务发现<svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+          </article>
+          <article class="scene" id="case-status">
+            <h3>在 Kubernetes 中定位被拒的变更</h3>
+            <div aria-hidden="true" class="chain">
+              <svg class="guide" fill="none" preserveAspectRatio="none" viewBox="0 0 600 148">
+<path d="M75 74H525"></path><path class="moving" d="M75 74H525"></path></svg>
+
+              <div class="point">
+                <div><svg class="ico" aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"></path>
+  </svg></div>
+                <b>GatewayProxy</b><small>查看状态</small>
+              </div>
+              <div class="point">
+                <div><svg class="ico" aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 12h5l3-9 4 18 3-9h5"></path>
+  </svg></div>
+                <b>数据面</b><small>DataPlaneAvailable</small>
+              </div>
+              <div class="point">
+                <div><svg class="ico" aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 18h3q6 0 6-6t6-6h3m-4-4 4 4-4 4 M3 6h3q2 0 3.5 2m5 8q1.5 2 3.5 2h3m-4-4 4 4-4 4"></path>
+  </svg></div>
+                <b>关联资源</b><small>SyncFailed</small>
+              </div>
+            </div>
+            <p>
+              在控制器 2.3.0 中，可通过 GatewayProxy 的 DataPlaneAvailable 条件查看同步异常。如果能确定哪项资源导致拒绝，控制器会在对应资源上标记 SyncFailed。
+            </p>
+            <a href="https://github.com/apache/apisix-ingress-controller/releases/tag/2.3.0">查看 2.3.0 版本说明<svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="explore wrap" id="features">
+      <div class="centerpiece">
+        <p class="kicker">Kubernetes 流量管理</p>
+        <h2>从一份清单到服务上线。</h2>
+      </div>
+      <div class="mosaic">
+        <details class="cap" id="cap-kube-ingress">
+    <summary>
+      <img alt="" height="134" loading="lazy" src="/marketing/labs/kube-ingress.svg" width="320">
+      <span class="cap-title">沿用 Ingress 规则<svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14 M5 12h14"></path>
+  </svg></span>
+      <span class="tease">按域名和路径开放集群内的服务。</span>
+    </summary>
+    <div class="spec">
+      <p>通过原生 Ingress v1 指定 APISIX 对应的 IngressClass。迁移时将原控制器专有的注解逐项映射到 APISIX 策略。</p>
+      <a href="/zh/docs/ingress-controller/getting-started/configure-routes/">深入了解 <svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+    </div>
+  </details><details class="cap" id="cap-kube-httproute">
+    <summary>
+      <img alt="" height="134" loading="lazy" src="/marketing/labs/kube-httproute.svg" width="320">
+      <span class="cap-title">划清团队职责<svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14 M5 12h14"></path>
+  </svg></span>
+      <span class="tease">平台团队管理入口，应用团队独立发布路由。</span>
+    </summary>
+    <div class="spec">
+      <p>平台团队在 Gateway 上定义监听器，应用团队可在允许的范围内绑定 HTTPRoute。</p>
+      <a href="/zh/docs/ingress-controller/concepts/gateway-api/">深入了解 <svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+    </div>
+  </details><details class="cap" id="cap-kube-crd">
+    <summary>
+      <img alt="" height="134" loading="lazy" src="/marketing/labs/kube-crd.svg" width="320">
+      <span class="cap-title">复用插件策略<svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14 M5 12h14"></path>
+  </svg></span>
+      <span class="tease">多条 ApisixRoute 共用一套认证规则。</span>
+    </summary>
+    <div class="spec">
+      <p>多条 ApisixRoute 可以引用同一个 ApisixPluginConfig。使用 HTTPRoute 时，应通过扩展引用指向 PluginConfig。</p>
+      <a href="/zh/docs/ingress-controller/reference/apisix-ingress-controller/examples/#configure-plugin-config">深入了解 <svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+    </div>
+  </details><details class="cap" id="cap-kube-endpoints">
+    <summary>
+      <img alt="" height="134" loading="lazy" src="/marketing/labs/kube-endpoints.svg" width="320">
+      <span class="cap-title">跟踪后端变化<svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14 M5 12h14"></path>
+  </svg></span>
+      <span class="tease">随着 Pod 增减，自动调整转发目标。</span>
+    </summary>
+    <div class="spec">
+      <p>控制器监听 Service 对应的 EndpointSlice，更新 APISIX 上游节点。路由中的 Service 引用可以保持不变。</p>
+      <a href="/zh/docs/ingress-controller/concepts/resources/">深入了解 <svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+    </div>
+  </details><details class="cap" id="cap-api-weighted">
+    <summary>
+      <img alt="" height="134" loading="lazy" src="/marketing/labs/api-weighted.svg" width="320">
+      <span class="cap-title">灰度发布新版本<svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14 M5 12h14"></path>
+  </svg></span>
+      <span class="tease">为两个版本的 Service 分配不同权重。</span>
+    </summary>
+    <div class="spec">
+      <p>用 HTTPRoute 的后端引用或 ApisixRoute 的后端权重，把小部分请求交给新版本，再逐步提高权重。</p>
+      <a href="/zh/docs/ingress-controller/reference/apisix-ingress-controller/examples/#configure-weighted-services">深入了解 <svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+    </div>
+  </details><details class="cap" id="cap-kube-sync">
+    <summary>
+      <img alt="" height="134" loading="lazy" src="/marketing/labs/kube-sync.svg" width="320">
+      <span class="cap-title">查找同步错误<svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14 M5 12h14"></path>
+  </svg></span>
+      <span class="tease">直接在 Kubernetes 资源状态中查找异常。</span>
+    </summary>
+    <div class="spec">
+      <p>控制器 2.3.0 在 GatewayProxy 上报告数据面可用性。同步失败且能确定具体资源时，对应资源会显示 SyncFailed。</p>
+      <a href="https://github.com/apache/apisix-ingress-controller/releases/tag/2.3.0">深入了解 <svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+    </div>
+  </details>
+      </div>
+      <a class="more" href="/zh/docs/ingress-controller/overview/">查看 Ingress Controller 概览<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+    </section>
+
+    <section class="deployment" id="deployment">
+      <div class="wrap">
+        <div class="centerpiece">
+          <p class="kicker">部署方式</p>
+          <h2>从发布路由到接收请求。</h2>
+          <p>
+            把路由与应用一起发布。控制器同步配置变更，APISIX 负责处理每次请求。
+          </p>
+        </div>
+        <div class="deploy-modes">
+          <a href="/zh/docs/ingress-controller/concepts/deployment-architecture/#admin-api-mode"><img alt="" height="134" loading="lazy" src="/marketing/labs/decoupled.svg" width="320"><span><b>配置同步</b><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></span>
+            <p>
+              在 Admin API 模式下，控制器将路由转换为网关配置，交给 APISIX 存入 etcd。
+            </p></a><a href="/zh/docs/ingress-controller/getting-started/configure-routes/"><img alt="" height="134" loading="lazy" src="/marketing/labs/kube-endpoints.svg" width="320"><span><b>请求转发</b><svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></span>
+            <p>
+              APISIX 执行路由上的插件策略，将请求转发到 Service 对应的 Pod。
+            </p></a>
+        </div>
+        <section class="deployment-notes" id="gitops">
+          <h3>GitOps 发布与回滚</h3>
+          <ol>
+            <li>
+              <strong>审核发布</strong>
+              <p>
+                确认两个 Service 都已就绪，在 HTTPRoute 中把 /orders 的后端从 orders-v1 改为 orders-v2。评审后合并变更。
+              </p>
+              <a href="/zh/docs/ingress-controller/getting-started/configure-routes/">查看 HTTPRoute 清单示例</a>
+            </li>
+            <li>
+              <strong>同步路由</strong>
+              <p>
+                用 Argo CD 把合并后的版本同步到 Kubernetes。APISIX Ingress Controller 监听 HTTPRoute 变更并更新网关配置。
+              </p>
+              <a href="https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/">设置 Argo CD 自动同步</a>
+            </li>
+            <li>
+              <strong>验证请求</strong>
+              <p>
+                检查 GatewayProxy 状态，确认没有同步错误。通过 APISIX 发送 GET /orders，在 orders-v2 的日志中找到这次请求。
+              </p>
+              <a href="#case-status">定位同步失败</a>
+            </li>
+            <li>
+              <strong>回滚复验</strong>
+              <p>
+                如果验证失败，在 Git 中撤销路由变更。合并并同步回滚提交后，再发一次请求，确认 orders-v1 已收到请求。
+              </p>
+              <a href="https://git-scm.com/docs/git-revert">使用 git revert</a>
+            </li>
+          </ol>
+        </section>
+        <aside class="fieldnote" id="customer">
+          <div class="proof-title"><svg class="ico" aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"></path>
+  </svg><b>Unity Group</b></div>
+          <div>
+            <p>
+              Unity Group 的电商团队把路由和应用清单一起维护，并通过 Prometheus 收集 APISIX 指标，建立监控看板和告警。
+            </p>
+            <a href="/blog/2023/04/07/apisix-unity-group-q&amp;a/">阅读 2023 年客户案例（英文）<svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="questions-v4 wrap" id="faq">
+      <div class="reference-group">
+        <div>
+          <p class="kicker">进一步了解</p>
+          <h2>常见问题</h2>
+        </div>
+        <div class="reading">
+          <div class="answers">
+            <details>
+              <summary>
+                哪个组件负责处理应用流量？<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 9l7 7 7-7"></path>
+  </svg>
+              </summary>
+              <p>
+                APISIX 接收客户端请求并转发到后端。控制器监听 Kubernetes 资源变化，向 APISIX 同步配置。
+              </p>
+              <a class="text-link" href="/zh/docs/ingress-controller/concepts/deployment-architecture/">深入了解 →</a>
+            </details>
+            <details>
+              <summary>
+                可以沿用现有的 Ingress 规则吗？<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 9l7 7 7-7"></path>
+  </svg>
+              </summary>
+              <p>
+                可以。为原生 Ingress v1 指定 APISIX 对应的 IngressClass，并将原控制器专有的注解逐项映射到 APISIX 策略。
+              </p>
+              <a class="text-link" href="/zh/docs/ingress-controller/getting-started/configure-routes/">深入了解 →</a>
+            </details>
+            <details>
+              <summary>
+                支持哪些 Gateway API 路由？<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 9l7 7 7-7"></path>
+  </svg>
+              </summary>
+              <p>
+                支持 HTTPRoute、GRPCRoute、TLSRoute、TCPRoute 和 UDPRoute。四层路由要求 Gateway API 1.6 或更高版本。
+              </p>
+              <a class="text-link" href="/zh/docs/ingress-controller/concepts/gateway-api/">深入了解 →</a>
+            </details>
+            <details>
+              <summary>
+                新增 Pod 后，路由如何跟随变化？<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 9l7 7 7-7"></path>
+  </svg>
+              </summary>
+              <p>
+                控制器监听 EndpointSlice，随 Pod 增减更新上游节点。路由继续引用原有 Service。
+              </p>
+              <a class="text-link" href="/zh/docs/ingress-controller/concepts/resources/">深入了解 →</a>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="finish">
+    <svg aria-hidden="true" class="waves" fill="none" preserveAspectRatio="none" viewBox="0 0 1400 380"><path d="M-60 50 Q110 -14 240 145 T700 420 T1140 40 T1480 34"></path><path d="M-60 61 Q110 -9 240 156 T700 425 T1140 49 T1480 46"></path><path d="M-60 72 Q110 -4 240 167 T700 430 T1140 58 T1480 58"></path><path d="M-60 83 Q110 1 240 178 T700 435 T1140 67 T1480 70"></path><path d="M-60 94 Q110 6 240 189 T700 440 T1140 76 T1480 82"></path><path d="M-60 105 Q110 11 240 200 T700 445 T1140 85 T1480 94"></path><path d="M-60 116 Q110 16 240 211 T700 450 T1140 94 T1480 106"></path><path d="M-60 127 Q110 21 240 222 T700 455 T1140 103 T1480 118"></path><path d="M-60 138 Q110 26 240 233 T700 460 T1140 112 T1480 130"></path><path d="M-60 149 Q110 31 240 244 T700 465 T1140 121 T1480 142"></path><path d="M-60 160 Q110 36 240 255 T700 470 T1140 130 T1480 154"></path><path d="M-60 171 Q110 41 240 266 T700 475 T1140 139 T1480 166"></path><path d="M-60 182 Q110 46 240 277 T700 480 T1140 148 T1480 178"></path><path d="M-60 193 Q110 51 240 288 T700 485 T1140 157 T1480 190"></path><path d="M-60 204 Q110 56 240 299 T700 490 T1140 166 T1480 202"></path><path d="M-60 215 Q110 61 240 310 T700 495 T1140 175 T1480 214"></path><path d="M-60 226 Q110 66 240 321 T700 500 T1140 184 T1480 226"></path><path d="M-60 237 Q110 71 240 332 T700 505 T1140 193 T1480 238"></path><path d="M-60 248 Q110 76 240 343 T700 510 T1140 202 T1480 250"></path><path d="M-60 259 Q110 81 240 354 T700 515 T1140 211 T1480 262"></path><path d="M-60 270 Q110 86 240 365 T700 520 T1140 220 T1480 274"></path><path d="M-60 281 Q110 91 240 376 T700 525 T1140 229 T1480 286"></path><path d="M-60 292 Q110 96 240 387 T700 530 T1140 238 T1480 298"></path><path d="M-60 303 Q110 101 240 398 T700 535 T1140 247 T1480 310"></path></svg>
+
+    <div class="wrap">
+      <h2>发布第一个 Kubernetes 服务。</h2>
+      <div class="buttons">
+        <a class="btn" href="/zh/docs/ingress-controller/getting-started/configure-routes/">创建路由<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+        <a class="btn" href="https://github.com/apache/apisix-ingress-controller">在 GitHub 上查看 ↗</a>
+      </div>
+    </div>
+  </section></main><div class="announcement" data-astro-cid-3ef6ksr2="">
+🤔 Introducing APISIX AI Gateway<span class="ann-detail" data-astro-cid-3ef6ksr2=""> – Built for LLMs and AI workloads</span>. <a href="/zh/ai-gateway/" data-astro-cid-3ef6ksr2="">Learn More</a> </div> <footer class="site-footer"> <div class="container"> <div class="footer-cols"><div>
+      <a class="logo" href="/zh/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+      <p>
+        Apache 软件基金会的开源项目。
+      </p>
+    </div> <div> <p class="footer-title">ASF</p> <ul> <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li> </ul> </div><div> <p class="footer-title">Community</p> <ul> <li><a href="https://github.com/apache/apisix">GitHub</a></li><li><a href="https://apisix.apache.org/docs/general/join/#join-the-slack-channel">Slack</a></li><li><a href="https://twitter.com/ApacheAPISIX">Twitter</a></li><li><a href="https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g">YouTube</a></li> </ul> </div><div> <p class="footer-title">Resources</p> <ul> <li><a href="/zh/blog/">Blog</a></li><li><a href="/zh/learning-center/">Learning Center</a></li><li><a href="/zh/comparisons/">Comparisons</a></li><li><a href="/zh/integrations/">Integrations</a></li><li><a href="/zh/cookbooks/">Cookbooks</a></li><li><a href="/zh/docs/general/events/">Events</a></li><li><a href="/zh/blog/tags/case-studies/">Case Studies</a></li> </ul> </div><div> <p class="footer-title">More</p> <ul> <li><a href="/zh/plugins/">Plugin Hub</a></li><li><a href="/zh/downloads/">Downloads</a></li><li><a href="/zh/team/">Team</a></li><li><a href="/zh/contribute/">Contribute</a></li> </ul> </div> <div>
+      <p class="footer-title">文档</p>
+      <ul>
+        <li><a href="/zh/docs/apisix/getting-started/README/">Apache APISIX®</a></li>
+        <li><a href="/zh/docs/ingress-controller/overview/">Ingress Controller</a></li>
+      </ul>
+    </div></div> <p class="footer-legal">Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation.</p> </div> </footer> </body></html>

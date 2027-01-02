@@ -1,0 +1,1232 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+9:I[484,[],"OutletBoundary"]
+a:"$Sreact.suspense"
+c:"ViewportBoundary"
+d:I[484,[],"$c"]
+f:"MetadataBoundary"
+10:I[484,[],"$f"]
+12:I[7123,[],"default",1]
+:HL["/_next/static/css/24ad36ec4aa6bf26.css","style"]
+:HL["/_next/static/css/94e7c9a8a5cd4a1e.css","style"]
+4:X
+7:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$L8",null,["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]]}],"p":false,"v":null}}]]
+5:[["children",{"s":{"n":"path","t":"c","k":"docs/apisix/plugins/openid-connect","s":["_not-found","_global-error"]},"h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/24ad36ec4aa6bf26.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/94e7c9a8a5cd4a1e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L6"]}],"p":false,"v":null},"c":"$Q7"}]]
+0:{"P":null,"c":["","docs","apisix","plugins","openid-connect",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Ld",null,{"children":"$Le"}],["$","$L10",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$a",null,{"name":"Next.Metadata","children":"$L11"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$12",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"-EiRsMi9yxGBYtkNQEQao"}
+13:"static/chunks/345-f7d5e45af562f4b6.js"
+14:"static/chunks/215-db5032698b9fbc81.js"
+15:"static/chunks/126-7fb0ba6aafa85f00.js"
+16:"static/chunks/app/%5B...path%5D/page-18e9867ea5fe1d20.js"
+17:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Providers"]
+4:C
+18:T43f,/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+6:["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$L17",null,{"zh":false,"categories":{},"children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","script",null,{"data-analytics":"matomo","dangerouslySetInnerHTML":{"__html":"$18"}}]]}]}]
+19:I[8765,["345","$13","215","$14","126","$15","180","$16"],"LayoutBody"]
+8:["$","$L19",null,{"tree":{"name":"APISIX","children":[{"type":"folder","name":"Getting Started","children":[{"type":"page","name":"Getting Started with Apache APISIX","url":"/docs/apisix/getting-started/README"},{"type":"page","name":"Configure Routes","url":"/docs/apisix/getting-started/configure-routes"},{"type":"page","name":"Load Balancing","url":"/docs/apisix/getting-started/load-balancing"},{"type":"page","name":"Key Authentication","url":"/docs/apisix/getting-started/key-authentication"},{"type":"page","name":"Rate Limiting","url":"/docs/apisix/getting-started/rate-limiting"}]},{"type":"page","name":"Installation","url":"/docs/apisix/installation-guide"},{"type":"page","name":"Architecture","url":"/docs/apisix/architecture-design/apisix"},{"type":"folder","name":"Tutorials","children":[{"type":"page","name":"Expose API","url":"/docs/apisix/tutorials/expose-api"},{"type":"page","name":"Proxy LocalAI APIs with Apache APISIX","url":"/docs/apisix/tutorials/proxy-localai"},{"type":"page","name":"Protect API","url":"/docs/apisix/tutorials/protect-api"},{"type":"folder","name":"Observability","children":[{"type":"page","name":"Observe APIs","url":"/docs/apisix/tutorials/observe-your-api"},{"type":"page","name":"Health Check","url":"/docs/apisix/tutorials/health-check"},{"type":"page","name":"Monitor API Health Check with Prometheus","url":"/docs/apisix/tutorials/monitor-api-health-check"}]},{"type":"page","name":"Manage API Consumers","url":"/docs/apisix/tutorials/manage-api-consumers"},{"type":"page","name":"Cache API responses","url":"/docs/apisix/tutorials/cache-api-responses"},{"type":"page","name":"Add multiple API versions","url":"/docs/apisix/tutorials/add-multiple-api-versions"},{"type":"page","name":"Client-to-Gateway mTLS Certificate Setup","url":"/docs/apisix/tutorials/client-to-apisix-mtls"},{"type":"page","name":"WebSocket Authentication","url":"/docs/apisix/tutorials/websocket-authentication"},{"type":"page","name":"Set Up SSO with Keycloak (OIDC)","url":"/docs/apisix/tutorials/keycloak-oidc"}]},{"type":"folder","name":"Terminology","children":[{"type":"page","name":"API Gateway","url":"/docs/apisix/terminology/api-gateway"},{"type":"page","name":"Consumer","url":"/docs/apisix/terminology/consumer"},{"type":"page","name":"Consumer Group","url":"/docs/apisix/terminology/consumer-group"},{"type":"page","name":"Credential","url":"/docs/apisix/terminology/credential"},{"type":"page","name":"Global Rules","url":"/docs/apisix/terminology/global-rule"},{"type":"page","name":"Plugin","url":"/docs/apisix/terminology/plugin"},{"type":"page","name":"Plugin Config","url":"/docs/apisix/terminology/plugin-config"},{"type":"page","name":"Plugin Metadata","url":"/docs/apisix/terminology/plugin-metadata"},{"type":"page","name":"Route","url":"/docs/apisix/terminology/route"},{"type":"page","name":"Router","url":"/docs/apisix/terminology/router"},{"type":"page","name":"Script","url":"/docs/apisix/terminology/script"},{"type":"page","name":"Service","url":"/docs/apisix/terminology/service"},{"type":"page","name":"Upstream","url":"/docs/apisix/terminology/upstream"},{"type":"page","name":"Secret","url":"/docs/apisix/terminology/secret"}]},{"type":"folder","name":"Plugins","children":[{"type":"folder","name":"AI","children":[{"type":"page","name":"ai-proxy","url":"/docs/apisix/plugins/ai-proxy"},{"type":"page","name":"ai-proxy-multi","url":"/docs/apisix/plugins/ai-proxy-multi"},{"type":"page","name":"ai-cache","url":"/docs/apisix/plugins/ai-cache"},{"type":"page","name":"ai-rate-limiting","url":"/docs/apisix/plugins/ai-rate-limiting"},{"type":"page","name":"ai-prompt-guard","url":"/docs/apisix/plugins/ai-prompt-guard"},{"type":"page","name":"ai-aws-content-moderation","url":"/docs/apisix/plugins/ai-aws-content-moderation"},{"type":"page","name":"ai-aliyun-content-moderation","url":"/docs/apisix/plugins/ai-aliyun-content-moderation"},{"type":"page","name":"ai-lakera-guard","url":"/docs/apisix/plugins/ai-lakera-guard"},{"type":"page","name":"ai-prompt-decorator","url":"/docs/apisix/plugins/ai-prompt-decorator"},{"type":"page","name":"ai-prompt-template","url":"/docs/apisix/plugins/ai-prompt-template"},{"type":"page","name":"ai-rag","url":"/docs/apisix/plugins/ai-rag"},{"type":"page","name":"ai-request-rewrite","url":"/docs/apisix/plugins/ai-request-rewrite"}]},{"type":"folder","name":"General","children":[{"type":"page","name":"batch-requests","url":"/docs/apisix/plugins/batch-requests"},{"type":"page","name":"redirect","url":"/docs/apisix/plugins/redirect"},{"type":"page","name":"echo","url":"/docs/apisix/plugins/echo"},{"type":"page","name":"gzip","url":"/docs/apisix/plugins/gzip"},{"type":"page","name":"brotli","url":"/docs/apisix/plugins/brotli"},{"type":"page","name":"real-ip","url":"/docs/apisix/plugins/real-ip"},{"type":"page","name":"server-info","url":"/docs/apisix/plugins/server-info"},{"type":"page","name":"ext-plugin-pre-req","url":"/docs/apisix/plugins/ext-plugin-pre-req"},{"type":"page","name":"ext-plugin-post-req","url":"/docs/apisix/plugins/ext-plugin-post-req"},{"type":"page","name":"ext-plugin-post-resp","url":"/docs/apisix/plugins/ext-plugin-post-resp"},{"type":"page","name":"inspect","url":"/docs/apisix/plugins/inspect"},{"type":"page","name":"ocsp-stapling","url":"/docs/apisix/plugins/ocsp-stapling"}]},{"type":"folder","name":"Transformation","children":[{"type":"page","name":"response-rewrite","url":"/docs/apisix/plugins/response-rewrite"},{"type":"page","name":"error-page","url":"/docs/apisix/plugins/error-page"},{"type":"page","name":"proxy-rewrite","url":"/docs/apisix/plugins/proxy-rewrite"},{"type":"page","name":"grpc-transcode","url":"/docs/apisix/plugins/grpc-transcode"},{"type":"page","name":"grpc-web","url":"/docs/apisix/plugins/grpc-web"},{"type":"page","name":"fault-injection","url":"/docs/apisix/plugins/fault-injection"},{"type":"page","name":"mocking","url":"/docs/apisix/plugins/mocking"},{"type":"page","name":"degraphql","url":"/docs/apisix/plugins/degraphql"},{"type":"page","name":"body-transformer","url":"/docs/apisix/plugins/body-transformer"},{"type":"page","name":"request-decompress","url":"/docs/apisix/plugins/request-decompress"},{"type":"page","name":"attach-consumer-label","url":"/docs/apisix/plugins/attach-consumer-label"},{"type":"page","name":"exit-transformer","url":"/docs/apisix/plugins/exit-transformer"}]},{"type":"folder","name":"Authentication","children":[{"type":"page","name":"key-auth","url":"/docs/apisix/plugins/key-auth"},{"type":"page","name":"jwt-auth","url":"/docs/apisix/plugins/jwt-auth"},{"type":"page","name":"jwe-decrypt","url":"/docs/apisix/plugins/jwe-decrypt"},{"type":"page","name":"basic-auth","url":"/docs/apisix/plugins/basic-auth"},{"type":"page","name":"authz-keycloak","url":"/docs/apisix/plugins/authz-keycloak"},{"type":"page","name":"authz-casdoor","url":"/docs/apisix/plugins/authz-casdoor"},{"type":"page","name":"wolf-rbac","url":"/docs/apisix/plugins/wolf-rbac"},{"type":"page","name":"openid-connect","url":"/docs/apisix/plugins/openid-connect"},{"type":"page","name":"cas-auth","url":"/docs/apisix/plugins/cas-auth"},{"type":"page","name":"dingtalk-auth","url":"/docs/apisix/plugins/dingtalk-auth"},{"type":"page","name":"feishu-auth","url":"/docs/apisix/plugins/feishu-auth"},{"type":"page","name":"hmac-auth","url":"/docs/apisix/plugins/hmac-auth"},{"type":"page","name":"HMAC signature examples","url":"/docs/apisix/examples/plugins-hmac-auth-generate-signature"},{"type":"page","name":"authz-casbin","url":"/docs/apisix/plugins/authz-casbin"},{"type":"page","name":"ldap-auth","url":"/docs/apisix/plugins/ldap-auth"},{"type":"page","name":"ldap-auth-advanced","url":"/docs/apisix/plugins/ldap-auth-advanced"},{"type":"page","name":"opa","url":"/docs/apisix/plugins/opa"},{"type":"page","name":"forward-auth","url":"/docs/apisix/plugins/forward-auth"},{"type":"page","name":"multi-auth","url":"/docs/apisix/plugins/multi-auth"},{"type":"page","name":"saml-auth","url":"/docs/apisix/plugins/saml-auth"}]},{"type":"folder","name":"Security","children":[{"type":"page","name":"cors","url":"/docs/apisix/plugins/cors"},{"type":"page","name":"uri-blocker","url":"/docs/apisix/plugins/uri-blocker"},{"type":"page","name":"ip-restriction","url":"/docs/apisix/plugins/ip-restriction"},{"type":"page","name":"ua-restriction","url":"/docs/apisix/plugins/ua-restriction"},{"type":"page","name":"referer-restriction","url":"/docs/apisix/plugins/referer-restriction"},{"type":"page","name":"consumer-restriction","url":"/docs/apisix/plugins/consumer-restriction"},{"type":"page","name":"acl","url":"/docs/apisix/plugins/acl"},{"type":"page","name":"csrf","url":"/docs/apisix/plugins/csrf"},{"type":"page","name":"public-api","url":"/docs/apisix/plugins/public-api"},{"type":"page","name":"gm","url":"/docs/apisix/plugins/gm"},{"type":"page","name":"chaitin-waf","url":"/docs/apisix/plugins/chaitin-waf"},{"type":"page","name":"data-mask","url":"/docs/apisix/plugins/data-mask"}]},{"type":"folder","name":"Traffic","children":[{"type":"page","name":"limit-req","url":"/docs/apisix/plugins/limit-req"},{"type":"page","name":"limit-conn","url":"/docs/apisix/plugins/limit-conn"},{"type":"page","name":"limit-count","url":"/docs/apisix/plugins/limit-count"},{"type":"page","name":"graphql-limit-count","url":"/docs/apisix/plugins/graphql-limit-count"},{"type":"page","name":"proxy-cache","url":"/docs/apisix/plugins/proxy-cache"},{"type":"page","name":"graphql-proxy-cache","url":"/docs/apisix/plugins/graphql-proxy-cache"},{"type":"page","name":"request-validation","url":"/docs/apisix/plugins/request-validation"},{"type":"page","name":"oas-validator","url":"/docs/apisix/plugins/oas-validator"},{"type":"page","name":"proxy-mirror","url":"/docs/apisix/plugins/proxy-mirror"},{"type":"page","name":"api-breaker","url":"/docs/apisix/plugins/api-breaker"},{"type":"page","name":"traffic-split","url":"/docs/apisix/plugins/traffic-split"},{"type":"page","name":"traffic-label","url":"/docs/apisix/plugins/traffic-label"},{"type":"page","name":"request-id","url":"/docs/apisix/plugins/request-id"},{"type":"page","name":"proxy-control","url":"/docs/apisix/plugins/proxy-control"},{"type":"page","name":"proxy-buffering","url":"/docs/apisix/plugins/proxy-buffering"},{"type":"page","name":"client-control","url":"/docs/apisix/plugins/client-control"},{"type":"page","name":"workflow","url":"/docs/apisix/plugins/workflow"}]},{"type":"folder","name":"Observability","children":[{"type":"folder","name":"Tracers","children":[{"type":"page","name":"zipkin","url":"/docs/apisix/plugins/zipkin"},{"type":"page","name":"skywalking","url":"/docs/apisix/plugins/skywalking"},{"type":"page","name":"opentelemetry","url":"/docs/apisix/plugins/opentelemetry"}]},{"type":"folder","name":"Metrics","children":[{"type":"page","name":"prometheus","url":"/docs/apisix/plugins/prometheus"},{"type":"page","name":"node-status","url":"/docs/apisix/plugins/node-status"},{"type":"page","name":"datadog","url":"/docs/apisix/plugins/datadog"}]},{"type":"folder","name":"Loggers","children":[{"type":"page","name":"http-logger","url":"/docs/apisix/plugins/http-logger"},{"type":"page","name":"skywalking-logger","url":"/docs/apisix/plugins/skywalking-logger"},{"type":"page","name":"tcp-logger","url":"/docs/apisix/plugins/tcp-logger"},{"type":"page","name":"kafka-logger","url":"/docs/apisix/plugins/kafka-logger"},{"type":"page","name":"rocketmq-logger","url":"/docs/apisix/plugins/rocketmq-logger"},{"type":"page","name":"udp-logger","url":"/docs/apisix/plugins/udp-logger"},{"type":"page","name":"clickhouse-logger","url":"/docs/apisix/plugins/clickhouse-logger"},{"type":"page","name":"syslog","url":"/docs/apisix/plugins/syslog"},{"type":"page","name":"log-rotate","url":"/docs/apisix/plugins/log-rotate"},{"type":"page","name":"error-log-logger","url":"/docs/apisix/plugins/error-log-logger"},{"type":"page","name":"sls-logger","url":"/docs/apisix/plugins/sls-logger"},{"type":"page","name":"google-cloud-logging","url":"/docs/apisix/plugins/google-cloud-logging"},{"type":"page","name":"splunk-hec-logging","url":"/docs/apisix/plugins/splunk-hec-logging"},{"type":"page","name":"file-logger","url":"/docs/apisix/plugins/file-logger"},{"type":"page","name":"loggly","url":"/docs/apisix/plugins/loggly"},{"type":"page","name":"elasticsearch-logger","url":"/docs/apisix/plugins/elasticsearch-logger"},{"type":"page","name":"tencent-cloud-cls","url":"/docs/apisix/plugins/tencent-cloud-cls"},{"type":"page","name":"loki-logger","url":"/docs/apisix/plugins/loki-logger"},{"type":"page","name":"lago","url":"/docs/apisix/plugins/lago"}]}]},{"type":"folder","name":"Serverless","children":[{"type":"page","name":"serverless","url":"/docs/apisix/plugins/serverless"},{"type":"page","name":"azure-functions","url":"/docs/apisix/plugins/azure-functions"},{"type":"page","name":"openwhisk","url":"/docs/apisix/plugins/openwhisk"},{"type":"page","name":"aws-lambda","url":"/docs/apisix/plugins/aws-lambda"},{"type":"page","name":"openfunction","url":"/docs/apisix/plugins/openfunction"}]},{"type":"folder","name":"Other protocols","children":[{"type":"page","name":"dubbo-proxy","url":"/docs/apisix/plugins/dubbo-proxy"},{"type":"page","name":"mqtt-proxy","url":"/docs/apisix/plugins/mqtt-proxy"},{"type":"page","name":"kafka-proxy","url":"/docs/apisix/plugins/kafka-proxy"},{"type":"page","name":"websocket-proxy","url":"/docs/apisix/plugins/websocket-proxy"},{"type":"page","name":"http-dubbo","url":"/docs/apisix/plugins/http-dubbo"},{"type":"page","name":"openapi-to-mcp","url":"/docs/apisix/plugins/openapi-to-mcp"}]}]},{"type":"folder","name":"API","children":[{"type":"page","name":"Admin API","url":"/docs/apisix/admin-api"},{"type":"page","name":"Control API","url":"/docs/apisix/control-api"},{"type":"page","name":"Status API","url":"/docs/apisix/status-api"}]},{"type":"page","name":"Apache APISIX Dashboard","url":"/docs/apisix/dashboard"},{"type":"folder","name":"Development","children":[{"type":"page","name":"Build development environment with Dev Containers","url":"/docs/apisix/build-apisix-dev-environment-devcontainers"},{"type":"page","name":"Building APISIX from source","url":"/docs/apisix/building-apisix"},{"type":"page","name":"Build development environment on Mac","url":"/docs/apisix/build-apisix-dev-environment-on-mac"},{"type":"page","name":"Support FIPS in APISIX","url":"/docs/apisix/support-fips-in-apisix"},{"type":"page","name":"External Plugin","url":"/docs/apisix/external-plugin"},{"type":"page","name":"Wasm","url":"/docs/apisix/wasm"},{"type":"folder","name":"internal","children":[{"type":"page","name":"The Implementation of Plugin Runner","url":"/docs/apisix/internal/plugin-runner"},{"type":"page","name":"Introducing APISIX's testing framework","url":"/docs/apisix/internal/testing-framework"}]},{"type":"page","name":"Plugin Develop","url":"/docs/apisix/plugin-develop"},{"type":"page","name":"Debug mode","url":"/docs/apisix/debug-mode"}]},{"type":"page","name":"Deployment modes","url":"/docs/apisix/deployment-modes"},{"type":"page","name":"Apache APISIX FAQ: API Gateway Questions","url":"/docs/apisix/FAQ"},{"type":"folder","name":"Others","children":[{"type":"folder","name":"Discovery","children":[{"type":"page","name":"Integration service discovery registry","url":"/docs/apisix/discovery"},{"type":"page","name":"DNS","url":"/docs/apisix/discovery/dns"},{"type":"page","name":"consul","url":"/docs/apisix/discovery/consul"},{"type":"page","name":"consul_kv","url":"/docs/apisix/discovery/consul_kv"},{"type":"page","name":"nacos","url":"/docs/apisix/discovery/nacos"},{"type":"page","name":"eureka","url":"/docs/apisix/discovery/eureka"},{"type":"page","name":"Control Plane Service Discovery","url":"/docs/apisix/discovery/control-plane-service-discovery"},{"type":"page","name":"Kubernetes","url":"/docs/apisix/discovery/kubernetes"}]},{"type":"folder","name":"PubSub","children":[{"type":"page","name":"PubSub","url":"/docs/apisix/pubsub"},{"type":"page","name":"Apache Kafka","url":"/docs/apisix/pubsub/kafka"}]},{"type":"folder","name":"xRPC","children":[{"type":"page","name":"redis","url":"/docs/apisix/xrpc/redis"},{"type":"page","name":"xRPC","url":"/docs/apisix/xrpc"}]},{"type":"page","name":"router-radixtree","url":"/docs/apisix/router-radixtree"},{"type":"page","name":"Stream Proxy","url":"/docs/apisix/stream-proxy"},{"type":"page","name":"gRPC Gateway Proxy over HTTP/2 & gRPCS","url":"/docs/apisix/grpc-proxy"},{"type":"page","name":"Customize Nginx configuration","url":"/docs/apisix/customize-nginx-configuration"},{"type":"page","name":"Certificate","url":"/docs/apisix/certificate"},{"type":"page","name":"Batch Processor","url":"/docs/apisix/batch-processor"},{"type":"page","name":"Benchmark","url":"/docs/apisix/benchmark"},{"type":"page","name":"Install Dependencies","url":"/docs/apisix/install-dependencies"},{"type":"page","name":"APISIX variable","url":"/docs/apisix/apisix-variable"},{"type":"page","name":"Running APISIX in AWS with AWS CDK","url":"/docs/apisix/aws"},{"type":"page","name":"mTLS Authentication & Client Certificates","url":"/docs/apisix/mtls"},{"type":"page","name":"Debug Function","url":"/docs/apisix/debug-function"},{"type":"page","name":"Configuration based on environments","url":"/docs/apisix/profile"},{"type":"page","name":"SSL Protocol","url":"/docs/apisix/ssl-protocol"},{"type":"page","name":"Post-Quantum Cryptography for API Gateway","url":"/docs/apisix/post-quantum-cryptography"},{"type":"page","name":"security-threat-model","url":"/docs/apisix/security-threat-model"},{"type":"page","name":"HTTP/3 and QUIC in Apache APISIX","url":"/docs/apisix/http3"}]},{"type":"page","name":"Upgrade Guide","url":"/docs/apisix/upgrade-guide-from-2.15.x-to-3.0.0"}],"$id":"/APISIX"},"tabs":[],"containerProps":{"className":"article-layout"},"links":[{"type":"icon","label":"GitHub","text":"GitHub","url":"https://github.com/apache/apisix","icon":"$L1a"}],"nav":{"title":"$L1b","url":"/docs/"},"sidebar":{"defaultOpenLevel":0,"banner":"$L1c","prefetch":false,"footer":"$L1d"},"children":["$L1e","$L1f"]}]
+20:I[209,["345","$13","215","$14","126","$15","180","$16"],"default"]
+21:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Versions"]
+22:I[2126,["345","$13","215","$14","126","$15","180","$16"],"SiteMenu"]
+23:I[2126,["345","$13","215","$14","126","$15","180","$16"],"LanguageLink"]
+24:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Progress"]
+25:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsPage"]
+:HL["/assets/apisix.svg","image"]
+1a:["$","svg",null,{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"}]}]
+1b:["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/assets/apisix.svg","width":25,"height":21,"alt":""}],"Apache ",["$","strong",null,{"children":"APISIX"}],["$","span",null,{"children":"Docs"}]]}]
+1c:[["$","a",null,{"className":"docs-root","aria-current":"$undefined","href":"/docs/","children":[["$","$L20",null,{"ref":"$undefined","icon":{"name":"house","size":24,"node":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8","key":"5wwlr5"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","key":"r6nss1"}]],"aliases":["home"]},"className":"$undefined","size":16}],"Overview"]}],["$","nav",null,{"className":"doc-links","aria-label":"Documentation","children":[["$","a","/docs/apisix/getting-started/README/",{"href":"/docs/apisix/getting-started/README/","aria-current":"location","children":[["$","$L20",null,{"ref":"$undefined","icon":{"name":"layers","size":24,"node":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z","key":"zw3jo"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12","key":"1wduqc"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17","key":"kqbvx6"}]],"aliases":["layers-3"]},"className":"$undefined","size":16}],"APISIX"]}],["$","a","/docs/ingress-controller/overview/",{"href":"/docs/ingress-controller/overview/","aria-current":"$undefined","children":[["$","$L20",null,{"ref":"$undefined","icon":{"name":"network","size":24,"node":[["rect",{"x":"16","y":"16","width":"6","height":"6","rx":"1","key":"4q2zg0"}],["rect",{"x":"2","y":"16","width":"6","height":"6","rx":"1","key":"8cvhb9"}],["rect",{"x":"9","y":"2","width":"6","height":"6","rx":"1","key":"1egb70"}],["path",{"d":"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3","key":"1jsf9p"}],["path",{"d":"M12 12V8","key":"2874zd"}]]},"className":"$undefined","size":16}],"Ingress Controller"]}],["$","a","/plugins/",{"href":"/plugins/","aria-current":"$undefined","children":[["$","$L20",null,{"ref":"$undefined","icon":{"name":"blocks","size":24,"node":[["path",{"d":"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2","key":"1ah6g2"}],["rect",{"x":"14","y":"2","width":"8","height":"8","rx":"1","key":"88lufb"}]]},"className":"$undefined","size":16}],"Plugin Hub"]}]]}],["$","$L21",null,{"items":[{"title":"APISIX 3.21.0","url":"/docs/apisix/plugins/openid-connect/"},{"title":"3.20","url":"/docs/apisix/3.20/plugins/openid-connect/"},{"title":"3.19","url":"/docs/apisix/3.19/plugins/openid-connect/"},{"title":"3.18","url":"/docs/apisix/3.18/plugins/openid-connect/"},{"title":"3.17","url":"/docs/apisix/3.17/plugins/openid-connect/"},{"title":"3.16","url":"/docs/apisix/3.16/plugins/openid-connect/"},{"title":"3.15","url":"/docs/apisix/3.15/plugins/openid-connect/"},{"title":"3.14","url":"/docs/apisix/3.14/plugins/openid-connect/"},{"title":"3.13","url":"/docs/apisix/3.13/plugins/openid-connect/"},{"title":"3.12","url":"/docs/apisix/3.12/plugins/openid-connect/"},{"title":"3.11","url":"/docs/apisix/3.11/plugins/openid-connect/"},{"title":"3.10","url":"/docs/apisix/3.10/plugins/openid-connect/"},{"title":"Next (unreleased)","url":"/docs/apisix/next/plugins/openid-connect/"}],"zh":false}]]
+1d:["$","div",null,{"className":"side-links","children":[["$","$L22",null,{"zh":false}],["$","$L23",null,{"href":"/zh/docs/apisix/plugins/openid-connect/","zh":false,"sections":{"description":"描述","attributes":"属性","examples":"示例","authorization-code-flow":"示例","authorization-code-flow-with-par-and-dpop":"示例","proof-key-for-code-exchange-pkce":"示例","client-credential-flow":"示例","introspection-flow":"示例","password-flow":"示例","refresh-token-grant":"示例","user-info":"示例","forward-claims-to-the-upstream":"示例"}}]]}]
+1e:["$","$L24",null,{"zh":false}]
+26:T4b0,[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"TechArticle","headline":"openid-connect","description":"The openid-connect Plugin supports the integration with OpenID Connect (OIDC) identity providers, such as Keycloak, Auth0, Microsoft Entra ID, Google, Okta, and more. It allows APISIX to authenticate clients and obtain their information from the identity provider before allowing or denying their access to upstream protected resources.","author":{"@type":"Organization","name":"Apache APISIX"},"mainEntityOfPage":"https://apisix.apache.org/docs/apisix/plugins/openid-connect/"}]1f:["$","$L25",null,{"full":false,"toc":[{"title":"Description","url":"#description","depth":2},{"title":"Attributes","url":"#attributes","depth":2},{"title":"Examples","url":"#examples","depth":2},{"title":"Authorization Code Flow","url":"#authorization-code-flow","depth":3},{"title":"Authorization Code Flow with PAR and DPoP","url":"#authorization-code-flow-with-par-and-dpop","depth":3},{"title":"Proof Key for Code Exchange (PKCE)","url":"#proof-key-for-code-exchange-pkce","depth":3},{"title":"Client Credential Flow","url":"#client-credential-flow","depth":3},{"title":"Introspection Flow","url":"#introspection-flow","depth":3},{"title":"Password Flow","url":"#password-flow","depth":3},{"title":"Refresh Token Grant","url":"#refresh-token-grant","depth":3},{"title":"User Info","url":"#user-info","depth":3},{"title":"Forward Claims to the Upstream","url":"#forward-claims-to-the-upstream","depth":3},{"title":"Troubleshooting","url":"#troubleshooting","depth":2},{"title":"APISIX Cannot Connect to OpenID Provider","url":"#apisix-cannot-connect-to-openid-provider","depth":3},{"title":"State Mismatch in the Authorization Callback","url":"#state-mismatch-in-the-authorization-callback","depth":3},{"title":"No Session State Found","url":"#no-session-state-found","depth":3}],"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true,"style":"clerk"},"tableOfContentPopover":{"enabled":true},"footer":{"className":"page-nav","children":["$","footer",null,{"className":"docs-legal","children":[["$","nav",null,{"aria-label":"Apache Software Foundation","children":[["$","a","https://www.apache.org/",{"href":"https://www.apache.org/","children":"Foundation"}],["$","a","https://www.apache.org/licenses/",{"href":"https://www.apache.org/licenses/","children":"License"}],["$","a","https://www.apache.org/events/current-event",{"href":"https://www.apache.org/events/current-event","children":"Events"}],["$","a","https://www.apache.org/security/",{"href":"https://www.apache.org/security/","children":"Security"}],["$","a","https://www.apache.org/foundation/sponsorship.html",{"href":"https://www.apache.org/foundation/sponsorship.html","children":"Sponsorship"}],["$","a","https://www.apache.org/foundation/thanks.html",{"href":"https://www.apache.org/foundation/thanks.html","children":"Thanks"}]]}],["$","p",null,{"children":"Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation."}]]}],"items":{"previous":{"name":"wolf-rbac","url":"/docs/apisix/plugins/wolf-rbac/"},"next":{"name":"cas-auth","url":"/docs/apisix/plugins/cas-auth/"}}},"children":[["$","link",null,{"rel":"sitemap","type":"application/xml","href":"/sitemap.xml"}],["$","link",null,{"rel":"canonical","href":"https://docs.api7.ai/hub/openid-connect"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$26"}}],"$L27"]}]
+28:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsTitle"]
+29:I[2126,["345","$13","215","$14","126","$15","180","$16"],"ArticleTools"]
+2a:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsBody"]
+2b:T1c758,  <!--
+#
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+-->
+<h2 id="description">Description<a class="heading-link" href="#description" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>The <code>openid-connect</code> Plugin supports the integration with <a href="https://openid.net/connect/">OpenID Connect (OIDC)</a> identity providers, such as Keycloak, Auth0, Microsoft Entra ID, Google, Okta, and more. It allows APISIX to authenticate clients and obtain their information from the identity provider before allowing or denying their access to upstream protected resources.</p>
+<h2 id="attributes">Attributes<a class="heading-link" href="#attributes" title="Copy section link" aria-label="Copy section link"></a></h2>
+<div class="table-shell table-shell--attributes" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Attributes"><div class="table-scroll" role="region" tabindex="0" aria-label="Attributes">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table docs-table--attributes"><thead><tr><th class="docs-table__col--name">Name</th><th class="docs-table__col--type">Type</th><th class="docs-table__col--required">Required</th><th class="docs-table__col--default">Default</th><th class="docs-table__col--valid-values">Valid values</th><th class="docs-table__col--description">Description</th></tr></thead><tbody><tr><td class="docs-table__col--name" data-label="Name">client_id</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">True</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">OAuth client ID.</td></tr><tr><td class="docs-table__col--name" data-label="Name">client_secret</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">True</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">OAuth client secret.</td></tr><tr><td class="docs-table__col--name" data-label="Name">discovery</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">True</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">URL to the well-known discovery document of the OpenID provider, which contains a list of OP API endpoints. The Plugin can directly utilize the endpoints from the discovery document. You can also configure these endpoints individually, which takes precedence over the endpoints supplied in the discovery document.</td></tr><tr><td class="docs-table__col--name" data-label="Name">scope</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">openid</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">OIDC scope that corresponds to information that should be returned about the authenticated user, also known as <a href="https://openid.net/specs/openid-connect-core-1_0.html#StandardClaims">claims</a>. This is used to authorize users with proper permission. The default value is <code>openid</code>, the required scope for OIDC to return a <code>sub</code> claim that uniquely identifies the authenticated user. Additional scopes can be appended and delimited by spaces, such as <code>openid email profile</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">required_scopes</td><td class="docs-table__col--type" data-label="Type">array[string]</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Scopes required to be present in the access token. If any required scope is missing, the Plugin rejects the request with a 403 forbidden error. In the authorization code flow, the granted scopes are read from the <code>scope</code> claim of the access token, falling back to the claim of the ID token when the access token carries none; a session whose granted scopes cannot be determined either way is rejected.</td></tr><tr><td class="docs-table__col--name" data-label="Name">realm</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">apisix</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Realm in <a href="https://www.rfc-editor.org/rfc/rfc6750#section-3"><code>WWW-Authenticate</code></a> response header accompanying a 401 unauthorized request due to invalid bearer token.</td></tr><tr><td class="docs-table__col--name" data-label="Name">bearer_only</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, strictly require bearer access token in requests for authentication.</td></tr><tr><td class="docs-table__col--name" data-label="Name">logout_path</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">/logout</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Path to activate the logout.</td></tr><tr><td class="docs-table__col--name" data-label="Name">post_logout_redirect_uri</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">URL to redirect users to after the <code>logout_path</code> receives a request to log out.</td></tr><tr><td class="docs-table__col--name" data-label="Name">redirect_uri</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">URI to redirect to after authentication with the OpenID provider. Note that the redirect URI should not be the same as the request URI, but a sub-path of the request URI. For example, if the <code>uri</code> of the Route is <code>/api/v1/*</code>, <code>redirect_uri</code> can be configured as <code>/api/v1/redirect</code>. If <code>redirect_uri</code> is not configured, APISIX will append <code>/.apisix/redirect</code> to the request URI to determine the value for <code>redirect_uri</code>. It is recommended to set <code>redirect_uri</code> to an absolute URL (with scheme and host). This makes the value fixed instead of assembled from request headers, so a forged <code>Host</code> or <code>Forwarded</code> header cannot influence the redirect URI sent to the identity provider.</td></tr><tr><td class="docs-table__col--name" data-label="Name">timeout</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">3</td><td class="docs-table__col--valid-values" data-label="Valid values">[1,…]</td><td class="docs-table__col--description" data-label="Description">Request timeout time in seconds.</td></tr><tr><td class="docs-table__col--name" data-label="Name">ssl_verify</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">true</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, verify the OpenID provider’s SSL certificates. Note: The default value was changed from <code>false</code> to <code>true</code> in APISIX 3.16.0. This is a breaking change. If you are upgrading from an earlier version, ensure your OpenID provider’s SSL certificate is valid or explicitly set this to <code>false</code> to preserve previous behavior.</td></tr><tr><td class="docs-table__col--name" data-label="Name">introspection_endpoint</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">URL of the <a href="https://datatracker.ietf.org/doc/html/rfc7662">token introspection</a> endpoint for the OpenID provider used to introspect access tokens. If this is unset, the introspection endpoint presented in the well-known discovery document is used <a href="https://github.com/zmartzone/lua-resty-openidc/commit/cdaf824996d2b499de4c72852c91733872137c9c">as a fallback</a>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">introspection_endpoint_auth_method</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">client_secret_basic</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Authentication method for the token introspection endpoint. The value should be one of the authentication methods specified in the <code>introspection_endpoint_auth_methods_supported</code> <a href="https://www.rfc-editor.org/rfc/rfc8414.html">authorization server metadata</a> as seen in the well-known discovery document, such as <code>client_secret_basic</code>, <code>client_secret_post</code>, <code>private_key_jwt</code>, and <code>client_secret_jwt</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">token_endpoint_auth_method</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">client_secret_basic</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Authentication method for the token endpoint. The value should be one of the authentication methods specified in the <code>token_endpoint_auth_methods_supported</code> <a href="https://www.rfc-editor.org/rfc/rfc8414.html">authorization server metadata</a> as seen in the well-known discovery document, such as <code>client_secret_basic</code>, <code>client_secret_post</code>, <code>private_key_jwt</code>, and <code>client_secret_jwt</code>. If the configured method is not supported, fall back to the first method in the <code>token_endpoint_auth_methods_supported</code> array.</td></tr><tr><td class="docs-table__col--name" data-label="Name">public_key</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Public key used to verify JWT signature if asymmetric algorithm is used. Providing this value to perform token verification will skip token introspection in client credentials flow. You can pass the public key in <code>-----BEGIN PUBLIC KEY-----\n……\n-----END PUBLIC KEY-----</code> format.</td></tr><tr><td class="docs-table__col--name" data-label="Name">use_jwks</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true and if <code>public_key</code> is not set, use the JWKS to verify JWT signature and skip token introspection in client credentials flow. The JWKS endpoint is parsed from the discovery document.</td></tr><tr><td class="docs-table__col--name" data-label="Name">use_pkce</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, use the Proof Key for Code Exchange (PKCE) for Authorization Code Flow as defined in <a href="https://datatracker.ietf.org/doc/html/rfc7636">RFC 7636</a>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">par</td><td class="docs-table__col--type" data-label="Type">object</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Pushed Authorization Requests (PAR) configuration.</td></tr><tr><td class="docs-table__col--name" data-label="Name">par.enabled</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, use OAuth 2.0 Pushed Authorization Requests (PAR) as defined in <a href="https://datatracker.ietf.org/doc/html/rfc9126">RFC 9126</a>. Authorization request parameters are sent to the PAR endpoint and the browser is redirected with the returned <code>request_uri</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">par.endpoint</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">URL of the PAR endpoint. If unset, the endpoint from the well-known discovery document is used.</td></tr><tr><td class="docs-table__col--name" data-label="Name">par.endpoint_auth_method</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values">[“client_secret_basic”, “client_secret_post”, “private_key_jwt”, “client_secret_jwt”]</td><td class="docs-table__col--description" data-label="Description">Authentication method for the PAR endpoint. If unset, <code>token_endpoint_auth_method</code> is used. <code>private_key_jwt</code> requires <code>client_rsa_private_key</code> and <code>client_secret_jwt</code> requires <code>client_secret</code>; unlike the token endpoint, the PAR request fails outright when the method it is given cannot be used.</td></tr><tr><td class="docs-table__col--name" data-label="Name">dpop</td><td class="docs-table__col--type" data-label="Type">object</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Demonstrating Proof of Possession (DPoP) configuration.</td></tr><tr><td class="docs-table__col--name" data-label="Name">dpop.enabled</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, use OAuth 2.0 DPoP as defined in <a href="https://datatracker.ietf.org/doc/html/rfc9449">RFC 9449</a>. The Plugin sends DPoP proof JWTs to the token endpoint and uses DPoP-bound access tokens for user info requests.</td></tr><tr><td class="docs-table__col--name" data-label="Name">dpop.signing_alg</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">ES256</td><td class="docs-table__col--valid-values" data-label="Valid values">[“ES256”, “RS256”, “PS256”]</td><td class="docs-table__col--description" data-label="Description">Signing algorithm for DPoP proof JWTs.</td></tr><tr><td class="docs-table__col--name" data-label="Name">dpop.private_key</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">PEM-encoded private key used to sign DPoP proof JWTs. Required when <code>dpop.enabled</code> is true.</td></tr><tr><td class="docs-table__col--name" data-label="Name">dpop.public_jwk</td><td class="docs-table__col--type" data-label="Type">object</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Public JWK that matches <code>dpop.private_key</code>. Required when <code>dpop.enabled</code> is true. The JWK must not contain private key material.</td></tr><tr><td class="docs-table__col--name" data-label="Name">token_signing_alg_values_expected</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Algorithm used for signing JWT, such as <code>RS256</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">set_access_token_header</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">true</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, set the access token in a request header. By default, the <code>X-Access-Token</code> header is used.</td></tr><tr><td class="docs-table__col--name" data-label="Name">access_token_in_authorization_header</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true and if <code>set_access_token_header</code> is also true, set the access token in the <code>Authorization</code> header.</td></tr><tr><td class="docs-table__col--name" data-label="Name">set_id_token_header</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">true</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true and if the ID token is available, set the value in the <code>X-ID-Token</code> request header. Note: this header contains <code>base64(JSON(decoded_claims))</code> and carries no cryptographic signature.</td></tr><tr><td class="docs-table__col--name" data-label="Name">set_raw_id_token_header</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true and if the raw signed ID token JWT is available, set the value in the <code>X-Raw-ID-Token</code> request header. Unlike <code>X-ID-Token</code>, this header contains the original RS256-signed JWT from the identity provider and can be verified against the provider’s JWKS endpoint. The plugin automatically persists the raw JWT in the session when this option is enabled.</td></tr><tr><td class="docs-table__col--name" data-label="Name">set_userinfo_header</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">true</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true and if user info data is available, set the value in the <code>X-Userinfo</code> request header.</td></tr><tr><td class="docs-table__col--name" data-label="Name">set_refresh_token_header</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true and if the refresh token is available, set the value in the <code>X-Refresh-Token</code> request header.</td></tr><tr><td class="docs-table__col--name" data-label="Name">upstream_headers</td><td class="docs-table__col--type" data-label="Type">array[object]</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Claims to forward to the Upstream as request headers. The Plugin clears every declared header first, then sets it only from a verified claim, so a client cannot supply its own value, including on requests let through by <code>unauth_action</code> set to <code>pass</code>. With <code>bearer_only</code>, <code>public_key</code>, <code>use_jwks</code>, or introspection, claims come from the verified access token payload or the introspection response. In the authorization code flow, claims come from the ID token, then from the user info for claims the ID token does not contain. A claim set to <code>null</code> or <code>false</code> counts as not contained, so the next source is used.</td></tr><tr><td class="docs-table__col--name" data-label="Name">upstream_headers.header</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">True</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Name of the Upstream request header.</td></tr><tr><td class="docs-table__col--name" data-label="Name">upstream_headers.path</td><td class="docs-table__col--type" data-label="Type">array[string]</td><td class="docs-table__col--required" data-label="Required">True</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Keys leading to the claim, one key per nesting level, such as <code>["org", "id"]</code>. A key is matched literally, so a claim name containing <code>://</code>, <code>/</code>, or <code>.</code> is a single key. Strings are forwarded as is, numbers and <code>true</code> as text, and arrays and objects, including empty ones, as base64-encoded JSON. If the claim is missing, <code>null</code>, <code>false</code>, or an empty string, the header is not set.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session</td><td class="docs-table__col--type" data-label="Type">object</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Session configuration used when <code>bearer_only</code> is <code>false</code> and the Plugin uses Authorization Code flow.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.secret</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">True</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values">16 or more characters</td><td class="docs-table__col--description" data-label="Description">Key used for session encryption and HMAC operation when <code>bearer_only</code> is <code>false</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.cookie_name</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Session cookie name. Forwarded to <a href="https://github.com/bungle/lua-resty-session#configuration">lua-resty-session</a> 4.x as <code>cookie_name</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.cookie_path</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Cookie path scope. Forwarded to lua-resty-session as <code>cookie_path</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.cookie_domain</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Cookie domain scope. Forwarded to lua-resty-session as <code>cookie_domain</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.cookie_secure</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, set the <code>Secure</code> cookie attribute. Forwarded to lua-resty-session as <code>cookie_secure</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.cookie_http_only</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, set the <code>HttpOnly</code> cookie attribute. Forwarded to lua-resty-session as <code>cookie_http_only</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.cookie_same_site</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values">[“Strict”, “Lax”, “None”, “Default”]</td><td class="docs-table__col--description" data-label="Description"><code>SameSite</code> cookie attribute. Forwarded to lua-resty-session as <code>cookie_same_site</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.idling_timeout</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Idling timeout in seconds. Forwarded to lua-resty-session as <code>idling_timeout</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.rolling_timeout</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Rolling timeout in seconds. Forwarded to lua-resty-session as <code>rolling_timeout</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.absolute_timeout</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Absolute session lifetime in seconds. Forwarded to lua-resty-session as <code>absolute_timeout</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.cookie.lifetime</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Deprecated. Mapped to <code>session.absolute_timeout</code> at runtime when <code>absolute_timeout</code> is not set. Use <code>session.absolute_timeout</code> instead.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.storage</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">cookie</td><td class="docs-table__col--valid-values" data-label="Valid values">[“cookie”, “redis”]</td><td class="docs-table__col--description" data-label="Description">Session storage method.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.redis</td><td class="docs-table__col--type" data-label="Type">object</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Redis configuration when <code>storage</code> is <code>redis</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.redis.host</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">127.0.0.1</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Redis host.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.redis.port</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">6379</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Redis port.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.redis.username</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Redis username.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.redis.password</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Redis password.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.redis.database</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">0</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Redis database index.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.redis.prefix</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">sessions</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Redis key prefix.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.redis.ssl</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Enable SSL for Redis connection.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.redis.ssl_verify</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">true</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Verify SSL certificate for Redis connection.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.redis.server_name</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Redis server name for SNI.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.redis.connect_timeout</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">1000</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Connect timeout in milliseconds.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.redis.send_timeout</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">1000</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Send timeout in milliseconds.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.redis.read_timeout</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">1000</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Read timeout in milliseconds.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session.redis.keepalive_timeout</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">10000</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Keepalive timeout in milliseconds.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session_contents</td><td class="docs-table__col--type" data-label="Type">object</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Session content configurations. If unconfigured, all data will be stored in the session.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session_contents.access_token</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, store the access token in the session.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session_contents.id_token</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, store the ID token in the session.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session_contents.enc_id_token</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, store the encrypted ID token in the session.</td></tr><tr><td class="docs-table__col--name" data-label="Name">session_contents.user</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, store the user info in the session.</td></tr><tr><td class="docs-table__col--name" data-label="Name">unauth_action</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">auth</td><td class="docs-table__col--valid-values" data-label="Valid values">[“auth”, “deny”, “pass”]</td><td class="docs-table__col--description" data-label="Description">Action for unauthenticated requests. When set to <code>auth</code>, redirect to the authentication endpoint of the OpenID provider. When set to <code>pass</code>, allow the request without authentication. When set to <code>deny</code>, return 401 unauthenticated responses rather than start the authorization code grant flow.</td></tr><tr><td class="docs-table__col--name" data-label="Name">proxy_opts</td><td class="docs-table__col--type" data-label="Type">object</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Configurations for the proxy server that the OpenID provider is behind.</td></tr><tr><td class="docs-table__col--name" data-label="Name">proxy_opts.http_proxy</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Proxy server address for HTTP requests, such as <code>http://&lt;proxy_host&gt;:&lt;proxy_port&gt;</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">proxy_opts.https_proxy</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Proxy server address for HTTPS requests, such as <code>http://&lt;proxy_host&gt;:&lt;proxy_port&gt;</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">proxy_opts.http_proxy_authorization</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values">Basic [base64 username<div></div>]</td><td class="docs-table__col--description" data-label="Description">Default <code>Proxy-Authorization</code> header value to be used with <code>http_proxy</code>. Can be overridden with custom <code>Proxy-Authorization</code> request header.</td></tr><tr><td class="docs-table__col--name" data-label="Name">proxy_opts.https_proxy_authorization</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values">Basic [base64 username<div></div>]</td><td class="docs-table__col--description" data-label="Description">Default <code>Proxy-Authorization</code> header value to be used with <code>https_proxy</code>. Cannot be overridden with custom <code>Proxy-Authorization</code> request header since with HTTPS, the authorization is completed when connecting.</td></tr><tr><td class="docs-table__col--name" data-label="Name">proxy_opts.no_proxy</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Comma-separated list of hosts that should not be proxied.</td></tr><tr><td class="docs-table__col--name" data-label="Name">authorization_params</td><td class="docs-table__col--type" data-label="Type">object</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Additional parameters to send in the request to the authorization endpoint.</td></tr><tr><td class="docs-table__col--name" data-label="Name">client_rsa_private_key</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Client private key used to sign the client assertion JWT for authentication to the OP. Required whenever <code>private_key_jwt</code> is selected, by <code>token_endpoint_auth_method</code>, <code>introspection_endpoint_auth_method</code> or <code>par.endpoint_auth_method</code>. The key type has to match <code>client_jwt_assertion_alg</code>: RSA for the <code>RS*</code> algorithms, and an EC key on the matching curve for the <code>ES*</code> ones.</td></tr><tr><td class="docs-table__col--name" data-label="Name">client_rsa_private_key_id</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Client private key ID used to compute the signed client assertion JWT. Optional whenever <code>private_key_jwt</code> is selected.</td></tr><tr><td class="docs-table__col--name" data-label="Name">client_jwt_assertion_expires_in</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">60</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Life duration of the signed JWT for authentication to the OP, in seconds. Used whenever <code>private_key_jwt</code> or <code>client_secret_jwt</code> is selected, for the token, introspection or PAR endpoint.</td></tr><tr><td class="docs-table__col--name" data-label="Name">client_jwt_assertion_alg</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values">[“HS256”, “HS512”, “RS256”, “RS512”, “ES256”, “ES512”]</td><td class="docs-table__col--description" data-label="Description">Signing algorithm for the client assertion JWT. Defaults to <code>RS256</code> for <code>private_key_jwt</code> and <code>HS256</code> for <code>client_secret_jwt</code>. Use a <code>HS*</code> algorithm with <code>client_secret_jwt</code> and an asymmetric one with <code>private_key_jwt</code>; an asymmetric algorithm also has to match <code>client_rsa_private_key</code>, which must be an EC key on P-256 for <code>ES256</code> and on P-521 for <code>ES512</code>. This is one algorithm for every endpoint, so a configuration cannot select <code>private_key_jwt</code> for one endpoint and <code>client_secret_jwt</code> for another while setting it. When the discovery document advertises <code>token_endpoint_auth_signing_alg_values_supported</code>, the configured value must also be supported by the OP.</td></tr><tr><td class="docs-table__col--name" data-label="Name">client_jwt_assertion_audience</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Audience for the client assertion JWT. If unset, the endpoint URL being called is used. Configure this when APISIX reaches the token endpoint through an internal URL but the OP expects its external token endpoint URL as the audience.</td></tr><tr><td class="docs-table__col--name" data-label="Name">renew_access_token_on_expiry</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">true</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, attempt to silently renew the access token when it expires or if a refresh token is available. If the token fails to renew, redirect user for re-authentication.</td></tr><tr><td class="docs-table__col--name" data-label="Name">access_token_expires_in</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Lifetime of the access token in seconds if no <code>expires_in</code> attribute is present in the token endpoint response.</td></tr><tr><td class="docs-table__col--name" data-label="Name">refresh_session_interval</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Time interval in seconds to refresh user ID token without requiring re-authentication. When not set, it will not check the expiration time of the session issued to the client by the gateway.</td></tr><tr><td class="docs-table__col--name" data-label="Name">iat_slack</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">120</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Tolerance of clock skew in seconds with the <code>iat</code> claim in an ID token.</td></tr><tr><td class="docs-table__col--name" data-label="Name">accept_none_alg</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Set to true if the OpenID provider does not sign its ID token, such as when the signature algorithm is set to <code>none</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">accept_unsupported_alg</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">true</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, ignore ID token signature to accept unsupported signature algorithm.</td></tr><tr><td class="docs-table__col--name" data-label="Name">access_token_expires_leeway</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">0</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Expiration leeway in seconds for access token renewal. When set to a value greater than 0, token renewal will take place the set amount of time before token expiration. This avoids errors in case the access token just expires when arriving to the resource server.</td></tr><tr><td class="docs-table__col--name" data-label="Name">force_reauthorize</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, execute the authorization flow even when a token has been cached.</td></tr><tr><td class="docs-table__col--name" data-label="Name">use_nonce</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, enable nonce parameter in authorization request.</td></tr><tr><td class="docs-table__col--name" data-label="Name">revoke_tokens_on_logout</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, notify the authorization server that a previously obtained refresh or access token is no longer needed at the revocation endpoint.</td></tr><tr><td class="docs-table__col--name" data-label="Name">jwk_expires_in</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">86400</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Expiration time for JWK cache in seconds.</td></tr><tr><td class="docs-table__col--name" data-label="Name">jwt_verification_cache_ignore</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, force re-verification for a bearer token and ignore any existing cached verification results.</td></tr><tr><td class="docs-table__col--name" data-label="Name">cache_segment</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Optional name of a cache segment, used to separate and differentiate caches used by token introspection or JWT verification.</td></tr><tr><td class="docs-table__col--name" data-label="Name">introspection_interval</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">0</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">TTL of the cached and introspected access token in seconds. The default value is 0, which means this option is not used and the Plugin defaults to use the TTL passed by expiry claim defined in <code>introspection_expiry_claim</code>. If <code>introspection_interval</code> is larger than 0 and less than the TTL passed by expiry claim defined in <code>introspection_expiry_claim</code>, use <code>introspection_interval</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">introspection_expiry_claim</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">exp</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Name of the expiry claim, which controls the TTL of the cached and introspected access token.</td></tr><tr><td class="docs-table__col--name" data-label="Name">introspection_addon_headers</td><td class="docs-table__col--type" data-label="Type">array[string]</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Used to append additional header values to the introspection HTTP request. If the specified header does not exist in the origin request, the value will not be appended.</td></tr><tr><td class="docs-table__col--name" data-label="Name">claim_validator</td><td class="docs-table__col--type" data-label="Type">object</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">JWT claim validation configurations.</td></tr><tr><td class="docs-table__col--name" data-label="Name">claim_validator.issuer.valid_issuers</td><td class="docs-table__col--type" data-label="Type">array[string]</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">An array of trusted JWT issuers. If unconfigured, the issuer returned by the discovery endpoint will be used, and a token is rejected while the discovery document cannot be fetched, since no trusted issuer is known then.</td></tr><tr><td class="docs-table__col--name" data-label="Name">claim_validator.audience</td><td class="docs-table__col--type" data-label="Type">object</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description"><a href="https://openid.net/specs/openid-connect-core-1_0.html">Audience claim</a> validation configurations.</td></tr><tr><td class="docs-table__col--name" data-label="Name">claim_validator.audience.claim</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">aud</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Name of the claim that contains the audience.</td></tr><tr><td class="docs-table__col--name" data-label="Name">claim_validator.audience.required</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, audience claim is required and the name of the claim will be the name defined in <code>claim</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">claim_validator.audience.match_with_client_id</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, require the audience to match the client ID. If the audience is a string, it must exactly match the client ID. If the audience is an array of strings, at least one of the values must match the client ID. If no match is found, you will receive a <code>mismatched audience</code> error. A token without the audience claim is rejected too, as it cannot match the client ID. This requirement is stated in the OpenID Connect specification to ensure that the token is intended for the specific client.</td></tr><tr><td class="docs-table__col--name" data-label="Name">claim_schema</td><td class="docs-table__col--type" data-label="Type">object</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">JSON schema of OIDC response claim. Example: <code>{"type":"object","properties":{"access_token":{"type":"string"}},"required":["access_token"]}</code> - validates that the response contains a required string field <code>access_token</code>.</td></tr></tbody></table></div></div>
+<p>NOTE: The flat <code>lua-resty-openidc</code> option names that <code>par</code> and <code>dpop</code> own (<code>use_par</code>, <code>pushed_authorization_request_endpoint</code>, <code>pushed_authorization_request_endpoint_auth_method</code>, <code>use_dpop</code>, <code>dpop_signing_alg</code>, <code>dpop_private_key</code>, <code>dpop_public_jwk</code>) are rejected. Setting them directly would skip the validation and the <code>dpop.private_key</code> encryption the nested objects provide. Use the nested attributes instead.</p>
+<p>NOTE: Upgrading to this version changes how the client credentials are sent to the token introspection endpoint, even for Plugin configurations that are not modified. <code>lua-resty-openidc</code> 1.9.0 only places <code>client_id</code> and <code>client_secret</code> in the introspection request body when <code>introspection_endpoint_auth_method</code> is unset, and this Plugin defaults that attribute to <code>client_secret_basic</code>, so the credentials are now sent only in the <code>Authorization</code> header. If your OP authenticates the introspection call from the request body, set <code>introspection_endpoint_auth_method</code> to <code>client_secret_post</code>.</p>
+<p>NOTE: <code>encrypt_fields = {"client_secret", "client_rsa_private_key", "dpop.private_key"}</code> is also defined in the schema, which means that the fields will be stored encrypted in etcd. See <a href="/docs/apisix/plugin-develop/#encrypted-storage-fields">encrypted storage fields</a>.</p>
+<p>In addition, you can use Environment Variables or APISIX Secret to store and reference Plugin attributes. APISIX currently supports storing secrets in two ways — <a href="/docs/apisix/terminology/secret/">Environment Variables and HashiCorp Vault</a>.</p>
+<p>For example, use the following command to set an environment variable:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>bash</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FF7B72">export</span><span style="color:#E6EDF3"> KEYCLOAK_CLIENT_SECRET</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">abc</span></span></code></pre></div>
+<p>And reference it in the Plugin configuration:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>json</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#A5D6FF">"client_secret"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"$ENV://KEYCLOAK_CLIENT_SECRET"</span></span></code></pre></div>
+<h2 id="examples">Examples<a class="heading-link" href="#examples" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>The examples below demonstrate how you can configure the <code>openid-connect</code> Plugin for different scenarios.</p>
+<div class="admonition admonition-note"><p class="admonition-title">NOTE</p><p>You can fetch the <code>admin_key</code> from <code>config.yaml</code> and save to an environment variable with the following command:</p><div class="rd-snippet"><div class="rd-tools"><span>bash</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#E6EDF3">admin_key</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">$(</span><span style="color:#FFA657">yq</span><span style="color:#A5D6FF"> '.deployment.admin.admin_key[0].key'</span><span style="color:#A5D6FF"> conf/config.yaml</span><span style="color:#FF7B72"> |</span><span style="color:#FFA657"> sed</span><span style="color:#A5D6FF"> 's/"//g'</span><span style="color:#E6EDF3">)</span></span></code></pre></div></div>
+<h3 id="authorization-code-flow">Authorization Code Flow<a class="heading-link" href="#authorization-code-flow" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The authorization code flow is defined in <a href="https://datatracker.ietf.org/doc/html/rfc6749#section-4.1">RFC 6749, Section 4.1</a>. It involves exchanging a temporary authorization code for an access token, and is typically used by confidential and public clients.</p>
+<p>The following diagram illustrates the interaction between different entities when you implement the authorization code flow:</p>
+<p><img src="https://static.api7.ai/uploads/2026/04/21/YNKYPd8l_1-authorization-code-flow.webp" alt="Authorization code flow diagram" loading="lazy" decoding="async"></p>
+<p>When an incoming request does not contain an access token in its header nor in an appropriate session cookie, the Plugin acts as a relying party and redirects to the authorization server to continue the authorization code flow.</p>
+<p>After successful authentication, the Plugin keeps the token in the session cookie, and subsequent requests will use the token stored in the cookie.</p>
+<p>The following example creates a Route with the <code>openid-connect</code> Plugin configured to use the authorization code flow with Keycloak as the identity provider:</p>
+<div class="doc-tabs" data-group="api">
+<div class="doc-panel" data-value="admin-api">
+<p><strong>Admin API</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>bash</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9180/apisix/admin/routes"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: ${</span><span style="color:#E6EDF3">admin_key</span><span style="color:#A5D6FF">}"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -d</span><span style="color:#A5D6FF"> '{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "id": "openid-connect-route",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/api/v1/*",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "openid-connect": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "client_id": "apisix",</span></span>
+<span class="line"><span style="color:#A5D6FF">        "client_secret": "your-client-secret",</span></span>
+<span class="line"><span style="color:#A5D6FF">        "discovery": "http://keycloak:8080/realms/master/.well-known/openid-configuration",</span></span>
+<span class="line"><span style="color:#A5D6FF">        "scope": "openid email profile",</span></span>
+<span class="line"><span style="color:#A5D6FF">        "redirect_uri": "http://127.0.0.1:9080/api/v1/redirect",</span></span>
+<span class="line"><span style="color:#A5D6FF">        "ssl_verify": false,</span></span>
+<span class="line"><span style="color:#A5D6FF">        "session": {</span></span>
+<span class="line"><span style="color:#A5D6FF">          "secret": "your-session-secret-min-16-chars"</span></span>
+<span class="line"><span style="color:#A5D6FF">        }</span></span>
+<span class="line"><span style="color:#A5D6FF">      }</span></span>
+<span class="line"><span style="color:#A5D6FF">    },</span></span>
+<span class="line"><span style="color:#A5D6FF">    "upstream": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "type": "roundrobin",</span></span>
+<span class="line"><span style="color:#A5D6FF">      "nodes": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "httpbin.org:80": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">      }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">  }'</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="adc">
+<p><strong>ADC</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">routes</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">openid-connect-route</span></span>
+<span class="line"><span style="color:#7EE787">    uri</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/api/v1/*</span></span>
+<span class="line"><span style="color:#7EE787">    plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      openid-connect</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        client_id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">        client_secret</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">your-client-secret</span></span>
+<span class="line"><span style="color:#7EE787">        discovery</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http://keycloak:8080/realms/master/.well-known/openid-configuration</span></span>
+<span class="line"><span style="color:#7EE787">        scope</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">openid email profile</span></span>
+<span class="line"><span style="color:#7EE787">        redirect_uri</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http://127.0.0.1:9080/api/v1/redirect</span></span>
+<span class="line"><span style="color:#7EE787">        ssl_verify</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">false</span></span>
+<span class="line"><span style="color:#7EE787">        session</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          secret</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">your-session-secret-min-16-chars</span></span>
+<span class="line"><span style="color:#7EE787">    upstream</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">roundrobin</span></span>
+<span class="line"><span style="color:#7EE787">      nodes</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        httpbin.org:80</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">1</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="ingress">
+<p><strong>Ingress Controller</strong></p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway-api">
+<p><strong>Gateway API</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Service</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">default</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ExternalName</span></span>
+<span class="line"><span style="color:#7EE787">  externalName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.org</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">PluginConfig</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">openid-connect-plugin-config</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">default</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">openid-connect</span></span>
+<span class="line"><span style="color:#7EE787">      config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        client_id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">        client_secret</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">your-client-secret</span></span>
+<span class="line"><span style="color:#7EE787">        discovery</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http://keycloak:8080/realms/master/.well-known/openid-configuration</span></span>
+<span class="line"><span style="color:#7EE787">        scope</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">openid email profile</span></span>
+<span class="line"><span style="color:#7EE787">        redirect_uri</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http://127.0.0.1:9080/api/v1/redirect</span></span>
+<span class="line"><span style="color:#7EE787">        ssl_verify</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">false</span></span>
+<span class="line"><span style="color:#7EE787">        session</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          secret</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">your-session-secret-min-16-chars</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">gateway.networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">HTTPRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">openid-connect-route</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">default</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  parentRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">matches</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">PathPrefix</span></span>
+<span class="line"><span style="color:#7EE787">            value</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/api/v1</span></span>
+<span class="line"><span style="color:#7EE787">      backendRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">          port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span>
+<span class="line"><span style="color:#7EE787">      filters</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ExtensionRef</span></span>
+<span class="line"><span style="color:#7EE787">          extensionRef</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            group</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org</span></span>
+<span class="line"><span style="color:#7EE787">            kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">PluginConfig</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">openid-connect-plugin-config</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-ingress-controller">
+<p><strong>APISIX Ingress Controller</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Service</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">default</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ExternalName</span></span>
+<span class="line"><span style="color:#7EE787">  externalName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.org</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">openid-connect-route</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">default</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">rule1</span></span>
+<span class="line"><span style="color:#7EE787">      match</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">/api/v1/*</span></span>
+<span class="line"><span style="color:#7EE787">      backends</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">serviceName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">          servicePort</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span>
+<span class="line"><span style="color:#7EE787">      plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">openid-connect</span></span>
+<span class="line"><span style="color:#7EE787">          enable</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">          config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            client_id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">            client_secret</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">your-client-secret</span></span>
+<span class="line"><span style="color:#7EE787">            discovery</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http://keycloak:8080/realms/master/.well-known/openid-configuration</span></span>
+<span class="line"><span style="color:#7EE787">            scope</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">openid email profile</span></span>
+<span class="line"><span style="color:#7EE787">            redirect_uri</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http://127.0.0.1:9080/api/v1/redirect</span></span>
+<span class="line"><span style="color:#7EE787">            ssl_verify</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">false</span></span>
+<span class="line"><span style="color:#7EE787">            session</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              secret</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">your-session-secret-min-16-chars</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<p>See <a href="/docs/apisix/tutorials/keycloak-oidc/#implement-authorization-code-grant">Implement Authorization Code Grant</a> for a complete example to use the <code>openid-connect</code> Plugin to integrate with Keycloak using the authorization code flow.</p>
+<h3 id="authorization-code-flow-with-par-and-dpop">Authorization Code Flow with PAR and DPoP<a class="heading-link" href="#authorization-code-flow-with-par-and-dpop" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>To use Pushed Authorization Requests (PAR), set <code>par.enabled</code> to <code>true</code>. If <code>par.endpoint</code> is not configured, the Plugin uses the PAR endpoint from the well-known discovery document.</p>
+<p>To use DPoP-bound access tokens, set <code>dpop.enabled</code> to <code>true</code> and configure the DPoP signing key material. The <code>dpop.public_jwk</code> value should contain only the public JWK fields.</p>
+<p>The following example configures the authorization code flow with PAR, DPoP, PKCE, and <code>private_key_jwt</code> client authentication:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>json</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E6EDF3">{</span></span>
+<span class="line"><span style="color:#7EE787">  "openid-connect"</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#7EE787">    "client_id"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"apisix"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">    "discovery"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"https://idp.example.com/realms/master/.well-known/openid-configuration"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">    "scope"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"openid email profile"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">    "redirect_uri"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"https://gateway.example.com/api/v1/redirect"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">    "use_pkce"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">    "token_endpoint_auth_method"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"private_key_jwt"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">    "client_rsa_private_key"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"-----BEGIN RSA PRIVATE KEY-----</span><span style="color:#FF7B72">\n</span><span style="color:#A5D6FF">...</span><span style="color:#FF7B72">\n</span><span style="color:#A5D6FF">-----END RSA PRIVATE KEY-----"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">    "client_jwt_assertion_alg"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"RS512"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">    "par"</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#7EE787">      "enabled"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">      "endpoint_auth_method"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"private_key_jwt"</span></span>
+<span class="line"><span style="color:#E6EDF3">    },</span></span>
+<span class="line"><span style="color:#7EE787">    "dpop"</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#7EE787">      "enabled"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">      "signing_alg"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"PS256"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">      "private_key"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"-----BEGIN PRIVATE KEY-----</span><span style="color:#FF7B72">\n</span><span style="color:#A5D6FF">...</span><span style="color:#FF7B72">\n</span><span style="color:#A5D6FF">-----END PRIVATE KEY-----"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">      "public_jwk"</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#7EE787">        "kty"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"RSA"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">        "e"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"AQAB"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">        "n"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"..."</span></span>
+<span class="line"><span style="color:#E6EDF3">      }</span></span>
+<span class="line"><span style="color:#E6EDF3">    },</span></span>
+<span class="line"><span style="color:#7EE787">    "session"</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#7EE787">      "secret"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"your-session-secret-min-16-chars"</span></span>
+<span class="line"><span style="color:#E6EDF3">    }</span></span>
+<span class="line"><span style="color:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:#E6EDF3">}</span></span></code></pre></div>
+<h3 id="proof-key-for-code-exchange-pkce">Proof Key for Code Exchange (PKCE)<a class="heading-link" href="#proof-key-for-code-exchange-pkce" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The Proof Key for Code Exchange (PKCE) is defined in <a href="https://datatracker.ietf.org/doc/html/rfc7636">RFC 7636</a>. PKCE enhances the authorization code flow by adding a code challenge and verifier to prevent authorization code interception attacks.</p>
+<p>The following diagram illustrates the interaction between different entities when you implement the authorization code flow with PKCE:</p>
+<p><img src="https://static.api7.ai/uploads/2026/04/21/LzQthDM5_2-pkce-flow.webp" alt="Authorization code flow with PKCE diagram" loading="lazy" decoding="async"></p>
+<p>To use PKCE, set <code>use_pkce</code> to <code>true</code> in the Plugin configuration. Make sure you have also configured the IdP client to use PKCE.</p>
+<p>See <a href="/docs/apisix/tutorials/keycloak-oidc/#implement-authorization-code-grant">Implement Authorization Code Grant</a> for an example to use the <code>openid-connect</code> Plugin to integrate with Keycloak using the authorization code flow with PKCE.</p>
+<h3 id="client-credential-flow">Client Credential Flow<a class="heading-link" href="#client-credential-flow" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The client credential flow is defined in <a href="https://datatracker.ietf.org/doc/html/rfc6749#section-4.4">RFC 6749, Section 4.4</a>. It involves clients requesting an access token with its own credentials to access protected resources, typically used in machine to machine authentication and is not on behalf of a specific user.</p>
+<p>The following diagram illustrates the interaction between different entities when you implement the client credential flow:</p>
+<p><img src="https://static.api7.ai/uploads/2026/04/21/HvD0Qe34_3-client-credential-flow.webp" alt="Client credential flow diagram" loading="lazy" decoding="async"></p>
+<p>See <a href="/docs/apisix/tutorials/keycloak-oidc/#implement-client-credentials-grant">Implement Client Credentials Grant</a> for an example to use the <code>openid-connect</code> Plugin to integrate with Keycloak using the client credentials flow.</p>
+<h3 id="introspection-flow">Introspection Flow<a class="heading-link" href="#introspection-flow" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The introspection flow is defined in <a href="https://datatracker.ietf.org/doc/html/rfc7662">RFC 7662</a>. It involves verifying the validity and details of an access token by querying an authorization server’s introspection endpoint.</p>
+<p>In this flow, when a client presents an access token to the resource server, the resource server sends a request to the authorization server’s introspection endpoint, which responds with token details if the token is active, including information like token expiration, associated scopes, and the user or client it belongs to.</p>
+<p>When introspection confirms that a token is inactive, the Plugin returns <code>401 Unauthorized</code> with an <code>invalid_token</code> challenge. If introspection cannot be completed because the endpoint is unavailable, times out, or returns an invalid response, the Plugin returns <code>503 Service Unavailable</code> without an <code>invalid_token</code> challenge. Concurrent cache misses for the same token are coalesced while introspection caching is enabled; if coordination times out, the request falls back to direct introspection.</p>
+<p>The following diagram illustrates the interaction between different entities when you implement the authorization code flow with token introspection:</p>
+<p><img src="https://static.api7.ai/uploads/2026/04/21/LWQa6pFl_4-introspection-flow.webp" alt="Client credential with introspection diagram" loading="lazy" decoding="async"></p>
+<p>See <a href="/docs/apisix/tutorials/keycloak-oidc/#implement-client-credentials-grant">Implement Client Credentials Grant</a> for an example to use the <code>openid-connect</code> Plugin to integrate with Keycloak using the client credentials flow with token introspection.</p>
+<h3 id="password-flow">Password Flow<a class="heading-link" href="#password-flow" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The password flow is defined in <a href="https://datatracker.ietf.org/doc/html/rfc6749#section-4.3">RFC 6749, Section 4.3</a>. It is designed for trusted applications, allowing them to obtain an access token directly using a user’s username and password. In this grant type, the client app sends the user’s credentials along with its own client ID and secret to the authorization server, which then authenticates the user and, if valid, issues an access token.</p>
+<p>Though efficient, this flow is intended for highly trusted, first-party applications only, as it requires the app to handle sensitive user credentials directly, posing significant security risks if used in third-party contexts.</p>
+<p>The following diagram illustrates the interaction between different entities when you implement the password flow:</p>
+<p><img src="https://static.api7.ai/uploads/2026/04/21/upuEwfeB_5-password-flow.webp" alt="Password flow diagram" loading="lazy" decoding="async"></p>
+<p>See <a href="/docs/apisix/tutorials/keycloak-oidc/#implement-password-grant">Implement Password Grant</a> for an example to use the <code>openid-connect</code> Plugin to integrate with Keycloak using the password flow.</p>
+<h3 id="refresh-token-grant">Refresh Token Grant<a class="heading-link" href="#refresh-token-grant" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The refresh token grant is defined in <a href="https://datatracker.ietf.org/doc/html/rfc6749#section-6">RFC 6749, Section 6</a>. It enables clients to request a new access token without requiring the user to re-authenticate, using a previously issued refresh token. This flow is typically used when an access token expires, allowing the client to maintain continuous access to resources without user intervention. Refresh tokens are issued along with access tokens in certain OAuth flows and their lifespan and security requirements depend on the authorization server’s configuration.</p>
+<p>The following diagram illustrates the interaction between different entities when implementing the password flow with refresh token flow:</p>
+<p><img src="https://static.api7.ai/uploads/2026/04/21/Te2eJDus_6-refresh-token-grant-flow.webp" alt="Password grant with refresh token flow diagram" loading="lazy" decoding="async"></p>
+<p>See <a href="/docs/apisix/tutorials/keycloak-oidc/#refresh-token">Refresh Token</a> for an example to use the <code>openid-connect</code> Plugin to integrate with Keycloak using the password flow with token refreshes.</p>
+<h3 id="user-info">User Info<a class="heading-link" href="#user-info" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The UserInfo endpoint in OpenID Connect (OIDC) is defined in <a href="https://openid.net/specs/openid-connect-core-1_0.html#UserInfo">OpenID Connect Core 1.0, Section 5.3</a>. It enables clients to retrieve additional claims about an authenticated user by presenting a valid access token. This endpoint is particularly useful for obtaining user profile information, such as name, email, and other attributes, after the user has been authenticated. The data returned by the UserInfo endpoint depends on the scope of the access token and the claims configured by the authorization server.</p>
+<p>The following diagram illustrates the interaction between different entities when APISIX verifies the user info.</p>
+<p><img src="https://static.api7.ai/uploads/2026/04/21/WU7wdpMu_7-user-info-flow.webp" alt="User info flow diagram" loading="lazy" decoding="async"></p>
+<p>When <code>set_userinfo_header</code> is <code>true</code> (the default), the Plugin sets user info data in the <code>X-Userinfo</code> request header, which the Upstream can use for further processing.</p>
+<h3 id="forward-claims-to-the-upstream">Forward Claims to the Upstream<a class="heading-link" href="#forward-claims-to-the-upstream" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The following example forwards selected claims of a verified bearer token to the Upstream as request headers, so that the Upstream does not need to parse the token.</p>
+<p>Configure <code>upstream_headers</code> in the Plugin, where each entry names a header and the <code>path</code> of keys leading to the claim:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>json</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#A5D6FF">"openid-connect"</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#7EE787">  "client_id"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"api"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">  "discovery"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"https://idp.example.com/.well-known/openid-configuration"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">  "bearer_only"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">  "use_jwks"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">  "upstream_headers"</span><span style="color:#E6EDF3">: [</span></span>
+<span class="line"><span style="color:#E6EDF3">    { </span><span style="color:#7EE787">"header"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"X-Profile-Id"</span><span style="color:#E6EDF3">, </span><span style="color:#7EE787">"path"</span><span style="color:#E6EDF3">: [</span><span style="color:#A5D6FF">"https://example.com/claims/profile/id"</span><span style="color:#E6EDF3">] },</span></span>
+<span class="line"><span style="color:#E6EDF3">    { </span><span style="color:#7EE787">"header"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"X-Org-Id"</span><span style="color:#E6EDF3">, </span><span style="color:#7EE787">"path"</span><span style="color:#E6EDF3">: [</span><span style="color:#A5D6FF">"org"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"id"</span><span style="color:#E6EDF3">] },</span></span>
+<span class="line"><span style="color:#E6EDF3">    { </span><span style="color:#7EE787">"header"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"X-Client-Scopes"</span><span style="color:#E6EDF3">, </span><span style="color:#7EE787">"path"</span><span style="color:#E6EDF3">: [</span><span style="color:#A5D6FF">"scope"</span><span style="color:#E6EDF3">] }</span></span>
+<span class="line"><span style="color:#E6EDF3">  ]</span></span>
+<span class="line"><span style="color:#E6EDF3">}</span></span></code></pre></div>
+<p>For a token with the payload <code>{"https://example.com/claims/profile/id": "profile-1", "org": {"id": 42}, "scope": ["read", "write"]}</code>, the Upstream receives the following headers:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>X-Profile-Id: profile-1</span></span>
+<span class="line"><span>X-Org-Id: 42</span></span>
+<span class="line"><span>X-Client-Scopes: WyJyZWFkIiwid3JpdGUiXQ==</span></span></code></pre></div>
+<p>The <code>scope</code> array is forwarded as base64-encoded JSON, which decodes to <code>["read","write"]</code>.</p>
+<p>If a claim is not in the token, the Upstream does not receive the header, even when the client sent one.</p>
+<h2 id="troubleshooting">Troubleshooting<a class="heading-link" href="#troubleshooting" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>This section covers a few commonly seen issues when working with this Plugin to help you troubleshoot.</p>
+<h3 id="apisix-cannot-connect-to-openid-provider">APISIX Cannot Connect to OpenID Provider<a class="heading-link" href="#apisix-cannot-connect-to-openid-provider" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>If APISIX fails to resolve or cannot connect to the OpenID provider, double check the DNS settings in your configuration file <code>config.yaml</code> and modify as needed.</p>
+<h3 id="state-mismatch-in-the-authorization-callback">State Mismatch in the Authorization Callback<a class="heading-link" href="#state-mismatch-in-the-authorization-callback" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The session holds the state of a single login flow. If the same browser starts a second flow before the first one completes — for example by opening a protected page in another tab — the second flow overwrites the state, and the first tab’s callback arrives with a state that no longer matches:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>state from argument does not match state restored from session</span></span></code></pre></div>
+<p>For a <code>GET</code> callback, the Plugin responds with <code>302</code> back to the URL the user was originally trying to reach, so a fresh authentication flow starts from there. When the OpenID provider still holds an SSO session, this completes without any user interaction. Callbacks using other request methods, and callbacks carrying no session at all, still fail with <code>500</code>.</p>
+<h3 id="no-session-state-found">No Session State Found<a class="heading-link" href="#no-session-state-found" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>If you encounter a <code>500 internal server error</code> with the following message in the log when working with <a href="#authorization-code-flow">authorization code flow</a>, there could be a number of reasons.</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>the error request to the redirect_uri path, but there's no session state found</span></span></code></pre></div>
+<h4 id="1-misconfigured-redirection-uri">1. Misconfigured Redirection URI<a class="heading-link" href="#1-misconfigured-redirection-uri" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>A common misconfiguration is to configure the <code>redirect_uri</code> the same as the URI of the Route. When a user initiates a request to visit the protected resource, the request directly hits the redirection URI with no session cookie in the request, which leads to the no session state found error.</p>
+<p>To properly configure the redirection URI, make sure that the <code>redirect_uri</code> matches the Route where the Plugin is configured, without being fully identical. For instance, a correct configuration would be to configure <code>uri</code> of the Route to <code>/api/v1/*</code> and the path portion of the <code>redirect_uri</code> to <code>/api/v1/redirect</code>.</p>
+<p>You should also ensure that the <code>redirect_uri</code> includes the scheme, such as <code>http</code> or <code>https</code>.</p>
+<p>It is recommended to set <code>redirect_uri</code> to an absolute URL (scheme and host). When it is left unset or set to a relative path, the host is assembled from request headers, so a forged <code>Host</code> or <code>Forwarded</code> header can point the redirect URI at an attacker-controlled host. An absolute <code>redirect_uri</code> bypasses header-based host assembly entirely.</p>
+<h4 id="2-missing-session-secret">2. Missing Session Secret<a class="heading-link" href="#2-missing-session-secret" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>If you deploy APISIX in the <a href="/docs/apisix/deployment-modes/#standalone">standalone mode</a>, make sure that <code>session.secret</code> is configured.</p>
+<p>User sessions are stored in browser as cookies and encrypted with session secret. The secret is automatically generated and saved to etcd if no secret is configured through the <code>session.secret</code> attribute. However, in standalone mode, etcd is no longer the configuration center. Therefore, you should explicitly configure <code>session.secret</code> for this Plugin in the YAML configuration center <code>apisix.yaml</code>.</p>
+<h4 id="3-cookie-not-sent-or-absent">3. Cookie Not Sent or Absent<a class="heading-link" href="#3-cookie-not-sent-or-absent" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>Check if the <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#samesitesamesite-value"><code>SameSite</code></a> cookie attribute is properly set (i.e. if your application needs to send the cookie cross sites) to see if this could be a factor that prevents the cookie being saved to the browser’s cookie jar or being sent from the browser.</p>
+<h4 id="4-upstream-sent-too-big-header">4. Upstream Sent Too Big Header<a class="heading-link" href="#4-upstream-sent-too-big-header" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>If you have NGINX sitting in front of APISIX to proxy client traffic, see if you observe the following error in NGINX’s <code>error.log</code>:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>upstream sent too big header while reading response header from upstream</span></span></code></pre></div>
+<p>If so, try adjusting <code>proxy_buffers</code>, <code>proxy_buffer_size</code>, and <code>proxy_busy_buffers_size</code> to larger values.</p>
+<p>Another option is to configure the <code>session_contents</code> attribute to adjust which data to store in session. For instance, you can set <code>session_contents.access_token</code> to <code>true</code>.</p>
+<h4 id="5-invalid-client-secret">5. Invalid Client Secret<a class="heading-link" href="#5-invalid-client-secret" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>Verify if <code>client_secret</code> is valid and correct. An invalid <code>client_secret</code> would lead to an authentication failure and no token shall be returned and stored in session.</p>
+<h4 id="6-pkce-idp-configuration">6. PKCE IdP Configuration<a class="heading-link" href="#6-pkce-idp-configuration" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>If you are enabling PKCE with the authorization code flow, make sure you have configured the IdP client to use PKCE. For example, in Keycloak, you should configure the PKCE challenge method in the client’s advanced settings:</p>
+<p><img src="https://static.api7.ai/uploads/2026/04/21/YhDIbbBO_8-pkce-idp-configuration.webp" alt="PKCE IdP Configuration" loading="lazy" decoding="async"></p> <div class="docs-meta"> <a href="https://github.com/apache/apisix/edit/release/3.21/docs/en/latest/plugins/openid-connect.md">Edit this page on GitHub</a> <a href="https://github.com/apache/apisix/issues">Report an issue</a> </div> 27:[["$","div",null,{"className":"reading-bar","children":[["$","a",null,{"href":"/docs/","children":[["$","$L20",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"$undefined","size":15}],"Docs"]}],["$","span",null,{"children":"/"}],["$","a",null,{"href":"/docs/apisix/getting-started/README/","children":["APISIX"," ","$undefined"]}],[["$","span",null,{"children":"/"}],["$","a",null,{"href":"/plugins/","children":"Plugin Hub"}]]]}],["$","$L28",null,{"id":"$undefined","children":"openid-connect"}],["$","$L29",null,{"markdown":"/docs/apisix/plugins/openid-connect/index.md","zh":false}],false,["$","$L2a",null,{"className":"reader","children":["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$2b"}}]}]]
+e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+2c:I[6869,[],"IconMark"]
+b:null
+11:[["$","title","0",{"children":"openid-connect | Apache APISIX"}],["$","meta","1",{"name":"description","content":"The openid-connect Plugin supports the integration with OpenID Connect (OIDC) identity providers, such as Keycloak, Auth0, Microsoft Entra ID, Google, Okta, and more. It allows APISIX to authenticate clients and obtain their information from the identity provider before allowing or denying their access to upstream protected resources."}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"/docs/apisix/plugins/openid-connect/index.md"}],["$","meta","4",{"property":"og:title","content":"openid-connect | Apache APISIX"}],["$","meta","5",{"property":"og:description","content":"The openid-connect Plugin supports the integration with OpenID Connect (OIDC) identity providers, such as Keycloak, Auth0, Microsoft Entra ID, Google, Okta, and more. It allows APISIX to authenticate clients and obtain their information from the identity provider before allowing or denying their access to upstream protected resources."}],["$","meta","6",{"property":"og:url","content":"https://apisix.apache.org/docs/apisix/plugins/openid-connect/"}],["$","meta","7",{"property":"og:site_name","content":"Apache APISIX"}],["$","meta","8",{"property":"og:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","meta","9",{"property":"og:type","content":"article"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:site","content":"@apacheapisix"}],["$","meta","12",{"name":"twitter:title","content":"openid-connect | Apache APISIX"}],["$","meta","13",{"name":"twitter:description","content":"The openid-connect Plugin supports the integration with OpenID Connect (OIDC) identity providers, such as Keycloak, Auth0, Microsoft Entra ID, Google, Okta, and more. It allows APISIX to authenticate clients and obtain their information from the identity provider before allowing or denying their access to upstream protected resources."}],["$","meta","14",{"name":"twitter:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","link","15",{"rel":"icon","href":"/assets/apisix.svg"}],["$","$L2c","16",{}]]

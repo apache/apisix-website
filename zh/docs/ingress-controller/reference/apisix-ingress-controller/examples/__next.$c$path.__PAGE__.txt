@@ -1,0 +1,1047 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+8:"static/chunks/345-f7d5e45af562f4b6.js"
+9:"static/chunks/215-db5032698b9fbc81.js"
+a:"static/chunks/126-7fb0ba6aafa85f00.js"
+b:"static/chunks/app/%5B...path%5D/page-18e9867ea5fe1d20.js"
+c:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Providers"]
+10:I[8765,["345","$8","215","$9","126","$a","180","$b"],"LayoutBody"]
+1b:"ViewportBoundary"
+1c:I[484,[],"$1b"]
+1d:"MetadataBoundary"
+1e:I[484,[],"$1d"]
+1f:"$Sreact.suspense"
+20:I[6869,[],"IconMark"]
+:HL["/_next/static/css/24ad36ec4aa6bf26.css","style"]
+:HL["/_next/static/css/94e7c9a8a5cd4a1e.css","style"]
+5:X
+5:C
+6:X
+d:T43f,/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L10",null,{"tree":{"name":"Ingress Controller","children":[{"type":"page","name":"Overview","url":"/zh/docs/ingress-controller/overview"},{"type":"folder","name":"快速入门","children":[{"type":"page","name":"Get APISIX and APISIX Ingress Controller","url":"/zh/docs/ingress-controller/getting-started/get-apisix-ingress-controller"},{"type":"page","name":"Configure Routes","url":"/zh/docs/ingress-controller/getting-started/configure-routes"},{"type":"page","name":"Load Balancing","url":"/zh/docs/ingress-controller/getting-started/load-balancing"},{"type":"page","name":"Key Authentication","url":"/zh/docs/ingress-controller/getting-started/key-authentication"},{"type":"page","name":"Rate Limiting","url":"/zh/docs/ingress-controller/getting-started/rate-limiting"}]},{"type":"folder","name":"核心概念","children":[{"type":"page","name":"APISIX Ingress Controller Resources","url":"/zh/docs/ingress-controller/concepts/resources"},{"type":"page","name":"Kubernetes Gateway API with APISIX Ingress Controller","url":"/zh/docs/ingress-controller/concepts/gateway-api"},{"type":"page","name":"Deployment Architecture","url":"/zh/docs/ingress-controller/concepts/deployment-architecture"}]},{"type":"page","name":"Install with Helm","url":"/zh/docs/ingress-controller/install"},{"type":"page","name":"控制器配置","url":"/zh/docs/ingress-controller/configure"},{"type":"page","name":"Developer Guide","url":"/zh/docs/ingress-controller/developer-guide"},{"type":"folder","name":"参考资料","children":[{"type":"page","name":"Custom Resource Definitions API Reference","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/api-reference"},{"type":"page","name":"Configuration Examples","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/examples"},{"type":"page","name":"Configuration Troubleshooting","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/configuration-troubleshoot"},{"type":"page","name":"Configuration File","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/configuration-file"},{"type":"page","name":"APISIX Ingress Controller Annotation Reference","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/annotation"}]},{"type":"page","name":"Upgrade Guide","url":"/zh/docs/ingress-controller/upgrade-guide"},{"type":"page","name":"FAQ","url":"/zh/docs/ingress-controller/FAQ"}],"$id":"/zh/Ingress Controller"},"tabs":[],"containerProps":{"className":"article-layout"},"links":[{"type":"icon","label":"GitHub","text":"GitHub","url":"https://github.com/apache/apisix-ingress-controller","icon":"$L11"}],"nav":{"title":"$L12","url":"/zh/docs/"},"sidebar":{"defaultOpenLevel":0,"banner":["$L13","$L14","$L15"],"prefetch":false,"footer":"$L16"},"children":["$L17","$L18"]}],null,"$L19"]}],"p":"$@1a","v":null,"s":"$6"}}]]
+7:[["children",{"s":{"n":"path","t":"c","k":"zh/docs/ingress-controller/reference/apisix-ingress-controller/examples","s":["_not-found","_global-error"]},"h":131184,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/24ad36ec4aa6bf26.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/94e7c9a8a5cd4a1e.css","precedence":"next"}]],["$","html",null,{"lang":"zh-CN","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$Lc",null,{"zh":true,"categories":{},"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}],["$","script",null,{"data-analytics":"matomo","dangerouslySetInnerHTML":{"__html":"$d"}}]]}]}]]}],"p":"$@e","v":null,"s":"$6"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@4","v":"$5","s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Configuration Examples | Apache APISIX"}],["$","meta","1",{"name":"description","content":"Explore a variety of APISIX Ingress Controller configuration examples to help you customize settings to suit your environment effectively."}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"/docs/ingress-controller/reference/apisix-ingress-controller/examples/index.md"}],["$","meta","4",{"property":"og:title","content":"Configuration Examples | Apache APISIX"}],["$","meta","5",{"property":"og:description","content":"Explore a variety of APISIX Ingress Controller configuration examples to help you customize settings to suit your environment effectively."}],["$","meta","6",{"property":"og:url","content":"https://apisix.apache.org/zh/docs/ingress-controller/reference/apisix-ingress-controller/examples/"}],["$","meta","7",{"property":"og:site_name","content":"Apache APISIX"}],["$","meta","8",{"property":"og:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","meta","9",{"property":"og:type","content":"article"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:site","content":"@apacheapisix"}],["$","meta","12",{"name":"twitter:title","content":"Configuration Examples | Apache APISIX"}],["$","meta","13",{"name":"twitter:description","content":"Explore a variety of APISIX Ingress Controller configuration examples to help you customize settings to suit your environment effectively."}],["$","meta","14",{"name":"twitter:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","link","15",{"rel":"icon","href":"/assets/apisix.svg"}],["$","$L20","16",{}]]}]}],null]}],null]}],"p":"$@21","v":null,"s":"$6"}},"u":"$@22","b":"-EiRsMi9yxGBYtkNQEQao"}
+23:I[209,["345","$8","215","$9","126","$a","180","$b"],"default"]
+24:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Versions"]
+25:I[2126,["345","$8","215","$9","126","$a","180","$b"],"SiteMenu"]
+26:I[2126,["345","$8","215","$9","126","$a","180","$b"],"LanguageLink"]
+27:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Progress"]
+28:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsPage"]
+2b:I[484,[],"OutletBoundary"]
+:HL["/assets/apisix.svg","image"]
+11:["$","svg",null,{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"}]}]
+12:["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/assets/apisix.svg","width":25,"height":21,"alt":""}],"Apache ",["$","strong",null,{"children":"APISIX"}],["$","span",null,{"children":"Docs"}]]}]
+13:["$","a",null,{"className":"docs-root","href":"/zh/docs/","children":[["$","$L23",null,{"icon":{"name":"house","size":24,"node":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8","key":"5wwlr5"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","key":"r6nss1"}]],"aliases":["home"]},"size":16}],"文档首页"]}]
+14:["$","nav",null,{"className":"doc-links","aria-label":"文档导航","children":[["$","a","/zh/docs/apisix/getting-started/README/",{"href":"/zh/docs/apisix/getting-started/README/","children":[["$","$L23",null,{"icon":{"name":"layers","size":24,"node":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z","key":"zw3jo"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12","key":"1wduqc"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17","key":"kqbvx6"}]],"aliases":["layers-3"]},"size":16}],"APISIX"]}],["$","a","/zh/docs/ingress-controller/overview/",{"href":"/zh/docs/ingress-controller/overview/","aria-current":"location","children":[["$","$L23",null,{"icon":{"name":"network","size":24,"node":[["rect",{"x":"16","y":"16","width":"6","height":"6","rx":"1","key":"4q2zg0"}],["rect",{"x":"2","y":"16","width":"6","height":"6","rx":"1","key":"8cvhb9"}],["rect",{"x":"9","y":"2","width":"6","height":"6","rx":"1","key":"1egb70"}],["path",{"d":"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3","key":"1jsf9p"}],["path",{"d":"M12 12V8","key":"2874zd"}]]},"size":16}],"Ingress Controller"]}],["$","a","/zh/plugins/",{"href":"/zh/plugins/","children":[["$","$L23",null,{"icon":{"name":"blocks","size":24,"node":[["path",{"d":"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2","key":"1ah6g2"}],["rect",{"x":"14","y":"2","width":"8","height":"8","rx":"1","key":"88lufb"}]]},"size":16}],"插件中心"]}]]}]
+15:["$","$L24",null,{"items":[{"title":"v2.3.0","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/examples/"},{"title":"开发版 (next)","url":"/zh/docs/ingress-controller/next/reference/apisix-ingress-controller/examples/"}],"zh":true}]
+16:["$","div",null,{"className":"side-links","children":[["$","$L25",null,{"zh":true}],["$","$L26",null,{"href":"/docs/ingress-controller/reference/apisix-ingress-controller/examples/","zh":true,"sections":{"configure-cp-endpoint-and-admin-key":"configure-cp-endpoint-and-admin-key","define-controller-and-gateway":"define-controller-and-gateway","route-to-k8s-services":"route-to-k8s-services","route-to-external-services":"route-to-external-services","configure-weighted-services":"configure-weighted-services","configure-upstream":"configure-upstream","configure-consumer-and-credentials":"configure-consumer-and-credentials","configure-plugin-on-consumer":"configure-plugin-on-consumer","configure-route-priority-and-matching-conditions":"configure-route-priority-and-matching-conditions","configure-plugin-on-a-route":"configure-plugin-on-a-route","configure-global-plugin":"configure-global-plugin","configure-plugin-metadata":"configure-plugin-metadata","configure-plugin-config":"configure-plugin-config","configure-plugin-secrets":"configure-plugin-secrets","configure-gateway-access-information":"configure-gateway-access-information"}}]]}]
+17:["$","$L27",null,{"zh":true}]
+29:T417,[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"TechArticle","headline":"Configuration Examples","description":"Explore a variety of APISIX Ingress Controller configuration examples to help you customize settings to suit your environment effectively.","author":{"@type":"Organization","name":"Apache APISIX"},"mainEntityOfPage":"https://apisix.apache.org/zh/docs/ingress-controller/reference/apisix-ingress-controller/examples/"}]18:["$","$L28",null,{"full":false,"toc":[{"title":"Configure CP Endpoint and Admin Key","url":"#configure-cp-endpoint-and-admin-key","depth":2},{"title":"Define Controller and Gateway","url":"#define-controller-and-gateway","depth":2},{"title":"Route to K8s Services","url":"#route-to-k8s-services","depth":2},{"title":"Route to External Services","url":"#route-to-external-services","depth":2},{"title":"Configure Weighted Services","url":"#configure-weighted-services","depth":2},{"title":"Configure Upstream","url":"#configure-upstream","depth":2},{"title":"Configure Consumer and Credentials","url":"#configure-consumer-and-credentials","depth":2},{"title":"Configure Plugin on Consumer","url":"#configure-plugin-on-consumer","depth":2},{"title":"Configure Route Priority and Matching Conditions","url":"#configure-route-priority-and-matching-conditions","depth":2},{"title":"Configure Plugin on a Route","url":"#configure-plugin-on-a-route","depth":2},{"title":"Configure Global Plugin","url":"#configure-global-plugin","depth":2},{"title":"Configure Plugin Metadata","url":"#configure-plugin-metadata","depth":2},{"title":"Configure Plugin Config","url":"#configure-plugin-config","depth":2},{"title":"Configure Plugin Secrets","url":"#configure-plugin-secrets","depth":2},{"title":"Configure Gateway Access Information","url":"#configure-gateway-access-information","depth":2}],"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true,"style":"clerk"},"tableOfContentPopover":{"enabled":true},"footer":{"className":"page-nav","children":["$","footer",null,{"className":"docs-legal","children":[["$","nav",null,{"aria-label":"Apache Software Foundation","children":[["$","a","https://www.apache.org/",{"href":"https://www.apache.org/","children":"Foundation"}],["$","a","https://www.apache.org/licenses/",{"href":"https://www.apache.org/licenses/","children":"License"}],["$","a","https://www.apache.org/events/current-event",{"href":"https://www.apache.org/events/current-event","children":"Events"}],["$","a","https://www.apache.org/security/",{"href":"https://www.apache.org/security/","children":"Security"}],["$","a","https://www.apache.org/foundation/sponsorship.html",{"href":"https://www.apache.org/foundation/sponsorship.html","children":"Sponsorship"}],["$","a","https://www.apache.org/foundation/thanks.html",{"href":"https://www.apache.org/foundation/thanks.html","children":"Thanks"}]]}],["$","p",null,{"children":"Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation."}]]}],"items":{"previous":{"name":"Custom Resource Definitions API Reference","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/api-reference/"},"next":{"name":"Configuration Troubleshooting","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/configuration-troubleshoot/"}}},"children":[["$","link",null,{"rel":"sitemap","type":"application/xml","href":"/zh/sitemap.xml"}],["$","link",null,{"rel":"canonical","href":"https://apisix.apache.org/docs/ingress-controller/reference/apisix-ingress-controller/examples/"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$29"}}],"$L2a"]}]
+19:["$","$L2b",null,{"children":["$","$1f",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]
+2d:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsTitle"]
+2e:I[2126,["345","$8","215","$9","126","$a","180","$b"],"ArticleTools"]
+2f:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsBody"]
+6:300
+30:T2013d,  <!--
+#
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+-->
+<p>APISIX Ingress Controller supports both Ingress resources and Gateway API for traffic management in Kubernetes. In addition to these standard Kubernetes APIs, the APISIX Ingress Controller also supports a set of <a href="/zh/docs/ingress-controller/reference/apisix-ingress-controller/api-reference/">CRDs (Custom Resource Definitions)</a> designed specifically for APISIX-native functionality.</p>
+<p>This document provides examples of common configurations covering how and when to use these resources. You should adjust custom values such as namespaces, route URIs, and credentials to match your environment.</p>
+<h2 id="configure-cp-endpoint-and-admin-key">Configure CP Endpoint and Admin Key<a class="heading-link" href="#configure-cp-endpoint-and-admin-key" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>To update the Control Plane endpoint and admin key for connectivity between APISIX Ingress Controller and Control Plane at runtime:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">GatewayProxy</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-config</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  provider</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ControlPlane</span></span>
+<span class="line"><span style="color:#7EE787">    controlPlane</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      endpoints</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#A5D6FF">http://127.0.0.1:9180</span></span>
+<span class="line"><span style="color:#7EE787">      auth</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">AdminKey</span></span>
+<span class="line"><span style="color:#7EE787">        adminKey</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          value</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">replace-with-your-admin-key</span></span></code></pre></div>
+<h2 id="define-controller-and-gateway">Define Controller and Gateway<a class="heading-link" href="#define-controller-and-gateway" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>To specify the controller responsible for handling resources before applying further configurations:</p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway" data-default="">
+<p><strong>Gateway API</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">gateway.networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">GatewayClass</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  controllerName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"apisix.apache.org/apisix-ingress-controller"</span><span style="color:#8B949E">    # 1</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">gateway.networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Gateway</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  gatewayClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  listeners</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http</span></span>
+<span class="line"><span style="color:#7EE787">    protocol</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">HTTP</span></span>
+<span class="line"><span style="color:#7EE787">    port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span><span style="color:#8B949E">                    # 2</span></span>
+<span class="line"><span style="color:#7EE787">  infrastructure</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    parametersRef</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      group</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org</span><span style="color:#8B949E">  # 3</span></span>
+<span class="line"><span style="color:#7EE787">      kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">GatewayProxy</span><span style="color:#8B949E">        # 4</span></span>
+<span class="line"><span style="color:#7EE787">      name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-config</span><span style="color:#8B949E">       # 5</span></span></code></pre></div>
+<p>❶ The controller name should be customized if you are running multiple distinct instances of the APISIX Ingress Controller in the same cluster (not a single instance with multiple replicas). Each ingress controller instance must use a unique controllerName in its <a href="/zh/docs/ingress-controller/reference/apisix-ingress-controller/configuration-file/">configuration file</a>, and the corresponding GatewayClass should reference that value.</p>
+<p>❷ The <code>port</code> in the Gateway listener is used for routing matching based on <a href="/zh/docs/ingress-controller/reference/apisix-ingress-controller/configuration-file/"><code>listener_port_match_mode</code></a> (<code>off</code> by default; <code>auto</code> or <code>explicit</code> opt in). The controller cannot dynamically open new ports on the data plane, so ensure APISIX is configured to listen on the port.</p>
+<p>❸ API group of the referenced resource.</p>
+<p>❹ Kind of the referenced resource.</p>
+<p>❺ Name of the referenced resource. Should match the <code>metadata.name</code> of the GatewayProxy resource.</p>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="ingress">
+<p><strong>Ingress</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">IngressClass</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  controller</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/apisix-ingress-controller</span><span style="color:#8B949E">    # 1</span></span>
+<span class="line"><span style="color:#7EE787">  parameters</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    apiGroup</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org</span><span style="color:#8B949E">    # 2</span></span>
+<span class="line"><span style="color:#7EE787">    kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">GatewayProxy</span><span style="color:#8B949E">             # 3</span></span>
+<span class="line"><span style="color:#7EE787">    name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-config</span><span style="color:#8B949E">            # 4</span></span>
+<span class="line"><span style="color:#7EE787">    namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span><span style="color:#8B949E">      # 5</span></span>
+<span class="line"><span style="color:#7EE787">    scope</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Namespace</span><span style="color:#8B949E">               # 6</span></span></code></pre></div>
+<p>❶ The controller name should be customized if you are running multiple distinct instances of the APISIX Ingress Controller in the same cluster (not a single instance with multiple replicas). Each ingress controller instance must use a unique controllerName in its <a href="/zh/docs/ingress-controller/reference/apisix-ingress-controller/configuration-file/">configuration file</a>, and the corresponding IngressClass should reference that value.</p>
+<p>❷ API group of the referenced resource.</p>
+<p>❸ Kind of the referenced resource.</p>
+<p>❹ Name of the referenced resource. Should match the <code>metadata.name</code> of the GatewayProxy resource.</p>
+<p>❺ Namespace where the referenced resource is defined.</p>
+<p>❻ Scope of the referenced resource.</p>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">IngressClass</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  controller</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/apisix-ingress-controller</span><span style="color:#8B949E">    # 1</span></span>
+<span class="line"><span style="color:#7EE787">  parameters</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    apiGroup</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org</span><span style="color:#8B949E">    # 2</span></span>
+<span class="line"><span style="color:#7EE787">    kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">GatewayProxy</span><span style="color:#8B949E">             # 3</span></span>
+<span class="line"><span style="color:#7EE787">    name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-config</span><span style="color:#8B949E">            # 4</span></span>
+<span class="line"><span style="color:#7EE787">    namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span><span style="color:#8B949E">      # 5</span></span>
+<span class="line"><span style="color:#7EE787">    scope</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Namespace</span><span style="color:#8B949E">               # 6</span></span></code></pre></div>
+<p>❶ The controller name should be customized if you are running multiple distinct instances of the APISIX Ingress Controller in the same cluster (not a single instance with multiple replicas). Each ingress controller instance must use a unique controllerName in its <a href="/zh/docs/ingress-controller/reference/apisix-ingress-controller/configuration-file/">configuration file</a>, and the corresponding IngressClass should reference that value.</p>
+<p>❷ API group of the referenced resource.</p>
+<p>❸ Kind of the referenced resource.</p>
+<p>❹ Name of the referenced resource. Should match the <code>metadata.name</code> of the GatewayProxy resource.</p>
+<p>❺ Namespace where the referenced resource is defined.</p>
+<p>❻ Scope of the referenced resource.</p>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<h2 id="route-to-k8s-services">Route to K8s Services<a class="heading-link" href="#route-to-k8s-services" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>To create a route that proxies requests to a service on K8s:</p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway" data-default="">
+<p><strong>Gateway API</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">gateway.networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">HTTPRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  parentRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">matches</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Exact</span></span>
+<span class="line"><span style="color:#7EE787">        value</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/ip</span></span>
+<span class="line"><span style="color:#7EE787">    backendRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">      port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="ingress">
+<p><strong>Ingress</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/ip</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Exact</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">    match</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#A5D6FF">/ip</span></span>
+<span class="line"><span style="color:#7EE787">    backends</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">serviceName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">      servicePort</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<h2 id="route-to-external-services">Route to External Services<a class="heading-link" href="#route-to-external-services" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>To create a route that proxies requests to a service publicly hosted:</p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway" data-default="">
+<p><strong>Gateway API</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Service</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ExternalName</span></span>
+<span class="line"><span style="color:#7EE787">  externalName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.org</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">gateway.networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">HTTPRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">get-ip</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  parentRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">matches</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Exact</span></span>
+<span class="line"><span style="color:#7EE787">        value</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/ip</span></span>
+<span class="line"><span style="color:#7EE787">    backendRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">      port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="ingress">
+<p><strong>Ingress</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Service</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ExternalName</span></span>
+<span class="line"><span style="color:#7EE787">  externalName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.org</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">get-ip</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/ip</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Exact</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixUpstream</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  externalNodes</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Domain</span></span>
+<span class="line"><span style="color:#7EE787">    name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.org</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">get-ip</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">get-ip</span></span>
+<span class="line"><span style="color:#7EE787">      match</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">/ip</span></span>
+<span class="line"><span style="color:#7EE787">      upstreams</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-external-domain</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<h2 id="configure-weighted-services">Configure Weighted Services<a class="heading-link" href="#configure-weighted-services" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>To create a route that proxies traffic to upstream services by weight:</p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway" data-default="">
+<p><strong>Gateway API</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">gateway.networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">HTTPRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  parentRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">matches</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Exact</span></span>
+<span class="line"><span style="color:#7EE787">        value</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/ip</span></span>
+<span class="line"><span style="color:#7EE787">    backendRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-1</span></span>
+<span class="line"><span style="color:#7EE787">      port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span>
+<span class="line"><span style="color:#7EE787">      weight</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">3</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-2</span></span>
+<span class="line"><span style="color:#7EE787">      port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span>
+<span class="line"><span style="color:#7EE787">      weight</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">7</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">    match</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#A5D6FF">/ip</span></span>
+<span class="line"><span style="color:#7EE787">    backends</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">serviceName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-1</span></span>
+<span class="line"><span style="color:#7EE787">      servicePort</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span>
+<span class="line"><span style="color:#7EE787">      weight</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">3</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">serviceName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-2</span></span>
+<span class="line"><span style="color:#7EE787">      servicePort</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span>
+<span class="line"><span style="color:#7EE787">      weight</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">7</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<p>This configuration is not supported by the Ingress resource.</p>
+<h2 id="configure-upstream">Configure Upstream<a class="heading-link" href="#configure-upstream" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>To configure upstream related configurations, including load balancing algorithm, how the host header is passed to upstream, service timeout, health checks, and more:</p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway" data-default="">
+<p><strong>Gateway API</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">BackendTrafficPolicy</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  targetRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">    kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Service</span></span>
+<span class="line"><span style="color:#7EE787">    group</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">""</span></span>
+<span class="line"><span style="color:#7EE787">  timeout</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    send</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">10s</span></span>
+<span class="line"><span style="color:#7EE787">    read</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">10s</span></span>
+<span class="line"><span style="color:#7EE787">    connect</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">10s</span></span>
+<span class="line"><span style="color:#7EE787">  scheme</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http</span></span>
+<span class="line"><span style="color:#7EE787">  retries</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">10</span></span>
+<span class="line"><span style="color:#7EE787">  loadbalancer</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">roundrobin</span></span>
+<span class="line"><span style="color:#7EE787">  passHost</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">rewrite</span></span>
+<span class="line"><span style="color:#7EE787">  upstreamHost</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.example.com</span></span>
+<span class="line"><span style="color:#7EE787">  healthCheck</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    active</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http</span></span>
+<span class="line"><span style="color:#7EE787">      httpPath</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/status/200</span></span>
+<span class="line"><span style="color:#7EE787">      host</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.org</span></span>
+<span class="line"><span style="color:#7EE787">      healthy</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        successes</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">2</span></span>
+<span class="line"><span style="color:#7EE787">        interval</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">2s</span></span>
+<span class="line"><span style="color:#7EE787">      unhealthy</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        httpFailures</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">3</span></span>
+<span class="line"><span style="color:#7EE787">        interval</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">2s</span></span>
+<span class="line"><span style="color:#7EE787">    passive</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http</span></span>
+<span class="line"><span style="color:#7EE787">      healthy</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        successes</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">3</span></span>
+<span class="line"><span style="color:#7EE787">      unhealthy</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        httpFailures</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">3</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixUpstream</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  timeout</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    send</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">10s</span></span>
+<span class="line"><span style="color:#7EE787">    read</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">10s</span></span>
+<span class="line"><span style="color:#7EE787">    connect</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">10s</span></span>
+<span class="line"><span style="color:#7EE787">  scheme</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http</span></span>
+<span class="line"><span style="color:#7EE787">  retries</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">10</span></span>
+<span class="line"><span style="color:#7EE787">  loadbalancer</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">roundrobin</span></span>
+<span class="line"><span style="color:#7EE787">  passHost</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">rewrite</span></span>
+<span class="line"><span style="color:#7EE787">  upstreamHost</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.example.com</span></span>
+<span class="line"><span style="color:#7EE787">  healthCheck</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    active</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http</span></span>
+<span class="line"><span style="color:#7EE787">      httpPath</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/status/200</span></span>
+<span class="line"><span style="color:#7EE787">      host</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.org</span></span>
+<span class="line"><span style="color:#7EE787">      healthy</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        successes</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">2</span></span>
+<span class="line"><span style="color:#7EE787">        interval</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">2s</span></span>
+<span class="line"><span style="color:#7EE787">      unhealthy</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        httpFailures</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">3</span></span>
+<span class="line"><span style="color:#7EE787">        interval</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">2s</span></span>
+<span class="line"><span style="color:#7EE787">    passive</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http</span></span>
+<span class="line"><span style="color:#7EE787">      healthy</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        successes</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">3</span></span>
+<span class="line"><span style="color:#7EE787">      unhealthy</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        httpFailures</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">3</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<h2 id="configure-consumer-and-credentials">Configure Consumer and Credentials<a class="heading-link" href="#configure-consumer-and-credentials" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway" data-default="">
+<p><strong>Gateway API</strong></p>
+<p>To create a consumer and configure the authentication credentials directly on the consumer:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Consumer</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">alice</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  gatewayRef</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  credentials</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">key-auth</span></span>
+<span class="line"><span style="color:#7EE787">      name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">primary-key</span></span>
+<span class="line"><span style="color:#7EE787">      config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        key</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">alice-primary-key</span></span></code></pre></div>
+<p>You can also use the secret CRD, where the credential should be base64 encoded:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Secret</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">key-auth-primary</span></span>
+<span class="line"><span style="color:#7EE787">data</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  key</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">YWxpY2UtcHJpbWFyeS1rZXk=</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Consumer</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">alice</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  gatewayRef</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  credentials</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">key-auth</span></span>
+<span class="line"><span style="color:#7EE787">      name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">key-auth-primary</span></span>
+<span class="line"><span style="color:#7EE787">      secretRef</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">key-auth-primary</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+<p>To create a consumer and configure the authentication credentials directly on the consumer:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixConsumer</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">alice</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  authParameter</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    keyAuth</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      value</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        key</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">alice-primary-key</span></span></code></pre></div>
+<p>You can also use the secret CRD, where the credential should be base64 encoded:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Secret</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">key-auth-primary</span></span>
+<span class="line"><span style="color:#7EE787">data</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  key</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">YWxpY2UtcHJpbWFyeS1rZXk=</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixConsumer</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">alice</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  authParameter</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    keyAuth</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      secretRef</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">key-auth-primary</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<h2 id="configure-plugin-on-consumer">Configure Plugin on Consumer<a class="heading-link" href="#configure-plugin-on-consumer" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>To configure plugin(s) on a consumer, such as a rate limiting plugin:</p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway" data-default="">
+<p><strong>Gateway API</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Consumer</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">alice</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  gatewayRef</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  credentials</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">key-auth</span></span>
+<span class="line"><span style="color:#7EE787">      name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">alice-key</span></span>
+<span class="line"><span style="color:#7EE787">      config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        key</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">alice-key</span></span>
+<span class="line"><span style="color:#7EE787">  plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">limit-count</span></span>
+<span class="line"><span style="color:#7EE787">      config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        count</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">3</span></span>
+<span class="line"><span style="color:#7EE787">        time_window</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">60</span></span>
+<span class="line"><span style="color:#7EE787">        key</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">remote_addr</span></span>
+<span class="line"><span style="color:#7EE787">        key_type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">var</span></span>
+<span class="line"><span style="color:#7EE787">        policy</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">local</span></span>
+<span class="line"><span style="color:#7EE787">        rejected_code</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">429</span></span>
+<span class="line"><span style="color:#7EE787">        rejected_msg</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Too many requests</span></span>
+<span class="line"><span style="color:#7EE787">        show_limit_quota_header</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">        allow_degradation</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">false</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixConsumer</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">alice</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  authParameter</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    keyAuth</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      value</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        key</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">alice-key</span></span>
+<span class="line"><span style="color:#7EE787">  plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">limit-count</span></span>
+<span class="line"><span style="color:#7EE787">      enable</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">      config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        count</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">3</span></span>
+<span class="line"><span style="color:#7EE787">        time_window</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">60</span></span>
+<span class="line"><span style="color:#7EE787">        key</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">consumer_name</span></span>
+<span class="line"><span style="color:#7EE787">        key_type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">var</span></span>
+<span class="line"><span style="color:#7EE787">        policy</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">local</span></span>
+<span class="line"><span style="color:#7EE787">        rejected_code</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">429</span></span>
+<span class="line"><span style="color:#7EE787">        rejected_msg</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Too many requests</span></span>
+<span class="line"><span style="color:#7EE787">        show_limit_quota_header</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">        allow_degradation</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">false</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<h2 id="configure-route-priority-and-matching-conditions">Configure Route Priority and Matching Conditions<a class="heading-link" href="#configure-route-priority-and-matching-conditions" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>To configure route priority and request matching conditions on a targeted route:</p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway" data-default="">
+<p><strong>Gateway API</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">HTTPRoutePolicy</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http-route-policy</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  targetRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">group</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">gateway.networking.k8s.io</span></span>
+<span class="line"><span style="color:#7EE787">    kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">HTTPRoute</span></span>
+<span class="line"><span style="color:#7EE787">    name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">  priority</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">10</span></span>
+<span class="line"><span style="color:#7EE787">  vars</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - - </span><span style="color:#A5D6FF">http_x_test_name</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">==</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">new_name</span></span>
+<span class="line"><span style="color:#E6EDF3">  - - </span><span style="color:#A5D6FF">arg_test</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">==</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#A5D6FF">test_name</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">    match</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#A5D6FF">/*</span></span>
+<span class="line"><span style="color:#7EE787">      exprs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">subject</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          scope</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Header</span></span>
+<span class="line"><span style="color:#7EE787">          name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">X-Test-Name</span></span>
+<span class="line"><span style="color:#7EE787">        op</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Equal</span></span>
+<span class="line"><span style="color:#7EE787">        value</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">new_name</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">subject</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          scope</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Query</span></span>
+<span class="line"><span style="color:#7EE787">          name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">test</span></span>
+<span class="line"><span style="color:#7EE787">        op</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Equal</span></span>
+<span class="line"><span style="color:#7EE787">        value</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">test_name</span></span>
+<span class="line"><span style="color:#7EE787">    backends</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">serviceName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">      servicePort</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<h2 id="configure-plugin-on-a-route">Configure Plugin on a Route<a class="heading-link" href="#configure-plugin-on-a-route" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>To configure plugins on a route:</p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway" data-default="">
+<p><strong>Gateway API</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">PluginConfig</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">auth-plugin-config</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">key-auth</span></span>
+<span class="line"><span style="color:#7EE787">      config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        _meta</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          disable</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">false</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">gateway.networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">HTTPRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">get-ip</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  parentRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">matches</span><span style="color:#E6EDF3">: </span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Exact</span></span>
+<span class="line"><span style="color:#7EE787">        value</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/ip</span></span>
+<span class="line"><span style="color:#7EE787">    filters</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ExtensionRef</span></span>
+<span class="line"><span style="color:#7EE787">      extensionRef</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        group</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org</span></span>
+<span class="line"><span style="color:#7EE787">        kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">PluginConfig</span></span>
+<span class="line"><span style="color:#7EE787">        name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">auth-plugin-config</span></span>
+<span class="line"><span style="color:#7EE787">    backendRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">      port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+<p>To enable <code>basic-auth</code>, <code>key-auth</code>, <code>wolf-rbac</code>, <code>jwt-auth</code>, <code>ldap-auth</code>, or <code>hmac-auth</code>:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">get-ip</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">get-ip</span></span>
+<span class="line"><span style="color:#7EE787">      match</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">/ip</span></span>
+<span class="line"><span style="color:#7EE787">      authentication</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        enable</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">        type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">keyAuth</span></span>
+<span class="line"><span style="color:#7EE787">      backends</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">serviceName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">        servicePort</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+<p>To enable other plugins:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">get-ip</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">get-ip</span></span>
+<span class="line"><span style="color:#7EE787">      match</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">/ip</span></span>
+<span class="line"><span style="color:#7EE787">      plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">limit-count</span></span>
+<span class="line"><span style="color:#7EE787">        enable</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">        config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          count</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">2</span></span>
+<span class="line"><span style="color:#7EE787">          time_window</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">10</span></span>
+<span class="line"><span style="color:#7EE787">          rejected_code</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">429</span></span>
+<span class="line"><span style="color:#7EE787">      backends</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">serviceName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">        servicePort</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<h2 id="configure-global-plugin">Configure Global Plugin<a class="heading-link" href="#configure-global-plugin" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>To configure a global plugin:</p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway" data-default="">
+<p><strong>Gateway API</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">GatewayProxy</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-config</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  provider</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ControlPlane</span></span>
+<span class="line"><span style="color:#7EE787">    controlPlane</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">      # add your control plane connection configuration here</span></span>
+<span class="line"><span style="color:#8B949E">      # ....</span></span>
+<span class="line"><span style="color:#7EE787">  plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">clickhouse-logger</span></span>
+<span class="line"><span style="color:#7EE787">    config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      endpoint_addr</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http://clickhouse-clickhouse-installation.apisix.svc.cluster.local:8123</span></span>
+<span class="line"><span style="color:#7EE787">      user</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">quickstart-user</span></span>
+<span class="line"><span style="color:#7EE787">      password</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">quickstart-pass</span></span>
+<span class="line"><span style="color:#7EE787">      logtable</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">test</span></span>
+<span class="line"><span style="color:#7EE787">      database</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">quickstart_db</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixGlobalRule</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-global-rule-logging</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">clickhouse-logger</span></span>
+<span class="line"><span style="color:#7EE787">    enable</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">    config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      endpoint_addr</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http://clickhouse-clickhouse-installation.apisix.svc.cluster.local:8123</span></span>
+<span class="line"><span style="color:#7EE787">      user</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">quickstart-user</span></span>
+<span class="line"><span style="color:#7EE787">      password</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">quickstart-pass</span></span>
+<span class="line"><span style="color:#7EE787">      logtable</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">test</span></span>
+<span class="line"><span style="color:#7EE787">      database</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">quickstart_db</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<h2 id="configure-plugin-metadata">Configure Plugin Metadata<a class="heading-link" href="#configure-plugin-metadata" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>To configure plugin metadata:</p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway" data-default="">
+<p><strong>Gateway API</strong></p>
+<!-- leave this section empty -->
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+<!-- leave this section empty -->
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">GatewayProxy</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-config</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  provider</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ControlPlane</span></span>
+<span class="line"><span style="color:#7EE787">    controlPlane</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">      # add your control plane connection configuration here</span></span>
+<span class="line"><span style="color:#8B949E">      # ....</span></span>
+<span class="line"><span style="color:#7EE787">  pluginMetadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    opentelemetry</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "trace_id_source"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"x-request-id"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#A5D6FF">      "resource"</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "service.name"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"APISIX"</span></span>
+<span class="line"><span style="color:#E6EDF3">      },</span></span>
+<span class="line"><span style="color:#A5D6FF">      "collector"</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "address"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"simplest-collector:4318"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#A5D6FF">        "request_timeout"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">3</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#A5D6FF">        "request_headers"</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#A5D6FF">          "Authorization"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"token"</span></span>
+<span class="line"><span style="color:#E6EDF3">        }</span></span>
+<span class="line"><span style="color:#E6EDF3">      },</span></span>
+<span class="line"><span style="color:#A5D6FF">      "batch_span_processor"</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "drop_on_queue_full"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">false</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#A5D6FF">        "max_queue_size"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">1024</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#A5D6FF">        "batch_timeout"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">2</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#A5D6FF">        "inactive_timeout"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#A5D6FF">        "max_export_batch_size"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">16</span></span>
+<span class="line"><span style="color:#E6EDF3">      },</span></span>
+<span class="line"><span style="color:#A5D6FF">      "set_ngx_var"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#E6EDF3">    }</span></span></code></pre></div>
+<h2 id="configure-plugin-config">Configure Plugin Config<a class="heading-link" href="#configure-plugin-config" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>To create a plugin config and reference it in a route:</p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway" data-default="">
+<p><strong>Gateway API</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">PluginConfig</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-plugin-config</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">response-rewrite</span></span>
+<span class="line"><span style="color:#7EE787">    enable</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">    config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      headers</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        X-Plugin-Config</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"example-response-rewrite"</span></span>
+<span class="line"><span style="color:#7EE787">        X-Plugin-Test</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"enabled"</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">gateway.networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">HTTPRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  parentRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">matches</span><span style="color:#E6EDF3">: </span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Exact</span></span>
+<span class="line"><span style="color:#7EE787">        value</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/ip</span></span>
+<span class="line"><span style="color:#7EE787">    filters</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ExtensionRef</span></span>
+<span class="line"><span style="color:#7EE787">      extensionRef</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        group</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org</span></span>
+<span class="line"><span style="color:#7EE787">        kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">PluginConfig</span></span>
+<span class="line"><span style="color:#7EE787">        name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-plugin-config</span></span>
+<span class="line"><span style="color:#7EE787">    backendRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">      port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixPluginConfig</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-plugin-config</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">response-rewrite</span></span>
+<span class="line"><span style="color:#7EE787">    enable</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">    config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      headers</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        X-Plugin-Config</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"example-response-rewrite"</span></span>
+<span class="line"><span style="color:#7EE787">        X-Plugin-Test</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"enabled"</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">get-ip</span></span>
+<span class="line"><span style="color:#7EE787">    match</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#A5D6FF">/ip</span></span>
+<span class="line"><span style="color:#7EE787">    backends</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">serviceName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">      servicePort</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span>
+<span class="line"><span style="color:#7EE787">    plugin_config_name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-plugin-config</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<h2 id="configure-plugin-secrets">Configure Plugin Secrets<a class="heading-link" href="#configure-plugin-secrets" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>To keep sensitive plugin configuration in a Secret instead of in the resource, reference the
+Secret from the plugin. Each Secret key is a dot separated path into the plugin configuration,
+so <code>session.secret</code> sets the <code>secret</code> field of the <code>session</code> object. Values are merged as
+strings and take precedence over the same path in <code>config</code>, so keep numeric and boolean fields
+in <code>config</code>. The Secret must be in the same namespace as the resource that references it.</p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway" data-default="">
+<p><strong>Gateway API</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Secret</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">oidc-credentials</span></span>
+<span class="line"><span style="color:#7EE787">stringData</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  client_id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"my-client"</span></span>
+<span class="line"><span style="color:#7EE787">  client_secret</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"s3cr3t"</span></span>
+<span class="line"><span style="color:#7EE787">  session.secret</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"8f2a6c1d9e4b7a30"</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">PluginConfig</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">oidc</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">openid-connect</span></span>
+<span class="line"><span style="color:#7EE787">    secretRef</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">oidc-credentials</span></span>
+<span class="line"><span style="color:#7EE787">    config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      discovery</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">https://idp.example.com/.well-known/openid-configuration</span></span>
+<span class="line"><span style="color:#7EE787">      scope</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">openid profile</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Secret</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">oidc-credentials</span></span>
+<span class="line"><span style="color:#7EE787">stringData</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  client_id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"my-client"</span></span>
+<span class="line"><span style="color:#7EE787">  client_secret</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"s3cr3t"</span></span>
+<span class="line"><span style="color:#7EE787">  session.secret</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"8f2a6c1d9e4b7a30"</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixPluginConfig</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">oidc</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">openid-connect</span></span>
+<span class="line"><span style="color:#7EE787">    enable</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">    secretRef</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">oidc-credentials</span></span>
+<span class="line"><span style="color:#7EE787">    config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      discovery</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">https://idp.example.com/.well-known/openid-configuration</span></span>
+<span class="line"><span style="color:#7EE787">      scope</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">openid profile</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<h2 id="configure-gateway-access-information">Configure Gateway Access Information<a class="heading-link" href="#configure-gateway-access-information" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>These configurations allow Ingress Controller users to access the gateway.</p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway" data-default="">
+<p><strong>Gateway API</strong></p>
+<p>To configure the <code>statusAddress</code>:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">GatewayProxy</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-config</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  provider</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ControlPlane</span></span>
+<span class="line"><span style="color:#7EE787">    controlPlane</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">      # add your control plane connection configuration here</span></span>
+<span class="line"><span style="color:#8B949E">      # ....</span></span>
+<span class="line"><span style="color:#7EE787">  statusAddress</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#79C0FF">10.24.87.13</span></span></code></pre></div>
+<p>Each entry in <code>statusAddress</code> can be an IP address or a hostname. The controller automatically sets the address type on the Gateway status — <code>IPAddress</code> for valid IPs and <code>Hostname</code> for everything else.</p>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="ingress">
+<p><strong>Ingress</strong></p>
+<p>If you are using Ingress resources, you can configure either <code>statusAddress</code> or <code>publishService</code>.</p>
+<p>To configure the <code>statusAddress</code>:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">GatewayProxy</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-config</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  provider</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ControlPlane</span></span>
+<span class="line"><span style="color:#7EE787">    controlPlane</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">      # add your control plane connection configuration here</span></span>
+<span class="line"><span style="color:#8B949E">      # ....</span></span>
+<span class="line"><span style="color:#7EE787">  statusAddress</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#79C0FF">10.24.87.13</span></span></code></pre></div>
+<p>Each entry in <code>statusAddress</code> can be an IP address or a hostname. The controller automatically sets the <code>IP</code> field for valid IPs and the <code>Hostname</code> field for everything else in the Ingress load balancer status.</p>
+<p>To configure the <code>publishService</code>:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">GatewayProxy</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ingress-apisix</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-config</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  provider</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ControlPlane</span></span>
+<span class="line"><span style="color:#7EE787">    controlPlane</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">      # add your control plane connection configuration here</span></span>
+<span class="line"><span style="color:#8B949E">      # ....</span></span>
+<span class="line"><span style="color:#7EE787">  publishService</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-gateway</span></span></code></pre></div>
+<p>When using <code>publishService</code>, the controller will use the endpoint of this Service to update the status information of the Ingress resource.
+The format can be either <code>namespace/svc-name</code> or simply <code>svc-name</code>, in which case the name resolves against the namespace of the GatewayProxy.</p>
+<ul>
+<li>If the Service is of <code>LoadBalancer</code> type, the controller uses its external IP or hostname.</li>
+<li>If the Service is of <code>ClusterIP</code> type, the controller propagates the hostname from any Ingress resources that reference that Service.</li>
+</ul>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+<p>Not supported.</p>
+</div><!-- doc-tab -->
+</div><!-- doc-tab --> <div class="docs-meta"> <a href="https://github.com/apache/apisix-ingress-controller/edit/v2.3.0/docs/en/latest/reference/example.md">在 GitHub 上编辑本页</a> <a href="https://github.com/apache/apisix/issues">反馈问题</a> </div> 2a:[["$","div",null,{"className":"reading-bar","children":[["$","a",null,{"href":"/zh/docs/","children":[["$","$L23",null,{"icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"size":15}],"文档"]}],["$","span",null,{"children":"/"}],["$","a",null,{"href":"/zh/docs/ingress-controller/overview/","children":["Ingress Controller"," ","$undefined"]}],false]}],["$","$L2d",null,{"children":"Configuration Examples"}],["$","$L2e",null,{"markdown":"/docs/ingress-controller/reference/apisix-ingress-controller/examples/index.md","zh":true}],["$","div",null,{"className":"translation-note","children":[["$","$L23",null,{"icon":{"name":"globe","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20","key":"13o1zl"}],["path",{"d":"M2 12h20","key":"9i4pu4"}]]},"size":15}],"本页正文沿用英文版。",["$","a",null,{"href":"/docs/ingress-controller/reference/apisix-ingress-controller/examples/","children":["查看英文原页 ",["$","$L23",null,{"icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"size":14}]]}]]}],["$","$L2f",null,{"className":"reader","children":["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$30"}}]}]]
+2c:null
+22:true
+6:C
+e:"$undefined"
+4:"$undefined"
+21:"$undefined"
+1a:"$undefined"

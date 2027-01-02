@@ -1,0 +1,858 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+9:I[484,[],"OutletBoundary"]
+a:"$Sreact.suspense"
+c:"ViewportBoundary"
+d:I[484,[],"$c"]
+f:"MetadataBoundary"
+10:I[484,[],"$f"]
+12:I[7123,[],"default",1]
+:HL["/_next/static/css/24ad36ec4aa6bf26.css","style"]
+:HL["/_next/static/css/94e7c9a8a5cd4a1e.css","style"]
+4:X
+7:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$L8",null,["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]]}],"p":false,"v":null}}]]
+5:[["children",{"s":{"n":"path","t":"c","k":"docs/ingress-controller/reference/apisix-ingress-controller/annotation","s":["_not-found","_global-error"]},"h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/24ad36ec4aa6bf26.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/94e7c9a8a5cd4a1e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L6"]}],"p":false,"v":null},"c":"$Q7"}]]
+0:{"P":null,"c":["","docs","ingress-controller","reference","apisix-ingress-controller","annotation",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Ld",null,{"children":"$Le"}],["$","$L10",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$a",null,{"name":"Next.Metadata","children":"$L11"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$12",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"-EiRsMi9yxGBYtkNQEQao"}
+13:"static/chunks/345-f7d5e45af562f4b6.js"
+14:"static/chunks/215-db5032698b9fbc81.js"
+15:"static/chunks/126-7fb0ba6aafa85f00.js"
+16:"static/chunks/app/%5B...path%5D/page-18e9867ea5fe1d20.js"
+17:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Providers"]
+4:C
+18:T43f,/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+6:["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$L17",null,{"zh":false,"categories":{},"children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","script",null,{"data-analytics":"matomo","dangerouslySetInnerHTML":{"__html":"$18"}}]]}]}]
+19:I[8765,["345","$13","215","$14","126","$15","180","$16"],"LayoutBody"]
+1a:I[209,["345","$13","215","$14","126","$15","180","$16"],"default"]
+:HL["/assets/apisix.svg","image"]
+8:["$","$L19",null,{"tree":{"name":"Ingress Controller","children":[{"type":"page","name":"Overview","url":"/docs/ingress-controller/overview"},{"type":"folder","name":"Getting Started","children":[{"type":"page","name":"Get APISIX and APISIX Ingress Controller","url":"/docs/ingress-controller/getting-started/get-apisix-ingress-controller"},{"type":"page","name":"Configure Routes","url":"/docs/ingress-controller/getting-started/configure-routes"},{"type":"page","name":"Load Balancing","url":"/docs/ingress-controller/getting-started/load-balancing"},{"type":"page","name":"Key Authentication","url":"/docs/ingress-controller/getting-started/key-authentication"},{"type":"page","name":"Rate Limiting","url":"/docs/ingress-controller/getting-started/rate-limiting"}]},{"type":"folder","name":"Concepts","children":[{"type":"page","name":"APISIX Ingress Controller Resources","url":"/docs/ingress-controller/concepts/resources"},{"type":"page","name":"Kubernetes Gateway API with APISIX Ingress Controller","url":"/docs/ingress-controller/concepts/gateway-api"},{"type":"page","name":"Deployment Architecture","url":"/docs/ingress-controller/concepts/deployment-architecture"}]},{"type":"page","name":"Install with Helm","url":"/docs/ingress-controller/install"},{"type":"page","name":"Configuration","url":"/docs/ingress-controller/configure"},{"type":"page","name":"Developer Guide","url":"/docs/ingress-controller/developer-guide"},{"type":"folder","name":"Reference","children":[{"type":"page","name":"Custom Resource Definitions API Reference","url":"/docs/ingress-controller/reference/apisix-ingress-controller/api-reference"},{"type":"page","name":"Configuration Examples","url":"/docs/ingress-controller/reference/apisix-ingress-controller/examples"},{"type":"page","name":"Configuration Troubleshooting","url":"/docs/ingress-controller/reference/apisix-ingress-controller/configuration-troubleshoot"},{"type":"page","name":"Configuration File","url":"/docs/ingress-controller/reference/apisix-ingress-controller/configuration-file"},{"type":"page","name":"APISIX Ingress Controller Annotation Reference","url":"/docs/ingress-controller/reference/apisix-ingress-controller/annotation"}]},{"type":"page","name":"Upgrade Guide","url":"/docs/ingress-controller/upgrade-guide"},{"type":"page","name":"FAQ","url":"/docs/ingress-controller/FAQ"}],"$id":"/Ingress Controller"},"tabs":[],"containerProps":{"className":"article-layout"},"links":[{"type":"icon","label":"GitHub","text":"GitHub","url":"https://github.com/apache/apisix-ingress-controller","icon":["$","svg",null,{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"}]}]}],"nav":{"title":["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/assets/apisix.svg","width":25,"height":21,"alt":""}],"Apache ",["$","strong",null,{"children":"APISIX"}],["$","span",null,{"children":"Docs"}]]}],"url":"/docs/"},"sidebar":{"defaultOpenLevel":0,"banner":[["$","a",null,{"className":"docs-root","aria-current":"$undefined","href":"/docs/","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"house","size":24,"node":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8","key":"5wwlr5"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","key":"r6nss1"}]],"aliases":["home"]},"className":"$undefined","size":16}],"Overview"]}],["$","nav",null,{"className":"doc-links","aria-label":"Documentation","children":[["$","a","/docs/apisix/getting-started/README/",{"href":"/docs/apisix/getting-started/README/","aria-current":"$undefined","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"layers","size":24,"node":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z","key":"zw3jo"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12","key":"1wduqc"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17","key":"kqbvx6"}]],"aliases":["layers-3"]},"className":"$undefined","size":16}],"APISIX"]}],"$L1b","$L1c"]}],"$L1d"],"prefetch":false,"footer":"$L1e"},"children":["$L1f","$L20"]}]
+21:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Versions"]
+22:I[2126,["345","$13","215","$14","126","$15","180","$16"],"SiteMenu"]
+23:I[2126,["345","$13","215","$14","126","$15","180","$16"],"LanguageLink"]
+24:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Progress"]
+25:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsPage"]
+1b:["$","a","/docs/ingress-controller/overview/",{"href":"/docs/ingress-controller/overview/","aria-current":"location","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"network","size":24,"node":[["rect",{"x":"16","y":"16","width":"6","height":"6","rx":"1","key":"4q2zg0"}],["rect",{"x":"2","y":"16","width":"6","height":"6","rx":"1","key":"8cvhb9"}],["rect",{"x":"9","y":"2","width":"6","height":"6","rx":"1","key":"1egb70"}],["path",{"d":"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3","key":"1jsf9p"}],["path",{"d":"M12 12V8","key":"2874zd"}]]},"className":"$undefined","size":16}],"Ingress Controller"]}]
+1c:["$","a","/plugins/",{"href":"/plugins/","aria-current":"$undefined","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"blocks","size":24,"node":[["path",{"d":"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2","key":"1ah6g2"}],["rect",{"x":"14","y":"2","width":"8","height":"8","rx":"1","key":"88lufb"}]]},"className":"$undefined","size":16}],"Plugin Hub"]}]
+1d:["$","$L21",null,{"items":[{"title":"v2.3.0","url":"/docs/ingress-controller/reference/apisix-ingress-controller/annotation/"},{"title":"Next (unreleased)","url":"/docs/ingress-controller/next/reference/apisix-ingress-controller/annotation/"}],"zh":false}]
+1e:["$","div",null,{"className":"side-links","children":[["$","$L22",null,{"zh":false}],["$","$L23",null,{"href":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/annotation/","zh":false,"sections":{"ingress-annotations":"ingress-annotations","ingressclass-annotations":"ingressclass-annotations","annotation-details":"annotation-details","ingress-class":"ingress-class","response-rewrite":"response-rewrite","ip-restriction":"ip-restriction","forward-auth":"forward-auth","regex-route-matching":"regex-route-matching","authentication":"authentication","cross-namespace-service-access":"cross-namespace-service-access","proxy-rewrite":"proxy-rewrite","plugin-config":"plugin-config","csrf":"csrf","allowblock-http-methods":"allowblock-http-methods","enable-websocket":"enable-websocket","redirect":"redirect","cors":"cors","upstream":"upstream","gatewayproxy-namespace-specification":"gatewayproxy-namespace-specification"}}]]}]
+1f:["$","$L24",null,{"zh":false}]
+26:T417,[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"TechArticle","headline":"APISIX Ingress Controller Annotation Reference","description":"Reference for APISIX Ingress Controller annotations, including routing, CORS, proxy, and request behavior settings.","author":{"@type":"Organization","name":"Apache APISIX"},"mainEntityOfPage":"https://apisix.apache.org/docs/ingress-controller/reference/apisix-ingress-controller/annotation/"}]20:["$","$L25",null,{"full":false,"toc":[{"title":"Ingress Annotations","url":"#ingress-annotations","depth":2},{"title":"IngressClass Annotations","url":"#ingressclass-annotations","depth":2},{"title":"Annotation Details","url":"#annotation-details","depth":2},{"title":"Ingress Class","url":"#ingress-class","depth":3},{"title":"Response Rewrite","url":"#response-rewrite","depth":3},{"title":"IP Restriction","url":"#ip-restriction","depth":3},{"title":"Forward Auth","url":"#forward-auth","depth":3},{"title":"RegEx Route Matching","url":"#regex-route-matching","depth":3},{"title":"Authentication","url":"#authentication","depth":3},{"title":"Cross Namespace Service Access","url":"#cross-namespace-service-access","depth":3},{"title":"Proxy Rewrite","url":"#proxy-rewrite","depth":3},{"title":"Plugin Config","url":"#plugin-config","depth":3},{"title":"CSRF","url":"#csrf","depth":3},{"title":"Allow/Block HTTP Methods","url":"#allowblock-http-methods","depth":3},{"title":"Enable Websocket","url":"#enable-websocket","depth":3},{"title":"Redirect","url":"#redirect","depth":3},{"title":"CORS","url":"#cors","depth":3},{"title":"Upstream","url":"#upstream","depth":3},{"title":"GatewayProxy Namespace Specification","url":"#gatewayproxy-namespace-specification","depth":3}],"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true,"style":"clerk"},"tableOfContentPopover":{"enabled":true},"footer":{"className":"page-nav","children":["$","footer",null,{"className":"docs-legal","children":[["$","nav",null,{"aria-label":"Apache Software Foundation","children":[["$","a","https://www.apache.org/",{"href":"https://www.apache.org/","children":"Foundation"}],["$","a","https://www.apache.org/licenses/",{"href":"https://www.apache.org/licenses/","children":"License"}],["$","a","https://www.apache.org/events/current-event",{"href":"https://www.apache.org/events/current-event","children":"Events"}],["$","a","https://www.apache.org/security/",{"href":"https://www.apache.org/security/","children":"Security"}],["$","a","https://www.apache.org/foundation/sponsorship.html",{"href":"https://www.apache.org/foundation/sponsorship.html","children":"Sponsorship"}],["$","a","https://www.apache.org/foundation/thanks.html",{"href":"https://www.apache.org/foundation/thanks.html","children":"Thanks"}]]}],["$","p",null,{"children":"Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation."}]]}],"items":{"previous":{"name":"Configuration File","url":"/docs/ingress-controller/reference/apisix-ingress-controller/configuration-file/"},"next":{"name":"Upgrade Guide","url":"/docs/ingress-controller/upgrade-guide/"}}},"children":[["$","link",null,{"rel":"sitemap","type":"application/xml","href":"/sitemap.xml"}],["$","link",null,{"rel":"canonical","href":"https://apisix.apache.org/docs/ingress-controller/reference/apisix-ingress-controller/annotation/"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$26"}}],"$L27"]}]
+28:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsTitle"]
+29:I[2126,["345","$13","215","$14","126","$15","180","$16"],"ArticleTools"]
+2a:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsBody"]
+2b:T130e5,  <p>Annotations are key-value pairs that allow controllers to configure functionalities that are not available through standard Kubernetes resource fields. In APISIX Ingress Controller, annotations are commonly used to configure gateway behaviors, routing rules, upstream settings, plugins, and other features. Alternatively, you can use APISIX CRDs to configure these features for a better experience.</p>
+<p>This document describes all available annotations and their uses.</p>
+<p>Values of <code>k8s.apisix.apache.org/</code> annotations must not hold a <code>$secret://</code> or <code>$env://</code> reference. The admission webhook rejects such an Ingress. If one reaches the controller anyway, the controller ignores all of its annotations, keeps its TLS certificates, makes every route of the Ingress return HTTP 500, and records a <code>Warning</code> Event of reason <code>InvalidAnnotation</code> that names the annotation. To pass secret values to a plugin, define the plugin in an <code>ApisixPluginConfig</code> and attach it with <code>k8s.apisix.apache.org/plugin-config-name</code>.</p>
+<p>HTTPRoute and GRPCRoute filters other than <code>ExtensionRef</code> follow the same rule. The admission webhook returns a warning, the affected rule returns HTTP 500, and the route’s <code>Accepted</code> condition carries the reason.</p>
+<p>When upgrading, check existing Ingresses and routes for such values before rolling out the new controller. The webhook only checks objects on create and update, so an existing object keeps its references and starts returning HTTP 500 once the new controller translates it.</p>
+<h2 id="ingress-annotations">Ingress Annotations<a class="heading-link" href="#ingress-annotations" title="Copy section link" aria-label="Copy section link"></a></h2>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Ingress Annotations"><div class="table-scroll" role="region" tabindex="0" aria-label="Ingress Annotations">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Annotation</th></tr></thead><tbody><tr><td><code>kubernetes.io/ingress.class</code></td></tr><tr><td><code>k8s.apisix.apache.org/use-regex</code></td></tr><tr><td><code>k8s.apisix.apache.org/enable-websocket</code></td></tr><tr><td><code>k8s.apisix.apache.org/plugin-config-name</code></td></tr><tr><td><code>k8s.apisix.apache.org/upstream-scheme</code></td></tr><tr><td><code>k8s.apisix.apache.org/upstream-retries</code></td></tr><tr><td><code>k8s.apisix.apache.org/upstream-connect-timeout</code></td></tr><tr><td><code>k8s.apisix.apache.org/upstream-read-timeout</code></td></tr><tr><td><code>k8s.apisix.apache.org/upstream-send-timeout</code></td></tr><tr><td><code>k8s.apisix.apache.org/enable-cors</code></td></tr><tr><td><code>k8s.apisix.apache.org/cors-allow-origin</code></td></tr><tr><td><code>k8s.apisix.apache.org/cors-allow-headers</code></td></tr><tr><td><code>k8s.apisix.apache.org/cors-allow-methods</code></td></tr><tr><td><code>k8s.apisix.apache.org/enable-csrf</code></td></tr><tr><td><code>k8s.apisix.apache.org/csrf-key</code></td></tr><tr><td><code>k8s.apisix.apache.org/http-to-https</code></td></tr><tr><td><code>k8s.apisix.apache.org/http-redirect</code></td></tr><tr><td><code>k8s.apisix.apache.org/http-redirect-code</code></td></tr><tr><td><code>k8s.apisix.apache.org/rewrite-target</code></td></tr><tr><td><code>k8s.apisix.apache.org/rewrite-target-regex</code></td></tr><tr><td><code>k8s.apisix.apache.org/rewrite-target-regex-template</code></td></tr><tr><td><code>k8s.apisix.apache.org/enable-response-rewrite</code></td></tr><tr><td><code>k8s.apisix.apache.org/response-rewrite-status-code</code></td></tr><tr><td><code>k8s.apisix.apache.org/response-rewrite-body</code></td></tr><tr><td><code>k8s.apisix.apache.org/response-rewrite-body-base64</code></td></tr><tr><td><code>k8s.apisix.apache.org/response-rewrite-add-header</code></td></tr><tr><td><code>k8s.apisix.apache.org/response-rewrite-set-header</code></td></tr><tr><td><code>k8s.apisix.apache.org/response-rewrite-remove-header</code></td></tr><tr><td><code>k8s.apisix.apache.org/auth-uri</code></td></tr><tr><td><code>k8s.apisix.apache.org/auth-ssl-verify</code></td></tr><tr><td><code>k8s.apisix.apache.org/auth-request-headers</code></td></tr><tr><td><code>k8s.apisix.apache.org/auth-upstream-headers</code></td></tr><tr><td><code>k8s.apisix.apache.org/auth-client-headers</code></td></tr><tr><td><code>k8s.apisix.apache.org/allowlist-source-range</code></td></tr><tr><td><code>k8s.apisix.apache.org/blocklist-source-range</code></td></tr><tr><td><code>k8s.apisix.apache.org/http-allow-methods</code></td></tr><tr><td><code>k8s.apisix.apache.org/http-block-methods</code></td></tr><tr><td><code>k8s.apisix.apache.org/auth-type</code></td></tr><tr><td><code>k8s.apisix.apache.org/svc-namespace</code></td></tr></tbody></table></div></div>
+<h2 id="ingressclass-annotations">IngressClass Annotations<a class="heading-link" href="#ingressclass-annotations" title="Copy section link" aria-label="Copy section link"></a></h2>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="IngressClass Annotations"><div class="table-scroll" role="region" tabindex="0" aria-label="IngressClass Annotations">
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Annotation</th></tr></thead><tbody><tr><td><code>apisix.apache.org/parameters-namespace</code></td></tr></tbody></table></div></div>
+<h2 id="annotation-details">Annotation Details<a class="heading-link" href="#annotation-details" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>Note that annotation keys and values can only be strings.</p>
+<h3 id="ingress-class">Ingress Class<a class="heading-link" href="#ingress-class" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The <code>kubernetes.io/ingress.class</code> annotation specifies which ingress controller should process a given Ingress resource. This is useful when multiple ingress controllers are deployed in the same cluster.</p>
+<p>For example:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    kubernetes.io/ingress.class</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"apisix"</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Prefix</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+<h3 id="response-rewrite">Response Rewrite<a class="heading-link" href="#response-rewrite" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>These annotations enable you to modify the response returned from the upstream service before it is sent to the client. They correspond to the functionality of the <code>response-rewrite</code> plugin in APISIX.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Response Rewrite"><div class="table-scroll" role="region" tabindex="0" aria-label="Response Rewrite">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Annotation</th><th>Description</th></tr></thead><tbody><tr><td><code>k8s.apisix.apache.org/enable-response-rewrite</code></td><td>Enables the response rewrite feature. Set to <code>true</code> to enable response rewriting for this resource.</td></tr><tr><td><code>k8s.apisix.apache.org/response-rewrite-status-code</code></td><td>Specifies a new HTTP status code for the response.</td></tr><tr><td><code>k8s.apisix.apache.org/response-rewrite-body</code></td><td>Replaces the response body with the specified plain text content.</td></tr><tr><td><code>k8s.apisix.apache.org/response-rewrite-body-base64</code></td><td>Replaces the response body with Base64-encoded content.</td></tr><tr><td><code>k8s.apisix.apache.org/response-rewrite-add-header</code></td><td>Adds new headers to the response. You can specify multiple headers as a comma-separated list.</td></tr><tr><td><code>k8s.apisix.apache.org/response-rewrite-set-header</code></td><td>Sets or overrides existing headers in the response. You can specify multiple headers as a comma-separated list.</td></tr><tr><td><code>k8s.apisix.apache.org/response-rewrite-remove-header</code></td><td>Removes specified headers from the response. You can specify multiple headers as a comma-separated list.</td></tr></tbody></table></div></div>
+<p>For example:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-response-rewrite</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">    # highlight-start</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/enable-response-rewrite</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"true"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/response-rewrite-status-code</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"403"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/response-rewrite-body</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"Access denied"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/response-rewrite-add-header</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"X-Reason:Forbidden,X-Env:Test"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/response-rewrite-remove-header</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"header1,header2"</span></span>
+<span class="line"><span style="color:#8B949E">    # highlight-end</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Prefix</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+<h3 id="ip-restriction">IP Restriction<a class="heading-link" href="#ip-restriction" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>These annotations control client access based on IP address ranges. They correspond to the functionality of the <code>ip-restriction</code> plugin in APISIX.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="IP Restriction"><div class="table-scroll" role="region" tabindex="0" aria-label="IP Restriction">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Annotation</th><th>Description</th></tr></thead><tbody><tr><td><code>k8s.apisix.apache.org/allowlist-source-range</code></td><td>Comma-separated list of CIDR ranges that are allowed to access the resource. All other IPs are denied.</td></tr><tr><td><code>k8s.apisix.apache.org/blocklist-source-range</code></td><td>Comma-separated list of CIDR ranges that are blocked from accessing the resource.</td></tr></tbody></table></div></div>
+<p>For example:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-ip-restriction</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/allowlist-source-range</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"10.0.0.0/24,192.168.1.0/24"</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Prefix</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+<h3 id="forward-auth">Forward Auth<a class="heading-link" href="#forward-auth" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>These annotations configure an external authentication endpoint that validates incoming requests before they reach the backend service. They correspond to the functionality of the <code>forward-auth</code> plugin in APISIX.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Forward Auth"><div class="table-scroll" role="region" tabindex="0" aria-label="Forward Auth">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Annotation</th><th>Description</th></tr></thead><tbody><tr><td><code>k8s.apisix.apache.org/auth-uri</code></td><td>The URI of the external authentication server. Requests are forwarded to this URI for verification.</td></tr><tr><td><code>k8s.apisix.apache.org/auth-ssl-verify</code></td><td>Enables or disables SSL certificate verification when communicating with the authentication server. Set to <code>true</code> or <code>false</code>.</td></tr><tr><td><code>k8s.apisix.apache.org/auth-request-headers</code></td><td>Comma-separated list of request headers to forward to the authentication server.</td></tr><tr><td><code>k8s.apisix.apache.org/auth-upstream-headers</code></td><td>Comma-separated list of headers from the auth response to forward to the upstream service.</td></tr><tr><td><code>k8s.apisix.apache.org/auth-client-headers</code></td><td>Comma-separated list of headers from the auth response to return to the client.</td></tr></tbody></table></div></div>
+<p>For example:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-forward-auth</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/auth-uri</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"https://auth.example.com/verify"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/auth-ssl-verify</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"true"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/auth-request-headers</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"Authorization"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/auth-upstream-headers</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"X-User-ID,X-User-Role"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/auth-client-headers</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"X-Auth-Status"</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Prefix</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+<h3 id="regex-route-matching">RegEx Route Matching<a class="heading-link" href="#regex-route-matching" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The <code>k8s.apisix.apache.org/use-regex</code> annotation allows an Ingress to define routes using regular expressions for advanced path matching. Set to <code>true</code> to interpret the <code>path</code> field as a RegEx pattern.</p>
+<p>For example:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-regex</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/use-regex</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"true"</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"/users/[0-9]+"</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ImplementationSpecific</span><span style="color:#8B949E">  # should use ImplementationSpecific with use-regex</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">user-service</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+<h3 id="authentication">Authentication<a class="heading-link" href="#authentication" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The <code>k8s.apisix.apache.org/auth-type</code> annotation specifies the type of authentication to apply to an Ingress resource. Support <code>keyAuth</code> and <code>basicAuth</code>.</p>
+<p>For example:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-key-auth</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/auth-type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"keyAuth"</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Prefix</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixConsumer</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">john</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  authParameter</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    keyAuth</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      value</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        key</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">john-key</span></span></code></pre></div>
+<h3 id="cross-namespace-service-access">Cross Namespace Service Access<a class="heading-link" href="#cross-namespace-service-access" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The <code>k8s.apisix.apache.org/svc-namespace</code> annotation allows an Ingress to route traffic to a service located in a different namespace from the Ingress resource. By default, Ingresses can only reference Services within the same namespace.</p>
+<p>For example:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">cross-namespace-ingress</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">aic</span><span style="color:#8B949E"> # Ingress is in aic namespace</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/svc-namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"other-namespace"</span><span style="color:#8B949E">  # Service is in other-namespace</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Prefix</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">backend-service</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+<h3 id="proxy-rewrite">Proxy Rewrite<a class="heading-link" href="#proxy-rewrite" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>These annotations allow you to rewrite request paths before forwarding them to the upstream service. They correspond to the functionality of the <code>proxy-rewrite</code> plugin in APISIX.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Proxy Rewrite"><div class="table-scroll" role="region" tabindex="0" aria-label="Proxy Rewrite">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Annotation</th><th>Description</th></tr></thead><tbody><tr><td><code>k8s.apisix.apache.org/rewrite-target</code></td><td>Rewrites the request path to the specified target path.</td></tr><tr><td><code>k8s.apisix.apache.org/rewrite-target-regex</code></td><td>Specifies a regular expression pattern to match in the original request path.</td></tr><tr><td><code>k8s.apisix.apache.org/rewrite-target-regex-template</code></td><td>Template for rewriting the request path when using <code>rewrite-target-regex</code>. Supports capturing groups from the RegEx pattern.</td></tr></tbody></table></div></div>
+<p>For example, the following configuration rewrites requests so that requests to <code>/api</code> are forwarded to <code>/new-path</code>:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-rewrite</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/rewrite-target</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"/new-path"</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/api</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Prefix</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+<p>For example, the following configuration rewrites requests so that requests to <code>/api/test</code> are forwarded to <code>/backend/test</code>:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-regex-rewrite</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/rewrite-target-regex</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"^/api/(.*)"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/rewrite-target-regex-template</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"/backend/$1"</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/api</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Prefix</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+<h3 id="plugin-config">Plugin Config<a class="heading-link" href="#plugin-config" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The <code>k8s.apisix.apache.org/plugin-config-name</code> annotation allows you to attach a predefined APISIX plugin configuration to an Ingress resource. It corresponds to a PluginConfig resource in APISIX, enabling reusable plugin settings across multiple routes or services.</p>
+<p>For example:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-plugin-config</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/plugin-config-name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"rate-limit-config"</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Prefix</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixPluginConfig</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">rate-limit-config</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">limit-count</span></span>
+<span class="line"><span style="color:#7EE787">    enable</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">    config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      count</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">2</span></span>
+<span class="line"><span style="color:#7EE787">      time_window</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">10</span></span>
+<span class="line"><span style="color:#7EE787">      rejected_code</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">429</span></span></code></pre></div>
+<h3 id="csrf">CSRF<a class="heading-link" href="#csrf" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>These annotations enable CSRF (Cross-Site Request Forgery) protection for an Ingress. They correspond to the <code>csrf</code> plugin in APISIX.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="CSRF"><div class="table-scroll" role="region" tabindex="0" aria-label="CSRF">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Annotation</th><th>Description</th></tr></thead><tbody><tr><td><code>k8s.apisix.apache.org/enable-csrf</code></td><td>Enables or disables CSRF protection. Set to <code>true</code> to enable the plugin.</td></tr><tr><td><code>k8s.apisix.apache.org/csrf-key</code></td><td>Specifies the secret key used to sign and validate CSRF tokens.</td></tr></tbody></table></div></div>
+<p>For example:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-csrf</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/enable-csrf</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"true"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/csrf-key</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"my-secret-csrf-key"</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Prefix</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+<h3 id="allowblock-http-methods">Allow/Block HTTP Methods<a class="heading-link" href="#allowblock-http-methods" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>These annotations control which HTTP methods are allowed or blocked for an Ingress. If both allow and block methods are specified, only the allow list is effective.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Allow/Block HTTP Methods"><div class="table-scroll" role="region" tabindex="0" aria-label="Allow/Block HTTP Methods">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Annotation</th><th>Description</th></tr></thead><tbody><tr><td><code>k8s.apisix.apache.org/http-allow-methods</code></td><td>Comma-separated list of HTTP methods that are explicitly allowed. Requests using other methods will be denied.</td></tr><tr><td><code>k8s.apisix.apache.org/http-block-methods</code></td><td>Comma-separated list of HTTP methods that are explicitly blocked. Requests using these methods will be denied.</td></tr></tbody></table></div></div>
+<p>For example:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-http-methods</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/http-allow-methods</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"GET,POST"</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Prefix</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+<h3 id="enable-websocket">Enable Websocket<a class="heading-link" href="#enable-websocket" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The <code>k8s.apisix.apache.org/enable-websocket</code> annotation enables WebSocket support for an Ingress when set to <code>true</code>.</p>
+<p>For example:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-websocket</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/enable-websocket</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"true"</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/ws</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Exact</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">websocket-service</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">8080</span></span></code></pre></div>
+<h3 id="redirect">Redirect<a class="heading-link" href="#redirect" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>These annotations configure HTTP-to-HTTPS redirection or custom HTTP redirects for an Ingress. They correspond to the <code>redirect</code> plugin in APISIX.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Redirect"><div class="table-scroll" role="region" tabindex="0" aria-label="Redirect">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Annotation</th><th>Description</th></tr></thead><tbody><tr><td><code>k8s.apisix.apache.org/http-to-https</code></td><td>Set to <code>true</code> to automatically redirect HTTP requests to HTTPS.</td></tr><tr><td><code>k8s.apisix.apache.org/http-redirect</code></td><td>Specifies a custom URL to redirect requests to.</td></tr><tr><td><code>k8s.apisix.apache.org/http-redirect-code</code></td><td>HTTP status code to use for the redirect.</td></tr></tbody></table></div></div>
+<p>For example, the following configuration redirects HTTP requests to HTTPS with a 301 status code:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-https-redirect</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/http-to-https</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"true"</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Prefix</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+<p>For example, the following configuration redirects HTTP requests to a new URI with a custom HTTP redirect status code:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-custom-redirect</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/http-redirect</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"https://example.com/new-path"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/http-redirect-code</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"302"</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Prefix</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+<h3 id="cors">CORS<a class="heading-link" href="#cors" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>These annotations configure Cross-Origin Resource Sharing (CORS) for an Ingress. They correspond to the <code>cors</code> plugin in APISIX.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="CORS"><div class="table-scroll" role="region" tabindex="0" aria-label="CORS">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Annotation</th><th>Description</th></tr></thead><tbody><tr><td><code>k8s.apisix.apache.org/enable-cors</code></td><td>Set to <code>true</code> to enable CORS.</td></tr><tr><td><code>k8s.apisix.apache.org/cors-allow-origin</code></td><td>Specifies the allowed origin(s), such as <code>*</code> or <code>https://example.com</code>.</td></tr><tr><td><code>k8s.apisix.apache.org/cors-allow-headers</code></td><td>Comma-separated list of allowed headers in cross-origin requests.</td></tr><tr><td><code>k8s.apisix.apache.org/cors-allow-methods</code></td><td>Comma-separated list of allowed HTTP methods.</td></tr></tbody></table></div></div>
+<p>For example:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-cors</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/enable-cors</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"true"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/cors-allow-origin</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"https://example.com"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/cors-allow-headers</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"Content-Type,Authorization"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/cors-allow-methods</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"GET,POST,PUT"</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Prefix</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+<h3 id="upstream">Upstream<a class="heading-link" href="#upstream" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>These annotations allow you to configure upstream behavior for an Ingress in APISIX, including scheme, retries, and timeouts. They correspond to the upstream settings in Apache APISIX.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Upstream"><div class="table-scroll" role="region" tabindex="0" aria-label="Upstream">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Annotation</th><th>Description</th></tr></thead><tbody><tr><td><code>k8s.apisix.apache.org/upstream-scheme</code></td><td>Specifies the protocol used to communicate with the upstream service. Default is <code>http</code>. Support <code>http</code>, <code>https</code>, <code>grpc</code>, and <code>grpcs</code>.</td></tr><tr><td><code>k8s.apisix.apache.org/upstream-retries</code></td><td>Number of retries for upstream requests in case of failure.</td></tr><tr><td><code>k8s.apisix.apache.org/upstream-connect-timeout</code></td><td>Timeout for establishing a connection to the upstream service. Default is <code>60s</code>.</td></tr><tr><td><code>k8s.apisix.apache.org/upstream-read-timeout</code></td><td>Timeout for reading a response from the upstream service. Default is <code>60s</code>.</td></tr><tr><td><code>k8s.apisix.apache.org/upstream-send-timeout</code></td><td>Timeout for sending a request to the upstream service. Default is <code>60s</code>.</td></tr></tbody></table></div></div>
+<p>For example:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Ingress</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">example-upstream</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/upstream-scheme</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"https"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/upstream-retries</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"3"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/upstream-connect-timeout</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"5s"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/upstream-read-timeout</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"5s"</span></span>
+<span class="line"><span style="color:#7EE787">    k8s.apisix.apache.org/upstream-send-timeout</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"5s"</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/</span></span>
+<span class="line"><span style="color:#7EE787">        pathType</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Prefix</span></span>
+<span class="line"><span style="color:#7EE787">        backend</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          service</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin</span></span>
+<span class="line"><span style="color:#7EE787">            port</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">              number</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+<h3 id="gatewayproxy-namespace-specification">GatewayProxy Namespace Specification<a class="heading-link" href="#gatewayproxy-namespace-specification" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The <code>apisix.apache.org/parameters-namespace</code> annotation enables the specification of a custom namespace for GatewayProxy resources referenced by an IngressClass. This is used when a GatewayProxy resource resides in a specific namespace, as IngressClass is cluster-scoped and requires the namespace to locate the resource.</p>
+<p>The annotation takes precedence over the <code>parameters.namespace</code> field in the IngressClass spec. If neither is specified, it defaults to the <code>default</code> namespace.</p>
+<p>For example:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">IngressClass</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  annotations</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    apisix.apache.org/parameters-namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"apisix-system"</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  controller</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/ingress-controller</span></span>
+<span class="line"><span style="color:#7EE787">  parameters</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    apiGroup</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org</span></span>
+<span class="line"><span style="color:#7EE787">    kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">GatewayProxy</span></span>
+<span class="line"><span style="color:#7EE787">    name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-config</span></span></code></pre></div> <div class="docs-meta"> <a href="https://github.com/apache/apisix-ingress-controller/edit/v2.3.0/docs/en/latest/reference/annotations.md">Edit this page on GitHub</a> <a href="https://github.com/apache/apisix/issues">Report an issue</a> </div> 27:[["$","div",null,{"className":"reading-bar","children":[["$","a",null,{"href":"/docs/","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"$undefined","size":15}],"Docs"]}],["$","span",null,{"children":"/"}],["$","a",null,{"href":"/docs/ingress-controller/overview/","children":["Ingress Controller"," ","$undefined"]}],false]}],["$","$L28",null,{"id":"$undefined","children":"APISIX Ingress Controller Annotation Reference"}],["$","$L29",null,{"markdown":"/docs/ingress-controller/reference/apisix-ingress-controller/annotation/index.md","zh":false}],false,["$","$L2a",null,{"className":"reader","children":["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$2b"}}]}]]
+e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+2c:I[6869,[],"IconMark"]
+b:null
+11:[["$","title","0",{"children":"APISIX Ingress Controller Annotation Reference | Apache APISIX"}],["$","meta","1",{"name":"description","content":"Reference for APISIX Ingress Controller annotations, including routing, CORS, proxy, and request behavior settings."}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"/docs/ingress-controller/reference/apisix-ingress-controller/annotation/index.md"}],["$","meta","4",{"property":"og:title","content":"APISIX Ingress Controller Annotation Reference | Apache APISIX"}],["$","meta","5",{"property":"og:description","content":"Reference for APISIX Ingress Controller annotations, including routing, CORS, proxy, and request behavior settings."}],["$","meta","6",{"property":"og:url","content":"https://apisix.apache.org/docs/ingress-controller/reference/apisix-ingress-controller/annotation/"}],["$","meta","7",{"property":"og:site_name","content":"Apache APISIX"}],["$","meta","8",{"property":"og:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","meta","9",{"property":"og:type","content":"article"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:site","content":"@apacheapisix"}],["$","meta","12",{"name":"twitter:title","content":"APISIX Ingress Controller Annotation Reference | Apache APISIX"}],["$","meta","13",{"name":"twitter:description","content":"Reference for APISIX Ingress Controller annotations, including routing, CORS, proxy, and request behavior settings."}],["$","meta","14",{"name":"twitter:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","link","15",{"rel":"icon","href":"/assets/apisix.svg"}],["$","$L2c","16",{}]]

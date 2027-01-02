@@ -1,0 +1,1045 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+9:I[484,[],"OutletBoundary"]
+a:"$Sreact.suspense"
+c:"ViewportBoundary"
+d:I[484,[],"$c"]
+f:"MetadataBoundary"
+10:I[484,[],"$f"]
+12:I[7123,[],"default",1]
+:HL["/_next/static/css/24ad36ec4aa6bf26.css","style"]
+:HL["/_next/static/css/94e7c9a8a5cd4a1e.css","style"]
+4:X
+7:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$L8",null,["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]]}],"p":false,"v":null}}]]
+5:[["children",{"s":{"n":"path","t":"c","k":"docs/apisix/plugins/authz-keycloak","s":["_not-found","_global-error"]},"h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/24ad36ec4aa6bf26.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/94e7c9a8a5cd4a1e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L6"]}],"p":false,"v":null},"c":"$Q7"}]]
+0:{"P":null,"c":["","docs","apisix","plugins","authz-keycloak",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Ld",null,{"children":"$Le"}],["$","$L10",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$a",null,{"name":"Next.Metadata","children":"$L11"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$12",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"-EiRsMi9yxGBYtkNQEQao"}
+13:"static/chunks/345-f7d5e45af562f4b6.js"
+14:"static/chunks/215-db5032698b9fbc81.js"
+15:"static/chunks/126-7fb0ba6aafa85f00.js"
+16:"static/chunks/app/%5B...path%5D/page-18e9867ea5fe1d20.js"
+17:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Providers"]
+4:C
+18:T43f,/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+6:["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$L17",null,{"zh":false,"categories":{},"children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","script",null,{"data-analytics":"matomo","dangerouslySetInnerHTML":{"__html":"$18"}}]]}]}]
+19:I[8765,["345","$13","215","$14","126","$15","180","$16"],"LayoutBody"]
+8:["$","$L19",null,{"tree":{"name":"APISIX","children":[{"type":"folder","name":"Getting Started","children":[{"type":"page","name":"Getting Started with Apache APISIX","url":"/docs/apisix/getting-started/README"},{"type":"page","name":"Configure Routes","url":"/docs/apisix/getting-started/configure-routes"},{"type":"page","name":"Load Balancing","url":"/docs/apisix/getting-started/load-balancing"},{"type":"page","name":"Key Authentication","url":"/docs/apisix/getting-started/key-authentication"},{"type":"page","name":"Rate Limiting","url":"/docs/apisix/getting-started/rate-limiting"}]},{"type":"page","name":"Installation","url":"/docs/apisix/installation-guide"},{"type":"page","name":"Architecture","url":"/docs/apisix/architecture-design/apisix"},{"type":"folder","name":"Tutorials","children":[{"type":"page","name":"Expose API","url":"/docs/apisix/tutorials/expose-api"},{"type":"page","name":"Proxy LocalAI APIs with Apache APISIX","url":"/docs/apisix/tutorials/proxy-localai"},{"type":"page","name":"Protect API","url":"/docs/apisix/tutorials/protect-api"},{"type":"folder","name":"Observability","children":[{"type":"page","name":"Observe APIs","url":"/docs/apisix/tutorials/observe-your-api"},{"type":"page","name":"Health Check","url":"/docs/apisix/tutorials/health-check"},{"type":"page","name":"Monitor API Health Check with Prometheus","url":"/docs/apisix/tutorials/monitor-api-health-check"}]},{"type":"page","name":"Manage API Consumers","url":"/docs/apisix/tutorials/manage-api-consumers"},{"type":"page","name":"Cache API responses","url":"/docs/apisix/tutorials/cache-api-responses"},{"type":"page","name":"Add multiple API versions","url":"/docs/apisix/tutorials/add-multiple-api-versions"},{"type":"page","name":"Client-to-Gateway mTLS Certificate Setup","url":"/docs/apisix/tutorials/client-to-apisix-mtls"},{"type":"page","name":"WebSocket Authentication","url":"/docs/apisix/tutorials/websocket-authentication"},{"type":"page","name":"Set Up SSO with Keycloak (OIDC)","url":"/docs/apisix/tutorials/keycloak-oidc"}]},{"type":"folder","name":"Terminology","children":[{"type":"page","name":"API Gateway","url":"/docs/apisix/terminology/api-gateway"},{"type":"page","name":"Consumer","url":"/docs/apisix/terminology/consumer"},{"type":"page","name":"Consumer Group","url":"/docs/apisix/terminology/consumer-group"},{"type":"page","name":"Credential","url":"/docs/apisix/terminology/credential"},{"type":"page","name":"Global Rules","url":"/docs/apisix/terminology/global-rule"},{"type":"page","name":"Plugin","url":"/docs/apisix/terminology/plugin"},{"type":"page","name":"Plugin Config","url":"/docs/apisix/terminology/plugin-config"},{"type":"page","name":"Plugin Metadata","url":"/docs/apisix/terminology/plugin-metadata"},{"type":"page","name":"Route","url":"/docs/apisix/terminology/route"},{"type":"page","name":"Router","url":"/docs/apisix/terminology/router"},{"type":"page","name":"Script","url":"/docs/apisix/terminology/script"},{"type":"page","name":"Service","url":"/docs/apisix/terminology/service"},{"type":"page","name":"Upstream","url":"/docs/apisix/terminology/upstream"},{"type":"page","name":"Secret","url":"/docs/apisix/terminology/secret"}]},{"type":"folder","name":"Plugins","children":[{"type":"folder","name":"AI","children":[{"type":"page","name":"ai-proxy","url":"/docs/apisix/plugins/ai-proxy"},{"type":"page","name":"ai-proxy-multi","url":"/docs/apisix/plugins/ai-proxy-multi"},{"type":"page","name":"ai-cache","url":"/docs/apisix/plugins/ai-cache"},{"type":"page","name":"ai-rate-limiting","url":"/docs/apisix/plugins/ai-rate-limiting"},{"type":"page","name":"ai-prompt-guard","url":"/docs/apisix/plugins/ai-prompt-guard"},{"type":"page","name":"ai-aws-content-moderation","url":"/docs/apisix/plugins/ai-aws-content-moderation"},{"type":"page","name":"ai-aliyun-content-moderation","url":"/docs/apisix/plugins/ai-aliyun-content-moderation"},{"type":"page","name":"ai-lakera-guard","url":"/docs/apisix/plugins/ai-lakera-guard"},{"type":"page","name":"ai-prompt-decorator","url":"/docs/apisix/plugins/ai-prompt-decorator"},{"type":"page","name":"ai-prompt-template","url":"/docs/apisix/plugins/ai-prompt-template"},{"type":"page","name":"ai-rag","url":"/docs/apisix/plugins/ai-rag"},{"type":"page","name":"ai-request-rewrite","url":"/docs/apisix/plugins/ai-request-rewrite"}]},{"type":"folder","name":"General","children":[{"type":"page","name":"batch-requests","url":"/docs/apisix/plugins/batch-requests"},{"type":"page","name":"redirect","url":"/docs/apisix/plugins/redirect"},{"type":"page","name":"echo","url":"/docs/apisix/plugins/echo"},{"type":"page","name":"gzip","url":"/docs/apisix/plugins/gzip"},{"type":"page","name":"brotli","url":"/docs/apisix/plugins/brotli"},{"type":"page","name":"real-ip","url":"/docs/apisix/plugins/real-ip"},{"type":"page","name":"server-info","url":"/docs/apisix/plugins/server-info"},{"type":"page","name":"ext-plugin-pre-req","url":"/docs/apisix/plugins/ext-plugin-pre-req"},{"type":"page","name":"ext-plugin-post-req","url":"/docs/apisix/plugins/ext-plugin-post-req"},{"type":"page","name":"ext-plugin-post-resp","url":"/docs/apisix/plugins/ext-plugin-post-resp"},{"type":"page","name":"inspect","url":"/docs/apisix/plugins/inspect"},{"type":"page","name":"ocsp-stapling","url":"/docs/apisix/plugins/ocsp-stapling"}]},{"type":"folder","name":"Transformation","children":[{"type":"page","name":"response-rewrite","url":"/docs/apisix/plugins/response-rewrite"},{"type":"page","name":"error-page","url":"/docs/apisix/plugins/error-page"},{"type":"page","name":"proxy-rewrite","url":"/docs/apisix/plugins/proxy-rewrite"},{"type":"page","name":"grpc-transcode","url":"/docs/apisix/plugins/grpc-transcode"},{"type":"page","name":"grpc-web","url":"/docs/apisix/plugins/grpc-web"},{"type":"page","name":"fault-injection","url":"/docs/apisix/plugins/fault-injection"},{"type":"page","name":"mocking","url":"/docs/apisix/plugins/mocking"},{"type":"page","name":"degraphql","url":"/docs/apisix/plugins/degraphql"},{"type":"page","name":"body-transformer","url":"/docs/apisix/plugins/body-transformer"},{"type":"page","name":"request-decompress","url":"/docs/apisix/plugins/request-decompress"},{"type":"page","name":"attach-consumer-label","url":"/docs/apisix/plugins/attach-consumer-label"},{"type":"page","name":"exit-transformer","url":"/docs/apisix/plugins/exit-transformer"}]},{"type":"folder","name":"Authentication","children":[{"type":"page","name":"key-auth","url":"/docs/apisix/plugins/key-auth"},{"type":"page","name":"jwt-auth","url":"/docs/apisix/plugins/jwt-auth"},{"type":"page","name":"jwe-decrypt","url":"/docs/apisix/plugins/jwe-decrypt"},{"type":"page","name":"basic-auth","url":"/docs/apisix/plugins/basic-auth"},{"type":"page","name":"authz-keycloak","url":"/docs/apisix/plugins/authz-keycloak"},{"type":"page","name":"authz-casdoor","url":"/docs/apisix/plugins/authz-casdoor"},{"type":"page","name":"wolf-rbac","url":"/docs/apisix/plugins/wolf-rbac"},{"type":"page","name":"openid-connect","url":"/docs/apisix/plugins/openid-connect"},{"type":"page","name":"cas-auth","url":"/docs/apisix/plugins/cas-auth"},{"type":"page","name":"dingtalk-auth","url":"/docs/apisix/plugins/dingtalk-auth"},{"type":"page","name":"feishu-auth","url":"/docs/apisix/plugins/feishu-auth"},{"type":"page","name":"hmac-auth","url":"/docs/apisix/plugins/hmac-auth"},{"type":"page","name":"HMAC signature examples","url":"/docs/apisix/examples/plugins-hmac-auth-generate-signature"},{"type":"page","name":"authz-casbin","url":"/docs/apisix/plugins/authz-casbin"},{"type":"page","name":"ldap-auth","url":"/docs/apisix/plugins/ldap-auth"},{"type":"page","name":"ldap-auth-advanced","url":"/docs/apisix/plugins/ldap-auth-advanced"},{"type":"page","name":"opa","url":"/docs/apisix/plugins/opa"},{"type":"page","name":"forward-auth","url":"/docs/apisix/plugins/forward-auth"},{"type":"page","name":"multi-auth","url":"/docs/apisix/plugins/multi-auth"},{"type":"page","name":"saml-auth","url":"/docs/apisix/plugins/saml-auth"}]},{"type":"folder","name":"Security","children":[{"type":"page","name":"cors","url":"/docs/apisix/plugins/cors"},{"type":"page","name":"uri-blocker","url":"/docs/apisix/plugins/uri-blocker"},{"type":"page","name":"ip-restriction","url":"/docs/apisix/plugins/ip-restriction"},{"type":"page","name":"ua-restriction","url":"/docs/apisix/plugins/ua-restriction"},{"type":"page","name":"referer-restriction","url":"/docs/apisix/plugins/referer-restriction"},{"type":"page","name":"consumer-restriction","url":"/docs/apisix/plugins/consumer-restriction"},{"type":"page","name":"acl","url":"/docs/apisix/plugins/acl"},{"type":"page","name":"csrf","url":"/docs/apisix/plugins/csrf"},{"type":"page","name":"public-api","url":"/docs/apisix/plugins/public-api"},{"type":"page","name":"gm","url":"/docs/apisix/plugins/gm"},{"type":"page","name":"chaitin-waf","url":"/docs/apisix/plugins/chaitin-waf"},{"type":"page","name":"data-mask","url":"/docs/apisix/plugins/data-mask"}]},{"type":"folder","name":"Traffic","children":[{"type":"page","name":"limit-req","url":"/docs/apisix/plugins/limit-req"},{"type":"page","name":"limit-conn","url":"/docs/apisix/plugins/limit-conn"},{"type":"page","name":"limit-count","url":"/docs/apisix/plugins/limit-count"},{"type":"page","name":"graphql-limit-count","url":"/docs/apisix/plugins/graphql-limit-count"},{"type":"page","name":"proxy-cache","url":"/docs/apisix/plugins/proxy-cache"},{"type":"page","name":"graphql-proxy-cache","url":"/docs/apisix/plugins/graphql-proxy-cache"},{"type":"page","name":"request-validation","url":"/docs/apisix/plugins/request-validation"},{"type":"page","name":"oas-validator","url":"/docs/apisix/plugins/oas-validator"},{"type":"page","name":"proxy-mirror","url":"/docs/apisix/plugins/proxy-mirror"},{"type":"page","name":"api-breaker","url":"/docs/apisix/plugins/api-breaker"},{"type":"page","name":"traffic-split","url":"/docs/apisix/plugins/traffic-split"},{"type":"page","name":"traffic-label","url":"/docs/apisix/plugins/traffic-label"},{"type":"page","name":"request-id","url":"/docs/apisix/plugins/request-id"},{"type":"page","name":"proxy-control","url":"/docs/apisix/plugins/proxy-control"},{"type":"page","name":"proxy-buffering","url":"/docs/apisix/plugins/proxy-buffering"},{"type":"page","name":"client-control","url":"/docs/apisix/plugins/client-control"},{"type":"page","name":"workflow","url":"/docs/apisix/plugins/workflow"}]},{"type":"folder","name":"Observability","children":[{"type":"folder","name":"Tracers","children":[{"type":"page","name":"zipkin","url":"/docs/apisix/plugins/zipkin"},{"type":"page","name":"skywalking","url":"/docs/apisix/plugins/skywalking"},{"type":"page","name":"opentelemetry","url":"/docs/apisix/plugins/opentelemetry"}]},{"type":"folder","name":"Metrics","children":[{"type":"page","name":"prometheus","url":"/docs/apisix/plugins/prometheus"},{"type":"page","name":"node-status","url":"/docs/apisix/plugins/node-status"},{"type":"page","name":"datadog","url":"/docs/apisix/plugins/datadog"}]},{"type":"folder","name":"Loggers","children":[{"type":"page","name":"http-logger","url":"/docs/apisix/plugins/http-logger"},{"type":"page","name":"skywalking-logger","url":"/docs/apisix/plugins/skywalking-logger"},{"type":"page","name":"tcp-logger","url":"/docs/apisix/plugins/tcp-logger"},{"type":"page","name":"kafka-logger","url":"/docs/apisix/plugins/kafka-logger"},{"type":"page","name":"rocketmq-logger","url":"/docs/apisix/plugins/rocketmq-logger"},{"type":"page","name":"udp-logger","url":"/docs/apisix/plugins/udp-logger"},{"type":"page","name":"clickhouse-logger","url":"/docs/apisix/plugins/clickhouse-logger"},{"type":"page","name":"syslog","url":"/docs/apisix/plugins/syslog"},{"type":"page","name":"log-rotate","url":"/docs/apisix/plugins/log-rotate"},{"type":"page","name":"error-log-logger","url":"/docs/apisix/plugins/error-log-logger"},{"type":"page","name":"sls-logger","url":"/docs/apisix/plugins/sls-logger"},{"type":"page","name":"google-cloud-logging","url":"/docs/apisix/plugins/google-cloud-logging"},{"type":"page","name":"splunk-hec-logging","url":"/docs/apisix/plugins/splunk-hec-logging"},{"type":"page","name":"file-logger","url":"/docs/apisix/plugins/file-logger"},{"type":"page","name":"loggly","url":"/docs/apisix/plugins/loggly"},{"type":"page","name":"elasticsearch-logger","url":"/docs/apisix/plugins/elasticsearch-logger"},{"type":"page","name":"tencent-cloud-cls","url":"/docs/apisix/plugins/tencent-cloud-cls"},{"type":"page","name":"loki-logger","url":"/docs/apisix/plugins/loki-logger"},{"type":"page","name":"lago","url":"/docs/apisix/plugins/lago"}]}]},{"type":"folder","name":"Serverless","children":[{"type":"page","name":"serverless","url":"/docs/apisix/plugins/serverless"},{"type":"page","name":"azure-functions","url":"/docs/apisix/plugins/azure-functions"},{"type":"page","name":"openwhisk","url":"/docs/apisix/plugins/openwhisk"},{"type":"page","name":"aws-lambda","url":"/docs/apisix/plugins/aws-lambda"},{"type":"page","name":"openfunction","url":"/docs/apisix/plugins/openfunction"}]},{"type":"folder","name":"Other protocols","children":[{"type":"page","name":"dubbo-proxy","url":"/docs/apisix/plugins/dubbo-proxy"},{"type":"page","name":"mqtt-proxy","url":"/docs/apisix/plugins/mqtt-proxy"},{"type":"page","name":"kafka-proxy","url":"/docs/apisix/plugins/kafka-proxy"},{"type":"page","name":"websocket-proxy","url":"/docs/apisix/plugins/websocket-proxy"},{"type":"page","name":"http-dubbo","url":"/docs/apisix/plugins/http-dubbo"},{"type":"page","name":"openapi-to-mcp","url":"/docs/apisix/plugins/openapi-to-mcp"}]}]},{"type":"folder","name":"API","children":[{"type":"page","name":"Admin API","url":"/docs/apisix/admin-api"},{"type":"page","name":"Control API","url":"/docs/apisix/control-api"},{"type":"page","name":"Status API","url":"/docs/apisix/status-api"}]},{"type":"page","name":"Apache APISIX Dashboard","url":"/docs/apisix/dashboard"},{"type":"folder","name":"Development","children":[{"type":"page","name":"Build development environment with Dev Containers","url":"/docs/apisix/build-apisix-dev-environment-devcontainers"},{"type":"page","name":"Building APISIX from source","url":"/docs/apisix/building-apisix"},{"type":"page","name":"Build development environment on Mac","url":"/docs/apisix/build-apisix-dev-environment-on-mac"},{"type":"page","name":"Support FIPS in APISIX","url":"/docs/apisix/support-fips-in-apisix"},{"type":"page","name":"External Plugin","url":"/docs/apisix/external-plugin"},{"type":"page","name":"Wasm","url":"/docs/apisix/wasm"},{"type":"folder","name":"internal","children":[{"type":"page","name":"The Implementation of Plugin Runner","url":"/docs/apisix/internal/plugin-runner"},{"type":"page","name":"Introducing APISIX's testing framework","url":"/docs/apisix/internal/testing-framework"}]},{"type":"page","name":"Plugin Develop","url":"/docs/apisix/plugin-develop"},{"type":"page","name":"Debug mode","url":"/docs/apisix/debug-mode"}]},{"type":"page","name":"Deployment modes","url":"/docs/apisix/deployment-modes"},{"type":"page","name":"Apache APISIX FAQ: API Gateway Questions","url":"/docs/apisix/FAQ"},{"type":"folder","name":"Others","children":[{"type":"folder","name":"Discovery","children":[{"type":"page","name":"Integration service discovery registry","url":"/docs/apisix/discovery"},{"type":"page","name":"DNS","url":"/docs/apisix/discovery/dns"},{"type":"page","name":"consul","url":"/docs/apisix/discovery/consul"},{"type":"page","name":"consul_kv","url":"/docs/apisix/discovery/consul_kv"},{"type":"page","name":"nacos","url":"/docs/apisix/discovery/nacos"},{"type":"page","name":"eureka","url":"/docs/apisix/discovery/eureka"},{"type":"page","name":"Control Plane Service Discovery","url":"/docs/apisix/discovery/control-plane-service-discovery"},{"type":"page","name":"Kubernetes","url":"/docs/apisix/discovery/kubernetes"}]},{"type":"folder","name":"PubSub","children":[{"type":"page","name":"PubSub","url":"/docs/apisix/pubsub"},{"type":"page","name":"Apache Kafka","url":"/docs/apisix/pubsub/kafka"}]},{"type":"folder","name":"xRPC","children":[{"type":"page","name":"redis","url":"/docs/apisix/xrpc/redis"},{"type":"page","name":"xRPC","url":"/docs/apisix/xrpc"}]},{"type":"page","name":"router-radixtree","url":"/docs/apisix/router-radixtree"},{"type":"page","name":"Stream Proxy","url":"/docs/apisix/stream-proxy"},{"type":"page","name":"gRPC Gateway Proxy over HTTP/2 & gRPCS","url":"/docs/apisix/grpc-proxy"},{"type":"page","name":"Customize Nginx configuration","url":"/docs/apisix/customize-nginx-configuration"},{"type":"page","name":"Certificate","url":"/docs/apisix/certificate"},{"type":"page","name":"Batch Processor","url":"/docs/apisix/batch-processor"},{"type":"page","name":"Benchmark","url":"/docs/apisix/benchmark"},{"type":"page","name":"Install Dependencies","url":"/docs/apisix/install-dependencies"},{"type":"page","name":"APISIX variable","url":"/docs/apisix/apisix-variable"},{"type":"page","name":"Running APISIX in AWS with AWS CDK","url":"/docs/apisix/aws"},{"type":"page","name":"mTLS Authentication & Client Certificates","url":"/docs/apisix/mtls"},{"type":"page","name":"Debug Function","url":"/docs/apisix/debug-function"},{"type":"page","name":"Configuration based on environments","url":"/docs/apisix/profile"},{"type":"page","name":"SSL Protocol","url":"/docs/apisix/ssl-protocol"},{"type":"page","name":"Post-Quantum Cryptography for API Gateway","url":"/docs/apisix/post-quantum-cryptography"},{"type":"page","name":"security-threat-model","url":"/docs/apisix/security-threat-model"},{"type":"page","name":"HTTP/3 and QUIC in Apache APISIX","url":"/docs/apisix/http3"}]},{"type":"page","name":"Upgrade Guide","url":"/docs/apisix/upgrade-guide-from-2.15.x-to-3.0.0"}],"$id":"/APISIX"},"tabs":[],"containerProps":{"className":"article-layout"},"links":[{"type":"icon","label":"GitHub","text":"GitHub","url":"https://github.com/apache/apisix","icon":"$L1a"}],"nav":{"title":"$L1b","url":"/docs/"},"sidebar":{"defaultOpenLevel":0,"banner":"$L1c","prefetch":false,"footer":"$L1d"},"children":["$L1e","$L1f"]}]
+20:I[209,["345","$13","215","$14","126","$15","180","$16"],"default"]
+21:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Versions"]
+22:I[2126,["345","$13","215","$14","126","$15","180","$16"],"SiteMenu"]
+23:I[2126,["345","$13","215","$14","126","$15","180","$16"],"LanguageLink"]
+24:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Progress"]
+25:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsPage"]
+:HL["/assets/apisix.svg","image"]
+1a:["$","svg",null,{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"}]}]
+1b:["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/assets/apisix.svg","width":25,"height":21,"alt":""}],"Apache ",["$","strong",null,{"children":"APISIX"}],["$","span",null,{"children":"Docs"}]]}]
+1c:[["$","a",null,{"className":"docs-root","aria-current":"$undefined","href":"/docs/","children":[["$","$L20",null,{"ref":"$undefined","icon":{"name":"house","size":24,"node":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8","key":"5wwlr5"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","key":"r6nss1"}]],"aliases":["home"]},"className":"$undefined","size":16}],"Overview"]}],["$","nav",null,{"className":"doc-links","aria-label":"Documentation","children":[["$","a","/docs/apisix/getting-started/README/",{"href":"/docs/apisix/getting-started/README/","aria-current":"location","children":[["$","$L20",null,{"ref":"$undefined","icon":{"name":"layers","size":24,"node":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z","key":"zw3jo"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12","key":"1wduqc"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17","key":"kqbvx6"}]],"aliases":["layers-3"]},"className":"$undefined","size":16}],"APISIX"]}],["$","a","/docs/ingress-controller/overview/",{"href":"/docs/ingress-controller/overview/","aria-current":"$undefined","children":[["$","$L20",null,{"ref":"$undefined","icon":{"name":"network","size":24,"node":[["rect",{"x":"16","y":"16","width":"6","height":"6","rx":"1","key":"4q2zg0"}],["rect",{"x":"2","y":"16","width":"6","height":"6","rx":"1","key":"8cvhb9"}],["rect",{"x":"9","y":"2","width":"6","height":"6","rx":"1","key":"1egb70"}],["path",{"d":"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3","key":"1jsf9p"}],["path",{"d":"M12 12V8","key":"2874zd"}]]},"className":"$undefined","size":16}],"Ingress Controller"]}],["$","a","/plugins/",{"href":"/plugins/","aria-current":"$undefined","children":[["$","$L20",null,{"ref":"$undefined","icon":{"name":"blocks","size":24,"node":[["path",{"d":"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2","key":"1ah6g2"}],["rect",{"x":"14","y":"2","width":"8","height":"8","rx":"1","key":"88lufb"}]]},"className":"$undefined","size":16}],"Plugin Hub"]}]]}],["$","$L21",null,{"items":[{"title":"APISIX 3.21.0","url":"/docs/apisix/plugins/authz-keycloak/"},{"title":"3.20","url":"/docs/apisix/3.20/plugins/authz-keycloak/"},{"title":"3.19","url":"/docs/apisix/3.19/plugins/authz-keycloak/"},{"title":"3.18","url":"/docs/apisix/3.18/plugins/authz-keycloak/"},{"title":"3.17","url":"/docs/apisix/3.17/plugins/authz-keycloak/"},{"title":"3.16","url":"/docs/apisix/3.16/plugins/authz-keycloak/"},{"title":"3.15","url":"/docs/apisix/3.15/plugins/authz-keycloak/"},{"title":"3.14","url":"/docs/apisix/3.14/plugins/authz-keycloak/"},{"title":"3.13","url":"/docs/apisix/3.13/plugins/authz-keycloak/"},{"title":"3.12","url":"/docs/apisix/3.12/plugins/authz-keycloak/"},{"title":"3.11","url":"/docs/apisix/3.11/plugins/authz-keycloak/"},{"title":"3.10","url":"/docs/apisix/3.10/plugins/authz-keycloak/"},{"title":"Next (unreleased)","url":"/docs/apisix/next/plugins/authz-keycloak/"}],"zh":false}]]
+1d:["$","div",null,{"className":"side-links","children":[["$","$L22",null,{"zh":false}],["$","$L23",null,{"href":"/zh/docs/apisix/plugins/authz-keycloak/","zh":false,"sections":{"description":"描述","attributes":"属性","examples":"示例","discovery-and-endpoints":"属性","client-id-and-secret":"属性","policy-enforcement-mode":"属性","enforcing-mode":"属性","permissive-mode":"属性","permissions":"属性","automatically-mapping-http-method-to-scope":"属性","legacy-password-grant-compatibility":"属性","configure-keycloak":"示例","start-keycloak":"示例","create-a-realm-and-resource-server":"示例","create-and-assign-a-client-scope":"示例","create-the-authorization-objects":"示例","save-the-client-credentials":"示例","request-an-access-token":"示例","authorize-requests-by-path":"示例","verify-dynamic-authorization":"示例","authorize-requests-with-static-permissions":"示例","verify-static-authorization":"示例"}}]]}]
+1e:["$","$L24",null,{"zh":false}]
+1f:["$","$L25",null,{"full":false,"toc":[{"title":"Description","url":"#description","depth":2},{"title":"Attributes","url":"#attributes","depth":2},{"title":"Discovery and Endpoints","url":"#discovery-and-endpoints","depth":3},{"title":"Client ID and Secret","url":"#client-id-and-secret","depth":3},{"title":"Policy Enforcement Mode","url":"#policy-enforcement-mode","depth":3},{"title":"Permissions","url":"#permissions","depth":3},{"title":"Automatically Mapping HTTP Method to Scope","url":"#automatically-mapping-http-method-to-scope","depth":3},{"title":"Legacy Password Grant Compatibility","url":"#legacy-password-grant-compatibility","depth":3},{"title":"Examples","url":"#examples","depth":2},{"title":"Configure Keycloak","url":"#configure-keycloak","depth":3},{"title":"Authorize Requests by Path","url":"#authorize-requests-by-path","depth":3},{"title":"Authorize Requests with Static Permissions","url":"#authorize-requests-with-static-permissions","depth":3}],"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true,"style":"clerk"},"tableOfContentPopover":{"enabled":true},"footer":{"className":"page-nav","children":["$","footer",null,{"className":"docs-legal","children":[["$","nav",null,{"aria-label":"Apache Software Foundation","children":[["$","a","https://www.apache.org/",{"href":"https://www.apache.org/","children":"Foundation"}],["$","a","https://www.apache.org/licenses/",{"href":"https://www.apache.org/licenses/","children":"License"}],["$","a","https://www.apache.org/events/current-event",{"href":"https://www.apache.org/events/current-event","children":"Events"}],["$","a","https://www.apache.org/security/",{"href":"https://www.apache.org/security/","children":"Security"}],["$","a","https://www.apache.org/foundation/sponsorship.html",{"href":"https://www.apache.org/foundation/sponsorship.html","children":"Sponsorship"}],["$","a","https://www.apache.org/foundation/thanks.html",{"href":"https://www.apache.org/foundation/thanks.html","children":"Thanks"}]]}],["$","p",null,{"children":"Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation."}]]}],"items":{"previous":{"name":"basic-auth","url":"/docs/apisix/plugins/basic-auth/"},"next":{"name":"authz-casdoor","url":"/docs/apisix/plugins/authz-casdoor/"}}},"children":[["$","link",null,{"rel":"sitemap","type":"application/xml","href":"/sitemap.xml"}],["$","link",null,{"rel":"canonical","href":"https://docs.api7.ai/hub/authz-keycloak"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"[{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\"},{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\",\"logo\":\"https://apisix.apache.org/img/logo2.svg\",\"sameAs\":[\"https://github.com/apache/apisix\",\"https://www.wikidata.org/wiki/Q89693754\",\"https://projects.apache.org/project.html?apisix\",\"https://twitter.com/ApacheAPISIX\",\"https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g\"],\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"The Apache Software Foundation\",\"url\":\"https://www.apache.org/\"}},{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Keycloak Authorization (authz-keycloak)\",\"description\":\"The authz-keycloak Plugin delegates UMA permission decisions to Keycloak Authorization Services for Apache APISIX requests.\",\"author\":{\"@type\":\"Organization\",\"name\":\"Apache APISIX\"},\"mainEntityOfPage\":\"https://apisix.apache.org/docs/apisix/plugins/authz-keycloak/\"}]"}}],[["$","div",null,{"className":"reading-bar","children":[["$","a",null,{"href":"/docs/","children":[["$","$L20",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"$undefined","size":15}],"Docs"]}],"$L26","$L27","$L28"]}],"$L29","$L2a",false,"$L2b"]]}]
+2c:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsTitle"]
+2d:I[2126,["345","$13","215","$14","126","$15","180","$16"],"ArticleTools"]
+2e:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsBody"]
+26:["$","span",null,{"children":"/"}]
+27:["$","a",null,{"href":"/docs/apisix/getting-started/README/","children":["APISIX"," ","$undefined"]}]
+28:[["$","span",null,{"children":"/"}],["$","a",null,{"href":"/plugins/","children":"Plugin Hub"}]]
+29:["$","$L2c",null,{"id":"$undefined","children":"authz-keycloak"}]
+2a:["$","$L2d",null,{"markdown":"/docs/apisix/plugins/authz-keycloak/index.md","zh":false}]
+2f:T1d13e,  <!--
+#
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+-->
+<h2 id="description">Description<a class="heading-link" href="#description" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>The <code>authz-keycloak</code> Plugin integrates APISIX with <a href="https://www.keycloak.org/docs/latest/authorization_services/">Keycloak Authorization Services</a>. It sends the caller’s bearer token and requested permissions to Keycloak’s User-Managed Access (UMA) token endpoint. Keycloak evaluates its resources, scopes, policies, and permissions before APISIX proxies the request.</p>
+<p>Permissions can be selected dynamically or configured explicitly. With dynamic path loading, APISIX uses a Keycloak service account to resolve the request URI through the Protection API. With static permissions, APISIX sends the configured resource and scope names directly to the UMA token endpoint.</p>
+<h2 id="attributes">Attributes<a class="heading-link" href="#attributes" title="Copy section link" aria-label="Copy section link"></a></h2>
+<div class="table-shell table-shell--attributes" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Attributes"><div class="table-scroll" role="region" tabindex="0" aria-label="Attributes">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table docs-table--attributes"><thead><tr><th class="docs-table__col--name">Name</th><th class="docs-table__col--type">Type</th><th class="docs-table__col--required">Required</th><th class="docs-table__col--default">Default</th><th class="docs-table__col--valid-values">Valid values</th><th class="docs-table__col--description">Description</th></tr></thead><tbody><tr><td class="docs-table__col--name" data-label="Name">max_req_body_size</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">67108864</td><td class="docs-table__col--valid-values" data-label="Valid values">&gt;= 1</td><td class="docs-table__col--description" data-label="Description">Maximum request body size in bytes buffered into memory when the Plugin generates a password-grant token. If the body exceeds the limit or cannot be read, the Plugin returns <code>503 Service Unavailable</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">discovery</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"><a href="https://host.domain/realms/foo/.well-known/uma2-configuration">https://host.domain/realms/foo/.well-known/uma2-configuration</a></td><td class="docs-table__col--description" data-label="Description">URL to the Keycloak UMA discovery document. At least one of <code>discovery</code> and <code>token_endpoint</code> is required.</td></tr><tr><td class="docs-table__col--name" data-label="Name">token_endpoint</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"><a href="https://host.domain/realms/foo/protocol/openid-connect/token">https://host.domain/realms/foo/protocol/openid-connect/token</a></td><td class="docs-table__col--description" data-label="Description">Token endpoint that supports the <code>urn:ietf:params:oauth:grant-type:uma-ticket</code> grant type for permission evaluation. If provided, it overrides the value from the discovery document. At least one of <code>discovery</code> and <code>token_endpoint</code> is required.</td></tr><tr><td class="docs-table__col--name" data-label="Name">resource_registration_endpoint</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"><a href="https://host.domain/realms/foo/authz/protection/resource_set">https://host.domain/realms/foo/authz/protection/resource_set</a></td><td class="docs-table__col--description" data-label="Description">UMA resource registration endpoint. With <code>lazy_load_paths</code> enabled, the Plugin uses this value first and otherwise obtains it from discovery. Dynamic loading requires discovery, or both the token and resource registration endpoints.</td></tr><tr><td class="docs-table__col--name" data-label="Name">client_id</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">True</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Client ID of the Keycloak resource server.</td></tr><tr><td class="docs-table__col--name" data-label="Name">client_secret</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Client secret used when the Plugin authenticates to the token endpoint. This field is encrypted before storage in etcd when field encryption is enabled.</td></tr><tr><td class="docs-table__col--name" data-label="Name">grant_type</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">”urn:ietf:params:oauth:grant-type<div></div>”</td><td class="docs-table__col--valid-values" data-label="Valid values">[“urn:ietf:params:oauth:grant-type<div></div>”]</td><td class="docs-table__col--description" data-label="Description">UMA ticket grant used for permission evaluation. This is the only accepted value.</td></tr><tr><td class="docs-table__col--name" data-label="Name">policy_enforcement_mode</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">”ENFORCING”</td><td class="docs-table__col--valid-values" data-label="Valid values">[“ENFORCING”, “PERMISSIVE”]</td><td class="docs-table__col--description" data-label="Description">Controls how an empty permission list is handled before the Plugin requests a decision from Keycloak.</td></tr><tr><td class="docs-table__col--name" data-label="Name">permissions</td><td class="docs-table__col--type" data-label="Type">array[string]</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">Permissions to evaluate when <code>lazy_load_paths</code> is <code>false</code>. Supported forms are <code>RESOURCE_ID#SCOPE_ID</code>, <code>RESOURCE_ID</code>, and <code>#SCOPE_ID</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">lazy_load_paths</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">When set to <code>true</code>, resolves the request URI to Keycloak resources through the resource registration endpoint.</td></tr><tr><td class="docs-table__col--name" data-label="Name">http_method_as_scope</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">When set to true, maps the HTTP request type to scope of the same name and adds to all requested permissions.</td></tr><tr><td class="docs-table__col--name" data-label="Name">timeout</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">3000</td><td class="docs-table__col--valid-values" data-label="Valid values">[1000, …]</td><td class="docs-table__col--description" data-label="Description">Timeout in ms for the HTTP connection with the Identity Server.</td></tr><tr><td class="docs-table__col--name" data-label="Name">access_token_expires_in</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">300</td><td class="docs-table__col--valid-values" data-label="Valid values">[1, …]</td><td class="docs-table__col--description" data-label="Description">Expiration time(s) of the access token.</td></tr><tr><td class="docs-table__col--name" data-label="Name">access_token_expires_leeway</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">0</td><td class="docs-table__col--valid-values" data-label="Valid values">[0, …]</td><td class="docs-table__col--description" data-label="Description">Expiration leeway(s) for access_token renewal. When set, the token will be renewed access_token_expires_leeway seconds before expiration. This avoids errors in cases where the access_token just expires when reaching the OAuth Resource Server.</td></tr><tr><td class="docs-table__col--name" data-label="Name">refresh_token_expires_in</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">3600</td><td class="docs-table__col--valid-values" data-label="Valid values">[1, …]</td><td class="docs-table__col--description" data-label="Description">The expiration time(s) of the refresh token.</td></tr><tr><td class="docs-table__col--name" data-label="Name">refresh_token_expires_leeway</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">0</td><td class="docs-table__col--valid-values" data-label="Valid values">[0, …]</td><td class="docs-table__col--description" data-label="Description">Expiration leeway(s) for refresh_token renewal. When set, the token will be renewed refresh_token_expires_leeway seconds before expiration. This avoids errors in cases where the refresh_token just expires when reaching the OAuth Resource Server.</td></tr><tr><td class="docs-table__col--name" data-label="Name">ssl_verify</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">true</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">When set to true, verifies if TLS certificate matches hostname.</td></tr><tr><td class="docs-table__col--name" data-label="Name">cache_ttl_seconds</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">86400 (equivalent to 24h)</td><td class="docs-table__col--valid-values" data-label="Valid values">positive integer &gt;= 1</td><td class="docs-table__col--description" data-label="Description">Maximum time in seconds up to which the Plugin caches discovery documents and tokens used by the Plugin to authenticate to Keycloak.</td></tr><tr><td class="docs-table__col--name" data-label="Name">keepalive</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">true</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">When set to true, enables HTTP keep-alive to keep connections open after use. Set to <code>true</code> if you are expecting a lot of requests to Keycloak.</td></tr><tr><td class="docs-table__col--name" data-label="Name">keepalive_timeout</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">60000</td><td class="docs-table__col--valid-values" data-label="Valid values">positive integer &gt;= 1000</td><td class="docs-table__col--description" data-label="Description">Idle time in milliseconds after which an established HTTP connection is closed.</td></tr><tr><td class="docs-table__col--name" data-label="Name">keepalive_pool</td><td class="docs-table__col--type" data-label="Type">integer</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">5</td><td class="docs-table__col--valid-values" data-label="Valid values">positive integer &gt;= 1</td><td class="docs-table__col--description" data-label="Description">Maximum number of connections in the connection pool.</td></tr><tr><td class="docs-table__col--name" data-label="Name">access_denied_redirect_uri</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values">[1, 2048]</td><td class="docs-table__col--description" data-label="Description">URI used for a <code>307 Temporary Redirect</code> when the permission list is empty in <code>ENFORCING</code> mode or Keycloak returns <code>403 Forbidden</code>.</td></tr><tr><td class="docs-table__col--name" data-label="Name">password_grant_token_generation_incoming_uri</td><td class="docs-table__col--type" data-label="Type">string</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default"></td><td class="docs-table__col--valid-values" data-label="Valid values">/api/token</td><td class="docs-table__col--description" data-label="Description">Legacy compatibility endpoint for the Resource Owner Password Credentials grant. OAuth 2.0 Security Best Current Practice states that this grant must not be used. Do not configure it for new deployments.</td></tr></tbody></table></div></div>
+<p>NOTE: The schema marks <code>client_secret</code> as an encrypted field. When field encryption is enabled, APISIX encrypts the value before storing it in etcd. See <a href="/docs/apisix/plugin-develop/#encrypted-storage-fields">encrypted storage fields</a>.</p>
+<h3 id="discovery-and-endpoints">Discovery and Endpoints<a class="heading-link" href="#discovery-and-endpoints" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>Use <code>discovery</code> to let the <code>authz-keycloak</code> Plugin obtain the Keycloak token and resource registration endpoints from the UMA discovery document.</p>
+<p>If set, the <code>token_endpoint</code> and <code>resource_registration_endpoint</code> will override the values obtained from the discovery document.</p>
+<p>At least one of <code>discovery</code> and <code>token_endpoint</code> is required. Dynamic path loading additionally requires <code>discovery</code>, or both <code>token_endpoint</code> and <code>resource_registration_endpoint</code>.</p>
+<h3 id="client-id-and-secret">Client ID and Secret<a class="heading-link" href="#client-id-and-secret" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The <code>client_id</code> identifies the Keycloak resource server in which permissions are evaluated.</p>
+<p>When <code>lazy_load_paths</code> is <code>true</code>, the Plugin obtains a service-account token before querying the Protection API. Configure <code>client_secret</code> for this request and ensure the service-account token contains the <code>uma_protection</code> role.</p>
+<h3 id="policy-enforcement-mode">Policy Enforcement Mode<a class="heading-link" href="#policy-enforcement-mode" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The <code>policy_enforcement_mode</code> attribute controls how the Plugin handles an empty permission list before requesting a decision from Keycloak.</p>
+<h4 id="enforcing-mode"><code>ENFORCING</code> Mode<a class="heading-link" href="#enforcing-mode" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>An empty permission list returns <code>403 Forbidden</code>, or <code>307 Temporary Redirect</code> when <code>access_denied_redirect_uri</code> is configured. <code>ENFORCING</code> is the default mode.</p>
+<h4 id="permissive-mode"><code>PERMISSIVE</code> Mode<a class="heading-link" href="#permissive-mode" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>The Plugin continues to the UMA token request without a permission parameter. Keycloak still determines whether the request is authorized.</p>
+<h3 id="permissions">Permissions<a class="heading-link" href="#permissions" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>When handling incoming requests, the Plugin can determine the permissions to check with Keycloak statically or dynamically from the properties of the request.</p>
+<p>If the <code>lazy_load_paths</code> attribute is set to <code>false</code>, the permissions are taken from the <code>permissions</code> attribute. Each entry in <code>permissions</code> needs to be formatted as expected by the token endpoint’s <code>permission</code> parameter. See <a href="https://www.keycloak.org/docs/latest/authorization_services/index.html#_service_obtaining_permissions">Obtaining Permissions</a>.</p>
+<p>A permission can contain a resource, a resource and scope, or a scope. Supported forms are <code>RESOURCE_ID</code>, <code>RESOURCE_ID#SCOPE_ID</code>, and <code>#SCOPE_ID</code>.</p>
+<p>If the <code>lazy_load_paths</code> attribute is set to <code>true</code>, the request URI is resolved to one or more resources configured in Keycloak using the resource registration endpoint. The resolved resources are used as the permissions to check.</p>
+<p>Dynamic loading requires the Plugin to obtain a service-account token. Enable service accounts for the Keycloak client and ensure the issued token contains the <code>uma_protection</code> role before using the Protection API.</p>
+<p>The Plugin forwards a request only when Keycloak grants every permission to check, including every scope listed in each permission. If any permission or scope is not granted, the request is rejected.</p>
+<h3 id="automatically-mapping-http-method-to-scope">Automatically Mapping HTTP Method to Scope<a class="heading-link" href="#automatically-mapping-http-method-to-scope" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The <code>http_method_as_scope</code> is often used together with <code>lazy_load_paths</code> but can also be used with a static permission list.</p>
+<p>If the <code>http_method_as_scope</code> attribute is set to <code>true</code>, the Plugin maps the request’s HTTP method to the scope with the same name. The scope is then added to every permission to check.</p>
+<p>If the <code>lazy_load_paths</code> attribute is set to false, the Plugin adds the mapped scope to any of the static permissions configured in the <code>permissions</code> attribute—even if they contain one or more scopes already.</p>
+<h3 id="legacy-password-grant-compatibility">Legacy Password Grant Compatibility<a class="heading-link" href="#legacy-password-grant-compatibility" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The <code>password_grant_token_generation_incoming_uri</code> attribute is retained for compatibility with existing configurations. When a form-encoded <code>POST</code> containing <code>username</code> and <code>password</code> matches this URI, the Plugin submits a password-grant request to the configured <code>token_endpoint</code> and returns its response.</p>
+<p>OAuth 2.0 Security Best Current Practice states that the Resource Owner Password Credentials grant must not be used. Do not configure this attribute for new deployments. See <a href="https://www.rfc-editor.org/rfc/rfc9700.html#section-2.4">RFC 9700, section 2.4</a>.</p>
+<h2 id="examples">Examples<a class="heading-link" href="#examples" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>The following setup creates a Keycloak resource server and demonstrates dynamic and static UMA permission checks.</p>
+<p>Before proceeding:</p>
+<ul>
+<li>Install <a href="https://docs.docker.com/get-docker/">Docker</a>.</li>
+<li>Install <a href="https://curl.se/">cURL</a> and <a href="https://jqlang.org/">jq</a>.</li>
+<li>Follow the <a href="/docs/apisix/getting-started/README/">Getting Started tutorial</a> to start APISIX with Docker.</li>
+<li>If you plan to use ADC, <a href="https://docs.api7.ai/apisix/reference/adc">install and configure ADC</a> before continuing.</li>
+<li>If you plan to use the Ingress Controller examples, <a href="/docs/ingress-controller/getting-started/get-apisix-ingress-controller/">set up the Ingress Controller and gateway</a> in the <code>aic</code> namespace.</li>
+</ul>
+<h3 id="configure-keycloak">Configure Keycloak<a class="heading-link" href="#configure-keycloak" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>Start Keycloak, then configure a protected resource, authorization policy, and scope-based permission.</p>
+<p>The walkthrough uses a Keycloak service account to obtain test access tokens. A client-scope policy permits tokens that include <code>httpbin-access</code> to access the protected resource with the <code>access</code> authorization scope.</p>
+<h4 id="start-keycloak">Start Keycloak<a class="heading-link" href="#start-keycloak" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>Choose the environment that matches the APISIX deployment.</p>
+<div class="doc-tabs" data-group="runtime">
+<div class="doc-panel" data-value="docker" data-default="">
+<p><strong>Docker</strong></p>
+<p>If <code>apisix-keycloak</code> is already running from another guide, connect it to the APISIX quickstart network and skip the next command:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">docker</span><span style="color:#A5D6FF"> network</span><span style="color:#A5D6FF"> connect</span><span style="color:#A5D6FF"> apisix-quickstart-net</span><span style="color:#A5D6FF"> apisix-keycloak</span></span></code></pre></div>
+<p>Otherwise, start Keycloak in development mode with the Admin Console bound to the loopback interface:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">docker</span><span style="color:#A5D6FF"> run</span><span style="color:#79C0FF"> -d</span><span style="color:#79C0FF"> --name</span><span style="color:#A5D6FF"> apisix-keycloak</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  --network</span><span style="color:#A5D6FF"> apisix-quickstart-net</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -e</span><span style="color:#A5D6FF"> 'KC_BOOTSTRAP_ADMIN_USERNAME=quickstart-admin'</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -e</span><span style="color:#A5D6FF"> 'KC_BOOTSTRAP_ADMIN_PASSWORD=quickstart-admin-pass'</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -p</span><span style="color:#A5D6FF"> 127.0.0.1:8080:8080</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#A5D6FF">  quay.io/keycloak/keycloak:26.7.3</span><span style="color:#A5D6FF"> start-dev</span></span></code></pre></div>
+<p>Save the Keycloak address:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FF7B72">export</span><span style="color:#E6EDF3"> KEYCLOAK_URL</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">http://apisix-keycloak:8080</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="k8s">
+<p><strong>Kubernetes</strong></p>
+<p>Create the namespace if it does not already exist:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">kubectl</span><span style="color:#A5D6FF"> create</span><span style="color:#A5D6FF"> namespace</span><span style="color:#A5D6FF"> aic</span><span style="color:#79C0FF"> --dry-run=client</span><span style="color:#79C0FF"> -o</span><span style="color:#A5D6FF"> yaml</span><span style="color:#FF7B72"> |</span><span style="color:#FFA657"> kubectl</span><span style="color:#A5D6FF"> apply</span><span style="color:#79C0FF"> -f</span><span style="color:#A5D6FF"> -</span></span></code></pre></div>
+<p>Create <code>keycloak.yaml</code> with a Keycloak Deployment and Service:</p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">keycloak.yaml</div><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apps/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Deployment</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">aic</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">keycloak</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  replicas</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">1</span></span>
+<span class="line"><span style="color:#7EE787">  selector</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    matchLabels</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      app</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">keycloak</span></span>
+<span class="line"><span style="color:#7EE787">  template</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      labels</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        app</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">keycloak</span></span>
+<span class="line"><span style="color:#7EE787">    spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      containers</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">keycloak</span></span>
+<span class="line"><span style="color:#7EE787">          image</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">quay.io/keycloak/keycloak:26.7.3</span></span>
+<span class="line"><span style="color:#7EE787">          args</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">            - </span><span style="color:#A5D6FF">start-dev</span></span>
+<span class="line"><span style="color:#7EE787">          env</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">            - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">KC_BOOTSTRAP_ADMIN_USERNAME</span></span>
+<span class="line"><span style="color:#7EE787">              value</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">quickstart-admin</span></span>
+<span class="line"><span style="color:#E6EDF3">            - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">KC_BOOTSTRAP_ADMIN_PASSWORD</span></span>
+<span class="line"><span style="color:#7EE787">              value</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">quickstart-admin-pass</span></span>
+<span class="line"><span style="color:#7EE787">          ports</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">            - </span><span style="color:#7EE787">containerPort</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">8080</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Service</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">aic</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">keycloak</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  selector</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    app</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">keycloak</span></span>
+<span class="line"><span style="color:#7EE787">  ports</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">8080</span></span>
+<span class="line"><span style="color:#7EE787">      targetPort</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">8080</span></span></code></pre></div>
+<p>Apply the manifest and wait for Keycloak to become available:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">kubectl</span><span style="color:#A5D6FF"> apply</span><span style="color:#79C0FF"> -f</span><span style="color:#A5D6FF"> keycloak.yaml</span></span>
+<span class="line"><span style="color:#FFA657">kubectl</span><span style="color:#A5D6FF"> rollout</span><span style="color:#A5D6FF"> status</span><span style="color:#79C0FF"> -n</span><span style="color:#A5D6FF"> aic</span><span style="color:#A5D6FF"> deployment/keycloak</span></span></code></pre></div>
+<p>Save the in-cluster Keycloak address:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FF7B72">export</span><span style="color:#E6EDF3"> KEYCLOAK_URL</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">http://keycloak.aic.svc.cluster.local:8080</span></span></code></pre></div>
+<p>In a separate terminal, forward the Keycloak port so that the Admin Console is available locally:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">kubectl</span><span style="color:#A5D6FF"> port-forward</span><span style="color:#79C0FF"> -n</span><span style="color:#A5D6FF"> aic</span><span style="color:#A5D6FF"> service/keycloak</span><span style="color:#A5D6FF"> 8080:8080</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<p>Development mode and the example administrator credentials are intended only for local testing. For a production deployment, use HTTPS, a production database, and a permanent administrator account.</p>
+<p>Open <code>http://localhost:8080/admin/</code> and sign in with the administrator username <code>quickstart-admin</code> and password <code>quickstart-admin-pass</code>.</p>
+<h4 id="create-a-realm-and-resource-server">Create a Realm and Resource Server<a class="heading-link" href="#create-a-realm-and-resource-server" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>Create a realm for the authorization resources:</p>
+<ol>
+<li>Select <strong>Manage realms → Create realm</strong>.</li>
+<li>Enter <code>authz-realm</code> as the realm name.</li>
+<li>Select <strong>Create</strong>.</li>
+</ol>
+<p>Register a confidential OIDC client as the protected resource server:</p>
+<ol>
+<li>Select <strong>Clients → Create client</strong>.</li>
+<li>Keep <strong>Client type</strong> set to <strong>OpenID Connect</strong>, enter <code>apisix-authz</code> as the client ID, and select <strong>Next</strong>.</li>
+<li>Turn on <strong>Client authentication</strong> and <strong>Authorization</strong>. Leave the interactive authentication flows off and select <strong>Save</strong>.</li>
+</ol>
+<p><img src="https://static.api7.ai/uploads/2026/09/11/7FMltdQ3_authz-keycloak-client-capabilities.jpg" alt="Enable client authentication and authorization in Keycloak" loading="lazy" decoding="async"></p>
+<p>Enabling Authorization also enables the client service account and assigns its <code>uma_protection</code> role. APISIX uses that service account to query the Protection API when dynamic path loading is enabled.</p>
+<h4 id="create-and-assign-a-client-scope">Create and Assign a Client Scope<a class="heading-link" href="#create-and-assign-a-client-scope" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>Create the client scope required by the authorization policy:</p>
+<ol>
+<li>Select <strong>Client scopes → Create client scope</strong>.</li>
+<li>Enter <code>httpbin-access</code> as the name and keep <strong>Protocol</strong> set to <strong>OpenID Connect</strong>.</li>
+<li>Turn on <strong>Include in token scope</strong> and select <strong>Save</strong>.</li>
+<li>Open <strong>Clients → apisix-authz → Client scopes</strong> and select <strong>Add client scope</strong>.</li>
+<li>Select <code>httpbin-access</code>, select <strong>Add</strong>, and add it as an optional client scope.</li>
+</ol>
+<p><img src="https://static.api7.ai/uploads/2026/09/11/0ZrLTeZM_authz-keycloak-client-scope.jpg" alt="Assign the optional client scope to the Keycloak client" loading="lazy" decoding="async"></p>
+<p>The token request later includes <code>scope=httpbin-access</code>. Keeping the scope optional also makes the denied-request example reproducible without changing the Keycloak configuration.</p>
+<h4 id="create-the-authorization-objects">Create the Authorization Objects<a class="heading-link" href="#create-the-authorization-objects" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>Open <strong>Clients → apisix-authz → Authorization</strong> and create the scope and protected resource:</p>
+<ol>
+<li>
+<p>Open <strong>Scopes</strong>, select <strong>Create authorization scope</strong>, enter <code>access</code>, and select <strong>Save</strong>.</p>
+</li>
+<li>
+<p>Open <strong>Resources</strong>, select <strong>Create resource</strong>, and configure these values:</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Create the Authorization Objects"><div class="table-scroll" role="region" tabindex="0" aria-label="Create the Authorization Objects">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td><strong>Name</strong></td><td><code>httpbin-anything</code></td></tr><tr><td><strong>Display name</strong></td><td><code>HTTPBin Anything</code></td></tr><tr><td><strong>URIs</strong></td><td><code>/anything/authz</code></td></tr><tr><td><strong>Authorization scopes</strong></td><td><code>access</code></td></tr></tbody></table></div></div>
+</li>
+<li>
+<p>Select <strong>Save</strong>.</p>
+</li>
+</ol>
+<p><img src="https://static.api7.ai/uploads/2026/09/11/Nqy4m40y_authz-keycloak-resources.jpg" alt="Create the protected Keycloak resource" loading="lazy" decoding="async"></p>
+<p>Create the policy that requires the client scope:</p>
+<ol>
+<li>Open <strong>Policies</strong> and select <strong>Create client policy → Client scope</strong>.</li>
+<li>Enter <code>httpbin-access-policy</code> as the name.</li>
+<li>Select <code>httpbin-access</code> as the client scope and mark it as required.</li>
+<li>Select <strong>Save</strong>.</li>
+</ol>
+<p><img src="https://static.api7.ai/uploads/2026/09/11/26SlHPNl_authz-keycloak-policy.jpg" alt="Create the Keycloak client-scope policy" loading="lazy" decoding="async"></p>
+<p>Connect the resource and authorization scope to the policy:</p>
+<ol>
+<li>Open <strong>Permissions</strong> and select <strong>Create permission → Scope-based</strong>.</li>
+<li>Enter <code>httpbin-access-permission</code> as the name.</li>
+<li>Select <code>httpbin-anything</code> as the resource, <code>access</code> as the authorization scope, and <code>httpbin-access-policy</code> as the policy.</li>
+<li>Select <strong>Save</strong>.</li>
+</ol>
+<p><img src="https://static.api7.ai/uploads/2026/09/11/7uNxuJ79_authz-keycloak-permission.jpg" alt="Create the Keycloak scope-based permission" loading="lazy" decoding="async"></p>
+<h4 id="save-the-client-credentials">Save the Client Credentials<a class="heading-link" href="#save-the-client-credentials" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>Open <strong>Clients → apisix-authz → Credentials</strong> and copy the client secret. Save the client ID and secret as environment variables:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FF7B72">export</span><span style="color:#E6EDF3"> KEYCLOAK_CLIENT_ID</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">apisix-authz</span></span>
+<span class="line"><span style="color:#FF7B72">export</span><span style="color:#E6EDF3"> KEYCLOAK_CLIENT_SECRET</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">replace-with-your-client-secret</span></span></code></pre></div>
+<p>Keep the client secret confidential. Store production credentials in a secret manager and rotate them according to the organization’s credential-rotation policy.</p>
+<h4 id="request-an-access-token">Request an Access Token<a class="heading-link" href="#request-an-access-token" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>Request a service-account token with the optional client scope. Run the command for the environment selected earlier.</p>
+<div class="doc-tabs" data-group="runtime">
+<div class="doc-panel" data-value="docker" data-default="">
+<p><strong>Docker</strong></p>
+<p>Run the token request from a temporary container on the quickstart network:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FF7B72">export</span><span style="color:#E6EDF3"> ACCESS_TOKEN</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">"$(</span></span>
+<span class="line"><span style="color:#FFA657">  docker</span><span style="color:#A5D6FF"> run </span><span style="color:#79C0FF">--rm</span><span style="color:#79C0FF"> --network</span><span style="color:#A5D6FF"> apisix-quickstart-net </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#A5D6FF">    curlimages/curl:8.22.0 </span><span style="color:#79C0FF">-sS</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#A5D6FF">    "${</span><span style="color:#E6EDF3">KEYCLOAK_URL</span><span style="color:#A5D6FF">}/realms/authz-realm/protocol/openid-connect/token" </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">    --user</span><span style="color:#A5D6FF"> "${</span><span style="color:#E6EDF3">KEYCLOAK_CLIENT_ID</span><span style="color:#A5D6FF">}:${</span><span style="color:#E6EDF3">KEYCLOAK_CLIENT_SECRET</span><span style="color:#A5D6FF">}" </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">    -H</span><span style="color:#A5D6FF"> "Content-Type: application/x-www-form-urlencoded" </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">    --data-urlencode</span><span style="color:#A5D6FF"> "grant_type=client_credentials" </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">    --data-urlencode</span><span style="color:#A5D6FF"> "scope=httpbin-access" </span><span style="color:#FF7B72">|</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#FFA657">  jq</span><span style="color:#79C0FF"> -er</span><span style="color:#A5D6FF"> '.access_token'</span></span>
+<span class="line"><span style="color:#A5D6FF">)"</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="k8s">
+<p><strong>Kubernetes</strong></p>
+<p>Run the token request from a temporary pod in the <code>aic</code> namespace:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FF7B72">export</span><span style="color:#E6EDF3"> ACCESS_TOKEN</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">"$(</span></span>
+<span class="line"><span style="color:#FFA657">  kubectl</span><span style="color:#A5D6FF"> run authz-token-request </span><span style="color:#79C0FF">--rm</span><span style="color:#79C0FF"> -i</span><span style="color:#79C0FF"> --restart=Never</span><span style="color:#79C0FF"> --quiet</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">    --namespace</span><span style="color:#A5D6FF"> aic </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">    --image</span><span style="color:#A5D6FF"> curlimages/curl:8.22.0 </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">    --command</span><span style="color:#79C0FF"> --</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#A5D6FF">    curl </span><span style="color:#79C0FF">-sS</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#A5D6FF">      "${</span><span style="color:#E6EDF3">KEYCLOAK_URL</span><span style="color:#A5D6FF">}/realms/authz-realm/protocol/openid-connect/token" </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">      --user</span><span style="color:#A5D6FF"> "${</span><span style="color:#E6EDF3">KEYCLOAK_CLIENT_ID</span><span style="color:#A5D6FF">}:${</span><span style="color:#E6EDF3">KEYCLOAK_CLIENT_SECRET</span><span style="color:#A5D6FF">}" </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">      -H</span><span style="color:#A5D6FF"> "Content-Type: application/x-www-form-urlencoded" </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">      --data-urlencode</span><span style="color:#A5D6FF"> "grant_type=client_credentials" </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">      --data-urlencode</span><span style="color:#A5D6FF"> "scope=httpbin-access" </span><span style="color:#FF7B72">|</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#FFA657">  jq</span><span style="color:#79C0FF"> -er</span><span style="color:#A5D6FF"> '.access_token'</span></span>
+<span class="line"><span style="color:#A5D6FF">)"</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<h3 id="authorize-requests-by-path">Authorize Requests by Path<a class="heading-link" href="#authorize-requests-by-path" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>Dynamic path loading lets APISIX resolve the incoming request URI to a Keycloak resource. Configure a route that queries the Protection API, then asks the UMA token endpoint whether the caller can access the resolved resource.</p>
+<p>Choose the API used to configure the route.</p>
+<div class="doc-tabs" data-group="api">
+<div class="doc-panel" data-value="admin-api" data-default="">
+<p><strong>Admin API</strong></p>
+<p>Create the route through the Admin API:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9180/apisix/admin/routes/authz-keycloak"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  --data-binary</span><span style="color:#A5D6FF"> @-</span><span style="color:#FF7B72"> &lt;&lt;</span><span style="color:#E6EDF3">EOF</span></span>
+<span class="line"><span style="color:#A5D6FF">{</span></span>
+<span class="line"><span style="color:#A5D6FF">  "uri": "/anything/authz",</span></span>
+<span class="line"><span style="color:#A5D6FF">  "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">    "authz-keycloak": {</span></span>
+<span class="line"><span style="color:#A5D6FF"># highlight-start</span></span>
+<span class="line"><span style="color:#A5D6FF">      // Annotate 1</span></span>
+<span class="line"><span style="color:#A5D6FF">      "lazy_load_paths": true,</span></span>
+<span class="line"><span style="color:#A5D6FF">      // Annotate 2</span></span>
+<span class="line"><span style="color:#A5D6FF">      "discovery": "</span><span style="color:#E6EDF3">$KEYCLOAK_URL</span><span style="color:#A5D6FF">/realms/authz-realm/.well-known/uma2-configuration",</span></span>
+<span class="line"><span style="color:#A5D6FF">      // Annotate 3</span></span>
+<span class="line"><span style="color:#A5D6FF">      "client_id": "</span><span style="color:#E6EDF3">$KEYCLOAK_CLIENT_ID</span><span style="color:#A5D6FF">",</span></span>
+<span class="line"><span style="color:#A5D6FF">      "client_secret": "</span><span style="color:#E6EDF3">$KEYCLOAK_CLIENT_SECRET</span><span style="color:#A5D6FF">"</span></span>
+<span class="line"><span style="color:#A5D6FF"># highlight-end</span></span>
+<span class="line"><span style="color:#A5D6FF">    },</span></span>
+<span class="line"><span style="color:#A5D6FF"># highlight-start</span></span>
+<span class="line"><span style="color:#A5D6FF">    // Annotate 4</span></span>
+<span class="line"><span style="color:#A5D6FF">    "serverless-post-function": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "phase": "access",</span></span>
+<span class="line"><span style="color:#A5D6FF">      "functions": [</span></span>
+<span class="line"><span style="color:#A5D6FF">        "return function(conf, ctx) ngx.req.clear_header('Authorization') end"</span></span>
+<span class="line"><span style="color:#A5D6FF">      ]</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF"># highlight-end</span></span>
+<span class="line"><span style="color:#A5D6FF">  },</span></span>
+<span class="line"><span style="color:#A5D6FF">  "upstream": {</span></span>
+<span class="line"><span style="color:#A5D6FF">    "type": "roundrobin",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "nodes": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "httpbin.org:80": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">  }</span></span>
+<span class="line"><span style="color:#A5D6FF">}</span></span>
+<span class="line"><span style="color:#E6EDF3">EOF</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="adc">
+<p><strong>ADC</strong></p>
+<p>Create <code>adc.yaml</code> with the route configuration:</p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">adc.yaml</div><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">services</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak-httpbin</span></span>
+<span class="line"><span style="color:#7EE787">    labels</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      docs-example</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak</span></span>
+<span class="line"><span style="color:#7EE787">    routes</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak</span></span>
+<span class="line"><span style="color:#7EE787">        uris</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">/anything/authz</span></span>
+<span class="line"><span style="color:#7EE787">        plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          authz-keycloak</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">            # highlight-start</span></span>
+<span class="line"><span style="color:#A5D6FF">            // Annotate 1</span></span>
+<span class="line"><span style="color:#7EE787">            lazy_load_paths</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#A5D6FF">            // Annotate 2</span></span>
+<span class="line"><span style="color:#7EE787">            discovery</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"${KEYCLOAK_URL}/realms/authz-realm/.well-known/uma2-configuration"</span></span>
+<span class="line"><span style="color:#A5D6FF">            // Annotate 3</span></span>
+<span class="line"><span style="color:#7EE787">            client_id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"${KEYCLOAK_CLIENT_ID}"</span></span>
+<span class="line"><span style="color:#7EE787">            client_secret</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"${KEYCLOAK_CLIENT_SECRET}"</span></span>
+<span class="line"><span style="color:#8B949E">            # highlight-end</span></span>
+<span class="line"><span style="color:#8B949E">          # highlight-start</span></span>
+<span class="line"><span style="color:#A5D6FF">          // Annotate 4</span></span>
+<span class="line"><span style="color:#7EE787">          serverless-post-function</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            phase</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">access</span></span>
+<span class="line"><span style="color:#7EE787">            functions</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">              - </span><span style="color:#A5D6FF">"return function(conf, ctx) ngx.req.clear_header('Authorization') end"</span></span>
+<span class="line"><span style="color:#8B949E">          # highlight-end</span></span>
+<span class="line"><span style="color:#7EE787">    upstream</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">roundrobin</span></span>
+<span class="line"><span style="color:#7EE787">      nodes</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">host</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.org</span></span>
+<span class="line"><span style="color:#7EE787">          port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span>
+<span class="line"><span style="color:#7EE787">          weight</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">1</span></span></code></pre></div>
+<p>ADC reconciles services as desired state. Preview the scoped changes and confirm that they contain no unintended updates or deletions:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">adc</span><span style="color:#A5D6FF"> diff</span><span style="color:#79C0FF"> -f</span><span style="color:#A5D6FF"> adc.yaml</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  --include-resource-type</span><span style="color:#A5D6FF"> service</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  --label-selector</span><span style="color:#A5D6FF"> docs-example=authz-keycloak</span></span></code></pre></div>
+<p>Synchronize the reviewed configuration:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">adc</span><span style="color:#A5D6FF"> sync</span><span style="color:#79C0FF"> -f</span><span style="color:#A5D6FF"> adc.yaml</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  --include-resource-type</span><span style="color:#A5D6FF"> service</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  --label-selector</span><span style="color:#A5D6FF"> docs-example=authz-keycloak</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="aic">
+<p><strong>Ingress Controller</strong></p>
+<p>Configure the Plugin with either Gateway API or APISIX custom resources.</p>
+<p>Replace <code>replace-with-your-client-secret</code> with the Keycloak client secret before applying either manifest.</p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway-api" data-default="">
+<p><strong>Gateway API</strong></p>
+<p>Create <code>authz-keycloak-ic.yaml</code>:</p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">authz-keycloak-ic.yaml</div><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Service</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">aic</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ExternalName</span></span>
+<span class="line"><span style="color:#7EE787">  externalName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.org</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">PluginConfig</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">aic</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak-plugin-config</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak</span></span>
+<span class="line"><span style="color:#7EE787">      config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">        # highlight-start</span></span>
+<span class="line"><span style="color:#A5D6FF">        // Annotate 1</span></span>
+<span class="line"><span style="color:#7EE787">        lazy_load_paths</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#A5D6FF">        // Annotate 2</span></span>
+<span class="line"><span style="color:#7EE787">        discovery</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http://keycloak.aic.svc.cluster.local:8080/realms/authz-realm/.well-known/uma2-configuration</span></span>
+<span class="line"><span style="color:#A5D6FF">        // Annotate 3</span></span>
+<span class="line"><span style="color:#7EE787">        client_id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-authz</span></span>
+<span class="line"><span style="color:#7EE787">        client_secret</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">replace-with-your-client-secret</span></span>
+<span class="line"><span style="color:#8B949E">        # highlight-end</span></span>
+<span class="line"><span style="color:#8B949E">    # highlight-start</span></span>
+<span class="line"><span style="color:#A5D6FF">    // Annotate 4</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">serverless-post-function</span></span>
+<span class="line"><span style="color:#7EE787">      config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        phase</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">access</span></span>
+<span class="line"><span style="color:#7EE787">        functions</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">"return function(conf, ctx) ngx.req.clear_header('Authorization') end"</span></span>
+<span class="line"><span style="color:#8B949E">    # highlight-end</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">gateway.networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">HTTPRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">aic</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  parentRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">matches</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Exact</span></span>
+<span class="line"><span style="color:#7EE787">            value</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/anything/authz</span></span>
+<span class="line"><span style="color:#7EE787">      filters</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ExtensionRef</span></span>
+<span class="line"><span style="color:#7EE787">          extensionRef</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            group</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org</span></span>
+<span class="line"><span style="color:#7EE787">            kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">PluginConfig</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak-plugin-config</span></span>
+<span class="line"><span style="color:#7EE787">      backendRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">          port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+<p>Create <code>authz-keycloak-ic.yaml</code>:</p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">authz-keycloak-ic.yaml</div><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixUpstream</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">aic</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  externalNodes</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Domain</span></span>
+<span class="line"><span style="color:#7EE787">      name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.org</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixPluginConfig</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">aic</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak-plugin-config</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak</span></span>
+<span class="line"><span style="color:#7EE787">      enable</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">      config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">        # highlight-start</span></span>
+<span class="line"><span style="color:#A5D6FF">        // Annotate 1</span></span>
+<span class="line"><span style="color:#7EE787">        lazy_load_paths</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#A5D6FF">        // Annotate 2</span></span>
+<span class="line"><span style="color:#7EE787">        discovery</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http://keycloak.aic.svc.cluster.local:8080/realms/authz-realm/.well-known/uma2-configuration</span></span>
+<span class="line"><span style="color:#A5D6FF">        // Annotate 3</span></span>
+<span class="line"><span style="color:#7EE787">        client_id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-authz</span></span>
+<span class="line"><span style="color:#7EE787">        client_secret</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">replace-with-your-client-secret</span></span>
+<span class="line"><span style="color:#8B949E">        # highlight-end</span></span>
+<span class="line"><span style="color:#8B949E">    # highlight-start</span></span>
+<span class="line"><span style="color:#A5D6FF">    // Annotate 4</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">serverless-post-function</span></span>
+<span class="line"><span style="color:#7EE787">      enable</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">      config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        phase</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">access</span></span>
+<span class="line"><span style="color:#7EE787">        functions</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">"return function(conf, ctx) ngx.req.clear_header('Authorization') end"</span></span>
+<span class="line"><span style="color:#8B949E">    # highlight-end</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">aic</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak</span></span>
+<span class="line"><span style="color:#7EE787">      match</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">/anything/authz</span></span>
+<span class="line"><span style="color:#7EE787">        methods</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">GET</span></span>
+<span class="line"><span style="color:#7EE787">      upstreams</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">      plugin_config_name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak-plugin-config</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<p>Apply the configuration:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">kubectl</span><span style="color:#A5D6FF"> apply</span><span style="color:#79C0FF"> -f</span><span style="color:#A5D6FF"> authz-keycloak-ic.yaml</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<p>❶ <code>lazy_load_paths</code>: Resolves the request URI to Keycloak resources through the Protection API instead of using a static permission list.</p>
+<p>❷ <code>discovery</code>: URI of the Keycloak UMA discovery document. The Plugin obtains the token and resource-registration endpoints from this document.</p>
+<p>❸ <code>client_id</code> and <code>client_secret</code>: Credentials of the Keycloak resource-server client. APISIX uses them to obtain the service-account token required by the Protection API.</p>
+<p>❹ <code>serverless-post-function</code>: Removes the caller’s bearer token after <code>authz-keycloak</code> evaluates it, preventing the sample upstream from receiving the credential. Omit this Plugin if the upstream application must receive the token.</p>
+<h4 id="verify-dynamic-authorization">Verify Dynamic Authorization<a class="heading-link" href="#verify-dynamic-authorization" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>Send the access token to the protected route:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> "http://127.0.0.1:9080/anything/authz"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "Authorization: Bearer ${</span><span style="color:#E6EDF3">ACCESS_TOKEN</span><span style="color:#A5D6FF">}"</span></span></code></pre></div>
+<p>An <code>HTTP/1.1 200 OK</code> response verifies that Keycloak permitted the token to access the resource. The response body should contain fields similar to these:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>json</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E6EDF3">{</span></span>
+<span class="line"><span style="color:#7EE787">  "args"</span><span style="color:#E6EDF3">: {},</span></span>
+<span class="line"><span style="color:#7EE787">  "data"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">""</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">  "files"</span><span style="color:#E6EDF3">: {},</span></span>
+<span class="line"><span style="color:#7EE787">  "form"</span><span style="color:#E6EDF3">: {},</span></span>
+<span class="line"><span style="color:#7EE787">  "headers"</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#7EE787">    "Accept"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"*/*"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">    "Host"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"127.0.0.1"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">    "User-Agent"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"curl/8.7.1"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">    "X-Amzn-Trace-Id"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"Root=1-..."</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">    "X-Forwarded-Host"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"127.0.0.1:9080"</span></span>
+<span class="line"><span style="color:#E6EDF3">  },</span></span>
+<span class="line"><span style="color:#7EE787">  "json"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">null</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">  "method"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"GET"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">  "origin"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"192.168.155.1, xxx.xxx.xxx.xxx"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">  "url"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"http://127.0.0.1:9080/anything/authz"</span></span>
+<span class="line"><span style="color:#E6EDF3">}</span></span></code></pre></div>
+<p>Header values and the reported origin address vary by environment. The sample upstream should not receive the <code>Authorization</code> header.</p>
+<p>Request another access token without the required client scope.</p>
+<div class="doc-tabs" data-group="runtime">
+<div class="doc-panel" data-value="docker" data-default="">
+<p><strong>Docker</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FF7B72">export</span><span style="color:#E6EDF3"> TOKEN_WITHOUT_SCOPE</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">"$(</span></span>
+<span class="line"><span style="color:#FFA657">  docker</span><span style="color:#A5D6FF"> run </span><span style="color:#79C0FF">--rm</span><span style="color:#79C0FF"> --network</span><span style="color:#A5D6FF"> apisix-quickstart-net </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#A5D6FF">    curlimages/curl:8.22.0 </span><span style="color:#79C0FF">-sS</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#A5D6FF">    "${</span><span style="color:#E6EDF3">KEYCLOAK_URL</span><span style="color:#A5D6FF">}/realms/authz-realm/protocol/openid-connect/token" </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">    --user</span><span style="color:#A5D6FF"> "${</span><span style="color:#E6EDF3">KEYCLOAK_CLIENT_ID</span><span style="color:#A5D6FF">}:${</span><span style="color:#E6EDF3">KEYCLOAK_CLIENT_SECRET</span><span style="color:#A5D6FF">}" </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">    -H</span><span style="color:#A5D6FF"> "Content-Type: application/x-www-form-urlencoded" </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">    --data-urlencode</span><span style="color:#A5D6FF"> "grant_type=client_credentials" </span><span style="color:#FF7B72">|</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#FFA657">  jq</span><span style="color:#79C0FF"> -er</span><span style="color:#A5D6FF"> '.access_token'</span></span>
+<span class="line"><span style="color:#A5D6FF">)"</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="k8s">
+<p><strong>Kubernetes</strong></p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FF7B72">export</span><span style="color:#E6EDF3"> TOKEN_WITHOUT_SCOPE</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">"$(</span></span>
+<span class="line"><span style="color:#FFA657">  kubectl</span><span style="color:#A5D6FF"> run authz-token-request </span><span style="color:#79C0FF">--rm</span><span style="color:#79C0FF"> -i</span><span style="color:#79C0FF"> --restart=Never</span><span style="color:#79C0FF"> --quiet</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">    --namespace</span><span style="color:#A5D6FF"> aic </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">    --image</span><span style="color:#A5D6FF"> curlimages/curl:8.22.0 </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">    --command</span><span style="color:#79C0FF"> --</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#A5D6FF">    curl </span><span style="color:#79C0FF">-sS</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#A5D6FF">      "${</span><span style="color:#E6EDF3">KEYCLOAK_URL</span><span style="color:#A5D6FF">}/realms/authz-realm/protocol/openid-connect/token" </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">      --user</span><span style="color:#A5D6FF"> "${</span><span style="color:#E6EDF3">KEYCLOAK_CLIENT_ID</span><span style="color:#A5D6FF">}:${</span><span style="color:#E6EDF3">KEYCLOAK_CLIENT_SECRET</span><span style="color:#A5D6FF">}" </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">      -H</span><span style="color:#A5D6FF"> "Content-Type: application/x-www-form-urlencoded" </span><span style="color:#FF7B72">\</span></span>
+<span class="line"><span style="color:#79C0FF">      --data-urlencode</span><span style="color:#A5D6FF"> "grant_type=client_credentials" </span><span style="color:#FF7B72">|</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#FFA657">  jq</span><span style="color:#79C0FF"> -er</span><span style="color:#A5D6FF"> '.access_token'</span></span>
+<span class="line"><span style="color:#A5D6FF">)"</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<p>Send the token to the route:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> "http://127.0.0.1:9080/anything/authz"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "Authorization: Bearer ${</span><span style="color:#E6EDF3">TOKEN_WITHOUT_SCOPE</span><span style="color:#A5D6FF">}"</span></span></code></pre></div>
+<p>APISIX returns <code>HTTP/1.1 403 Forbidden</code> because the token does not satisfy <code>httpbin-access-policy</code>.</p>
+<p>Send a request without a bearer token:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> "http://127.0.0.1:9080/anything/authz"</span></span></code></pre></div>
+<p>APISIX returns <code>HTTP/1.1 401 Unauthorized</code> because the request does not contain a token for Keycloak to evaluate.</p>
+<h3 id="authorize-requests-with-static-permissions">Authorize Requests with Static Permissions<a class="heading-link" href="#authorize-requests-with-static-permissions" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>Static permissions avoid the Protection API lookup when the required Keycloak resource and scope are known in advance. Configure a route that always asks Keycloak to evaluate <code>httpbin-anything#access</code>.</p>
+<p>Choose the API used to configure the route.</p>
+<div class="doc-tabs" data-group="api">
+<div class="doc-panel" data-value="admin-api" data-default="">
+<p><strong>Admin API</strong></p>
+<p>Create the route through the Admin API:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9180/apisix/admin/routes/authz-keycloak-static"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  --data-binary</span><span style="color:#A5D6FF"> @-</span><span style="color:#FF7B72"> &lt;&lt;</span><span style="color:#E6EDF3">EOF</span></span>
+<span class="line"><span style="color:#A5D6FF">{</span></span>
+<span class="line"><span style="color:#A5D6FF">  "uri": "/anything/authz-static",</span></span>
+<span class="line"><span style="color:#A5D6FF">  "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">    "authz-keycloak": {</span></span>
+<span class="line"><span style="color:#A5D6FF"># highlight-start</span></span>
+<span class="line"><span style="color:#A5D6FF">      // Annotate 1</span></span>
+<span class="line"><span style="color:#A5D6FF">      "lazy_load_paths": false,</span></span>
+<span class="line"><span style="color:#A5D6FF">      // Annotate 2</span></span>
+<span class="line"><span style="color:#A5D6FF">      "permissions": ["httpbin-anything#access"],</span></span>
+<span class="line"><span style="color:#A5D6FF">      // Annotate 3</span></span>
+<span class="line"><span style="color:#A5D6FF">      "discovery": "</span><span style="color:#E6EDF3">$KEYCLOAK_URL</span><span style="color:#A5D6FF">/realms/authz-realm/.well-known/uma2-configuration",</span></span>
+<span class="line"><span style="color:#A5D6FF">      "client_id": "</span><span style="color:#E6EDF3">$KEYCLOAK_CLIENT_ID</span><span style="color:#A5D6FF">"</span></span>
+<span class="line"><span style="color:#A5D6FF"># highlight-end</span></span>
+<span class="line"><span style="color:#A5D6FF">    },</span></span>
+<span class="line"><span style="color:#A5D6FF">    "serverless-post-function": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "phase": "access",</span></span>
+<span class="line"><span style="color:#A5D6FF">      "functions": [</span></span>
+<span class="line"><span style="color:#A5D6FF">        "return function(conf, ctx) ngx.req.clear_header('Authorization') end"</span></span>
+<span class="line"><span style="color:#A5D6FF">      ]</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">  },</span></span>
+<span class="line"><span style="color:#A5D6FF">  "upstream": {</span></span>
+<span class="line"><span style="color:#A5D6FF">    "type": "roundrobin",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "nodes": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "httpbin.org:80": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">  }</span></span>
+<span class="line"><span style="color:#A5D6FF">}</span></span>
+<span class="line"><span style="color:#E6EDF3">EOF</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="adc">
+<p><strong>ADC</strong></p>
+<p>Create <code>adc-static.yaml</code> with the route configuration:</p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">adc-static.yaml</div><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">services</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak-static-httpbin</span></span>
+<span class="line"><span style="color:#7EE787">    labels</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      docs-example</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak-static</span></span>
+<span class="line"><span style="color:#7EE787">    routes</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak-static</span></span>
+<span class="line"><span style="color:#7EE787">        uris</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">/anything/authz-static</span></span>
+<span class="line"><span style="color:#7EE787">        plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">          authz-keycloak</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">            # highlight-start</span></span>
+<span class="line"><span style="color:#A5D6FF">            // Annotate 1</span></span>
+<span class="line"><span style="color:#7EE787">            lazy_load_paths</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">false</span></span>
+<span class="line"><span style="color:#A5D6FF">            // Annotate 2</span></span>
+<span class="line"><span style="color:#7EE787">            permissions</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">              - </span><span style="color:#A5D6FF">httpbin-anything#access</span></span>
+<span class="line"><span style="color:#A5D6FF">            // Annotate 3</span></span>
+<span class="line"><span style="color:#7EE787">            discovery</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"${KEYCLOAK_URL}/realms/authz-realm/.well-known/uma2-configuration"</span></span>
+<span class="line"><span style="color:#7EE787">            client_id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"${KEYCLOAK_CLIENT_ID}"</span></span>
+<span class="line"><span style="color:#8B949E">            # highlight-end</span></span>
+<span class="line"><span style="color:#7EE787">          serverless-post-function</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            phase</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">access</span></span>
+<span class="line"><span style="color:#7EE787">            functions</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">              - </span><span style="color:#A5D6FF">"return function(conf, ctx) ngx.req.clear_header('Authorization') end"</span></span>
+<span class="line"><span style="color:#7EE787">    upstream</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">roundrobin</span></span>
+<span class="line"><span style="color:#7EE787">      nodes</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">host</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.org</span></span>
+<span class="line"><span style="color:#7EE787">          port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span>
+<span class="line"><span style="color:#7EE787">          weight</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">1</span></span></code></pre></div>
+<p>ADC reconciles services as desired state. Preview the scoped changes and confirm that they contain no unintended updates or deletions:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">adc</span><span style="color:#A5D6FF"> diff</span><span style="color:#79C0FF"> -f</span><span style="color:#A5D6FF"> adc-static.yaml</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  --include-resource-type</span><span style="color:#A5D6FF"> service</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  --label-selector</span><span style="color:#A5D6FF"> docs-example=authz-keycloak-static</span></span></code></pre></div>
+<p>Synchronize the reviewed configuration:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">adc</span><span style="color:#A5D6FF"> sync</span><span style="color:#79C0FF"> -f</span><span style="color:#A5D6FF"> adc-static.yaml</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  --include-resource-type</span><span style="color:#A5D6FF"> service</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  --label-selector</span><span style="color:#A5D6FF"> docs-example=authz-keycloak-static</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="aic">
+<p><strong>Ingress Controller</strong></p>
+<p>Configure the static route with either Gateway API or APISIX custom resources.</p>
+<div class="doc-tabs" data-group="k8s-api">
+<div class="doc-panel" data-value="gateway-api" data-default="">
+<p><strong>Gateway API</strong></p>
+<p>Create <code>authz-keycloak-static-ic.yaml</code>:</p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">authz-keycloak-static-ic.yaml</div><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Service</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">aic</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-static-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ExternalName</span></span>
+<span class="line"><span style="color:#7EE787">  externalName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.org</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v1alpha1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">PluginConfig</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">aic</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak-static-plugin-config</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak</span></span>
+<span class="line"><span style="color:#7EE787">      config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">        # highlight-start</span></span>
+<span class="line"><span style="color:#A5D6FF">        // Annotate 1</span></span>
+<span class="line"><span style="color:#7EE787">        lazy_load_paths</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">false</span></span>
+<span class="line"><span style="color:#A5D6FF">        // Annotate 2</span></span>
+<span class="line"><span style="color:#7EE787">        permissions</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">httpbin-anything#access</span></span>
+<span class="line"><span style="color:#A5D6FF">        // Annotate 3</span></span>
+<span class="line"><span style="color:#7EE787">        discovery</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http://keycloak.aic.svc.cluster.local:8080/realms/authz-realm/.well-known/uma2-configuration</span></span>
+<span class="line"><span style="color:#7EE787">        client_id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-authz</span></span>
+<span class="line"><span style="color:#8B949E">        # highlight-end</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">serverless-post-function</span></span>
+<span class="line"><span style="color:#7EE787">      config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        phase</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">access</span></span>
+<span class="line"><span style="color:#7EE787">        functions</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">"return function(conf, ctx) ngx.req.clear_header('Authorization') end"</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">gateway.networking.k8s.io/v1</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">HTTPRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">aic</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak-static</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  parentRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  rules</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">matches</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">path</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Exact</span></span>
+<span class="line"><span style="color:#7EE787">            value</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/anything/authz-static</span></span>
+<span class="line"><span style="color:#7EE787">      filters</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ExtensionRef</span></span>
+<span class="line"><span style="color:#7EE787">          extensionRef</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">            group</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org</span></span>
+<span class="line"><span style="color:#7EE787">            kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">PluginConfig</span></span>
+<span class="line"><span style="color:#7EE787">            name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak-static-plugin-config</span></span>
+<span class="line"><span style="color:#7EE787">      backendRefs</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-static-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">          port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">80</span></span></code></pre></div>
+</div><!-- doc-tab -->
+<div class="doc-panel" data-value="apisix-crd">
+<p><strong>APISIX CRD</strong></p>
+<p>Create <code>authz-keycloak-static-ic.yaml</code>:</p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">authz-keycloak-static-ic.yaml</div><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixUpstream</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">aic</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-static-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  externalNodes</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">type</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">Domain</span></span>
+<span class="line"><span style="color:#7EE787">      name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin.org</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixPluginConfig</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">aic</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak-static-plugin-config</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak</span></span>
+<span class="line"><span style="color:#7EE787">      enable</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">      config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#8B949E">        # highlight-start</span></span>
+<span class="line"><span style="color:#A5D6FF">        // Annotate 1</span></span>
+<span class="line"><span style="color:#7EE787">        lazy_load_paths</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">false</span></span>
+<span class="line"><span style="color:#A5D6FF">        // Annotate 2</span></span>
+<span class="line"><span style="color:#7EE787">        permissions</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">httpbin-anything#access</span></span>
+<span class="line"><span style="color:#A5D6FF">        // Annotate 3</span></span>
+<span class="line"><span style="color:#7EE787">        discovery</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http://keycloak.aic.svc.cluster.local:8080/realms/authz-realm/.well-known/uma2-configuration</span></span>
+<span class="line"><span style="color:#7EE787">        client_id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix-authz</span></span>
+<span class="line"><span style="color:#8B949E">        # highlight-end</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">serverless-post-function</span></span>
+<span class="line"><span style="color:#7EE787">      enable</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">      config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        phase</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">access</span></span>
+<span class="line"><span style="color:#7EE787">        functions</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">"return function(conf, ctx) ngx.req.clear_header('Authorization') end"</span></span>
+<span class="line"><span style="color:#79C0FF">---</span></span>
+<span class="line"><span style="color:#7EE787">apiVersion</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix.apache.org/v2</span></span>
+<span class="line"><span style="color:#7EE787">kind</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">ApisixRoute</span></span>
+<span class="line"><span style="color:#7EE787">metadata</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  namespace</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">aic</span></span>
+<span class="line"><span style="color:#7EE787">  name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak-static</span></span>
+<span class="line"><span style="color:#7EE787">spec</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ingressClassName</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#7EE787">  http</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">    - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak-static</span></span>
+<span class="line"><span style="color:#7EE787">      match</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        paths</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">/anything/authz-static</span></span>
+<span class="line"><span style="color:#7EE787">        methods</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#A5D6FF">GET</span></span>
+<span class="line"><span style="color:#7EE787">      upstreams</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">        - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">httpbin-static-external-domain</span></span>
+<span class="line"><span style="color:#7EE787">      plugin_config_name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">authz-keycloak-static-plugin-config</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<p>Apply the configuration:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">kubectl</span><span style="color:#A5D6FF"> apply</span><span style="color:#79C0FF"> -f</span><span style="color:#A5D6FF"> authz-keycloak-static-ic.yaml</span></span></code></pre></div>
+</div><!-- doc-tab -->
+</div><!-- doc-tab -->
+<p>❶ <code>lazy_load_paths</code>: Set to <code>false</code> to use the configured permission list without querying the Protection API.</p>
+<p>❷ <code>permissions</code>: Resource and authorization scope that Keycloak evaluates for every request to this route.</p>
+<p>❸ <code>discovery</code> and <code>client_id</code>: Identify the Keycloak UMA token endpoint and the resource server. The static workflow does not require the client secret because APISIX does not call the Protection API.</p>
+<h4 id="verify-static-authorization">Verify Static Authorization<a class="heading-link" href="#verify-static-authorization" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>Send the permitted token to the static route:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> "http://127.0.0.1:9080/anything/authz-static"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "Authorization: Bearer ${</span><span style="color:#E6EDF3">ACCESS_TOKEN</span><span style="color:#A5D6FF">}"</span></span></code></pre></div>
+<p>APISIX returns <code>HTTP/1.1 200 OK</code>. Sending <code>TOKEN_WITHOUT_SCOPE</code> instead returns <code>HTTP/1.1 403 Forbidden</code>.</p>
+<p>You have now configured Keycloak Authorization Services to enforce dynamic and static permissions at APISIX. See the <a href="#attributes">attributes</a> for additional options, including HTTP-method scopes and access-denied redirects. See the <a href="https://www.keycloak.org/docs/latest/authorization_services/">Keycloak Authorization Services Guide</a> for more policy and permission types.</p> <div class="docs-meta"> <a href="https://github.com/apache/apisix/edit/release/3.21/docs/en/latest/plugins/authz-keycloak.md">Edit this page on GitHub</a> <a href="https://github.com/apache/apisix/issues">Report an issue</a> </div> 2b:["$","$L2e",null,{"className":"reader","children":["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$2f"}}]}]
+e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+30:I[6869,[],"IconMark"]
+b:null
+11:[["$","title","0",{"children":"Keycloak Authorization (authz-keycloak) | Apache APISIX"}],["$","meta","1",{"name":"description","content":"The authz-keycloak Plugin delegates UMA permission decisions to Keycloak Authorization Services for Apache APISIX requests."}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"/docs/apisix/plugins/authz-keycloak/index.md"}],["$","meta","4",{"property":"og:title","content":"Keycloak Authorization (authz-keycloak) | Apache APISIX"}],["$","meta","5",{"property":"og:description","content":"The authz-keycloak Plugin delegates UMA permission decisions to Keycloak Authorization Services for Apache APISIX requests."}],["$","meta","6",{"property":"og:url","content":"https://apisix.apache.org/docs/apisix/plugins/authz-keycloak/"}],["$","meta","7",{"property":"og:site_name","content":"Apache APISIX"}],["$","meta","8",{"property":"og:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","meta","9",{"property":"og:type","content":"article"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:site","content":"@apacheapisix"}],["$","meta","12",{"name":"twitter:title","content":"Keycloak Authorization (authz-keycloak) | Apache APISIX"}],["$","meta","13",{"name":"twitter:description","content":"The authz-keycloak Plugin delegates UMA permission decisions to Keycloak Authorization Services for Apache APISIX requests."}],["$","meta","14",{"name":"twitter:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","link","15",{"rel":"icon","href":"/assets/apisix.svg"}],["$","$L30","16",{}]]

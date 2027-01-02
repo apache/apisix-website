@@ -1,0 +1,202 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+8:"static/chunks/345-f7d5e45af562f4b6.js"
+9:"static/chunks/215-db5032698b9fbc81.js"
+a:"static/chunks/126-7fb0ba6aafa85f00.js"
+b:"static/chunks/app/%5B...path%5D/page-18e9867ea5fe1d20.js"
+c:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Providers"]
+10:I[8765,["345","$8","215","$9","126","$a","180","$b"],"LayoutBody"]
+19:"ViewportBoundary"
+1a:I[484,[],"$19"]
+1b:"MetadataBoundary"
+1c:I[484,[],"$1b"]
+1d:"$Sreact.suspense"
+1e:I[6869,[],"IconMark"]
+:HL["/_next/static/css/24ad36ec4aa6bf26.css","style"]
+:HL["/_next/static/css/94e7c9a8a5cd4a1e.css","style"]
+5:X
+5:C
+6:X
+d:T43f,/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L10",null,{"tree":{"name":"APISIX","children":[{"type":"folder","name":"快速入门","children":[{"type":"page","name":"入门指南","url":"/zh/docs/apisix/getting-started/README"},{"type":"page","name":"配置路由","url":"/zh/docs/apisix/getting-started/configure-routes"},{"type":"page","name":"负载均衡","url":"/zh/docs/apisix/getting-started/load-balancing"},{"type":"page","name":"密钥验证","url":"/zh/docs/apisix/getting-started/key-authentication"},{"type":"page","name":"限速","url":"/zh/docs/apisix/getting-started/rate-limiting"}]},{"type":"page","name":"APISIX 安装指南","url":"/zh/docs/apisix/installation-guide"},{"type":"page","name":"软件架构","url":"/zh/docs/apisix/architecture-design/apisix"},{"type":"folder","name":"教程","children":[{"type":"page","name":"发布 API","url":"/zh/docs/apisix/tutorials/expose-api"},{"type":"page","name":"Proxy LocalAI APIs with Apache APISIX","url":"/zh/docs/apisix/tutorials/proxy-localai"},{"type":"page","name":"保护 API","url":"/zh/docs/apisix/tutorials/protect-api"},{"type":"folder","name":"可观测性","children":[{"type":"page","name":"监控 API","url":"/zh/docs/apisix/tutorials/observe-your-api"},{"type":"page","name":"健康检查","url":"/zh/docs/apisix/tutorials/health-check"},{"type":"page","name":"Monitor API Health Check with Prometheus","url":"/zh/docs/apisix/tutorials/monitor-api-health-check"}]},{"type":"page","name":"管理 API 消费者","url":"/zh/docs/apisix/tutorials/manage-api-consumers"},{"type":"page","name":"API 响应缓存","url":"/zh/docs/apisix/tutorials/cache-api-responses"},{"type":"page","name":"Add multiple API versions","url":"/zh/docs/apisix/tutorials/add-multiple-api-versions"},{"type":"page","name":"配置客户端与 APISIX 之间的双向认证（mTLS）","url":"/zh/docs/apisix/tutorials/client-to-apisix-mtls"},{"type":"page","name":"WebSocket Authentication","url":"/zh/docs/apisix/tutorials/websocket-authentication"},{"type":"page","name":"Set Up SSO with Keycloak (OIDC)","url":"/zh/docs/apisix/tutorials/keycloak-oidc"}]},{"type":"folder","name":"核心概念","children":[{"type":"page","name":"API Gateway","url":"/zh/docs/apisix/terminology/api-gateway"},{"type":"page","name":"Consumer","url":"/zh/docs/apisix/terminology/consumer"},{"type":"page","name":"Consumer Groups","url":"/zh/docs/apisix/terminology/consumer-group"},{"type":"page","name":"Credential","url":"/zh/docs/apisix/terminology/credential"},{"type":"page","name":"Global rules","url":"/zh/docs/apisix/terminology/global-rule"},{"type":"page","name":"Plugin","url":"/zh/docs/apisix/terminology/plugin"},{"type":"page","name":"Plugin Config","url":"/zh/docs/apisix/terminology/plugin-config"},{"type":"page","name":"Plugin Metadata","url":"/zh/docs/apisix/terminology/plugin-metadata"},{"type":"page","name":"Route","url":"/zh/docs/apisix/terminology/route"},{"type":"page","name":"Router","url":"/zh/docs/apisix/terminology/router"},{"type":"page","name":"Script","url":"/zh/docs/apisix/terminology/script"},{"type":"page","name":"Service","url":"/zh/docs/apisix/terminology/service"},{"type":"page","name":"Upstream","url":"/zh/docs/apisix/terminology/upstream"},{"type":"page","name":"Secret","url":"/zh/docs/apisix/terminology/secret"}]},{"type":"folder","name":"插件","children":[{"type":"folder","name":"AI","children":[{"type":"page","name":"ai-proxy","url":"/zh/docs/apisix/plugins/ai-proxy"},{"type":"page","name":"ai-proxy-multi","url":"/zh/docs/apisix/plugins/ai-proxy-multi"},{"type":"page","name":"ai-cache","url":"/zh/docs/apisix/plugins/ai-cache"},{"type":"page","name":"ai-rate-limiting","url":"/zh/docs/apisix/plugins/ai-rate-limiting"},{"type":"page","name":"ai-prompt-guard","url":"/zh/docs/apisix/plugins/ai-prompt-guard"},{"type":"page","name":"ai-aws-content-moderation","url":"/zh/docs/apisix/plugins/ai-aws-content-moderation"},{"type":"page","name":"ai-aliyun-content-moderation","url":"/zh/docs/apisix/plugins/ai-aliyun-content-moderation"},{"type":"page","name":"ai-lakera-guard","url":"/zh/docs/apisix/plugins/ai-lakera-guard"},{"type":"page","name":"ai-prompt-decorator","url":"/zh/docs/apisix/plugins/ai-prompt-decorator"},{"type":"page","name":"ai-prompt-template","url":"/zh/docs/apisix/plugins/ai-prompt-template"},{"type":"page","name":"ai-rag","url":"/zh/docs/apisix/plugins/ai-rag"},{"type":"page","name":"ai-request-rewrite","url":"/zh/docs/apisix/plugins/ai-request-rewrite"}]},{"type":"folder","name":"通用","children":[{"type":"page","name":"batch-requests","url":"/zh/docs/apisix/plugins/batch-requests"},{"type":"page","name":"redirect","url":"/zh/docs/apisix/plugins/redirect"},{"type":"page","name":"echo","url":"/zh/docs/apisix/plugins/echo"},{"type":"page","name":"gzip","url":"/zh/docs/apisix/plugins/gzip"},{"type":"page","name":"brotli","url":"/zh/docs/apisix/plugins/brotli"},{"type":"page","name":"real-ip","url":"/zh/docs/apisix/plugins/real-ip"},{"type":"page","name":"server-info","url":"/zh/docs/apisix/plugins/server-info"},{"type":"page","name":"ext-plugin-pre-req","url":"/zh/docs/apisix/plugins/ext-plugin-pre-req"},{"type":"page","name":"ext-plugin-post-req","url":"/zh/docs/apisix/plugins/ext-plugin-post-req"},{"type":"page","name":"ext-plugin-post-resp","url":"/zh/docs/apisix/plugins/ext-plugin-post-resp"},{"type":"page","name":"inspect","url":"/zh/docs/apisix/plugins/inspect"},{"type":"page","name":"ocsp-stapling","url":"/zh/docs/apisix/plugins/ocsp-stapling"}]},{"type":"folder","name":"请求与响应转换","children":[{"type":"page","name":"response-rewrite","url":"/zh/docs/apisix/plugins/response-rewrite"},{"type":"page","name":"error-page","url":"/zh/docs/apisix/plugins/error-page"},{"type":"page","name":"proxy-rewrite","url":"/zh/docs/apisix/plugins/proxy-rewrite"},{"type":"page","name":"grpc-transcode","url":"/zh/docs/apisix/plugins/grpc-transcode"},{"type":"page","name":"grpc-web","url":"/zh/docs/apisix/plugins/grpc-web"},{"type":"page","name":"fault-injection","url":"/zh/docs/apisix/plugins/fault-injection"},{"type":"page","name":"mocking","url":"/zh/docs/apisix/plugins/mocking"},{"type":"page","name":"degraphql","url":"/zh/docs/apisix/plugins/degraphql"},{"type":"page","name":"body-transformer","url":"/zh/docs/apisix/plugins/body-transformer"},{"type":"page","name":"request-decompress","url":"/zh/docs/apisix/plugins/request-decompress"},{"type":"page","name":"attach-consumer-label","url":"/zh/docs/apisix/plugins/attach-consumer-label"},{"type":"page","name":"exit-transformer","url":"/zh/docs/apisix/plugins/exit-transformer"}]},{"type":"folder","name":"身份认证","children":[{"type":"page","name":"key-auth","url":"/zh/docs/apisix/plugins/key-auth"},{"type":"page","name":"jwt-auth","url":"/zh/docs/apisix/plugins/jwt-auth"},{"type":"page","name":"jwe-decrypt","url":"/zh/docs/apisix/plugins/jwe-decrypt"},{"type":"page","name":"basic-auth","url":"/zh/docs/apisix/plugins/basic-auth"},{"type":"page","name":"authz-keycloak","url":"/zh/docs/apisix/plugins/authz-keycloak"},{"type":"page","name":"authz-casdoor","url":"/zh/docs/apisix/plugins/authz-casdoor"},{"type":"page","name":"wolf-rbac","url":"/zh/docs/apisix/plugins/wolf-rbac"},{"type":"page","name":"openid-connect","url":"/zh/docs/apisix/plugins/openid-connect"},{"type":"page","name":"cas-auth","url":"/zh/docs/apisix/plugins/cas-auth"},{"type":"page","name":"dingtalk-auth","url":"/zh/docs/apisix/plugins/dingtalk-auth"},{"type":"page","name":"feishu-auth","url":"/zh/docs/apisix/plugins/feishu-auth"},{"type":"page","name":"hmac-auth","url":"/zh/docs/apisix/plugins/hmac-auth"},{"type":"page","name":"生成 HMAC 签名示例","url":"/zh/docs/apisix/examples/plugins-hmac-auth-generate-signature"},{"type":"page","name":"authz-casbin","url":"/zh/docs/apisix/plugins/authz-casbin"},{"type":"page","name":"ldap-auth","url":"/zh/docs/apisix/plugins/ldap-auth"},{"type":"page","name":"ldap-auth-advanced","url":"/zh/docs/apisix/plugins/ldap-auth-advanced"},{"type":"page","name":"opa","url":"/zh/docs/apisix/plugins/opa"},{"type":"page","name":"forward-auth","url":"/zh/docs/apisix/plugins/forward-auth"},{"type":"page","name":"multi-auth","url":"/zh/docs/apisix/plugins/multi-auth"},{"type":"page","name":"saml-auth","url":"/zh/docs/apisix/plugins/saml-auth"}]},{"type":"folder","name":"安全","children":[{"type":"page","name":"cors","url":"/zh/docs/apisix/plugins/cors"},{"type":"page","name":"uri-blocker","url":"/zh/docs/apisix/plugins/uri-blocker"},{"type":"page","name":"ip-restriction","url":"/zh/docs/apisix/plugins/ip-restriction"},{"type":"page","name":"ua-restriction","url":"/zh/docs/apisix/plugins/ua-restriction"},{"type":"page","name":"referer-restriction","url":"/zh/docs/apisix/plugins/referer-restriction"},{"type":"page","name":"consumer-restriction","url":"/zh/docs/apisix/plugins/consumer-restriction"},{"type":"page","name":"acl","url":"/zh/docs/apisix/plugins/acl"},{"type":"page","name":"csrf","url":"/zh/docs/apisix/plugins/csrf"},{"type":"page","name":"public-api","url":"/zh/docs/apisix/plugins/public-api"},{"type":"page","name":"gm","url":"/zh/docs/apisix/plugins/gm"},{"type":"page","name":"chaitin-waf","url":"/zh/docs/apisix/plugins/chaitin-waf"},{"type":"page","name":"data-mask","url":"/zh/docs/apisix/plugins/data-mask"}]},{"type":"folder","name":"流量控制","children":[{"type":"page","name":"limit-req","url":"/zh/docs/apisix/plugins/limit-req"},{"type":"page","name":"limit-conn","url":"/zh/docs/apisix/plugins/limit-conn"},{"type":"page","name":"limit-count","url":"/zh/docs/apisix/plugins/limit-count"},{"type":"page","name":"graphql-limit-count","url":"/zh/docs/apisix/plugins/graphql-limit-count"},{"type":"page","name":"proxy-cache","url":"/zh/docs/apisix/plugins/proxy-cache"},{"type":"page","name":"graphql-proxy-cache","url":"/zh/docs/apisix/plugins/graphql-proxy-cache"},{"type":"page","name":"request-validation","url":"/zh/docs/apisix/plugins/request-validation"},{"type":"page","name":"oas-validator","url":"/zh/docs/apisix/plugins/oas-validator"},{"type":"page","name":"proxy-mirror","url":"/zh/docs/apisix/plugins/proxy-mirror"},{"type":"page","name":"api-breaker","url":"/zh/docs/apisix/plugins/api-breaker"},{"type":"page","name":"traffic-split","url":"/zh/docs/apisix/plugins/traffic-split"},{"type":"page","name":"traffic-label","url":"/zh/docs/apisix/plugins/traffic-label"},{"type":"page","name":"request-id","url":"/zh/docs/apisix/plugins/request-id"},{"type":"page","name":"proxy-control","url":"/zh/docs/apisix/plugins/proxy-control"},{"type":"page","name":"proxy-buffering","url":"/zh/docs/apisix/plugins/proxy-buffering"},{"type":"page","name":"client-control","url":"/zh/docs/apisix/plugins/client-control"},{"type":"page","name":"workflow","url":"/zh/docs/apisix/plugins/workflow"}]},{"type":"folder","name":"可观测性","children":[{"type":"folder","name":"链路追踪","children":[{"type":"page","name":"zipkin","url":"/zh/docs/apisix/plugins/zipkin"},{"type":"page","name":"skywalking","url":"/zh/docs/apisix/plugins/skywalking"},{"type":"page","name":"opentelemetry","url":"/zh/docs/apisix/plugins/opentelemetry"}]},{"type":"folder","name":"指标","children":[{"type":"page","name":"prometheus","url":"/zh/docs/apisix/plugins/prometheus"},{"type":"page","name":"node-status","url":"/zh/docs/apisix/plugins/node-status"},{"type":"page","name":"datadog","url":"/zh/docs/apisix/plugins/datadog"}]},{"type":"folder","name":"日志","children":[{"type":"page","name":"http-logger","url":"/zh/docs/apisix/plugins/http-logger"},{"type":"page","name":"skywalking-logger","url":"/zh/docs/apisix/plugins/skywalking-logger"},{"type":"page","name":"tcp-logger","url":"/zh/docs/apisix/plugins/tcp-logger"},{"type":"page","name":"kafka-logger","url":"/zh/docs/apisix/plugins/kafka-logger"},{"type":"page","name":"rocketmq-logger","url":"/zh/docs/apisix/plugins/rocketmq-logger"},{"type":"page","name":"udp-logger","url":"/zh/docs/apisix/plugins/udp-logger"},{"type":"page","name":"clickhouse-logger","url":"/zh/docs/apisix/plugins/clickhouse-logger"},{"type":"page","name":"syslog","url":"/zh/docs/apisix/plugins/syslog"},{"type":"page","name":"log-rotate","url":"/zh/docs/apisix/plugins/log-rotate"},{"type":"page","name":"error-log-logger","url":"/zh/docs/apisix/plugins/error-log-logger"},{"type":"page","name":"sls-logger","url":"/zh/docs/apisix/plugins/sls-logger"},{"type":"page","name":"google-cloud-logging","url":"/zh/docs/apisix/plugins/google-cloud-logging"},{"type":"page","name":"splunk-hec-logging","url":"/zh/docs/apisix/plugins/splunk-hec-logging"},{"type":"page","name":"file-logger","url":"/zh/docs/apisix/plugins/file-logger"},{"type":"page","name":"loggly","url":"/zh/docs/apisix/plugins/loggly"},{"type":"page","name":"elasticsearch-logger","url":"/zh/docs/apisix/plugins/elasticsearch-logger"},{"type":"page","name":"tencent-cloud-cls","url":"/zh/docs/apisix/plugins/tencent-cloud-cls"},{"type":"page","name":"loki-logger","url":"/zh/docs/apisix/plugins/loki-logger"},{"type":"page","name":"lago","url":"/zh/docs/apisix/plugins/lago"}]}]},{"type":"folder","name":"无服务器计算","children":[{"type":"page","name":"serverless","url":"/zh/docs/apisix/plugins/serverless"},{"type":"page","name":"azure-functions","url":"/zh/docs/apisix/plugins/azure-functions"},{"type":"page","name":"openwhisk","url":"/zh/docs/apisix/plugins/openwhisk"},{"type":"page","name":"aws-lambda","url":"/zh/docs/apisix/plugins/aws-lambda"},{"type":"page","name":"openfunction","url":"/zh/docs/apisix/plugins/openfunction"}]},{"type":"folder","name":"其他协议","children":[{"type":"page","name":"dubbo-proxy","url":"/zh/docs/apisix/plugins/dubbo-proxy"},{"type":"page","name":"mqtt-proxy","url":"/zh/docs/apisix/plugins/mqtt-proxy"},{"type":"page","name":"kafka-proxy","url":"/zh/docs/apisix/plugins/kafka-proxy"},{"type":"page","name":"websocket-proxy","url":"/zh/docs/apisix/plugins/websocket-proxy"},{"type":"page","name":"http-dubbo","url":"/zh/docs/apisix/plugins/http-dubbo"},{"type":"page","name":"openapi-to-mcp","url":"/zh/docs/apisix/plugins/openapi-to-mcp"}]}]},{"type":"folder","name":"API 参考","children":[{"type":"page","name":"Admin API","url":"/zh/docs/apisix/admin-api"},{"type":"page","name":"Control API","url":"/zh/docs/apisix/control-api"},{"type":"page","name":"Status API","url":"/zh/docs/apisix/status-api"}]},{"type":"page","name":"Apache APISIX Dashboard","url":"/zh/docs/apisix/dashboard"},{"type":"folder","name":"开发指南","children":[{"type":"page","name":"Build development environment with Dev Containers","url":"/zh/docs/apisix/build-apisix-dev-environment-devcontainers"},{"type":"page","name":"源码安装 APISIX","url":"/zh/docs/apisix/building-apisix"},{"type":"page","name":"在 Mac 上构建开发环境","url":"/zh/docs/apisix/build-apisix-dev-environment-on-mac"},{"type":"page","name":"通过 OpenSSL 3.0 使 APISIX 支持 FIPS 模式","url":"/zh/docs/apisix/support-fips-in-apisix"},{"type":"page","name":"外部插件","url":"/zh/docs/apisix/external-plugin"},{"type":"page","name":"wasm","url":"/zh/docs/apisix/wasm"},{"type":"folder","name":"内部机制","children":[{"type":"page","name":"The Implementation of Plugin Runner","url":"/zh/docs/apisix/internal/plugin-runner"},{"type":"page","name":"Introducing APISIX's testing framework","url":"/zh/docs/apisix/internal/testing-framework"}]},{"type":"page","name":"插件开发","url":"/zh/docs/apisix/plugin-develop"},{"type":"page","name":"调试模式","url":"/zh/docs/apisix/debug-mode"}]},{"type":"page","name":"Deployment modes","url":"/zh/docs/apisix/deployment-modes"},{"type":"page","name":"常见问题","url":"/zh/docs/apisix/FAQ"},{"type":"folder","name":"其他","children":[{"type":"folder","name":"服务发现","children":[{"type":"page","name":"集成服务发现注册中心","url":"/zh/docs/apisix/discovery"},{"type":"page","name":"DNS","url":"/zh/docs/apisix/discovery/dns"},{"type":"page","name":"consul","url":"/zh/docs/apisix/discovery/consul"},{"type":"page","name":"consul_kv","url":"/zh/docs/apisix/discovery/consul_kv"},{"type":"page","name":"nacos","url":"/zh/docs/apisix/discovery/nacos"},{"type":"page","name":"eureka","url":"/zh/docs/apisix/discovery/eureka"},{"type":"page","name":"控制面服务发现","url":"/zh/docs/apisix/discovery/control-plane-service-discovery"},{"type":"page","name":"Kubernetes","url":"/zh/docs/apisix/discovery/kubernetes"}]},{"type":"folder","name":"发布与订阅","children":[{"type":"page","name":"PubSub","url":"/zh/docs/apisix/pubsub"},{"type":"page","name":"Apache Kafka","url":"/zh/docs/apisix/pubsub/kafka"}]},{"type":"folder","name":"xRPC 协议","children":[{"type":"page","name":"redis","url":"/zh/docs/apisix/xrpc/redis"},{"type":"page","name":"xRPC","url":"/zh/docs/apisix/xrpc"}]},{"type":"page","name":"路由 RadixTree","url":"/zh/docs/apisix/router-radixtree"},{"type":"page","name":"TCP/UDP 动态代理","url":"/zh/docs/apisix/stream-proxy"},{"type":"page","name":"gRPC 代理","url":"/zh/docs/apisix/grpc-proxy"},{"type":"page","name":"自定义 Nginx 配置","url":"/zh/docs/apisix/customize-nginx-configuration"},{"type":"page","name":"证书","url":"/zh/docs/apisix/certificate"},{"type":"page","name":"批处理器","url":"/zh/docs/apisix/batch-processor"},{"type":"page","name":"压力测试","url":"/zh/docs/apisix/benchmark"},{"type":"page","name":"安装依赖","url":"/zh/docs/apisix/install-dependencies"},{"type":"page","name":"APISIX 变量","url":"/zh/docs/apisix/apisix-variable"},{"type":"page","name":"Running APISIX in AWS with AWS CDK","url":"/zh/docs/apisix/aws"},{"type":"page","name":"TLS 双向认证","url":"/zh/docs/apisix/mtls"},{"type":"page","name":"调试功能","url":"/zh/docs/apisix/debug-function"},{"type":"page","name":"基于环境变量进行配置文件切换","url":"/zh/docs/apisix/profile"},{"type":"page","name":"SSL 协议","url":"/zh/docs/apisix/ssl-protocol"},{"type":"page","name":"API 网关后量子密码与抗量子 TLS（PQC）","url":"/zh/docs/apisix/post-quantum-cryptography"},{"type":"page","name":"security-threat-model","url":"/zh/docs/apisix/security-threat-model"},{"type":"page","name":"HTTP3 协议","url":"/zh/docs/apisix/http3"}]},{"type":"page","name":"升级指南","url":"/zh/docs/apisix/upgrade-guide-from-2.15.x-to-3.0.0"}],"$id":"/zh/APISIX"},"tabs":[],"containerProps":{"className":"article-layout"},"links":[{"type":"icon","label":"GitHub","text":"GitHub","url":"https://github.com/apache/apisix","icon":"$L11"}],"nav":{"title":"$L12","url":"/zh/docs/"},"sidebar":{"defaultOpenLevel":0,"banner":"$L13","prefetch":false,"footer":"$L14"},"children":["$L15","$L16"]}],null,"$L17"]}],"p":"$@18","v":null,"s":"$6"}}]]
+7:[["children",{"s":{"n":"path","t":"c","k":"zh/docs/apisix/apisix-variable","s":["_not-found","_global-error"]},"h":131184,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/24ad36ec4aa6bf26.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/94e7c9a8a5cd4a1e.css","precedence":"next"}]],["$","html",null,{"lang":"zh-CN","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$Lc",null,{"zh":true,"categories":{},"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}],["$","script",null,{"data-analytics":"matomo","dangerouslySetInnerHTML":{"__html":"$d"}}]]}]}]]}],"p":"$@e","v":null,"s":"$6"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@4","v":"$5","s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"APISIX 变量 | Apache APISIX"}],["$","meta","1",{"name":"description","content":"本文介绍了 Apache APISIX 支持的变量。"}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://apisix.apache.org/docs/apisix/apisix-variable/"}],["$","link","4",{"rel":"alternate","hrefLang":"zh","href":"https://apisix.apache.org/zh/docs/apisix/apisix-variable/"}],["$","link","5",{"rel":"alternate","hrefLang":"x-default","href":"https://apisix.apache.org/docs/apisix/apisix-variable/"}],["$","link","6",{"rel":"alternate","type":"text/markdown","href":"/zh/docs/apisix/apisix-variable/index.md"}],["$","meta","7",{"property":"og:title","content":"APISIX 变量 | Apache APISIX"}],["$","meta","8",{"property":"og:description","content":"本文介绍了 Apache APISIX 支持的变量。"}],["$","meta","9",{"property":"og:url","content":"https://apisix.apache.org/zh/docs/apisix/apisix-variable/"}],["$","meta","10",{"property":"og:site_name","content":"Apache APISIX"}],["$","meta","11",{"property":"og:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","meta","12",{"property":"og:type","content":"article"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:site","content":"@apacheapisix"}],["$","meta","15",{"name":"twitter:title","content":"APISIX 变量 | Apache APISIX"}],["$","meta","16",{"name":"twitter:description","content":"本文介绍了 Apache APISIX 支持的变量。"}],["$","meta","17",{"name":"twitter:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","link","18",{"rel":"icon","href":"/assets/apisix.svg"}],["$","$L1e","19",{}]]}]}],null]}],null]}],"p":"$@1f","v":null,"s":"$6"}},"u":"$@20","b":"-EiRsMi9yxGBYtkNQEQao"}
+21:I[209,["345","$8","215","$9","126","$a","180","$b"],"default"]
+22:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Versions"]
+23:I[2126,["345","$8","215","$9","126","$a","180","$b"],"SiteMenu"]
+24:I[2126,["345","$8","215","$9","126","$a","180","$b"],"LanguageLink"]
+25:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Progress"]
+26:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsPage"]
+27:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsTitle"]
+28:I[2126,["345","$8","215","$9","126","$a","180","$b"],"ArticleTools"]
+29:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsBody"]
+2b:I[484,[],"OutletBoundary"]
+:HL["/assets/apisix.svg","image"]
+11:["$","svg",null,{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"}]}]
+12:["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/assets/apisix.svg","width":25,"height":21,"alt":""}],"Apache ",["$","strong",null,{"children":"APISIX"}],["$","span",null,{"children":"Docs"}]]}]
+13:[["$","a",null,{"className":"docs-root","href":"/zh/docs/","children":[["$","$L21",null,{"icon":{"name":"house","size":24,"node":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8","key":"5wwlr5"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","key":"r6nss1"}]],"aliases":["home"]},"size":16}],"文档首页"]}],["$","nav",null,{"className":"doc-links","aria-label":"文档导航","children":[["$","a","/zh/docs/apisix/getting-started/README/",{"href":"/zh/docs/apisix/getting-started/README/","aria-current":"location","children":[["$","$L21",null,{"icon":{"name":"layers","size":24,"node":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z","key":"zw3jo"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12","key":"1wduqc"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17","key":"kqbvx6"}]],"aliases":["layers-3"]},"size":16}],"APISIX"]}],["$","a","/zh/docs/ingress-controller/overview/",{"href":"/zh/docs/ingress-controller/overview/","children":[["$","$L21",null,{"icon":{"name":"network","size":24,"node":[["rect",{"x":"16","y":"16","width":"6","height":"6","rx":"1","key":"4q2zg0"}],["rect",{"x":"2","y":"16","width":"6","height":"6","rx":"1","key":"8cvhb9"}],["rect",{"x":"9","y":"2","width":"6","height":"6","rx":"1","key":"1egb70"}],["path",{"d":"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3","key":"1jsf9p"}],["path",{"d":"M12 12V8","key":"2874zd"}]]},"size":16}],"Ingress Controller"]}],["$","a","/zh/plugins/",{"href":"/zh/plugins/","children":[["$","$L21",null,{"icon":{"name":"blocks","size":24,"node":[["path",{"d":"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2","key":"1ah6g2"}],["rect",{"x":"14","y":"2","width":"8","height":"8","rx":"1","key":"88lufb"}]]},"size":16}],"插件中心"]}]]}],["$","$L22",null,{"items":[{"title":"APISIX 3.21.0","url":"/zh/docs/apisix/apisix-variable/"},{"title":"3.20","url":"/zh/docs/apisix/3.20/apisix-variable/"},{"title":"3.19","url":"/zh/docs/apisix/3.19/apisix-variable/"},{"title":"3.18","url":"/zh/docs/apisix/3.18/apisix-variable/"},{"title":"3.17","url":"/zh/docs/apisix/3.17/apisix-variable/"},{"title":"3.16","url":"/zh/docs/apisix/3.16/apisix-variable/"},{"title":"3.15","url":"/zh/docs/apisix/3.15/apisix-variable/"},{"title":"3.14","url":"/zh/docs/apisix/3.14/apisix-variable/"},{"title":"3.13","url":"/zh/docs/apisix/3.13/apisix-variable/"},{"title":"3.12","url":"/zh/docs/apisix/3.12/apisix-variable/"},{"title":"3.11","url":"/zh/docs/apisix/3.11/apisix-variable/"},{"title":"3.10","url":"/zh/docs/apisix/3.10/apisix-variable/"},{"title":"开发版 (next)","url":"/zh/docs/apisix/next/apisix-variable/"}],"zh":true}]]
+14:["$","div",null,{"className":"side-links","children":[["$","$L23",null,{"zh":true}],["$","$L24",null,{"href":"/docs/apisix/apisix-variable/","zh":true,"sections":{"描述":"description"}}]]}]
+15:["$","$L25",null,{"zh":true}]
+2a:Te2e,  <!--
+#
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+-->
+<h2 id="描述">描述<a class="heading-link" href="#描述" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>APISIX 除了支持 <a href="http://nginx.org/en/docs/varindex.html">NGINX 变量</a>外，自身也提供了一些变量。</p>
+<h2 id="变量列表">变量列表<a class="heading-link" href="#变量列表" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="变量列表"><div class="table-scroll" role="region" tabindex="0" aria-label="变量列表">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>变量名称</th><th>来源</th><th>描述</th><th>示例</th></tr></thead><tbody><tr><td>balancer_ip</td><td>core</td><td>上游服务器的 IP 地址。</td><td>192.168.1.2</td></tr><tr><td>balancer_port</td><td>core</td><td>上游服务器的端口。</td><td>80</td></tr><tr><td>consumer_name</td><td>core</td><td>消费者的名称。</td><td></td></tr><tr><td>consumer_group_id</td><td>core</td><td>消费者所在的组的 ID。</td><td></td></tr><tr><td>graphql_name</td><td>core</td><td>GraphQL 的 <a href="https://graphql.org/learn/queries/#operation-name">operation name</a>。</td><td>HeroComparison</td></tr><tr><td>graphql_operation</td><td>core</td><td>GraphQL 的操作类型。</td><td>mutation</td></tr><tr><td>graphql_root_fields</td><td>core</td><td>GraphQL 最高级别的字段。</td><td>[“hero”]</td></tr><tr><td>mqtt_client_id</td><td>mqtt-proxy</td><td>MQTT 协议中的客户端 ID。</td><td></td></tr><tr><td>route_id</td><td>core</td><td>APISIX 路由的 ID。</td><td></td></tr><tr><td>route_name</td><td>core</td><td>APISIX 路由的名称。</td><td></td></tr><tr><td>service_id</td><td>core</td><td>APISIX 服务的 ID。</td><td></td></tr><tr><td>service_name</td><td>core</td><td>APISIX 服务的名称。</td><td></td></tr><tr><td>redis_cmd_line</td><td>Redis</td><td>Redis 命令的内容。</td><td></td></tr><tr><td>resp_body</td><td>core</td><td>在 logger 插件中，如果部分插件支持记录响应的 body 信息，比如配置 <code>include_resp_body: true</code>，那可以在 log format 中使用该变量。</td><td></td></tr><tr><td>rpc_time</td><td>xRPC</td><td>在 RPC 请求级别所花费的时间。</td><td></td></tr></tbody></table></div></div>
+<p>当然，除上述变量外，你也可以创建自定义<a href="/zh/docs/apisix/plugin-develop/#register-custom-variable">变量</a>。</p> <div class="docs-meta"> <a href="https://github.com/apache/apisix/edit/release/3.21/docs/zh/latest/apisix-variable.md">在 GitHub 上编辑本页</a> <a href="https://github.com/apache/apisix/issues">反馈问题</a> </div> 16:["$","$L26",null,{"full":false,"toc":[{"title":"描述","url":"#描述","depth":2},{"title":"变量列表","url":"#变量列表","depth":2}],"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true,"style":"clerk"},"tableOfContentPopover":{"enabled":true},"footer":{"className":"page-nav","children":["$","footer",null,{"className":"docs-legal","children":[["$","nav",null,{"aria-label":"Apache Software Foundation","children":[["$","a","https://www.apache.org/",{"href":"https://www.apache.org/","children":"Foundation"}],["$","a","https://www.apache.org/licenses/",{"href":"https://www.apache.org/licenses/","children":"License"}],["$","a","https://www.apache.org/events/current-event",{"href":"https://www.apache.org/events/current-event","children":"Events"}],["$","a","https://www.apache.org/security/",{"href":"https://www.apache.org/security/","children":"Security"}],["$","a","https://www.apache.org/foundation/sponsorship.html",{"href":"https://www.apache.org/foundation/sponsorship.html","children":"Sponsorship"}],["$","a","https://www.apache.org/foundation/thanks.html",{"href":"https://www.apache.org/foundation/thanks.html","children":"Thanks"}]]}],["$","p",null,{"children":"Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation."}]]}],"items":{"previous":{"name":"安装依赖","url":"/zh/docs/apisix/install-dependencies/"},"next":{"name":"Running APISIX in AWS with AWS CDK","url":"/zh/docs/apisix/aws/"}}},"children":[["$","link",null,{"rel":"sitemap","type":"application/xml","href":"/zh/sitemap.xml"}],["$","link",null,{"rel":"canonical","href":"https://apisix.apache.org/zh/docs/apisix/apisix-variable/"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"[{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\"},{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\",\"logo\":\"https://apisix.apache.org/img/logo2.svg\",\"sameAs\":[\"https://github.com/apache/apisix\",\"https://www.wikidata.org/wiki/Q89693754\",\"https://projects.apache.org/project.html?apisix\",\"https://twitter.com/ApacheAPISIX\",\"https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g\"],\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"The Apache Software Foundation\",\"url\":\"https://www.apache.org/\"}},{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"APISIX 变量\",\"description\":\"本文介绍了 Apache APISIX 支持的变量。\",\"author\":{\"@type\":\"Organization\",\"name\":\"Apache APISIX\"},\"mainEntityOfPage\":\"https://apisix.apache.org/zh/docs/apisix/apisix-variable/\"}]"}}],[["$","div",null,{"className":"reading-bar","children":[["$","a",null,{"href":"/zh/docs/","children":[["$","$L21",null,{"icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"size":15}],"文档"]}],["$","span",null,{"children":"/"}],["$","a",null,{"href":"/zh/docs/apisix/getting-started/README/","children":["APISIX"," ","$undefined"]}],false]}],["$","$L27",null,{"children":"APISIX 变量"}],["$","$L28",null,{"markdown":"/zh/docs/apisix/apisix-variable/index.md","zh":true}],false,["$","$L29",null,{"className":"reader","children":["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$2a"}}]}]]]}]
+17:["$","$L2b",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]
+6:300
+2c:null
+20:true
+6:C
+e:"$undefined"
+4:"$undefined"
+1f:"$undefined"
+18:"$undefined"

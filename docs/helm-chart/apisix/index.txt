@@ -1,0 +1,120 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+9:I[484,[],"OutletBoundary"]
+a:"$Sreact.suspense"
+c:"ViewportBoundary"
+d:I[484,[],"$c"]
+f:"MetadataBoundary"
+10:I[484,[],"$f"]
+12:I[7123,[],"default",1]
+:HL["/_next/static/css/24ad36ec4aa6bf26.css","style"]
+:HL["/_next/static/css/94e7c9a8a5cd4a1e.css","style"]
+4:X
+7:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$L8",null,["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]]}],"p":false,"v":null}}]]
+5:[["children",{"s":{"n":"path","t":"c","k":"docs/helm-chart/apisix","s":["_not-found","_global-error"]},"h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/24ad36ec4aa6bf26.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/94e7c9a8a5cd4a1e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L6"]}],"p":false,"v":null},"c":"$Q7"}]]
+0:{"P":null,"c":["","docs","helm-chart","apisix",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Ld",null,{"children":"$Le"}],["$","$L10",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$a",null,{"name":"Next.Metadata","children":"$L11"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$12",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"-EiRsMi9yxGBYtkNQEQao"}
+13:"static/chunks/345-f7d5e45af562f4b6.js"
+14:"static/chunks/215-db5032698b9fbc81.js"
+15:"static/chunks/126-7fb0ba6aafa85f00.js"
+16:"static/chunks/app/%5B...path%5D/page-18e9867ea5fe1d20.js"
+17:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Providers"]
+4:C
+18:T43f,/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+6:["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$L17",null,{"zh":false,"categories":{},"children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","script",null,{"data-analytics":"matomo","dangerouslySetInnerHTML":{"__html":"$18"}}]]}]}]
+19:I[8765,["345","$13","215","$14","126","$15","180","$16"],"LayoutBody"]
+1a:I[209,["345","$13","215","$14","126","$15","180","$16"],"default"]
+1b:I[2126,["345","$13","215","$14","126","$15","180","$16"],"SiteMenu"]
+1c:I[2126,["345","$13","215","$14","126","$15","180","$16"],"LanguageLink"]
+1d:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Progress"]
+1e:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsPage"]
+:HL["/assets/apisix.svg","image"]
+8:["$","$L19",null,{"tree":{"name":"Helm","children":[{"type":"folder","name":"Installation","children":[{"type":"page","name":"Apache APISIX Helm Chart","url":"/docs/helm-chart/apisix"},{"type":"page","name":"Apache APISIX Dashboard Helm Chart","url":"/docs/helm-chart/apisix-dashboard"},{"type":"page","name":"Apache APISIX Ingress Controller Helm Chart","url":"/docs/helm-chart/apisix-ingress-controller"}]},{"type":"page","name":"FAQ","url":"/docs/helm-chart/FAQ"}],"$id":"/Helm"},"tabs":[],"containerProps":{"className":"article-layout"},"links":[{"type":"icon","label":"GitHub","text":"GitHub","url":"https://github.com/apache/apisix-helm-chart","icon":["$","svg",null,{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"}]}]}],"nav":{"title":["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/assets/apisix.svg","width":25,"height":21,"alt":""}],"Apache ",["$","strong",null,{"children":"APISIX"}],["$","span",null,{"children":"Docs"}]]}],"url":"/docs/"},"sidebar":{"defaultOpenLevel":0,"banner":[["$","a",null,{"className":"docs-root","aria-current":"$undefined","href":"/docs/","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"house","size":24,"node":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8","key":"5wwlr5"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","key":"r6nss1"}]],"aliases":["home"]},"className":"$undefined","size":16}],"Overview"]}],["$","nav",null,{"className":"doc-links","aria-label":"Documentation","children":[["$","a","/docs/apisix/getting-started/README/",{"href":"/docs/apisix/getting-started/README/","aria-current":"$undefined","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"layers","size":24,"node":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z","key":"zw3jo"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12","key":"1wduqc"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17","key":"kqbvx6"}]],"aliases":["layers-3"]},"className":"$undefined","size":16}],"APISIX"]}],["$","a","/docs/ingress-controller/overview/",{"href":"/docs/ingress-controller/overview/","aria-current":"$undefined","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"network","size":24,"node":[["rect",{"x":"16","y":"16","width":"6","height":"6","rx":"1","key":"4q2zg0"}],["rect",{"x":"2","y":"16","width":"6","height":"6","rx":"1","key":"8cvhb9"}],["rect",{"x":"9","y":"2","width":"6","height":"6","rx":"1","key":"1egb70"}],["path",{"d":"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3","key":"1jsf9p"}],["path",{"d":"M12 12V8","key":"2874zd"}]]},"className":"$undefined","size":16}],"Ingress Controller"]}],["$","a","/plugins/",{"href":"/plugins/","aria-current":"$undefined","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"blocks","size":24,"node":[["path",{"d":"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2","key":"1ah6g2"}],["rect",{"x":"14","y":"2","width":"8","height":"8","rx":"1","key":"88lufb"}]]},"className":"$undefined","size":16}],"Plugin Hub"]}]]}],false],"prefetch":false,"footer":["$","div",null,{"className":"side-links","children":[["$","$L1b",null,{"zh":false}],["$","$L1c",null,{"href":"/zh/docs/helm-chart/apisix/","zh":false,"sections":{"prerequisites":"prerequisites","install":"install","start-by-one-line":"start-by-one-line","uninstall":"uninstall","seeking-help":"seeking-help"}}]]}]},"children":[["$","$L1d",null,{"zh":false}],["$","$L1e",null,{"full":false,"toc":[{"title":"Prerequisites","url":"#prerequisites","depth":2},{"title":"Install","url":"#install","depth":2},{"title":"Start By One Line","url":"#start-by-one-line","depth":3},{"title":"Uninstall","url":"#uninstall","depth":2},{"title":"Seeking help","url":"#seeking-help","depth":2}],"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true,"style":"clerk"},"tableOfContentPopover":{"enabled":true},"footer":{"className":"page-nav next-only","children":["$","footer",null,{"className":"docs-legal","children":[["$","nav",null,{"aria-label":"Apache Software Foundation","children":["$L1f","$L20","$L21","$L22","$L23","$L24"]}],"$L25"]}],"items":{"previous":"$undefined","next":{"name":"Apache APISIX Dashboard Helm Chart","url":"/docs/helm-chart/apisix-dashboard/"}}},"children":["$L26","$L27","$L28","$L29"]}]]}]
+2a:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsTitle"]
+2b:I[2126,["345","$13","215","$14","126","$15","180","$16"],"ArticleTools"]
+2c:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsBody"]
+1f:["$","a","https://www.apache.org/",{"href":"https://www.apache.org/","children":"Foundation"}]
+20:["$","a","https://www.apache.org/licenses/",{"href":"https://www.apache.org/licenses/","children":"License"}]
+21:["$","a","https://www.apache.org/events/current-event",{"href":"https://www.apache.org/events/current-event","children":"Events"}]
+22:["$","a","https://www.apache.org/security/",{"href":"https://www.apache.org/security/","children":"Security"}]
+23:["$","a","https://www.apache.org/foundation/sponsorship.html",{"href":"https://www.apache.org/foundation/sponsorship.html","children":"Sponsorship"}]
+24:["$","a","https://www.apache.org/foundation/thanks.html",{"href":"https://www.apache.org/foundation/thanks.html","children":"Thanks"}]
+25:["$","p",null,{"children":"Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation."}]
+26:["$","link",null,{"rel":"sitemap","type":"application/xml","href":"/sitemap.xml"}]
+27:["$","link",null,{"rel":"canonical","href":"https://apisix.apache.org/docs/helm-chart/apisix/"}]
+28:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"[{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\"},{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\",\"logo\":\"https://apisix.apache.org/img/logo2.svg\",\"sameAs\":[\"https://github.com/apache/apisix\",\"https://www.wikidata.org/wiki/Q89693754\",\"https://projects.apache.org/project.html?apisix\",\"https://twitter.com/ApacheAPISIX\",\"https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g\"],\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"The Apache Software Foundation\",\"url\":\"https://www.apache.org/\"}},{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Apache APISIX Helm Chart\",\"description\":\"To install the chart with release name apisix:\",\"author\":{\"@type\":\"Organization\",\"name\":\"Apache APISIX\"},\"mainEntityOfPage\":\"https://apisix.apache.org/docs/helm-chart/apisix/\"}]"}}]
+2d:T1730,  <!--
+#
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+-->
+<h2 id="prerequisites">Prerequisites<a class="heading-link" href="#prerequisites" title="Copy section link" aria-label="Copy section link"></a></h2>
+<ul>
+<li><a href="https://kubernetes.io/docs/setup/">Kubernetes 1.12+</a></li>
+<li><a href="https://helm.sh/docs/intro/quickstart/#install-helm">Helm v3.0+</a></li>
+</ul>
+<h2 id="install">Install<a class="heading-link" href="#install" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>To install the chart with release name <code>apisix</code>:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">helm</span><span style="color:#A5D6FF"> repo</span><span style="color:#A5D6FF"> add</span><span style="color:#A5D6FF"> apisix</span><span style="color:#A5D6FF"> https://apache.github.io/apisix-helm-chart</span></span>
+<span class="line"><span style="color:#FFA657">helm</span><span style="color:#A5D6FF"> repo</span><span style="color:#A5D6FF"> update</span></span>
+<span class="line"><span style="color:#FFA657">helm</span><span style="color:#A5D6FF"> install</span><span style="color:#A5D6FF"> apisix</span><span style="color:#A5D6FF"> apisix/apisix</span><span style="color:#79C0FF"> --create-namespace</span><span style="color:#79C0FF">  --namespace</span><span style="color:#A5D6FF"> apisix</span></span></code></pre></div>
+<h3 id="start-by-one-line">Start By One Line<a class="heading-link" href="#start-by-one-line" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>To quickly experience Apache APISIX related components like Apache APISIX Dashboard and Apache APISIX Ingress Controller. For a quick installation, start by one line:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">helm</span><span style="color:#A5D6FF"> repo</span><span style="color:#A5D6FF"> add</span><span style="color:#A5D6FF"> apisix</span><span style="color:#A5D6FF"> https://apache.github.io/apisix-helm-chart</span><span style="color:#E6EDF3"> &amp;&amp; </span><span style="color:#FFA657">helm</span><span style="color:#A5D6FF"> repo</span><span style="color:#A5D6FF"> update</span><span style="color:#E6EDF3"> &amp;&amp; </span><span style="color:#FFA657">helm</span><span style="color:#A5D6FF"> upgrade</span><span style="color:#79C0FF"> --install</span><span style="color:#A5D6FF"> apisix</span><span style="color:#A5D6FF"> apisix/apisix</span><span style="color:#79C0FF"> --create-namespace</span><span style="color:#79C0FF">  --namespace</span><span style="color:#A5D6FF"> apisix</span><span style="color:#79C0FF"> --set</span><span style="color:#A5D6FF"> dashboard.enabled=</span><span style="color:#79C0FF">true</span><span style="color:#79C0FF"> --set</span><span style="color:#A5D6FF"> ingress-controller.enabled=</span><span style="color:#79C0FF">true</span><span style="color:#79C0FF"> --set</span><span style="color:#A5D6FF"> ingress-controller.config.apisix.serviceNamespace=apisix</span></span></code></pre></div>
+<h2 id="uninstall">Uninstall<a class="heading-link" href="#uninstall" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>To uninstall/delete the <code>apisix</code> release:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">helm</span><span style="color:#A5D6FF"> uninstall</span><span style="color:#A5D6FF"> apisix</span></span></code></pre></div>
+<h2 id="seeking-help">Seeking help<a class="heading-link" href="#seeking-help" title="Copy section link" aria-label="Copy section link"></a></h2>
+<ul>
+<li>Mailing List: Mail to <a href="mailto:dev-subscribe@apisix.apache.org">dev-subscribe@apisix.apache.org</a>, follow the reply to subscribe the mailing list.</li>
+<li>QQ Group - 578997126, 552030619</li>
+<li><a href="http://s.apache.org/slack-invite">Slack Workspace</a> - join <code>#apisix</code> on our Slack to meet the team and ask questions</li>
+<li><img src="https://img.shields.io/twitter/follow/ApacheAPISIX?style=social" alt="Twitter Follow" loading="lazy" decoding="async"> - follow and interact with us using hashtag <code>#ApacheAPISIX</code></li>
+<li><a href="https://space.bilibili.com/551921247">bilibili video</a></li>
+</ul> <div class="docs-meta"> <a href="https://github.com/apache/apisix-helm-chart/edit/master/docs/en/latest/apisix.md">Edit this page on GitHub</a> <a href="https://github.com/apache/apisix/issues">Report an issue</a> </div> 29:[["$","div",null,{"className":"reading-bar","children":[["$","a",null,{"href":"/docs/","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"$undefined","size":15}],"Docs"]}],["$","span",null,{"children":"/"}],["$","a",null,{"href":"/docs/helm-chart/apisix/","children":["Helm"," ","v0.4"]}],false]}],["$","$L2a",null,{"id":"$undefined","children":"Apache APISIX Helm Chart"}],["$","$L2b",null,{"markdown":"/docs/helm-chart/apisix/index.md","zh":false}],false,["$","$L2c",null,{"className":"reader","children":["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$2d"}}]}]]
+e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+2e:I[6869,[],"IconMark"]
+b:null
+11:[["$","title","0",{"children":"Apache APISIX Helm Chart | Apache APISIX"}],["$","meta","1",{"name":"description","content":"To install the chart with release name apisix:"}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"/docs/helm-chart/apisix/index.md"}],["$","meta","4",{"property":"og:title","content":"Apache APISIX Helm Chart | Apache APISIX"}],["$","meta","5",{"property":"og:description","content":"To install the chart with release name apisix:"}],["$","meta","6",{"property":"og:url","content":"https://apisix.apache.org/docs/helm-chart/apisix/"}],["$","meta","7",{"property":"og:site_name","content":"Apache APISIX"}],["$","meta","8",{"property":"og:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","meta","9",{"property":"og:type","content":"article"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:site","content":"@apacheapisix"}],["$","meta","12",{"name":"twitter:title","content":"Apache APISIX Helm Chart | Apache APISIX"}],["$","meta","13",{"name":"twitter:description","content":"To install the chart with release name apisix:"}],["$","meta","14",{"name":"twitter:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","link","15",{"rel":"icon","href":"/assets/apisix.svg"}],["$","$L2e","16",{}]]

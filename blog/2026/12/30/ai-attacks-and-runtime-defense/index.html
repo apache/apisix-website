@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>When AI Attacks Cost $30: Why Legacy Security Fails—and Why Defense Must Move to Runtime | Apache APISIX</title><meta name="description" content="Analyze how December 2026 AI cyberattacks and surging CVE velocity broke enterprise patching and blind signing—and five controls API and AI gateways must add."><meta name="robots" content="index,follow"><link rel="canonical" href="https://apisix.apache.org/blog/2026/12/30/ai-attacks-and-runtime-defense/"><link rel="alternate" hreflang="en" href="https://apisix.apache.org/blog/2026/12/30/ai-attacks-and-runtime-defense/"><link rel="alternate" hreflang="zh" href="https://apisix.apache.org/zh/blog/2026/12/30/ai-attacks-and-runtime-defense/"><link rel="alternate" hreflang="x-default" href="https://apisix.apache.org/blog/2026/12/30/ai-attacks-and-runtime-defense/"><link rel="alternate" type="text/markdown" href="https://apisix.apache.org/blog/2026/12/30/ai-attacks-and-runtime-defense/index.md"><link rel="icon" href="https://static.apiseven.com/202202/favicon.png"><link rel="sitemap" type="application/xml" href="/sitemap.xml"><meta property="og:type" content="article"><meta property="og:title" content="When AI Attacks Cost $30: Why Legacy Security Fails—and Why Defense Must Move to Runtime | Apache APISIX"><meta property="og:description" content="Analyze how December 2026 AI cyberattacks and surging CVE velocity broke enterprise patching and blind signing—and five controls API and AI gateways must add."><meta property="og:url" content="https://apisix.apache.org/blog/2026/12/30/ai-attacks-and-runtime-defense/"><meta property="og:site_name" content="Apache APISIX"><meta property="og:image" content="https://apisix.apache.org/img/blog/ai-speed-attacks-api-gateways.jpg"><meta name="twitter:image" content="https://apisix.apache.org/img/blog/ai-speed-attacks-api-gateways.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apacheapisix"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"BlogPosting","headline":"When AI Attacks Cost $30: Why Legacy Security Fails—and Why Defense Must Move to Runtime","description":"Analyze how December 2026 AI cyberattacks and surging CVE velocity broke enterprise patching and blind signing—and five controls API and AI gateways must add.","datePublished":"2026-12-30","image":"https://apisix.apache.org/img/blog/ai-speed-attacks-api-gateways.jpg","author":{"@type":"Person","name":"Ming Wen"},"publisher":{"@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org"},"mainEntityOfPage":"https://apisix.apache.org/blog/2026/12/30/ai-attacks-and-runtime-defense/"}]</script><script data-analytics="matomo">/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+</script><link rel="stylesheet" href="/_astro/Base.B_OgBLQo.css"><link rel="stylesheet" href="/marketing/site.css"><link rel="stylesheet" href="/marketing/resources.css"><script defer="" src="/marketing/site.js"></script></head> <body>  <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="logo" href="/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+        <nav aria-label="Main navigation" id="nav">
+          <details class="menu">
+            <summary>Gateway<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/api-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 20v-2c0-3 2-5 5-5h4c3 0 5-1 5-5V4M15 8l4-4 4 4M5 13V4M1 8l4-4 4 4"></path>
+  </svg>API Gateway</a><a href="/ai-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 1v6m-3-3h6M20 17v4m-2-2h4"></path>
+  </svg>AI Gateway</a><a href="/ingress-controller/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Ingress Controller</a><a href="/integrations/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"></path>
+  </svg>Integrations</a>
+            </div>
+          </details>
+          <a href="/docs/">Docs</a><a href="/plugins/">Plugins</a><a href="/comparisons/">Compare</a>
+          <details class="menu">
+            <summary>Resources<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/learning-center/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Learning Center</a><a href="/blog/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6c-4-2-7-2-10-1v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6-1-10 1Zm0 0v14"></path>
+  </svg>Blog</a><a href="/cookbooks/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 6 6 6-6 6m9 0h7"></path>
+  </svg>Cookbooks</a><a href="/downloads/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>Downloads</a><a href="/team/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20v-1a6 6 0 0 1 6-6h1a6 6 0 0 1 6 6v1M9.5 3a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8ZM16 3c4 0 4 7 0 7m1 3q5 1 5 7"></path>
+  </svg>Team</a><a href="/contribute/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg>Contribute</a>
+            </div>
+          </details>
+        </nav>
+        <div class="tools">
+          <button aria-label="Search" aria-haspopup="dialog" class="search" data-search="" disabled="">
+            <svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg><span>Search</span><kbd>⌘ K</kbd>
+          </button>
+          <details class="menu lang">
+            <summary>
+              <svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm0 0C6.6 7 6.6 17 12 22 17.4 17 17.4 7 12 2ZM2 12h20"></path>
+  </svg><span class="sr">Language</span><svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg>
+            </summary>
+            <div>
+              <a href="/blog/2026/12/30/ai-attacks-and-runtime-defense/" lang="en">English</a><a href="/zh/blog/2026/12/30/ai-attacks-and-runtime-defense/" lang="zh-CN">简体中文</a>
+            </div>
+          </details>
+          <a aria-label="GitHub" class="source-link" href="https://github.com/apache/apisix"><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg></a><a class="download" href="/downloads/"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>Downloads</a><button aria-controls="nav" aria-expanded="false" aria-label="Menu" class="toggle">
+            <svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6h18M3 12h18M3 18h18"></path>
+  </svg><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 5l14 14M19 5 5 19"></path>
+  </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <dialog class="lookup" aria-label="Site search">
+      <div class="lookup-input">
+        <svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg>
+        <input aria-label="Search pages" role="combobox" aria-controls="site-search-list" aria-autocomplete="list" aria-expanded="false" maxlength="120" autocomplete="off" placeholder="Search guides, plugins and comparisons" type="search"><button aria-label="Close">Esc</button>
+      </div>
+      <div class="lookup-scopes" role="group" aria-label="Search scope">
+        <button data-scope="all" aria-pressed="true">Full site</button><button data-scope="apisix" aria-pressed="false">APISIX</button><button data-scope="ingress" aria-pressed="false">Ingress</button><button data-scope="plugin" aria-pressed="false">Plugins</button>
+        <span aria-live="polite"></span>
+      </div>
+      <div class="results" id="site-search-list" role="listbox" aria-label="Search results"></div>
+      <div role="status" class="lookup-empty" hidden=""></div>
+      <div class="lookup-footer">
+        <kbd>↑</kbd><kbd>↓</kbd>Navigate <kbd>↵</kbd>Open
+        <kbd>Esc</kbd>Close
+      </div>
+    </dialog> <main id="main">  <div class="container article-wrap with-rails"> <aside class="article-side">  <p class="side-title">Tags</p> <div class="tag-row"> <a class="tag" href="/blog/tags/ecosystem/">Ecosystem</a> </div>  <a class="cta-link side-back" href="/blog/">← All posts</a> </aside> <article class="prose"> <header class="article-header"><a class="article-md" href="/blog/2026/12/30/ai-attacks-and-runtime-defense/index.md">Markdown<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg></a> <h1>When AI Attacks Cost $30: Why Legacy Security Fails—and Why Defense Must Move to Runtime</h1> <p class="article-meta"> <time datetime="2026-12-30">Dec 30, 2026</time> · Ming Wen  · 13 min read </p> <div class="tag-row header-tags"> <a class="tag" href="/blog/tags/ecosystem/">Ecosystem</a> </div> <details class="toc-inline"> <summary>On this page</summary> <ul> <li class=""><a href="#cutting-through-the-noise-this-isnt-about-ai-magicits-about-speed-asymmetry">Cutting Through the Noise: This Isn’t About AI Magic—It’s About Speed Asymmetry</a></li><li class="d3"><a href="#1-the-collapse-of-attack-costs-and-timelines">1. The Collapse of Attack Costs and Timelines</a></li><li class="d3"><a href="#2-the-end-of-security-through-obscurity">2. The End of “Security Through Obscurity”</a></li><li class="d3"><a href="#3-the-real-crisis-cve-velocity-has-broken-enterprise-patching">3. The Real Crisis: CVE Velocity Has Broken Enterprise Patching</a></li><li class=""><a href="#two-dangerous-blind-spots-in-todays-security-playbook">Two Dangerous Blind Spots in Today’s Security Playbook</a></li><li class="d3"><a href="#blind-spot-1-confusing-securing-ai-with-defending-against-ai">Blind Spot 1: Confusing “Securing AI” with “Defending Against AI”</a></li><li class="d3"><a href="#blind-spot-2-signed-is-no-longer-safe">Blind Spot 2: “Signed” Is No Longer Safe</a></li><li class=""><a href="#designing-for-assume-breach-when-patching-cant-keep-up">Designing for “Assume Breach” When Patching Can’t Keep Up</a></li><li class=""><a href="#the-new-mandate-for-api--ai-gateways">The New Mandate for API &amp; AI Gateways</a></li><li class="d3"><a href="#1-zero-downtime-virtual-patching--attack-surface-hygiene">1. Zero-Downtime Virtual Patching &amp; Attack Surface Hygiene</a></li><li class="d3"><a href="#2-from-signature-verification-to-l7-business-semantic-guardrails">2. From Signature Verification to L7 Business-Semantic Guardrails</a></li><li class="d3"><a href="#3-beyond-binary-allowdeny-async-hold--out-of-band-approval-hitl">3. Beyond Binary Allow/Deny: Async Hold &amp; Out-of-Band Approval (HITL)</a></li><li class="d3"><a href="#4-operationalizing-the-kill-switch-wartime-degradation-profiles">4. Operationalizing the “Kill Switch”: Wartime Degradation Profiles</a></li><li class="d3"><a href="#5-countering-agentic-reconand-governing-enterprise-ai--mcp-traffic">5. Countering Agentic Recon—and Governing Enterprise AI / MCP Traffic</a></li><li class=""><a href="#back-to-fundamentals">Back to Fundamentals</a></li> </ul> </details> </header> <figure class="article-hero"> <img src="/img/blog/ai-speed-attacks-api-gateways.jpg" alt="Architectural illustration of high-speed AI attack trajectories intercepted by a central API gateway inline enforcement layer protecting orderly financial core nodes" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720"> </figure> <p>In December 2026, a wave of AI-assisted cyberattacks hit financial ecosystems across Asia, Europe, and the US—compressing intrusion timelines to hours while AI-driven vulnerability discovery pushed enterprise patching past its breaking point. Here is why “valid signature” no longer means safe, and five deterministic controls API and AI gateways must adopt in 2027.</p>
+<!--truncate-->
+<p>The final two weeks of December 2026 have been a sobering wake-up call for financial infrastructure teams worldwide.</p>
+<p>On December 19, 2026, Payments Network Malaysia (PayNet) and Malaysian banking associations introduced a temporary, precautionary <strong>RM 10,000 per-transaction limit</strong> on select DuitNow and shared-ATM instant transfers, ahead of Malaysia elevating its national cyber threat level to <em>Waspada</em> (Caution) on December 24. On December 27, the Singapore Police Force (SPF) and the Cyber Security Agency of Singapore (CSA) issued a joint advisory (<a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/">AD-2026-021</a>) reporting the use of <strong>Agentic Offensive Frameworks (AOFs)</strong>, particularly ARTEX, in recent data breaches. The advisory also listed CyberStrikeAI as an example of an AOF. In China, police in Shanghai disclosed on December 28 an AI-assisted intrusion into a corporate financial system that triggered over 400 unauthorized transfers exceeding 18 million RMB, prompting ERP vendors to urge clients to pause direct bank-enterprise payment links pending secondary bank-side approval—and sending corporate finance teams back to their offices over the weekend to physically unplug network cables and USB signing tokens.</p>
+<p>Over the past few days, I have heard from CTOs, CISOs, and platform architects at banks, brokerages, and fintechs across multiple regions. Almost everyone is asking the same question: <em>“Are AI-driven attacks simply unstoppable now—and do we need to buy another ‘AI firewall’?”</em></p>
+<p>As an open-source infrastructure maintainer whose work sits in front of financial APIs every day, I want to step past both media panic and vendor marketing. If we misdiagnose what broke in late 2026, we will spend 2027 budgets on the wrong layer of the stack.</p>
+<h2 id="cutting-through-the-noise-this-isnt-about-ai-magicits-about-speed-asymmetry">Cutting Through the Noise: This Isn’t About AI Magic—It’s About Speed Asymmetry</h2>
+<p>The forensic reports from Q4 2026 point to a common problem. <strong>As the cost of running attacks fell, attackers could move faster than defenders could respond.</strong></p>
+<p>From late September to early October 2026, attackers targeted South Korean financial institutions. <a href="https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/">CrowdStrike’s October 7 analysis</a> assessed with moderate confidence that the activity was financially motivated. CrowdStrike did not attribute it to a known group or establish how many people were involved. Researchers found <strong>Claude Code</strong> session histories and configuration files for the open-source penetration testing framework <strong>ARTEX</strong> in publicly accessible directories. The records showed that ARTEX primarily used DeepSeek v4.1-flash, while other Claude Code sessions used GLM-5.3 and Grok 4.6.</p>
+<p>Three forces are rewriting the rules at once:</p>
+<h3 id="1-the-collapse-of-attack-costs-and-timelines">1. The Collapse of Attack Costs and Timelines</h3>
+<p>On December 23, 2026, <a href="https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/">Microsoft Security Research</a> reported that a single CyberStrikeAI installation targeted 25 distinct hostnames belonging to financial institutions worldwide. In just under five days, it made more than 17,000 model calls and consumed nearly 1.6 billion tokens. With nearly 95% of input tokens cached, <strong>Microsoft estimated the inference cost at about $30</strong>. That estimate excluded server and labor costs. The report did not establish whether any of those 25 targets were compromised.</p>
+<p>Meanwhile, intrusion timelines have compressed from weeks to hours:</p>
+<ul>
+<li><a href="https://www.ic3.gov/CSA/2026/261113.pdf">The FBI’s November 13, 2026 advisory</a> reported that in some ARTEX incidents, attackers took <strong>less than three hours</strong> to go from selecting a target to gaining privileged access.</li>
+<li><strong>DARKNAVY (December 2026):</strong> Reported a fastest observed AI system compromise of <strong>4 hours</strong>, and found fewer than <strong>30 substantive human instructions</strong> across a two-week attacker-AI chat log.</li>
+<li><strong>360 Security (December 2026):</strong> Observed traced corporate payment-link campaigns moving from initial reconnaissance to payout-channel verification in roughly <strong>12 hours</strong>.</li>
+</ul>
+<h3 id="2-the-end-of-security-through-obscurity">2. The End of “Security Through Obscurity”</h3>
+<p>Singapore’s SPF and CSA reported on December 27 that attackers used these frameworks to exploit <strong>exposed credentials and secrets, misconfigured systems, and inadequately protected public applications and APIs</strong>.</p>
+<p>For a decade, forgotten staging portals, exposed legacy ERPs, and undocumented shadow APIs survived largely because human attackers had finite bandwidth. Autonomous agents now probe hundreds of targets in parallel, 24/7, eliminating the margin of safety that obscurity once provided.</p>
+<h3 id="3-the-real-crisis-cve-velocity-has-broken-enterprise-patching">3. The Real Crisis: CVE Velocity Has Broken Enterprise Patching</h3>
+<p>Even more consequential than automated exploitation is <strong>the rate at which AI now discovers brand-new vulnerabilities</strong>.</p>
+<p>In the past, a major software component might disclose a handful of CVEs per year. In 2026, even as low-quality AI-generated reports forced some open-source projects to pause bug bounties, maintainers reported a surge in <strong>verified findings and fixes</strong> across critical software.</p>
+<ul>
+<li><strong>Browsers:</strong> <a href="https://www.firefox.com/en-US/blog/ai-security-zero-day-vulnerabilities/">Firefox 150 fixed 271 vulnerabilities</a> that Mozilla found while evaluating Claude Mythos Preview. In October, Mozilla reported that across its entire security program in 2026, it was finding and fixing roughly eight times as many bugs as in 2025. In a separate test described in <a href="https://openai.com/business/customer-stories/mozilla-firefox-security/">OpenAI’s December 11 case study</a>, Mozilla found <strong>146 Firefox bugs in about three weeks</strong>, including 17 high-severity issues.</li>
+<li><strong>OS Kernels &amp; Core Libraries:</strong> OpenSSL patched <strong>12 AI-discovered CVEs</strong> in early 2026; Anthropic’s public coordinated-disclosure dashboard logged <strong>1,424 upstream-patched vulnerabilities and 910 assigned CVEs/GHSAs</strong> by early December; OpenAI reported in November that its Linux kernel scan dynamically reproduced over a thousand flaws; and total global CVEs published in 2026 crossed <strong>100,000</strong> by mid-November.</li>
+</ul>
+<p>The core battleground is now <strong>speed</strong>:</p>
+<ul>
+<li><strong>Attackers</strong> can uncover flaws in peripheral tools or core dependencies <em>earlier</em> and at near-zero marginal cost. As CrowdStrike’s Head of Counter-Adversary Operations Adam Meyers told the <em>Financial Times</em> in December 2026, companies that once had <strong>30 days</strong> to patch before exploitation now often have <strong>less than one day</strong>.</li>
+<li><strong>Defenders</strong> inside banks and brokerages manage hundreds of internal services, open-source libraries, and closed-source vendor systems. Under regulated financial change controls—testing, regression, approvals, and staged rollouts—<strong>continuously patching dozens of CVEs every month is physically and organizationally untenable.</strong> Patch too slowly and automated exploiters win; rush changes too fast and systems break—a risk JPMorgan Chase CEO Jamie Dimon highlighted in December 2026 after a failed November software update disrupted banking services, warning that making system changes at 10x the previous pace could, all else being equal, produce 10x as many errors.</li>
+</ul>
+<p>The legacy steady state of <em>“wait for a CVE → wait for a patch → schedule a release”</em> has broken down.</p>
+<h2 id="two-dangerous-blind-spots-in-todays-security-playbook">Two Dangerous Blind Spots in Today’s Security Playbook</h2>
+<h3 id="blind-spot-1-confusing-securing-ai-with-defending-against-ai">Blind Spot 1: Confusing “Securing AI” with “Defending Against AI”</h3>
+<p>Throughout 2026, much of the security market conflated two distinct challenges under the label “AI security”:</p>
+<ol>
+<li><strong>Securing your AI:</strong> preventing prompt injection, blocking employees from pasting secrets into external LLMs, and adding guardrails around internal models.</li>
+<li><strong>Defending against AI-powered attackers:</strong> stopping automated agents from discovering and exploiting vulnerabilities across your traditional applications, ERPs, and APIs at machine speed.</li>
+</ol>
+<p>The financial losses making headlines in December 2026 overwhelmingly stem from <strong>Category 2</strong>. Even the best prompt firewall will not stop an autonomous framework from breaching an exposed corporate ERP or an unpatched legacy API.</p>
+<h3 id="blind-spot-2-signed-is-no-longer-safe">Blind Spot 2: “Signed” Is No Longer Safe</h3>
+<p>On December 30, 2026, the <a href="https://imgs.news.cn/fortune/20261230/d38e6d0ab9014a25b9bd16e97b60b4ee/c.html">Payment &amp; Clearing Association of China told Xinhua</a> that payment institutions were not connected to the direct payment channel between businesses and their banks. Its preliminary review found that sporadic attacks mainly affected businesses’ own financial systems. Separately, <a href="https://www.thepaper.cn/newsDetail_forward_34810879">a banker in southern China told The Paper</a> that the incidents involved third-party service providers and that financial institutions’ own systems had not been breached.</p>
+<p>Suppose a company approves a transfer to a supplier. If a compromised finance system changes the payee before automatically signing the instruction, all three checks at the bank could still pass.</p>
+<ul>
+<li>The TLS connection is valid.</li>
+<li>The client certificate and digital signature pass verification.</li>
+<li>The payment order matches the API schema.</li>
+</ul>
+<p><strong>These checks cannot establish that the company approved the payee named in the signed order.</strong> That requires an independent way to <a href="https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html">confirm key transaction details</a>, including the payee and amount.</p>
+<h2 id="designing-for-assume-breach-when-patching-cant-keep-up">Designing for “Assume Breach” When Patching Can’t Keep Up</h2>
+<p>As infrastructure engineers, we have to face a hard reality: <strong>when AI finds and weaponizes vulnerabilities faster than regulated enterprises can test and ship updates, no perimeter or patching cadence will keep every peripheral system bug-free.</strong></p>
+<p>Resilient architecture in 2027 must start from <strong>Assume Breach</strong>: <em>even if an unpatched peripheral system, vendor integration, or dependency is compromised right now, the attacker still cannot drain the vault.</em></p>
+<p>That requires three structural shifts:</p>
+<ol>
+<li><strong>Eliminate unattended blind signing and cap the blast radius:</strong> Separate high-value treasury accounts (no automated direct links) from daily operational sub-accounts with hard balance ceilings, and enforce allowlists, caps, and time-window locks on the <em>receiving</em> institution’s side.</li>
+<li><strong>Shrink public exposure and standing credentials:</strong> Pull ERPs, admin consoles, and internal APIs off the public internet behind zero-trust access and mTLS; replace long-lived static keys with short-lived, narrowly scoped credentials.</li>
+<li><strong>Bridge the speed gap with an inline runtime enforcement plane:</strong> Passive SIEM alerts arrive hours too late, and patching dozens of backend services takes weeks. Organizations need a deterministic <strong>inline execution layer</strong> sitting directly on the critical path of API and AI traffic—able to enforce controls and contain threats in seconds without modifying legacy backend code.</li>
+</ol>
+<h2 id="the-new-mandate-for-api--ai-gateways">The New Mandate for API &amp; AI Gateways</h2>
+<p>For a decade, API gateways like <a href="/">Apache APISIX</a> have been valued for high-throughput routing, load balancing, JWT/mTLS authentication, <a href="/docs/apisix/plugins/limit-req/">rate limiting</a>, and observability.</p>
+<p>In an era of machine-speed attacks, <strong>the gateway occupies the single most strategic chokepoint in the architecture</strong>:</p>
+<ul>
+<li>The gateway sits <strong>inline</strong>, where it can inspect, block, or rewrite a request before it reaches the upstream service.</li>
+<li>Unlike backend code releases, gateway policies reload <strong>hot with zero downtime</strong>, bridging the gap between AI-paced threats and enterprise-paced release cycles.</li>
+</ul>
+<p>Looking into 2027, API gateways and <a href="/ai-gateway/">AI gateways</a> supporting financial and critical-infrastructure workloads must evolve along five concrete engineering dimensions:</p>
+<h3 id="1-zero-downtime-virtual-patching--attack-surface-hygiene">1. Zero-Downtime Virtual Patching &amp; Attack Surface Hygiene</h3>
+<p>When dozens of CVEs drop every month and core backends cannot be rebooted daily, the gateway becomes the organization’s shock absorber:</p>
+<ul>
+<li><strong>Hot-reloaded virtual patches:</strong> When a critical flaw hits an upstream framework or middleware component, operators can deploy targeted parameter-validation or route-isolation rules at the gateway in minutes—blocking known exploit paths immediately and buying engineering teams time for safe, orderly upgrades.</li>
+<li><strong>Live traffic-driven API discovery:</strong> Continuously uncover undocumented shadow APIs, forgotten legacy endpoints, and accidental secret/PII leakage directly from production traffic. Retiring an unused endpoint beats patching it forever.</li>
+<li><strong>Crypto-agility at the edge:</strong> Following the December 2026 joint call by Anthropic, OpenAI, and major technology providers to accelerate migration to post-quantum cryptography (PQC), terminating hybrid PQC TLS at the gateway shields hundreds of legacy backend services from invasive rewrites.</li>
+</ul>
+<h3 id="2-from-signature-verification-to-l7-business-semantic-guardrails">2. From Signature Verification to L7 Business-Semantic Guardrails</h3>
+<p>If we cannot assume every upstream ERP or partner server is free of 0-days, verifying a header signature is no longer enough. For high-risk write endpoints—transfers, beneficiary updates, trading instructions, bulk exports—gateways need deterministic, high-performance <strong>L7 payload policy enforcement</strong>:</p>
+<ul>
+<li>Beneficiary/target allowlists enforced on the receiving gateway;</li>
+<li>Per-request limits paired with <strong>sliding-window cumulative amount and frequency circuit breakers</strong> per account, merchant, or agent;</li>
+<li><strong>Time-window locks</strong> that automatically tighten caps or block unfamiliar beneficiaries during off-hours, weekends, and holidays.</li>
+</ul>
+<p>These rules can limit losses. A payment to an allowlisted recipient can still fall within the spending limit and lack the payer’s approval. Measure the latency of policy checks under representative load, especially when multiple gateway instances share counters.</p>
+<h3 id="3-beyond-binary-allowdeny-async-hold--out-of-band-approval-hitl">3. Beyond Binary Allow/Deny: Async Hold &amp; Out-of-Band Approval (HITL)</h3>
+<p>In financial systems, a blunt <code>403 Forbidden</code> risks breaking legitimate business operations, while blind <code>200 OK</code> risks catastrophic loss. Gateways must evolve beyond binary allow/deny to natively support <strong>Hold &amp; Challenge workflows</strong>: when a valid-looking instruction crosses a risk threshold (unfamiliar payee, unusual hour, cumulative velocity spike), the gateway holds execution and invokes an out-of-band approval webhook to an isolated verification channel before releasing the request upstream.</p>
+<h3 id="4-operationalizing-the-kill-switch-wartime-degradation-profiles">4. Operationalizing the “Kill Switch”: Wartime Degradation Profiles</h3>
+<p>Weekend cable-pulling and nationwide flat transfer caps happen because institutions lack granular emergency controls. Gateways are uniquely positioned to provide pre-configured <strong>Wartime Security Profiles</strong>: with one operational switch propagating across the entire data plane in seconds, a CISO can tighten transaction limits, restrict writes to allowlisted counterparties, isolate a vulnerable endpoint, or freeze a compromised partner channel while keeping read-only and core customer services online.</p>
+<h3 id="5-countering-agentic-reconand-governing-enterprise-ai--mcp-traffic">5. Countering Agentic Recon—and Governing Enterprise AI / MCP Traffic</h3>
+<ul>
+<li><strong>Defending against automated recon:</strong> Simple per-IP rate limiting fails against proxy-rotating AI agents running slow, persistent probes. Gateways need cross-IP behavioral detection for parameter fuzzing and 404/403 enumeration sequences—and the option to engage <strong>AI tarpits</strong> or deceptive responses that burn an attacker’s context window and token budget.</li>
+<li><strong>Governing internal AI agents &amp; MCP:</strong> While late 2026 highlighted external attackers using AI, 2027 will also bring enterprises wiring autonomous agents into finance, trading, and customer systems via <a href="/learning-center/mcp-protocol-ai-gateway/">MCP and AI gateways</a>. A compromised or prompt-injected agent combines privileged credentials with machine-speed execution. The gateway must serve as the zero-trust control plane for every tool call: keeping real secrets isolated behind the gateway, minting short-lived, least-privilege tokens bound to the originating human user (on-behalf-of), enforcing parameter-level guardrails, and exposing low-latency hooks to integrate with existing fraud and risk engines.</li>
+</ul>
+<h2 id="back-to-fundamentals">Back to Fundamentals</h2>
+<p>Every wave of technological disruption triggers a cycle of security hype before engineering fundamentals reassert themselves.</p>
+<p>AI has not invalidated the principles of resilient systems design—it has pushed vulnerability discovery and exploitation to a velocity that traditional patching cycles can never match. In that world, security can no longer mean pretending every line of peripheral code will stay bug-free. It means placing <strong>clear, deterministic, instantaneously enforceable boundaries</strong> between peripheral systems and the assets you cannot afford to lose.</p>
+<p>Since day one, Apache APISIX has operated at the critical traffic entry points of banks, payment networks, brokerages, and cloud-native enterprises worldwide. Evolving high-performance, dynamically extensible gateways into a <strong>deterministic runtime enforcement layer</strong> for both traditional APIs and AI/Agent traffic is one of the most important architectural challenges ahead of our community in 2027.</p>
+<p>If you are working through these challenges on the front lines, join the discussion in the <a href="https://github.com/apache/apisix">Apache APISIX GitHub community</a> and our mailing lists. Beating machine-speed threats will not come from a single black-box appliance—it will come from raising the baseline of the open infrastructure we all rely on.</p>  <footer class="article-footer"> <a class="cta-link" href="/blog/">
+← All posts </a> </footer> <nav class="post-nav" aria-label="More posts"> <a class="post-nav-card" href="/blog/2026/12/31/2026-dec-monthly-report/"> <span class="post-nav-label">← Newer post</span> <span class="post-nav-title">2026 Monthly Report (December 01 - December 31)</span> </a> <a class="post-nav-card older" href="/blog/2026/12/13/ai-gateway-opentelemetry-tracing/"> <span class="post-nav-label">Older post →</span> <span class="post-nav-title">AI Gateway Tracing with OpenTelemetry</span> </a> </nav> </article> <nav class="toc" aria-label="On this page"> <p class="side-title">On this page</p> <ul> <li class=""><a href="#cutting-through-the-noise-this-isnt-about-ai-magicits-about-speed-asymmetry">Cutting Through the Noise: This Isn’t About AI Magic—It’s About Speed Asymmetry</a></li><li class="d3"><a href="#1-the-collapse-of-attack-costs-and-timelines">1. The Collapse of Attack Costs and Timelines</a></li><li class="d3"><a href="#2-the-end-of-security-through-obscurity">2. The End of “Security Through Obscurity”</a></li><li class="d3"><a href="#3-the-real-crisis-cve-velocity-has-broken-enterprise-patching">3. The Real Crisis: CVE Velocity Has Broken Enterprise Patching</a></li><li class=""><a href="#two-dangerous-blind-spots-in-todays-security-playbook">Two Dangerous Blind Spots in Today’s Security Playbook</a></li><li class="d3"><a href="#blind-spot-1-confusing-securing-ai-with-defending-against-ai">Blind Spot 1: Confusing “Securing AI” with “Defending Against AI”</a></li><li class="d3"><a href="#blind-spot-2-signed-is-no-longer-safe">Blind Spot 2: “Signed” Is No Longer Safe</a></li><li class=""><a href="#designing-for-assume-breach-when-patching-cant-keep-up">Designing for “Assume Breach” When Patching Can’t Keep Up</a></li><li class=""><a href="#the-new-mandate-for-api--ai-gateways">The New Mandate for API &amp; AI Gateways</a></li><li class="d3"><a href="#1-zero-downtime-virtual-patching--attack-surface-hygiene">1. Zero-Downtime Virtual Patching &amp; Attack Surface Hygiene</a></li><li class="d3"><a href="#2-from-signature-verification-to-l7-business-semantic-guardrails">2. From Signature Verification to L7 Business-Semantic Guardrails</a></li><li class="d3"><a href="#3-beyond-binary-allowdeny-async-hold--out-of-band-approval-hitl">3. Beyond Binary Allow/Deny: Async Hold &amp; Out-of-Band Approval (HITL)</a></li><li class="d3"><a href="#4-operationalizing-the-kill-switch-wartime-degradation-profiles">4. Operationalizing the “Kill Switch”: Wartime Degradation Profiles</a></li><li class="d3"><a href="#5-countering-agentic-reconand-governing-enterprise-ai--mcp-traffic">5. Countering Agentic Recon—and Governing Enterprise AI / MCP Traffic</a></li><li class=""><a href="#back-to-fundamentals">Back to Fundamentals</a></li> </ul> </nav> </div> <div class="container"> <section class="related-posts" aria-label="Related articles"> <h2>Related articles</h2> <div class="post-list"> <a class="post-card" href="/blog/2026/12/13/ai-gateway-opentelemetry-tracing/"> <img class="cover" src="/img/ai-gateway/jaeger-chat.png" alt="" loading="lazy" decoding="async" width="640" height="360"> <div class="body"> <h3>AI Gateway Tracing with OpenTelemetry</h3> <p class="desc">Trace an AI Gateway request in Apache APISIX. Use Prometheus to find a slow chat route, then look up one request in Jaeger with a W3C trace ID.</p> <p class="meta">Dec 13, 2026</p> </div> </a><a class="post-card" href="/blog/2026/12/05/post-quantum-cryptography-in-apache-apisix/"> <div class="cover cover-fallback" aria-hidden="true"> <img src="/img/logo2.svg" alt="" width="64" height="64" loading="lazy"> <span>Ecosystem</span> </div> <div class="body"> <h3>API Gateway Post-Quantum TLS: X25519MLKEM768</h3> <p class="desc">Apache APISIX 3.20.0+ brings hybrid post-quantum TLS 1.3 (X25519MLKEM768) to the API gateway via OpenSSL 3.5.9. Verify, log, and roll out safely.</p> <p class="meta">Dec 5, 2026 · Ming Wen</p> </div> </a><a class="post-card" href="/blog/2026/08/28/debugging-apisix-throughput-regression/"> <div class="cover cover-fallback" aria-hidden="true"> <img src="/img/logo2.svg" alt="" width="64" height="64" loading="lazy"> <span>Ecosystem</span> </div> <div class="body"> <h3>APISIX Throughput Regression: Beyond the Flame Graph</h3> <p class="desc">An APISIX throughput regression showed why the widest flame-graph path did not explain the full throughput drop—and how CPU data, call stacks, LuaJIT events, and paired A/B tests exposed costs that hotspot ranking missed.</p> <p class="meta">Aug 28, 2026 · Xin Rong</p> </div> </a> </div> </section> </div> </main><div class="announcement" data-astro-cid-3ef6ksr2="">
+🤔 Introducing APISIX AI Gateway<span class="ann-detail" data-astro-cid-3ef6ksr2=""> – Built for LLMs and AI workloads</span>. <a href="/ai-gateway/" data-astro-cid-3ef6ksr2="">Learn More</a> </div> <footer class="site-footer"> <div class="container"> <div class="footer-cols"><div>
+      <a class="logo" href="/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+      <p>
+        An open source project of the Apache Software Foundation.
+      </p>
+    </div> <div> <p class="footer-title">ASF</p> <ul> <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li> </ul> </div><div> <p class="footer-title">Community</p> <ul> <li><a href="https://github.com/apache/apisix">GitHub</a></li><li><a href="https://apisix.apache.org/docs/general/join/#join-the-slack-channel">Slack</a></li><li><a href="https://twitter.com/ApacheAPISIX">Twitter</a></li><li><a href="https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g">YouTube</a></li> </ul> </div><div> <p class="footer-title">Resources</p> <ul> <li><a href="/blog/">Blog</a></li><li><a href="/learning-center/">Learning Center</a></li><li><a href="/comparisons/">Comparisons</a></li><li><a href="/integrations/">Integrations</a></li><li><a href="/cookbooks/">Cookbooks</a></li><li><a href="/docs/general/events/">Events</a></li><li><a href="/blog/tags/case-studies/">Case Studies</a></li> </ul> </div><div> <p class="footer-title">More</p> <ul> <li><a href="/plugins/">Plugin Hub</a></li><li><a href="/downloads/">Downloads</a></li><li><a href="/team/">Team</a></li><li><a href="/contribute/">Contribute</a></li> </ul> </div> <div>
+      <p class="footer-title">Documentation</p>
+      <ul>
+        <li><a href="/docs/apisix/getting-started/README/">Apache APISIX®</a></li>
+        <li><a href="/docs/ingress-controller/overview/">Ingress Controller</a></li>
+      </ul>
+    </div></div> <p class="footer-legal">Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation.</p> </div> </footer> </body></html>

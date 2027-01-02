@@ -1,0 +1,1311 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+8:"static/chunks/345-f7d5e45af562f4b6.js"
+9:"static/chunks/215-db5032698b9fbc81.js"
+a:"static/chunks/126-7fb0ba6aafa85f00.js"
+b:"static/chunks/app/%5B...path%5D/page-18e9867ea5fe1d20.js"
+c:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Providers"]
+10:I[8765,["345","$8","215","$9","126","$a","180","$b"],"LayoutBody"]
+19:"ViewportBoundary"
+1a:I[484,[],"$19"]
+1b:"MetadataBoundary"
+1c:I[484,[],"$1b"]
+1d:"$Sreact.suspense"
+1e:I[6869,[],"IconMark"]
+:HL["/_next/static/css/24ad36ec4aa6bf26.css","style"]
+:HL["/_next/static/css/94e7c9a8a5cd4a1e.css","style"]
+5:X
+5:C
+6:X
+d:T43f,/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L10",null,{"tree":{"name":"APISIX","children":[{"type":"folder","name":"快速入门","children":[{"type":"page","name":"入门指南","url":"/zh/docs/apisix/getting-started/README"},{"type":"page","name":"配置路由","url":"/zh/docs/apisix/getting-started/configure-routes"},{"type":"page","name":"负载均衡","url":"/zh/docs/apisix/getting-started/load-balancing"},{"type":"page","name":"密钥验证","url":"/zh/docs/apisix/getting-started/key-authentication"},{"type":"page","name":"限速","url":"/zh/docs/apisix/getting-started/rate-limiting"}]},{"type":"page","name":"APISIX 安装指南","url":"/zh/docs/apisix/installation-guide"},{"type":"page","name":"软件架构","url":"/zh/docs/apisix/architecture-design/apisix"},{"type":"folder","name":"教程","children":[{"type":"page","name":"发布 API","url":"/zh/docs/apisix/tutorials/expose-api"},{"type":"page","name":"Proxy LocalAI APIs with Apache APISIX","url":"/zh/docs/apisix/tutorials/proxy-localai"},{"type":"page","name":"保护 API","url":"/zh/docs/apisix/tutorials/protect-api"},{"type":"folder","name":"可观测性","children":[{"type":"page","name":"监控 API","url":"/zh/docs/apisix/tutorials/observe-your-api"},{"type":"page","name":"健康检查","url":"/zh/docs/apisix/tutorials/health-check"},{"type":"page","name":"Monitor API Health Check with Prometheus","url":"/zh/docs/apisix/tutorials/monitor-api-health-check"}]},{"type":"page","name":"管理 API 消费者","url":"/zh/docs/apisix/tutorials/manage-api-consumers"},{"type":"page","name":"API 响应缓存","url":"/zh/docs/apisix/tutorials/cache-api-responses"},{"type":"page","name":"Add multiple API versions","url":"/zh/docs/apisix/tutorials/add-multiple-api-versions"},{"type":"page","name":"配置客户端与 APISIX 之间的双向认证（mTLS）","url":"/zh/docs/apisix/tutorials/client-to-apisix-mtls"},{"type":"page","name":"WebSocket Authentication","url":"/zh/docs/apisix/tutorials/websocket-authentication"},{"type":"page","name":"Set Up SSO with Keycloak (OIDC)","url":"/zh/docs/apisix/tutorials/keycloak-oidc"}]},{"type":"folder","name":"核心概念","children":[{"type":"page","name":"API Gateway","url":"/zh/docs/apisix/terminology/api-gateway"},{"type":"page","name":"Consumer","url":"/zh/docs/apisix/terminology/consumer"},{"type":"page","name":"Consumer Groups","url":"/zh/docs/apisix/terminology/consumer-group"},{"type":"page","name":"Credential","url":"/zh/docs/apisix/terminology/credential"},{"type":"page","name":"Global rules","url":"/zh/docs/apisix/terminology/global-rule"},{"type":"page","name":"Plugin","url":"/zh/docs/apisix/terminology/plugin"},{"type":"page","name":"Plugin Config","url":"/zh/docs/apisix/terminology/plugin-config"},{"type":"page","name":"Plugin Metadata","url":"/zh/docs/apisix/terminology/plugin-metadata"},{"type":"page","name":"Route","url":"/zh/docs/apisix/terminology/route"},{"type":"page","name":"Router","url":"/zh/docs/apisix/terminology/router"},{"type":"page","name":"Script","url":"/zh/docs/apisix/terminology/script"},{"type":"page","name":"Service","url":"/zh/docs/apisix/terminology/service"},{"type":"page","name":"Upstream","url":"/zh/docs/apisix/terminology/upstream"},{"type":"page","name":"Secret","url":"/zh/docs/apisix/terminology/secret"}]},{"type":"folder","name":"插件","children":[{"type":"folder","name":"AI","children":[{"type":"page","name":"ai-proxy","url":"/zh/docs/apisix/plugins/ai-proxy"},{"type":"page","name":"ai-proxy-multi","url":"/zh/docs/apisix/plugins/ai-proxy-multi"},{"type":"page","name":"ai-cache","url":"/zh/docs/apisix/plugins/ai-cache"},{"type":"page","name":"ai-rate-limiting","url":"/zh/docs/apisix/plugins/ai-rate-limiting"},{"type":"page","name":"ai-prompt-guard","url":"/zh/docs/apisix/plugins/ai-prompt-guard"},{"type":"page","name":"ai-aws-content-moderation","url":"/zh/docs/apisix/plugins/ai-aws-content-moderation"},{"type":"page","name":"ai-aliyun-content-moderation","url":"/zh/docs/apisix/plugins/ai-aliyun-content-moderation"},{"type":"page","name":"ai-lakera-guard","url":"/zh/docs/apisix/plugins/ai-lakera-guard"},{"type":"page","name":"ai-prompt-decorator","url":"/zh/docs/apisix/plugins/ai-prompt-decorator"},{"type":"page","name":"ai-prompt-template","url":"/zh/docs/apisix/plugins/ai-prompt-template"},{"type":"page","name":"ai-rag","url":"/zh/docs/apisix/plugins/ai-rag"},{"type":"page","name":"ai-request-rewrite","url":"/zh/docs/apisix/plugins/ai-request-rewrite"}]},{"type":"folder","name":"通用","children":[{"type":"page","name":"batch-requests","url":"/zh/docs/apisix/plugins/batch-requests"},{"type":"page","name":"redirect","url":"/zh/docs/apisix/plugins/redirect"},{"type":"page","name":"echo","url":"/zh/docs/apisix/plugins/echo"},{"type":"page","name":"gzip","url":"/zh/docs/apisix/plugins/gzip"},{"type":"page","name":"brotli","url":"/zh/docs/apisix/plugins/brotli"},{"type":"page","name":"real-ip","url":"/zh/docs/apisix/plugins/real-ip"},{"type":"page","name":"server-info","url":"/zh/docs/apisix/plugins/server-info"},{"type":"page","name":"ext-plugin-pre-req","url":"/zh/docs/apisix/plugins/ext-plugin-pre-req"},{"type":"page","name":"ext-plugin-post-req","url":"/zh/docs/apisix/plugins/ext-plugin-post-req"},{"type":"page","name":"ext-plugin-post-resp","url":"/zh/docs/apisix/plugins/ext-plugin-post-resp"},{"type":"page","name":"inspect","url":"/zh/docs/apisix/plugins/inspect"},{"type":"page","name":"ocsp-stapling","url":"/zh/docs/apisix/plugins/ocsp-stapling"}]},{"type":"folder","name":"请求与响应转换","children":[{"type":"page","name":"response-rewrite","url":"/zh/docs/apisix/plugins/response-rewrite"},{"type":"page","name":"error-page","url":"/zh/docs/apisix/plugins/error-page"},{"type":"page","name":"proxy-rewrite","url":"/zh/docs/apisix/plugins/proxy-rewrite"},{"type":"page","name":"grpc-transcode","url":"/zh/docs/apisix/plugins/grpc-transcode"},{"type":"page","name":"grpc-web","url":"/zh/docs/apisix/plugins/grpc-web"},{"type":"page","name":"fault-injection","url":"/zh/docs/apisix/plugins/fault-injection"},{"type":"page","name":"mocking","url":"/zh/docs/apisix/plugins/mocking"},{"type":"page","name":"degraphql","url":"/zh/docs/apisix/plugins/degraphql"},{"type":"page","name":"body-transformer","url":"/zh/docs/apisix/plugins/body-transformer"},{"type":"page","name":"request-decompress","url":"/zh/docs/apisix/plugins/request-decompress"},{"type":"page","name":"attach-consumer-label","url":"/zh/docs/apisix/plugins/attach-consumer-label"},{"type":"page","name":"exit-transformer","url":"/zh/docs/apisix/plugins/exit-transformer"}]},{"type":"folder","name":"身份认证","children":[{"type":"page","name":"key-auth","url":"/zh/docs/apisix/plugins/key-auth"},{"type":"page","name":"jwt-auth","url":"/zh/docs/apisix/plugins/jwt-auth"},{"type":"page","name":"jwe-decrypt","url":"/zh/docs/apisix/plugins/jwe-decrypt"},{"type":"page","name":"basic-auth","url":"/zh/docs/apisix/plugins/basic-auth"},{"type":"page","name":"authz-keycloak","url":"/zh/docs/apisix/plugins/authz-keycloak"},{"type":"page","name":"authz-casdoor","url":"/zh/docs/apisix/plugins/authz-casdoor"},{"type":"page","name":"wolf-rbac","url":"/zh/docs/apisix/plugins/wolf-rbac"},{"type":"page","name":"openid-connect","url":"/zh/docs/apisix/plugins/openid-connect"},{"type":"page","name":"cas-auth","url":"/zh/docs/apisix/plugins/cas-auth"},{"type":"page","name":"dingtalk-auth","url":"/zh/docs/apisix/plugins/dingtalk-auth"},{"type":"page","name":"feishu-auth","url":"/zh/docs/apisix/plugins/feishu-auth"},{"type":"page","name":"hmac-auth","url":"/zh/docs/apisix/plugins/hmac-auth"},{"type":"page","name":"生成 HMAC 签名示例","url":"/zh/docs/apisix/examples/plugins-hmac-auth-generate-signature"},{"type":"page","name":"authz-casbin","url":"/zh/docs/apisix/plugins/authz-casbin"},{"type":"page","name":"ldap-auth","url":"/zh/docs/apisix/plugins/ldap-auth"},{"type":"page","name":"ldap-auth-advanced","url":"/zh/docs/apisix/plugins/ldap-auth-advanced"},{"type":"page","name":"opa","url":"/zh/docs/apisix/plugins/opa"},{"type":"page","name":"forward-auth","url":"/zh/docs/apisix/plugins/forward-auth"},{"type":"page","name":"multi-auth","url":"/zh/docs/apisix/plugins/multi-auth"},{"type":"page","name":"saml-auth","url":"/zh/docs/apisix/plugins/saml-auth"}]},{"type":"folder","name":"安全","children":[{"type":"page","name":"cors","url":"/zh/docs/apisix/plugins/cors"},{"type":"page","name":"uri-blocker","url":"/zh/docs/apisix/plugins/uri-blocker"},{"type":"page","name":"ip-restriction","url":"/zh/docs/apisix/plugins/ip-restriction"},{"type":"page","name":"ua-restriction","url":"/zh/docs/apisix/plugins/ua-restriction"},{"type":"page","name":"referer-restriction","url":"/zh/docs/apisix/plugins/referer-restriction"},{"type":"page","name":"consumer-restriction","url":"/zh/docs/apisix/plugins/consumer-restriction"},{"type":"page","name":"acl","url":"/zh/docs/apisix/plugins/acl"},{"type":"page","name":"csrf","url":"/zh/docs/apisix/plugins/csrf"},{"type":"page","name":"public-api","url":"/zh/docs/apisix/plugins/public-api"},{"type":"page","name":"gm","url":"/zh/docs/apisix/plugins/gm"},{"type":"page","name":"chaitin-waf","url":"/zh/docs/apisix/plugins/chaitin-waf"},{"type":"page","name":"data-mask","url":"/zh/docs/apisix/plugins/data-mask"}]},{"type":"folder","name":"流量控制","children":[{"type":"page","name":"limit-req","url":"/zh/docs/apisix/plugins/limit-req"},{"type":"page","name":"limit-conn","url":"/zh/docs/apisix/plugins/limit-conn"},{"type":"page","name":"limit-count","url":"/zh/docs/apisix/plugins/limit-count"},{"type":"page","name":"graphql-limit-count","url":"/zh/docs/apisix/plugins/graphql-limit-count"},{"type":"page","name":"proxy-cache","url":"/zh/docs/apisix/plugins/proxy-cache"},{"type":"page","name":"graphql-proxy-cache","url":"/zh/docs/apisix/plugins/graphql-proxy-cache"},{"type":"page","name":"request-validation","url":"/zh/docs/apisix/plugins/request-validation"},{"type":"page","name":"oas-validator","url":"/zh/docs/apisix/plugins/oas-validator"},{"type":"page","name":"proxy-mirror","url":"/zh/docs/apisix/plugins/proxy-mirror"},{"type":"page","name":"api-breaker","url":"/zh/docs/apisix/plugins/api-breaker"},{"type":"page","name":"traffic-split","url":"/zh/docs/apisix/plugins/traffic-split"},{"type":"page","name":"traffic-label","url":"/zh/docs/apisix/plugins/traffic-label"},{"type":"page","name":"request-id","url":"/zh/docs/apisix/plugins/request-id"},{"type":"page","name":"proxy-control","url":"/zh/docs/apisix/plugins/proxy-control"},{"type":"page","name":"proxy-buffering","url":"/zh/docs/apisix/plugins/proxy-buffering"},{"type":"page","name":"client-control","url":"/zh/docs/apisix/plugins/client-control"},{"type":"page","name":"workflow","url":"/zh/docs/apisix/plugins/workflow"}]},{"type":"folder","name":"可观测性","children":[{"type":"folder","name":"链路追踪","children":[{"type":"page","name":"zipkin","url":"/zh/docs/apisix/plugins/zipkin"},{"type":"page","name":"skywalking","url":"/zh/docs/apisix/plugins/skywalking"},{"type":"page","name":"opentelemetry","url":"/zh/docs/apisix/plugins/opentelemetry"}]},{"type":"folder","name":"指标","children":[{"type":"page","name":"prometheus","url":"/zh/docs/apisix/plugins/prometheus"},{"type":"page","name":"node-status","url":"/zh/docs/apisix/plugins/node-status"},{"type":"page","name":"datadog","url":"/zh/docs/apisix/plugins/datadog"}]},{"type":"folder","name":"日志","children":[{"type":"page","name":"http-logger","url":"/zh/docs/apisix/plugins/http-logger"},{"type":"page","name":"skywalking-logger","url":"/zh/docs/apisix/plugins/skywalking-logger"},{"type":"page","name":"tcp-logger","url":"/zh/docs/apisix/plugins/tcp-logger"},{"type":"page","name":"kafka-logger","url":"/zh/docs/apisix/plugins/kafka-logger"},{"type":"page","name":"rocketmq-logger","url":"/zh/docs/apisix/plugins/rocketmq-logger"},{"type":"page","name":"udp-logger","url":"/zh/docs/apisix/plugins/udp-logger"},{"type":"page","name":"clickhouse-logger","url":"/zh/docs/apisix/plugins/clickhouse-logger"},{"type":"page","name":"syslog","url":"/zh/docs/apisix/plugins/syslog"},{"type":"page","name":"log-rotate","url":"/zh/docs/apisix/plugins/log-rotate"},{"type":"page","name":"error-log-logger","url":"/zh/docs/apisix/plugins/error-log-logger"},{"type":"page","name":"sls-logger","url":"/zh/docs/apisix/plugins/sls-logger"},{"type":"page","name":"google-cloud-logging","url":"/zh/docs/apisix/plugins/google-cloud-logging"},{"type":"page","name":"splunk-hec-logging","url":"/zh/docs/apisix/plugins/splunk-hec-logging"},{"type":"page","name":"file-logger","url":"/zh/docs/apisix/plugins/file-logger"},{"type":"page","name":"loggly","url":"/zh/docs/apisix/plugins/loggly"},{"type":"page","name":"elasticsearch-logger","url":"/zh/docs/apisix/plugins/elasticsearch-logger"},{"type":"page","name":"tencent-cloud-cls","url":"/zh/docs/apisix/plugins/tencent-cloud-cls"},{"type":"page","name":"loki-logger","url":"/zh/docs/apisix/plugins/loki-logger"},{"type":"page","name":"lago","url":"/zh/docs/apisix/plugins/lago"}]}]},{"type":"folder","name":"无服务器计算","children":[{"type":"page","name":"serverless","url":"/zh/docs/apisix/plugins/serverless"},{"type":"page","name":"azure-functions","url":"/zh/docs/apisix/plugins/azure-functions"},{"type":"page","name":"openwhisk","url":"/zh/docs/apisix/plugins/openwhisk"},{"type":"page","name":"aws-lambda","url":"/zh/docs/apisix/plugins/aws-lambda"},{"type":"page","name":"openfunction","url":"/zh/docs/apisix/plugins/openfunction"}]},{"type":"folder","name":"其他协议","children":[{"type":"page","name":"dubbo-proxy","url":"/zh/docs/apisix/plugins/dubbo-proxy"},{"type":"page","name":"mqtt-proxy","url":"/zh/docs/apisix/plugins/mqtt-proxy"},{"type":"page","name":"kafka-proxy","url":"/zh/docs/apisix/plugins/kafka-proxy"},{"type":"page","name":"websocket-proxy","url":"/zh/docs/apisix/plugins/websocket-proxy"},{"type":"page","name":"http-dubbo","url":"/zh/docs/apisix/plugins/http-dubbo"},{"type":"page","name":"openapi-to-mcp","url":"/zh/docs/apisix/plugins/openapi-to-mcp"}]}]},{"type":"folder","name":"API 参考","children":[{"type":"page","name":"Admin API","url":"/zh/docs/apisix/admin-api"},{"type":"page","name":"Control API","url":"/zh/docs/apisix/control-api"},{"type":"page","name":"Status API","url":"/zh/docs/apisix/status-api"}]},{"type":"page","name":"Apache APISIX Dashboard","url":"/zh/docs/apisix/dashboard"},{"type":"folder","name":"开发指南","children":[{"type":"page","name":"Build development environment with Dev Containers","url":"/zh/docs/apisix/build-apisix-dev-environment-devcontainers"},{"type":"page","name":"源码安装 APISIX","url":"/zh/docs/apisix/building-apisix"},{"type":"page","name":"在 Mac 上构建开发环境","url":"/zh/docs/apisix/build-apisix-dev-environment-on-mac"},{"type":"page","name":"通过 OpenSSL 3.0 使 APISIX 支持 FIPS 模式","url":"/zh/docs/apisix/support-fips-in-apisix"},{"type":"page","name":"外部插件","url":"/zh/docs/apisix/external-plugin"},{"type":"page","name":"wasm","url":"/zh/docs/apisix/wasm"},{"type":"folder","name":"内部机制","children":[{"type":"page","name":"The Implementation of Plugin Runner","url":"/zh/docs/apisix/internal/plugin-runner"},{"type":"page","name":"Introducing APISIX's testing framework","url":"/zh/docs/apisix/internal/testing-framework"}]},{"type":"page","name":"插件开发","url":"/zh/docs/apisix/plugin-develop"},{"type":"page","name":"调试模式","url":"/zh/docs/apisix/debug-mode"}]},{"type":"page","name":"Deployment modes","url":"/zh/docs/apisix/deployment-modes"},{"type":"page","name":"常见问题","url":"/zh/docs/apisix/FAQ"},{"type":"folder","name":"其他","children":[{"type":"folder","name":"服务发现","children":[{"type":"page","name":"集成服务发现注册中心","url":"/zh/docs/apisix/discovery"},{"type":"page","name":"DNS","url":"/zh/docs/apisix/discovery/dns"},{"type":"page","name":"consul","url":"/zh/docs/apisix/discovery/consul"},{"type":"page","name":"consul_kv","url":"/zh/docs/apisix/discovery/consul_kv"},{"type":"page","name":"nacos","url":"/zh/docs/apisix/discovery/nacos"},{"type":"page","name":"eureka","url":"/zh/docs/apisix/discovery/eureka"},{"type":"page","name":"控制面服务发现","url":"/zh/docs/apisix/discovery/control-plane-service-discovery"},{"type":"page","name":"Kubernetes","url":"/zh/docs/apisix/discovery/kubernetes"}]},{"type":"folder","name":"发布与订阅","children":[{"type":"page","name":"PubSub","url":"/zh/docs/apisix/pubsub"},{"type":"page","name":"Apache Kafka","url":"/zh/docs/apisix/pubsub/kafka"}]},{"type":"folder","name":"xRPC 协议","children":[{"type":"page","name":"redis","url":"/zh/docs/apisix/xrpc/redis"},{"type":"page","name":"xRPC","url":"/zh/docs/apisix/xrpc"}]},{"type":"page","name":"路由 RadixTree","url":"/zh/docs/apisix/router-radixtree"},{"type":"page","name":"TCP/UDP 动态代理","url":"/zh/docs/apisix/stream-proxy"},{"type":"page","name":"gRPC 代理","url":"/zh/docs/apisix/grpc-proxy"},{"type":"page","name":"自定义 Nginx 配置","url":"/zh/docs/apisix/customize-nginx-configuration"},{"type":"page","name":"证书","url":"/zh/docs/apisix/certificate"},{"type":"page","name":"批处理器","url":"/zh/docs/apisix/batch-processor"},{"type":"page","name":"压力测试","url":"/zh/docs/apisix/benchmark"},{"type":"page","name":"安装依赖","url":"/zh/docs/apisix/install-dependencies"},{"type":"page","name":"APISIX 变量","url":"/zh/docs/apisix/apisix-variable"},{"type":"page","name":"Running APISIX in AWS with AWS CDK","url":"/zh/docs/apisix/aws"},{"type":"page","name":"TLS 双向认证","url":"/zh/docs/apisix/mtls"},{"type":"page","name":"调试功能","url":"/zh/docs/apisix/debug-function"},{"type":"page","name":"基于环境变量进行配置文件切换","url":"/zh/docs/apisix/profile"},{"type":"page","name":"SSL 协议","url":"/zh/docs/apisix/ssl-protocol"},{"type":"page","name":"API 网关后量子密码与抗量子 TLS（PQC）","url":"/zh/docs/apisix/post-quantum-cryptography"},{"type":"page","name":"security-threat-model","url":"/zh/docs/apisix/security-threat-model"},{"type":"page","name":"HTTP3 协议","url":"/zh/docs/apisix/http3"}]},{"type":"page","name":"升级指南","url":"/zh/docs/apisix/upgrade-guide-from-2.15.x-to-3.0.0"}],"$id":"/zh/APISIX"},"tabs":[],"containerProps":{"className":"article-layout"},"links":[{"type":"icon","label":"GitHub","text":"GitHub","url":"https://github.com/apache/apisix","icon":"$L11"}],"nav":{"title":"$L12","url":"/zh/docs/"},"sidebar":{"defaultOpenLevel":0,"banner":"$L13","prefetch":false,"footer":"$L14"},"children":["$L15","$L16"]}],null,"$L17"]}],"p":"$@18","v":null,"s":"$6"}}]]
+7:[["children",{"s":{"n":"path","t":"c","k":"zh/docs/apisix/plugins/prometheus","s":["_not-found","_global-error"]},"h":131184,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/24ad36ec4aa6bf26.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/94e7c9a8a5cd4a1e.css","precedence":"next"}]],["$","html",null,{"lang":"zh-CN","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$Lc",null,{"zh":true,"categories":{},"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}],["$","script",null,{"data-analytics":"matomo","dangerouslySetInnerHTML":{"__html":"$d"}}]]}]}]]}],"p":"$@e","v":null,"s":"$6"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@4","v":"$5","s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"prometheus | Apache APISIX"}],["$","meta","1",{"name":"description","content":"本文将介绍 prometheus 插件，以及将 APISIX 与 Prometheus 集成以进行指标收集和持续监控。"}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"/zh/docs/apisix/plugins/prometheus/index.md"}],["$","meta","4",{"property":"og:title","content":"prometheus | Apache APISIX"}],["$","meta","5",{"property":"og:description","content":"本文将介绍 prometheus 插件，以及将 APISIX 与 Prometheus 集成以进行指标收集和持续监控。"}],["$","meta","6",{"property":"og:url","content":"https://apisix.apache.org/zh/docs/apisix/plugins/prometheus/"}],["$","meta","7",{"property":"og:site_name","content":"Apache APISIX"}],["$","meta","8",{"property":"og:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","meta","9",{"property":"og:type","content":"article"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:site","content":"@apacheapisix"}],["$","meta","12",{"name":"twitter:title","content":"prometheus | Apache APISIX"}],["$","meta","13",{"name":"twitter:description","content":"本文将介绍 prometheus 插件，以及将 APISIX 与 Prometheus 集成以进行指标收集和持续监控。"}],["$","meta","14",{"name":"twitter:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","link","15",{"rel":"icon","href":"/assets/apisix.svg"}],["$","$L1e","16",{}]]}]}],null]}],null]}],"p":"$@1f","v":null,"s":"$6"}},"u":"$@20","b":"-EiRsMi9yxGBYtkNQEQao"}
+21:I[209,["345","$8","215","$9","126","$a","180","$b"],"default"]
+22:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Versions"]
+23:I[2126,["345","$8","215","$9","126","$a","180","$b"],"SiteMenu"]
+24:I[2126,["345","$8","215","$9","126","$a","180","$b"],"LanguageLink"]
+25:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Progress"]
+26:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsPage"]
+28:I[484,[],"OutletBoundary"]
+:HL["/assets/apisix.svg","image"]
+11:["$","svg",null,{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"}]}]
+12:["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/assets/apisix.svg","width":25,"height":21,"alt":""}],"Apache ",["$","strong",null,{"children":"APISIX"}],["$","span",null,{"children":"Docs"}]]}]
+13:[["$","a",null,{"className":"docs-root","href":"/zh/docs/","children":[["$","$L21",null,{"icon":{"name":"house","size":24,"node":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8","key":"5wwlr5"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","key":"r6nss1"}]],"aliases":["home"]},"size":16}],"文档首页"]}],["$","nav",null,{"className":"doc-links","aria-label":"文档导航","children":[["$","a","/zh/docs/apisix/getting-started/README/",{"href":"/zh/docs/apisix/getting-started/README/","aria-current":"location","children":[["$","$L21",null,{"icon":{"name":"layers","size":24,"node":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z","key":"zw3jo"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12","key":"1wduqc"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17","key":"kqbvx6"}]],"aliases":["layers-3"]},"size":16}],"APISIX"]}],["$","a","/zh/docs/ingress-controller/overview/",{"href":"/zh/docs/ingress-controller/overview/","children":[["$","$L21",null,{"icon":{"name":"network","size":24,"node":[["rect",{"x":"16","y":"16","width":"6","height":"6","rx":"1","key":"4q2zg0"}],["rect",{"x":"2","y":"16","width":"6","height":"6","rx":"1","key":"8cvhb9"}],["rect",{"x":"9","y":"2","width":"6","height":"6","rx":"1","key":"1egb70"}],["path",{"d":"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3","key":"1jsf9p"}],["path",{"d":"M12 12V8","key":"2874zd"}]]},"size":16}],"Ingress Controller"]}],["$","a","/zh/plugins/",{"href":"/zh/plugins/","children":[["$","$L21",null,{"icon":{"name":"blocks","size":24,"node":[["path",{"d":"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2","key":"1ah6g2"}],["rect",{"x":"14","y":"2","width":"8","height":"8","rx":"1","key":"88lufb"}]]},"size":16}],"插件中心"]}]]}],["$","$L22",null,{"items":[{"title":"APISIX 3.21.0","url":"/zh/docs/apisix/plugins/prometheus/"},{"title":"3.20","url":"/zh/docs/apisix/3.20/plugins/prometheus/"},{"title":"3.19","url":"/zh/docs/apisix/3.19/plugins/prometheus/"},{"title":"3.18","url":"/zh/docs/apisix/3.18/plugins/prometheus/"},{"title":"3.17","url":"/zh/docs/apisix/3.17/plugins/prometheus/"},{"title":"3.16","url":"/zh/docs/apisix/3.16/plugins/prometheus/"},{"title":"3.15","url":"/zh/docs/apisix/3.15/plugins/prometheus/"},{"title":"3.14","url":"/zh/docs/apisix/3.14/plugins/prometheus/"},{"title":"3.13","url":"/zh/docs/apisix/3.13/plugins/prometheus/"},{"title":"3.12","url":"/zh/docs/apisix/3.12/plugins/prometheus/"},{"title":"3.11","url":"/zh/docs/apisix/3.11/plugins/prometheus/"},{"title":"3.10","url":"/zh/docs/apisix/3.10/plugins/prometheus/"},{"title":"开发版 (next)","url":"/zh/docs/apisix/next/plugins/prometheus/"}],"zh":true}]]
+14:["$","div",null,{"className":"side-links","children":[["$","$L23",null,{"zh":true}],["$","$L24",null,{"href":"/docs/apisix/plugins/prometheus/","zh":true,"sections":{"描述":"description","静态配置":"static-configurations","元数据":"metadata","示例":"examples","获取-apisix-指标":"examples","在公共-api-端点上公开-apisix-指标":"examples","监控上游健康状态":"examples","为指标添加额外标签":"examples","通过禁用标签降低指标基数":"examples","使用-prometheus-监控-tcpudp-流量":"examples"}}]]}]
+15:["$","$L25",null,{"zh":true}]
+16:["$","$L26",null,{"full":false,"toc":[{"title":"描述","url":"#描述","depth":2},{"title":"静态配置","url":"#静态配置","depth":2},{"title":"属性","url":"#属性","depth":2},{"title":"元数据","url":"#元数据","depth":2},{"title":"指标","url":"#指标","depth":2},{"title":"标签","url":"#标签","depth":2},{"title":"apisix_http_status 的标签","url":"#apisix_http_status-的标签","depth":3},{"title":"Stream 指标的 Service 标签","url":"#stream-指标的-service-标签","depth":3},{"title":"apisix_stream_connection_total 的标签","url":"#apisix_stream_connection_total-的标签","depth":3},{"title":"apisix_stream_active_connections 的标签","url":"#apisix_stream_active_connections-的标签","depth":3},{"title":"apisix_stream_status 的标签","url":"#apisix_stream_status-的标签","depth":3},{"title":"apisix_stream_bandwidth 的标签","url":"#apisix_stream_bandwidth-的标签","depth":3},{"title":"apisix_bandwidth 的标签","url":"#apisix_bandwidth-的标签","depth":3},{"title":"apisix_llm_latency 的标签","url":"#apisix_llm_latency-的标签","depth":3},{"title":"apisix_llm_active_connections 的标签","url":"#apisix_llm_active_connections-的标签","depth":3},{"title":"apisix_llm_completion_tokens 的标签","url":"#apisix_llm_completion_tokens-的标签","depth":3},{"title":"apisix_llm_prompt_tokens 的标签","url":"#apisix_llm_prompt_tokens-的标签","depth":3},{"title":"apisix_llm_prompt_tokens_dist 的标签","url":"#apisix_llm_prompt_tokens_dist-的标签","depth":3},{"title":"apisix_llm_completion_tokens_dist 的标签","url":"#apisix_llm_completion_tokens_dist-的标签","depth":3},{"title":"apisix_ai_cache_* 系列指标的标签","url":"#apisix_ai_cache_-系列指标的标签","depth":3},{"title":"apisix_http_latency 的标签","url":"#apisix_http_latency-的标签","depth":3},{"title":"apisix_upstream_status 的标签","url":"#apisix_upstream_status-的标签","depth":3},{"title":"NGINX 进程指标的标签","url":"#nginx-进程指标的标签","depth":3},{"title":"示例","url":"#示例","depth":2},{"title":"获取 APISIX 指标","url":"#获取-apisix-指标","depth":3},{"title":"在公共 API 端点上公开 APISIX 指标","url":"#在公共-api-端点上公开-apisix-指标","depth":3},{"title":"监控上游健康状态","url":"#监控上游健康状态","depth":3},{"title":"为指标添加额外标签","url":"#为指标添加额外标签","depth":3},{"title":"通过禁用标签降低指标基数","url":"#通过禁用标签降低指标基数","depth":3},{"title":"使用 Prometheus 监控 TCP/UDP 流量","url":"#使用-prometheus-监控-tcpudp-流量","depth":3}],"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true,"style":"clerk"},"tableOfContentPopover":{"enabled":true},"footer":{"className":"page-nav","children":["$","footer",null,{"className":"docs-legal","children":[["$","nav",null,{"aria-label":"Apache Software Foundation","children":[["$","a","https://www.apache.org/",{"href":"https://www.apache.org/","children":"Foundation"}],["$","a","https://www.apache.org/licenses/",{"href":"https://www.apache.org/licenses/","children":"License"}],["$","a","https://www.apache.org/events/current-event",{"href":"https://www.apache.org/events/current-event","children":"Events"}],["$","a","https://www.apache.org/security/",{"href":"https://www.apache.org/security/","children":"Security"}],["$","a","https://www.apache.org/foundation/sponsorship.html",{"href":"https://www.apache.org/foundation/sponsorship.html","children":"Sponsorship"}],["$","a","https://www.apache.org/foundation/thanks.html",{"href":"https://www.apache.org/foundation/thanks.html","children":"Thanks"}]]}],["$","p",null,{"children":"Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation."}]]}],"items":{"previous":{"name":"opentelemetry","url":"/zh/docs/apisix/plugins/opentelemetry/"},"next":{"name":"node-status","url":"/zh/docs/apisix/plugins/node-status/"}}},"children":[["$","link",null,{"rel":"sitemap","type":"application/xml","href":"/zh/sitemap.xml"}],["$","link",null,{"rel":"canonical","href":"https://docs.apiseven.com/hub/prometheus"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"[{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\"},{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\",\"logo\":\"https://apisix.apache.org/img/logo2.svg\",\"sameAs\":[\"https://github.com/apache/apisix\",\"https://www.wikidata.org/wiki/Q89693754\",\"https://projects.apache.org/project.html?apisix\",\"https://twitter.com/ApacheAPISIX\",\"https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g\"],\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"The Apache Software Foundation\",\"url\":\"https://www.apache.org/\"}},{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"prometheus\",\"description\":\"本文将介绍 prometheus 插件，以及将 APISIX 与 Prometheus 集成以进行指标收集和持续监控。\",\"author\":{\"@type\":\"Organization\",\"name\":\"Apache APISIX\"},\"mainEntityOfPage\":\"https://apisix.apache.org/zh/docs/apisix/plugins/prometheus/\"}]"}}],"$L27"]}]
+17:["$","$L28",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@29"}]}]
+2a:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsTitle"]
+2b:I[2126,["345","$8","215","$9","126","$a","180","$b"],"ArticleTools"]
+2c:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsBody"]
+6:300
+2d:T179dc,  <!--
+#
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+-->
+<h2 id="描述">描述<a class="heading-link" href="#描述" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p><code>prometheus</code> 插件提供将 APISIX 与 Prometheus 集成的能力。</p>
+<p>启用该插件后，APISIX 将开始收集相关指标，例如 API 请求和延迟，并以<a href="https://prometheus.io/docs/instrumenting/exposition_formats/#exposition-formats">基于文本的展示格式</a>导出到 Prometheus。然后，你可以在 Prometheus 中创建事件监控和警报，以监控 API 网关和 API 的健康状况。</p>
+<h2 id="静态配置">静态配置<a class="heading-link" href="#静态配置" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>默认情况下，已在默认配置文件 <a href="https://github.com/apache/apisix/blob/master/apisix/cli/config.lua"><code>config.lua</code></a> 中对 <code>prometheus</code> 进行预配置。</p>
+<p>prompt token 和 completion token 直方图的默认桶边界为 <code>1</code>、<code>10</code>、<code>50</code>、<code>100</code>、<code>200</code>、<code>500</code>、<code>1000</code>、<code>2000</code>、<code>5000</code>、<code>10000</code>、<code>20000</code>、<code>50000</code>、<code>100000</code>、<code>200000</code>、<code>500000</code> 和 <code>1000000</code> 个 token。如果这些边界不适合实际负载，可通过 <code>llm_prompt_tokens_buckets</code> 和 <code>llm_completion_tokens_buckets</code> 自定义。</p>
+<p><code>remove_expired_keys_interval</code> 控制 HTTP 和 stream worker 的过期指标清理间隔，默认 3600 秒；更大的值按 3600 秒处理，非正数关闭清理。间隔为正数时，自动回收保持开启。此配置与控制指标输出缓存的 <code>refresh_interval</code> 独立。缩短间隔可以更早回收过期条目，但会增加共享字典扫描频率。共享字典的实例使用相同间隔；reload 时缩短间隔后，回收仍可能等待原间隔结束。</p>
+<p>要自定义这些值，请将相应的配置添加到 config.yaml 中。例如：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">plugin_attr</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  prometheus</span><span style="color:#E6EDF3">:                               </span><span style="color:#8B949E"># 插件：prometheus 属性</span></span>
+<span class="line"><span style="color:#7EE787">    export_uri</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/apisix/prometheus/metrics</span><span style="color:#8B949E">  # 设置 Prometheus 指标端点的 URI。</span></span>
+<span class="line"><span style="color:#7EE787">    metric_prefix</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix_</span><span style="color:#8B949E">                  # 设置 APISIX 生成的 Prometheus 指标的前缀。</span></span>
+<span class="line"><span style="color:#7EE787">    remove_expired_keys_interval</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">3600</span><span style="color:#8B949E">       # 过期指标清理间隔，单位为秒。</span></span>
+<span class="line"><span style="color:#7EE787">    enable_export_server</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span><span style="color:#8B949E">              # 启用 Prometheus 导出服务器。</span></span>
+<span class="line"><span style="color:#7EE787">    export_addr</span><span style="color:#E6EDF3">:                            </span><span style="color:#8B949E"># 设置 Prometheus 导出服务器的地址。</span></span>
+<span class="line"><span style="color:#7EE787">      ip</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">127.0.0.1</span><span style="color:#8B949E">                         # 设置 IP。</span></span>
+<span class="line"><span style="color:#7EE787">      port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">9091</span><span style="color:#8B949E">                            # 设置端口。</span></span>
+<span class="line"><span style="color:#8B949E">    # metrics:                              # 为指标创建额外的标签。</span></span>
+<span class="line"><span style="color:#8B949E">    #  http_status:                         # 这些指标将以 `apisix_` 为前缀。</span></span>
+<span class="line"><span style="color:#8B949E">    #    extra_labels:                      # 设置 http_status 指标的额外标签。</span></span>
+<span class="line"><span style="color:#8B949E">    #      - upstream_addr: $upstream_addr</span></span>
+<span class="line"><span style="color:#8B949E">    #      - status: $upstream_status</span></span>
+<span class="line"><span style="color:#8B949E">    #    expire: 0                          # 指标的过期时间（秒）。</span></span>
+<span class="line"><span style="color:#8B949E">                                            # 0 表示指标不会过期。</span></span>
+<span class="line"><span style="color:#8B949E">    #  http_latency:</span></span>
+<span class="line"><span style="color:#8B949E">    #    extra_labels:                      # 设置 http_latency 指标的额外标签。</span></span>
+<span class="line"><span style="color:#8B949E">    #      - upstream_addr: $upstream_addr</span></span>
+<span class="line"><span style="color:#8B949E">    #    expire: 0                          # 指标的过期时间（秒）。</span></span>
+<span class="line"><span style="color:#8B949E">                                            # 0 表示指标不会过期。</span></span>
+<span class="line"><span style="color:#8B949E">    #  bandwidth:</span></span>
+<span class="line"><span style="color:#8B949E">    #    extra_labels:                      # 设置 bandwidth 指标的额外标签。</span></span>
+<span class="line"><span style="color:#8B949E">    #      - upstream_addr: $upstream_addr</span></span>
+<span class="line"><span style="color:#8B949E">    #    expire: 0                          # 指标的过期时间（秒）。</span></span>
+<span class="line"><span style="color:#8B949E">                                            # 0 表示指标不会过期。</span></span>
+<span class="line"><span style="color:#8B949E">    # default_buckets:                      # 省略此键时使用的内置 `http_latency` 直方图桶，单位为毫秒。</span></span>
+<span class="line"><span style="color:#8B949E">                                            # 仅在需要覆盖默认值时取消下列配置的注释。</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 1</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 2</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 5</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 10</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 20</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 50</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 100</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 200</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 500</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 1000</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 2000</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 5000</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 10000</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 30000</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 60000</span></span>
+<span class="line"><span style="color:#8B949E">    # llm_latency_buckets:                  # `apisix_llm_latency` 的桶，单位为毫秒。</span></span>
+<span class="line"><span style="color:#8B949E">                                            # APISIX 3.18.0 及后续版本同时应用于 `type=total` 和 `type=ttft`。</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 100</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 500</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 1000</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 5000</span></span>
+<span class="line"><span style="color:#8B949E">    # llm_prompt_tokens_buckets:            # `apisix_llm_prompt_tokens_dist` 的桶，单位为 token。</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 100</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 1000</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 10000</span></span>
+<span class="line"><span style="color:#8B949E">    # llm_completion_tokens_buckets:        # `apisix_llm_completion_tokens_dist` 的桶，单位为 token。</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 100</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 1000</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 10000</span></span></code></pre></div>
+<p>你可以使用 <a href="https://nginx.org/en/docs/http/ngx_http_core_module.html">Nginx 变量</a>创建 <code>extra_labels</code>。请参见<a href="#%E4%B8%BA%E6%8C%87%E6%A0%87%E6%B7%BB%E5%8A%A0%E9%A2%9D%E5%A4%96%E6%A0%87%E7%AD%BE">为指标添加额外标签</a>。</p>
+<p>重新加载 APISIX 以使更改生效。</p>
+<h2 id="属性">属性<a class="heading-link" href="#属性" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<div class="table-shell table-shell--attributes" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="属性"><div class="table-scroll" role="region" tabindex="0" aria-label="属性">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table docs-table--attributes"><thead><tr><th class="docs-table__col--name">名称</th><th class="docs-table__col--type">类型</th><th class="docs-table__col--required">必选项</th><th class="docs-table__col--default">默认值</th><th class="docs-table__col--description">描述</th></tr></thead><tbody><tr><td class="docs-table__col--name" data-label="名称">prefer_name</td><td class="docs-table__col--type" data-label="类型">boolean</td><td class="docs-table__col--required" data-label="必选项">否</td><td class="docs-table__col--default" data-label="默认值">false</td><td class="docs-table__col--description" data-label="描述">当设置为 <code>true</code> 时，则在<code>prometheus</code> 指标中导出路由/服务名称而非它们的 <code>id</code>。</td></tr></tbody></table></div></div>
+<h2 id="元数据">元数据<a class="heading-link" href="#元数据" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>你可以通过插件的<a href="/zh/docs/apisix/terminology/plugin-metadata/">元数据（Plugin Metadata）</a>进行配置。元数据通过 Admin API 动态设置，无需重启即可在运行时生效。</p>
+<div class="table-shell table-shell--attributes" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="元数据"><div class="table-scroll" role="region" tabindex="0" aria-label="元数据">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table docs-table--attributes"><thead><tr><th class="docs-table__col--name">名称</th><th class="docs-table__col--type">类型</th><th class="docs-table__col--required">必选项</th><th class="docs-table__col--description">描述</th></tr></thead><tbody><tr><td class="docs-table__col--name" data-label="名称">disabled_labels</td><td class="docs-table__col--type" data-label="类型">object</td><td class="docs-table__col--required" data-label="必选项">否</td><td class="docs-table__col--description" data-label="描述">按指标配置的内置标签列表，列出的标签其值会被设置为空字符串 <code>""</code> 以降低指标基数。以指标名称作为键：<code>http_status</code>、<code>http_latency</code>、<code>bandwidth</code>、<code>llm_latency</code>、<code>llm_prompt_tokens</code>、<code>llm_completion_tokens</code>、<code>llm_active_connections</code>、<code>llm_prompt_tokens_dist</code>、<code>llm_completion_tokens_dist</code>、<code>ai_cache_hits_total</code>、<code>ai_cache_misses_total</code>、<code>ai_cache_bypasses_total</code>、<code>ai_cache_embedding_latency</code>。定义指标本身含义的结构性标签（<code>http_status</code> 的 <code>code</code>、<code>http_latency</code>、<code>bandwidth</code> 与 <code>llm_latency</code> 的 <code>type</code>、<code>ai_cache_hits_total</code> 的 <code>layer</code>）不可被禁用。</td></tr></tbody></table></div></div>
+<p>每个元数据键可禁用的内置标签如下：</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="元数据"><div class="table-scroll" role="region" tabindex="0" aria-label="元数据">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>元数据键</th><th>可禁用标签</th></tr></thead><tbody><tr><td><code>http_status</code></td><td><code>route</code>、<code>matched_uri</code>、<code>matched_host</code>、<code>service</code>、<code>consumer</code>、<code>node</code>、<code>request_type</code>、<code>request_llm_model</code>、<code>llm_model</code>、<code>response_source</code></td></tr><tr><td><code>http_latency</code></td><td><code>route</code>、<code>service</code>、<code>consumer</code>、<code>node</code>、<code>request_type</code>、<code>request_llm_model</code>、<code>llm_model</code></td></tr><tr><td><code>bandwidth</code></td><td><code>route</code>、<code>service</code>、<code>consumer</code>、<code>node</code>、<code>request_type</code>、<code>request_llm_model</code>、<code>llm_model</code></td></tr><tr><td><code>llm_latency</code></td><td><code>route_id</code>、<code>service_id</code>、<code>consumer</code>、<code>node</code>、<code>request_type</code>、<code>request_llm_model</code>、<code>llm_model</code></td></tr><tr><td><code>llm_prompt_tokens</code>、<code>llm_completion_tokens</code>、<code>llm_prompt_tokens_dist</code>、<code>llm_completion_tokens_dist</code></td><td><code>route_id</code>、<code>service_id</code>、<code>consumer</code>、<code>node</code>、<code>request_type</code>、<code>request_llm_model</code>、<code>llm_model</code></td></tr><tr><td><code>llm_active_connections</code></td><td><code>route</code>、<code>route_id</code>、<code>matched_uri</code>、<code>matched_host</code>、<code>service</code>、<code>service_id</code>、<code>consumer</code>、<code>node</code>、<code>request_type</code>、<code>request_llm_model</code>、<code>llm_model</code></td></tr><tr><td><code>ai_cache_hits_total</code>、<code>ai_cache_misses_total</code>、<code>ai_cache_bypasses_total</code>、<code>ai_cache_embedding_latency</code></td><td><code>route</code>、<code>route_id</code>、<code>service</code>、<code>service_id</code>、<code>consumer</code>、<code>node</code>、<code>request_type</code>、<code>request_llm_model</code>、<code>llm_model</code></td></tr></tbody></table></div></div>
+<p>将标签值设置为 <code>""</code> 时，标签仍保留在指标 schema 中，因此现有的仪表盘、<code>absent()</code> 告警和 recording rule 都不受影响——只是将仅因这些标签而不同的高基数时间序列合并为一条。这在 Kubernetes 弹性伸缩等动态环境中尤其有用：此时上游节点 IP（<code>node</code> 标签）频繁变化，否则会很快撑爆 <code>prometheus-metrics</code> 共享字典。</p>
+<p>示例请参见<a href="#%E9%80%9A%E8%BF%87%E7%A6%81%E7%94%A8%E6%A0%87%E7%AD%BE%E9%99%8D%E4%BD%8E%E6%8C%87%E6%A0%87%E5%9F%BA%E6%95%B0">通过禁用标签降低指标基数</a>。</p>
+<p><code>request_llm_model</code> 标签来自客户端请求的模型。<code>llm_model</code> 标签表示实际使用的目标模型：优先使用 AI 实例中配置的模型，否则使用客户端请求的模型。为了限制基数，APISIX 在记录前会将这两个标签值分别截断为 128 字节。如果你不需要按模型细分，可将 <code>request_llm_model</code> 和 <code>llm_model</code> 列入 LLM 指标的 <code>disabled_labels</code>，从而将其折叠为一条空值时间序列。</p>
+<h2 id="指标">指标<a class="heading-link" href="#指标" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>Prometheus 中有不同类型的指标。要了解它们之间的区别，请参见<a href="https://prometheus.io/docs/concepts/metric_types/">指标类型</a>。</p>
+<p>下表列出由 <code>prometheus</code> 插件直接注册的核心指标。已配置的 xRPC 协议还可以注册额外的协议专用指标。例如，Redis xRPC 会注册 <code>apisix_redis_commands_total</code> 和 <code>apisix_redis_commands_latency_seconds</code>。有关示例，请参见<a href="#%E8%8E%B7%E5%8F%96-apisix-%E6%8C%87%E6%A0%87">获取 APISIX 指标</a>。只有对应数据源启用后，相关指标序列才会出现。例如，Stream 指标要求将 <code>prometheus</code> 启用为 Stream 插件，LLM 指标要求存在 AI 流量，AI 缓存指标要求启用 <code>ai-cache</code> 插件，而 <code>apisix_batch_process_entries</code> 只有在批处理插件产生数据后才会出现。</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="指标"><div class="table-scroll" role="region" tabindex="0" aria-label="指标">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>类型</th><th>描述</th></tr></thead><tbody><tr><td>apisix_bandwidth</td><td>counter</td><td>APISIX 中每个服务消耗的总流量（字节）。</td></tr><tr><td>apisix_etcd_modify_indexes</td><td>gauge</td><td>APISIX 键的 etcd 修改次数。</td></tr><tr><td>apisix_batch_process_entries</td><td>gauge</td><td>发送数据时批处理中的剩余条目数，例如使用 <code>http logger</code> 和其他日志插件。</td></tr><tr><td>apisix_etcd_reachable</td><td>gauge</td><td>APISIX 是否可以访问 etcd。值为 <code>1</code> 表示可达，<code>0</code> 表示不可达。</td></tr><tr><td>apisix_http_status</td><td>counter</td><td>插件处理和代理完成后返回给客户端的 HTTP 状态代码。该值可能与上游状态不同。</td></tr><tr><td>apisix_http_requests_total</td><td>gauge</td><td>来自客户端的 HTTP 请求数量。</td></tr><tr><td>apisix_nginx_http_current_connections</td><td>gauge</td><td>当前与客户端的连接数量。</td></tr><tr><td>apisix_nginx_metric_errors_total</td><td>counter</td><td><code>nginx-lua-prometheus</code> 错误的总数。</td></tr><tr><td>apisix_http_latency</td><td>histogram</td><td>HTTP 请求延迟（毫秒）。</td></tr><tr><td>apisix_llm_latency</td><td>histogram</td><td>LLM 请求延迟（毫秒），包括总延迟和首 token 延迟。</td></tr><tr><td>apisix_llm_prompt_tokens</td><td>counter</td><td>LLM 请求消耗的 prompt token 总数。</td></tr><tr><td>apisix_llm_completion_tokens</td><td>counter</td><td>LLM 请求生成的 completion token 总数。</td></tr><tr><td>apisix_llm_active_connections</td><td>gauge</td><td>记录 LLM 上游活动的 gauge。没有回退重试时，它反映活跃请求数；<code>ai-proxy-multi</code> 回退重试可能导致失败实例的序列被高估。详情请参见<a href="#apisix_llm_active_connections-%E7%9A%84%E6%A0%87%E7%AD%BE">标签说明</a>。</td></tr><tr><td>apisix_llm_prompt_tokens_dist</td><td>histogram</td><td>每个 LLM 请求消耗的 prompt token 数量分布。</td></tr><tr><td>apisix_llm_completion_tokens_dist</td><td>histogram</td><td>每个 LLM 请求生成的 completion token 数量分布。</td></tr><tr><td>apisix_ai_cache_hits_total</td><td>counter</td><td>AI 缓存命中总数，按缓存层区分。</td></tr><tr><td>apisix_ai_cache_misses_total</td><td>counter</td><td>AI 缓存未命中总数。</td></tr><tr><td>apisix_ai_cache_bypasses_total</td><td>counter</td><td>绕过 AI 缓存的请求总数。</td></tr><tr><td>apisix_ai_cache_embedding_latency</td><td>histogram</td><td>AI 缓存 embedding 调用延迟（毫秒）。</td></tr><tr><td>apisix_node_info</td><td>gauge</td><td>APISIX 节点的信息，例如主机名和当前的 APISIX 版本号。</td></tr><tr><td>apisix_shared_dict_capacity_bytes</td><td>gauge</td><td><a href="https://github.com/openresty/lua-nginx-module#ngxshareddict">NGINX 共享字典</a> 的总容量。</td></tr><tr><td>apisix_shared_dict_free_space_bytes</td><td>gauge</td><td><a href="https://github.com/openresty/lua-nginx-module#ngxshareddict">NGINX 共享字典</a> 中剩余的空间。</td></tr><tr><td>apisix_nginx_timers</td><td>gauge</td><td>每个 NGINX 进程中运行中和等待中的 Lua 定时器数量，按子系统区分。</td></tr><tr><td>apisix_nginx_timers_max</td><td>gauge</td><td>每个进程允许的运行中和等待中 Lua 定时器的上限（<code>nginx_config.max_running_timers</code> 和 <code>nginx_config.max_pending_timers</code>）。</td></tr><tr><td>apisix_nginx_process_connections</td><td>gauge</td><td>每个 NGINX 进程已占用的连接槽位数，包括监听套接字、客户端连接和 cosocket 发起的出站连接。</td></tr><tr><td>apisix_nginx_process_connections_max</td><td>gauge</td><td>每个 NGINX 进程的连接槽位总数：worker 进程为 <code>worker_connections</code>，privileged agent 为 512。</td></tr><tr><td>apisix_nginx_lua_memory_bytes</td><td>gauge</td><td>每个 NGINX 进程中 Lua VM 分配的内存，按子系统区分。</td></tr><tr><td>apisix_upstream_status</td><td>gauge</td><td>上游节点的健康检查状态，如果在上游配置了健康检查，则可用。值为 <code>1</code> 表示健康，<code>0</code> 表示不健康。</td></tr><tr><td>apisix_stream_connection_total</td><td>counter</td><td>每个 Stream Route 处理的总连接数。</td></tr><tr><td>apisix_stream_active_connections</td><td>gauge</td><td>当前正在代理的 Stream 会话数，按监听地址区分。同时覆盖 TCP 连接与 UDP 会话。</td></tr><tr><td>apisix_stream_status</td><td>counter</td><td>每条 Stream 会话结束时计数一次，按结束方式分类。</td></tr><tr><td>apisix_stream_bandwidth</td><td>counter</td><td>Stream 子系统代理的总流量（字节），按监听地址与方向区分。</td></tr></tbody></table></div></div>
+<h2 id="标签">标签<a class="heading-link" href="#标签" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p><a href="https://prometheus.io/docs/practices/naming/#labels">标签</a> 是指标的属性，用于区分指标。</p>
+<p>例如，<code>apisix_http_status</code> 指标可以使用 <code>route</code> 信息进行标记，以识别 HTTP 状态的来源路由。</p>
+<p>以下是 APISIX 指标的非详尽标签及其描述。</p>
+<h3 id="apisix_http_status-的标签"><code>apisix_http_status</code> 的标签<a class="heading-link" href="#apisix_http_status-的标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p>以下标签用于区分 <code>apisix_http_status</code> 指标。</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="apisix_http_status 的标签"><div class="table-scroll" role="region" tabindex="0" aria-label="apisix_http_status 的标签">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>code</td><td>返回给客户端的 HTTP 响应代码。</td></tr><tr><td>route</td><td>HTTP 状态来源的路由 ID，当 <code>prefer_name</code> 为 <code>false</code>（默认）时，使用路由 ID，当 <code>prefer_name</code> 为 <code>true</code> 时，使用路由名称。如果请求不匹配任何路由，则默认为空字符串。</td></tr><tr><td>matched_uri</td><td>匹配请求的路由 URI。如果请求不匹配任何路由，则默认为空字符串。</td></tr><tr><td>matched_host</td><td>匹配请求的路由主机。如果请求不匹配任何路由，或路由未配置主机，则默认为空字符串。</td></tr><tr><td>service</td><td>HTTP 状态来源的服务 ID，当 <code>prefer_name</code> 为 <code>false</code>（默认）时，使用服务 ID，当 <code>prefer_name</code> 为 <code>true</code> 时，使用服务名称。如果匹配的路由不属于任何服务，则默认为路由上配置的主机值。</td></tr><tr><td>consumer</td><td>与请求关联的消费者名称。如果请求没有与之关联的消费者，则默认为空字符串。</td></tr><tr><td>node</td><td>上游节点的 IP 地址。对于 AI 路由，该值为 <code>ai-proxy</code> 或 <code>ai-proxy-multi</code> 上报的 LLM 实例名称。</td></tr><tr><td>request_type</td><td>请求类别：<code>traditional_http</code>、<code>websocket</code>、<code>ai_chat</code> 或 <code>ai_stream</code>。以 <code>101 Switching Protocols</code> 响应的请求为 <code>websocket</code>。</td></tr><tr><td>request_llm_model</td><td>客户端请求的模型名称。</td></tr><tr><td>llm_model</td><td>AI 请求实际使用的目标模型。优先使用 AI 实例中配置的模型，否则使用客户端请求的模型；传统 HTTP 流量中为空字符串。</td></tr><tr><td>response_source</td><td>响应来源：<code>apisix</code> 表示由 APISIX 生成，<code>nginx</code> 表示 NGINX 代理错误，<code>upstream</code> 表示来自上游服务的响应。</td></tr></tbody></table></div></div>
+<h3 id="stream-指标的-service-标签">Stream 指标的 Service 标签<a class="heading-link" href="#stream-指标的-service-标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p>四个 Stream 指标都带有 <code>service</code> 和 <code>service_id</code> 标签，取值规则与 HTTP 指标相同：<code>service_id</code> 为会话所匹配 Stream Route 所属 Service 的 ID；<code>service</code> 默认也是该 ID，当 Route 上 <code>prometheus</code> 插件的 <code>prefer_name</code> 为 <code>true</code> 时为 Service 的名称。会话未到达属于某个 Service 的 Stream Route 时（例如 TLS 握手失败或未匹配到任何 Route），两个标签均为空，这类会话只计入对应 <code>listen_addr</code> 的总量，因此按 <code>service</code> 求和的结果与此前的总量一致。</p>
+<p><code>apisix_stream_active_connections</code> 和 <code>apisix_stream_bandwidth</code> 在会话进行中即按 Service 拆分：Stream <code>prometheus</code> 插件在会话开始时为其标记所属 Service，此后该会话的活跃计数和传输的字节都计入该 Service。</p>
+<h3 id="apisix_stream_connection_total-的标签"><code>apisix_stream_connection_total</code> 的标签<a class="heading-link" href="#apisix_stream_connection_total-的标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="apisix_stream_connection_total 的标签"><div class="table-scroll" role="region" tabindex="0" aria-label="apisix_stream_connection_total 的标签">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>route</td><td>匹配的 Stream Route 的 ID；<code>prefer_name</code> 为 <code>true</code> 时为其名称。</td></tr><tr><td>service</td><td><code>prefer_name</code> 为 <code>false</code>（默认）时为匹配的 Stream Route 所属 Service 的 ID，为 <code>true</code> 时为该 Service 的名称。会话未到达属于某个 Service 的 Stream Route 时为空。</td></tr><tr><td>service_id</td><td>匹配的 Stream Route 所属 Service 的 ID。会话未到达属于某个 Service 的 Stream Route 时为空。</td></tr></tbody></table></div></div>
+<h3 id="apisix_stream_active_connections-的标签"><code>apisix_stream_active_connections</code> 的标签<a class="heading-link" href="#apisix_stream_active_connections-的标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p>接受会话时，该 gauge 会递增；会话结束时递减，因此无需等到会话结束即可反映实时并发量。</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="apisix_stream_active_connections 的标签"><div class="table-scroll" role="region" tabindex="0" aria-label="apisix_stream_active_connections 的标签">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>listen_addr</td><td>客户端连接的监听地址，例如 <code>0.0.0.0:9100</code>。</td></tr><tr><td>service</td><td><code>prefer_name</code> 为 <code>false</code>（默认）时为匹配的 Stream Route 所属 Service 的 ID，为 <code>true</code> 时为该 Service 的名称。会话未到达属于某个 Service 的 Stream Route 时为空。</td></tr><tr><td>service_id</td><td>匹配的 Stream Route 所属 Service 的 ID。会话未到达属于某个 Service 的 Stream Route 时为空。</td></tr></tbody></table></div></div>
+<h3 id="apisix_stream_status-的标签"><code>apisix_stream_status</code> 的标签<a class="heading-link" href="#apisix_stream_status-的标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p>上游连接建立后发生的故障在 NGINX Stream <code>$status</code> 中都可能显示为 200，因此仅凭该值无法区分超时、连接重置和正常关闭。此指标利用运行时记录的终止原因，将已识别的原因映射到 NGINX Stream 使用的状态代码中。<code>200</code> 还包含 worker 关闭的情况；如果未记录终止原因或该原因无法识别，也会回退为 <code>200</code>，因此该值不一定表示正常关闭。此指标不引入自定义状态代码。</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="apisix_stream_status 的标签"><div class="table-scroll" role="region" tabindex="0" aria-label="apisix_stream_status 的标签">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>code</td><td>会话结束方式：<code>200</code> 表示正常关闭、worker 关闭，或终止原因缺失或无法识别；<code>400</code> 表示客户端重置或预读数据无效等客户端问题；<code>403</code> 表示被访问规则拒绝；<code>500</code> 表示内部错误；<code>502</code> 表示连接失败、重置或空闲超时等上游或传输问题；<code>503</code> 表示被连接数限制拒绝。</td></tr><tr><td>listen_addr</td><td>客户端连接的监听地址，例如 <code>0.0.0.0:9100</code>。</td></tr><tr><td>service</td><td><code>prefer_name</code> 为 <code>false</code>（默认）时为匹配的 Stream Route 所属 Service 的 ID，为 <code>true</code> 时为该 Service 的名称。会话未到达属于某个 Service 的 Stream Route 时为空。</td></tr><tr><td>service_id</td><td>匹配的 Stream Route 所属 Service 的 ID。会话未到达属于某个 Service 的 Stream Route 时为空。</td></tr><tr><td>node</td><td>使用的上游节点地址；未选择节点时为空。</td></tr></tbody></table></div></div>
+<p>UDP 没有关闭、FIN 或重置信号，因此只会出现其中一部分状态代码。</p>
+<h3 id="apisix_stream_bandwidth-的标签"><code>apisix_stream_bandwidth</code> 的标签<a class="heading-link" href="#apisix_stream_bandwidth-的标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p>字节计数在连接保持打开时持续累积，因此可观察长连接的实时流量。该指标只统计 Stream 流量，不包含 HTTP 子系统流量。</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="apisix_stream_bandwidth 的标签"><div class="table-scroll" role="region" tabindex="0" aria-label="apisix_stream_bandwidth 的标签">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>listen_addr</td><td>客户端连接的监听地址，例如 <code>0.0.0.0:9100</code>。</td></tr><tr><td>service</td><td><code>prefer_name</code> 为 <code>false</code>（默认）时为匹配的 Stream Route 所属 Service 的 ID，为 <code>true</code> 时为该 Service 的名称。会话未到达属于某个 Service 的 Stream Route 时为空。</td></tr><tr><td>service_id</td><td>匹配的 Stream Route 所属 Service 的 ID。会话未到达属于某个 Service 的 Stream Route 时为空。</td></tr><tr><td>side</td><td>字节经过的连接侧：<code>downstream</code> 表示 APISIX 与客户端之间，<code>upstream</code> 表示 APISIX 与上游之间。</td></tr><tr><td>type</td><td>相对 APISIX 的方向，与 <code>apisix_bandwidth</code> 一致：<code>ingress</code> 表示 APISIX 接收的字节，<code>egress</code> 表示 APISIX 发送的字节。</td></tr></tbody></table></div></div>
+<p>在普通转发中，<code>downstream</code>/<code>ingress</code> 通常对应 <code>upstream</code>/<code>egress</code>，<code>upstream</code>/<code>ingress</code> 通常对应 <code>downstream</code>/<code>egress</code>；持续不一致可能表示某一侧停止读取。</p>
+<p>每个 Service 从其第一个会话起计入，包括在下一个 <code>refresh_interval</code> 之前就已结束的会话。</p>
+<h3 id="apisix_bandwidth-的标签"><code>apisix_bandwidth</code> 的标签<a class="heading-link" href="#apisix_bandwidth-的标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p>以下标签用于区分 <code>apisix_bandwidth</code> 指标。</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="apisix_bandwidth 的标签"><div class="table-scroll" role="region" tabindex="0" aria-label="apisix_bandwidth 的标签">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>type</td><td>流量类型，<code>egress</code> 或 <code>ingress</code>。</td></tr><tr><td>route</td><td>请求对应的路由 ID，当 <code>prefer_name</code> 为 <code>false</code>（默认）时，使用路由 ID，当 <code>prefer_name</code> 为 <code>true</code> 时，使用路由名称。如果请求不匹配任何路由，则默认为空字符串。</td></tr><tr><td>service</td><td>请求对应的服务 ID，当 <code>prefer_name</code> 为 <code>false</code>（默认）时，使用服务 ID，当 <code>prefer_name</code> 为 <code>true</code> 时，使用服务名称。如果匹配的路由不属于任何服务，则默认为路由上配置的主机值。</td></tr><tr><td>consumer</td><td>与请求关联的消费者名称。如果请求没有与之关联的消费者，则默认为空字符串。</td></tr><tr><td>node</td><td>上游节点的 IP 地址。对于 AI 路由，该值为 <code>ai-proxy</code> 或 <code>ai-proxy-multi</code> 上报的 LLM 实例名称。</td></tr><tr><td>request_type</td><td>请求类别：<code>traditional_http</code>、<code>websocket</code>、<code>ai_chat</code> 或 <code>ai_stream</code>。以 <code>101 Switching Protocols</code> 响应的请求为 <code>websocket</code>。</td></tr><tr><td>request_llm_model</td><td>客户端请求的模型名称。</td></tr><tr><td>llm_model</td><td>AI 请求实际使用的目标模型。优先使用 AI 实例中配置的模型，否则使用客户端请求的模型；传统 HTTP 流量中为空字符串。</td></tr></tbody></table></div></div>
+<h3 id="apisix_llm_latency-的标签"><code>apisix_llm_latency</code> 的标签<a class="heading-link" href="#apisix_llm_latency-的标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p><code>type</code> 标签用于区分延迟类型，与 <code>apisix_http_latency</code> 类似：</p>
+<ul>
+<li><code>total</code>：完整的响应延迟，<code>ai_chat</code> 和 <code>ai_stream</code> 请求都会记录。</li>
+<li><code>ttft</code>：首个 token 到达时间，仅 <code>ai_stream</code> 请求记录（非流式响应没有”首个 token”这一时刻）。</li>
+</ul>
+<p>对于按请求记录的 LLM 指标，名为 <code>route_id</code> 和 <code>service_id</code> 的标签遵循 <code>prefer_name</code>：默认保存 ID，<code>prefer_name</code> 为 <code>true</code> 时保存名称。<code>apisix_llm_active_connections</code> 不同，它会分别导出名称和 ID 标签。</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="apisix_llm_latency 的标签"><div class="table-scroll" role="region" tabindex="0" aria-label="apisix_llm_latency 的标签">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>type</td><td>延迟类型：<code>total</code> 或 <code>ttft</code>。</td></tr><tr><td>route_id</td><td>请求对应的路由 ID，当 <code>prefer_name</code> 为 <code>false</code>（默认）时，使用路由 ID，当 <code>prefer_name</code> 为 <code>true</code> 时，使用路由名称。如果请求不匹配任何路由，则默认为空字符串。</td></tr><tr><td>service_id</td><td>指标对应的服务 ID；<code>prefer_name</code> 为 <code>true</code> 时保存服务名称。如果匹配路由未引用服务，则默认为空字符串。</td></tr><tr><td>consumer</td><td>与请求关联的消费者名称。如果请求没有与之关联的消费者，则默认为空字符串。</td></tr><tr><td>node</td><td>所选 AI 上游的标识，通常是 <code>ai-proxy</code> 或 <code>ai-proxy-multi</code> 上报的 LLM 实例名称。</td></tr><tr><td>request_type</td><td>请求类别：<code>ai_chat</code> 或 <code>ai_stream</code>。</td></tr><tr><td>request_llm_model</td><td>客户端请求的模型名称。</td></tr><tr><td>llm_model</td><td>AI 请求实际使用的目标模型。优先使用 AI 实例中配置的模型，否则使用客户端请求的模型。</td></tr></tbody></table></div></div>
+<h3 id="apisix_llm_active_connections-的标签"><code>apisix_llm_active_connections</code> 的标签<a class="heading-link" href="#apisix_llm_active_connections-的标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p>APISIX 在开始 LLM 上游尝试时递增该 gauge，并在请求的日志阶段递减一次。没有回退重试时，它反映活跃的 LLM 上游请求。当 <code>ai-proxy-multi</code> 发生回退重试时，每次重试都会递增新的实例序列，但该请求只会使用最终标签递减一次。因此，失败实例的序列可能高于实际活跃数，而且在默认不过期的指标配置下，该数值可能一直保留到指标存储被重置。发生回退重试时，应将该 gauge 视为近似值。</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="apisix_llm_active_connections 的标签"><div class="table-scroll" role="region" tabindex="0" aria-label="apisix_llm_active_connections 的标签">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>route</td><td>匹配路由的名称。如果路由没有名称或请求未匹配任何路由，则默认为空字符串。</td></tr><tr><td>route_id</td><td>匹配路由的 ID。如果请求未匹配任何路由，则默认为空字符串。</td></tr><tr><td>matched_uri</td><td>匹配请求的路由 URI。如果请求不匹配任何路由，则默认为空字符串。</td></tr><tr><td>matched_host</td><td>匹配请求的路由主机。如果请求不匹配任何路由，或路由未配置主机，则默认为空字符串。</td></tr><tr><td>service</td><td>匹配路由引用的服务名称。如果路由未引用服务，则默认为空字符串。</td></tr><tr><td>service_id</td><td>匹配路由引用的服务 ID。如果路由未引用服务，则默认为空字符串。</td></tr><tr><td>consumer</td><td>与请求关联的消费者名称。如果请求没有与之关联的消费者，则默认为空字符串。</td></tr><tr><td>node</td><td>所选 AI 上游的标识，通常是 <code>ai-proxy</code> 或 <code>ai-proxy-multi</code> 上报的 LLM 实例名称。</td></tr><tr><td>request_type</td><td>请求类别：<code>ai_chat</code> 或 <code>ai_stream</code>。</td></tr><tr><td>request_llm_model</td><td>客户端请求的模型名称。</td></tr><tr><td>llm_model</td><td>AI 请求实际使用的目标模型。优先使用 AI 实例中配置的模型，否则使用客户端请求的模型。</td></tr></tbody></table></div></div>
+<h3 id="apisix_llm_completion_tokens-的标签"><code>apisix_llm_completion_tokens</code> 的标签<a class="heading-link" href="#apisix_llm_completion_tokens-的标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="apisix_llm_completion_tokens 的标签"><div class="table-scroll" role="region" tabindex="0" aria-label="apisix_llm_completion_tokens 的标签">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>route_id</td><td>指标对应的路由 ID；<code>prefer_name</code> 为 <code>true</code> 时保存路由名称。如果请求未匹配任何路由，则默认为空字符串。</td></tr><tr><td>service_id</td><td>指标对应的服务 ID；<code>prefer_name</code> 为 <code>true</code> 时保存服务名称。如果匹配路由未引用服务，则默认为空字符串。</td></tr><tr><td>consumer</td><td>与请求关联的消费者名称。如果请求没有与之关联的消费者，则默认为空字符串。</td></tr><tr><td>node</td><td>所选 AI 上游的标识，通常是 <code>ai-proxy</code> 或 <code>ai-proxy-multi</code> 上报的 LLM 实例名称。</td></tr><tr><td>request_type</td><td>请求类别：<code>ai_chat</code> 或 <code>ai_stream</code>。</td></tr><tr><td>request_llm_model</td><td>客户端请求的模型名称。</td></tr><tr><td>llm_model</td><td>AI 请求实际使用的目标模型。优先使用 AI 实例中配置的模型，否则使用客户端请求的模型。</td></tr></tbody></table></div></div>
+<h3 id="apisix_llm_prompt_tokens-的标签"><code>apisix_llm_prompt_tokens</code> 的标签<a class="heading-link" href="#apisix_llm_prompt_tokens-的标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p>prompt token 数包含从缓存读取和写入缓存的 token 数。对于 Anthropic Messages API，其值为 <code>input_tokens + cache_read_input_tokens + cache_creation_input_tokens</code>，与 OpenAI 的 <code>prompt_tokens</code> 含义一致。</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="apisix_llm_prompt_tokens 的标签"><div class="table-scroll" role="region" tabindex="0" aria-label="apisix_llm_prompt_tokens 的标签">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>route_id</td><td>指标对应的路由 ID；<code>prefer_name</code> 为 <code>true</code> 时保存路由名称。如果请求未匹配任何路由，则默认为空字符串。</td></tr><tr><td>service_id</td><td>指标对应的服务 ID；<code>prefer_name</code> 为 <code>true</code> 时保存服务名称。如果匹配路由未引用服务，则默认为空字符串。</td></tr><tr><td>consumer</td><td>与请求关联的消费者名称。如果请求没有与之关联的消费者，则默认为空字符串。</td></tr><tr><td>node</td><td>所选 AI 上游的标识，通常是 <code>ai-proxy</code> 或 <code>ai-proxy-multi</code> 上报的 LLM 实例名称。</td></tr><tr><td>request_type</td><td>请求类别：<code>ai_chat</code> 或 <code>ai_stream</code>。</td></tr><tr><td>request_llm_model</td><td>客户端请求的模型名称。</td></tr><tr><td>llm_model</td><td>AI 请求实际使用的目标模型。优先使用 AI 实例中配置的模型，否则使用客户端请求的模型。</td></tr></tbody></table></div></div>
+<h3 id="apisix_llm_prompt_tokens_dist-的标签"><code>apisix_llm_prompt_tokens_dist</code> 的标签<a class="heading-link" href="#apisix_llm_prompt_tokens_dist-的标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p><code>apisix_llm_prompt_tokens_dist</code> 是每次请求消耗的 prompt token 数的直方图，作为 <code>apisix_llm_prompt_tokens</code> 计数器的补充，提供分布信息以便计算分位数（如 p95 prompt 大小）。</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="apisix_llm_prompt_tokens_dist 的标签"><div class="table-scroll" role="region" tabindex="0" aria-label="apisix_llm_prompt_tokens_dist 的标签">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>route_id</td><td>指标对应的路由 ID；<code>prefer_name</code> 为 <code>true</code> 时保存路由名称。如果请求未匹配任何路由，则默认为空字符串。</td></tr><tr><td>service_id</td><td>指标对应的服务 ID；<code>prefer_name</code> 为 <code>true</code> 时保存服务名称。如果匹配路由未引用服务，则默认为空字符串。</td></tr><tr><td>consumer</td><td>与请求关联的消费者名称。如果请求没有与之关联的消费者，则默认为空字符串。</td></tr><tr><td>node</td><td>所选 AI 上游的标识，通常是 <code>ai-proxy</code> 或 <code>ai-proxy-multi</code> 上报的 LLM 实例名称。</td></tr><tr><td>request_type</td><td>请求类别：<code>ai_chat</code> 或 <code>ai_stream</code>。</td></tr><tr><td>request_llm_model</td><td>客户端请求的模型名称。</td></tr><tr><td>llm_model</td><td>AI 请求实际使用的目标模型。优先使用 AI 实例中配置的模型，否则使用客户端请求的模型。</td></tr></tbody></table></div></div>
+<h3 id="apisix_llm_completion_tokens_dist-的标签"><code>apisix_llm_completion_tokens_dist</code> 的标签<a class="heading-link" href="#apisix_llm_completion_tokens_dist-的标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p><code>apisix_llm_completion_tokens_dist</code> 是每次请求生成的 completion token 数的直方图，作为 <code>apisix_llm_completion_tokens</code> 计数器的补充，提供分布信息。</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="apisix_llm_completion_tokens_dist 的标签"><div class="table-scroll" role="region" tabindex="0" aria-label="apisix_llm_completion_tokens_dist 的标签">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>route_id</td><td>指标对应的路由 ID；<code>prefer_name</code> 为 <code>true</code> 时保存路由名称。如果请求未匹配任何路由，则默认为空字符串。</td></tr><tr><td>service_id</td><td>指标对应的服务 ID；<code>prefer_name</code> 为 <code>true</code> 时保存服务名称。如果匹配路由未引用服务，则默认为空字符串。</td></tr><tr><td>consumer</td><td>与请求关联的消费者名称。如果请求没有与之关联的消费者，则默认为空字符串。</td></tr><tr><td>node</td><td>所选 AI 上游的标识，通常是 <code>ai-proxy</code> 或 <code>ai-proxy-multi</code> 上报的 LLM 实例名称。</td></tr><tr><td>request_type</td><td>请求类别：<code>ai_chat</code> 或 <code>ai_stream</code>。</td></tr><tr><td>request_llm_model</td><td>客户端请求的模型名称。</td></tr><tr><td>llm_model</td><td>AI 请求实际使用的目标模型。优先使用 AI 实例中配置的模型，否则使用客户端请求的模型。</td></tr></tbody></table></div></div>
+<h3 id="apisix_ai_cache_-系列指标的标签"><code>apisix_ai_cache_*</code> 系列指标的标签<a class="heading-link" href="#apisix_ai_cache_-系列指标的标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p><a href="/zh/docs/apisix/plugins/ai-cache/"><code>ai-cache</code></a> 插件导出以下四个指标：</p>
+<ul>
+<li><code>apisix_ai_cache_hits_total</code>：统计由缓存命中并直接返回的请求数，按命中的缓存层区分。</li>
+<li><code>apisix_ai_cache_misses_total</code>：统计经过插件查询但未命中缓存的请求数。</li>
+<li><code>apisix_ai_cache_bypasses_total</code>：统计完全绕过缓存查询的请求数。</li>
+<li><code>apisix_ai_cache_embedding_latency</code>：语义层发起的 embedding 调用延迟（毫秒）的直方图，围绕 embedding 服务的完整往返计时，成功与失败的调用均会记录。</li>
+</ul>
+<p>它们共享以下标签：</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="apisix_ai_cache_* 系列指标的标签"><div class="table-scroll" role="region" tabindex="0" aria-label="apisix_ai_cache_* 系列指标的标签">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>layer</td><td>仅存在于 <code>apisix_ai_cache_hits_total</code>。命中的缓存层：<code>exact</code> 或 <code>semantic</code>。</td></tr><tr><td>route</td><td>指标对应的路由名称。如果路由未配置名称或请求不匹配任何路由，则默认为空字符串。</td></tr><tr><td>route_id</td><td>指标对应的路由 ID。如果请求不匹配任何路由，则默认为空字符串。</td></tr><tr><td>service</td><td>匹配路由所属的服务名称。如果匹配的路由不属于任何服务，则默认为空字符串。</td></tr><tr><td>service_id</td><td>匹配路由所属的服务 ID。如果匹配的路由不属于任何服务，则默认为空字符串。</td></tr><tr><td>consumer</td><td>与请求关联的消费者名称。如果请求没有与之关联的消费者，则默认为空字符串。</td></tr><tr><td>node</td><td><code>ai-proxy</code> 或 <code>ai-proxy-multi</code> 插件选中的 LLM 实例名称，例如 <code>ai-proxy-openai</code>。这些插件上报的是实例名称而非上游 IP 地址，缓存命中与未命中时均是如此。</td></tr><tr><td>request_type</td><td>AI 请求类别：<code>ai_chat</code> 或 <code>ai_stream</code>。</td></tr><tr><td>request_llm_model</td><td>客户端请求的模型名称。</td></tr><tr><td>llm_model</td><td>上游 AI 请求实际使用的目标模型。优先使用 AI 实例中配置的模型，否则使用客户端请求的模型。缓存命中的请求不会到达 LLM，因此该标签为空字符串。</td></tr></tbody></table></div></div>
+<h3 id="apisix_http_latency-的标签"><code>apisix_http_latency</code> 的标签<a class="heading-link" href="#apisix_http_latency-的标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p>以下标签用于区分 <code>apisix_http_latency</code> 指标。</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="apisix_http_latency 的标签"><div class="table-scroll" role="region" tabindex="0" aria-label="apisix_http_latency 的标签">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>type</td><td>延迟类型。有关详细信息，请参见 <a href="#%E5%BB%B6%E8%BF%9F%E7%B1%BB%E5%9E%8B">延迟类型</a>。</td></tr><tr><td>route</td><td>延迟对应的路由 ID，当 <code>prefer_name</code> 为 <code>false</code>（默认）时，使用路由 ID，当 <code>prefer_name</code> 为 <code>true</code> 时，使用路由名称。如果请求不匹配任何路由，则默认为空字符串。</td></tr><tr><td>service</td><td>延迟对应的服务 ID，当 <code>prefer_name</code> 为 <code>false</code>（默认）时，使用服务 ID，当 <code>prefer_name</code> 为 <code>true</code> 时，使用服务名称。如果匹配的路由不属于任何服务，则默认为路由上配置的主机值。</td></tr><tr><td>consumer</td><td>与延迟关联的消费者名称。如果请求没有与之关联的消费者，则默认为空字符串。</td></tr><tr><td>node</td><td>与延迟关联的上游节点 IP 地址。对于 AI 路由，该值为 <code>ai-proxy</code> 或 <code>ai-proxy-multi</code> 上报的 LLM 实例名称。</td></tr><tr><td>request_type</td><td>请求类别：<code>traditional_http</code>、<code>websocket</code>、<code>ai_chat</code> 或 <code>ai_stream</code>。以 <code>101 Switching Protocols</code> 响应的请求为 <code>websocket</code>。</td></tr><tr><td>request_llm_model</td><td>客户端请求的模型名称。</td></tr><tr><td>llm_model</td><td>AI 请求实际使用的目标模型。优先使用 AI 实例中配置的模型，否则使用客户端请求的模型；传统 HTTP 流量中为空字符串。</td></tr></tbody></table></div></div>
+<h4 id="延迟类型">延迟类型<a class="heading-link" href="#延迟类型" title="复制本节链接" aria-label="复制本节链接"></a></h4>
+<p><code>apisix_http_latency</code> 可以标记为以下三种类型之一：</p>
+<ul>
+<li>
+<p><code>request</code> 表示从客户端读取第一个字节到最后一个字节发送到客户端之间的时间。</p>
+</li>
+<li>
+<p><code>upstream</code> 表示等待上游服务响应的时间。</p>
+</li>
+<li>
+<p><code>apisix</code> 表示 <code>request</code> 延迟与 <code>upstream</code> 延迟之间的差异。</p>
+</li>
+</ul>
+<p>换句话说，APISIX 延迟不仅归因于 Lua 处理。应理解为：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>APISIX 延迟</span></span>
+<span class="line"><span>  = 下游请求时间 - 上游响应时间</span></span>
+<span class="line"><span>  = 下游流量延迟 + NGINX 延迟</span></span></code></pre></div>
+<h3 id="apisix_upstream_status-的标签"><code>apisix_upstream_status</code> 的标签<a class="heading-link" href="#apisix_upstream_status-的标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p>以下标签用于区分 <code>apisix_upstream_status</code> 指标。</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="apisix_upstream_status 的标签"><div class="table-scroll" role="region" tabindex="0" aria-label="apisix_upstream_status 的标签">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>name</td><td>与健康检查配置的上游对应的资源 ID，例如 <code>/apisix/routes/1</code> 和 <code>/apisix/upstreams/1</code>。</td></tr><tr><td>ip</td><td>上游节点的 IP 地址。</td></tr><tr><td>port</td><td>节点的端口号。</td></tr></tbody></table></div></div>
+<h3 id="nginx-进程指标的标签">NGINX 进程指标的标签<a class="heading-link" href="#nginx-进程指标的标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p><code>apisix_nginx_timers</code>、<code>apisix_nginx_timers_max</code>、<code>apisix_nginx_process_connections</code>、<code>apisix_nginx_process_connections_max</code> 和 <code>apisix_nginx_lua_memory_bytes</code> 描述每个 NGINX 进程的内部状态，因此单个进程（例如 privileged agent）的资源即将耗尽时，可以在它引发错误之前被发现。每个进程每隔 <code>refresh_interval</code> 写入一次自己的数值，生成指标输出的进程会先刷新自己的数值。</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="NGINX 进程指标的标签"><div class="table-scroll" role="region" tabindex="0" aria-label="NGINX 进程指标的标签">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>名称</th><th>描述</th></tr></thead><tbody><tr><td>process</td><td>数值所属的进程：worker 进程为 <code>worker-&lt;id&gt;</code>，privileged agent 为 <code>privileged-agent</code>。</td></tr><tr><td>subsystem</td><td><code>http</code> 或 <code>stream</code>。每个子系统有独立的 Lua VM，定时器和内存也各自独立。仅用于 <code>apisix_nginx_timers</code> 和 <code>apisix_nginx_lua_memory_bytes</code>。</td></tr><tr><td>state</td><td><code>running</code> 或 <code>pending</code>。仅用于 <code>apisix_nginx_timers</code> 和 <code>apisix_nginx_timers_max</code>。</td></tr></tbody></table></div></div>
+<p>连接相关指标读取自 NGINX 内部的 cycle 结构。如果某个 worker 读到的连接槽位数与配置中的 <code>worker_connections</code> 不一致，APISIX 会记录一条警告，并在所有进程中都不导出这两个连接指标，而不是导出错误的数值。</p>
+<h2 id="示例">示例<a class="heading-link" href="#示例" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>以下示例演示如何在不同场景中使用 <code>prometheus</code> 插件。</p>
+<h3 id="获取-apisix-指标">获取 APISIX 指标<a class="heading-link" href="#获取-apisix-指标" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p>以下示例演示如何从 APISIX 获取指标。</p>
+<p>默认的 Prometheus 指标端点和其他与 Prometheus 相关的配置可以在 <a href="#%E9%9D%99%E6%80%81%E9%85%8D%E7%BD%AE">静态配置</a> 中找到。如果你希望自定义这些配置，更新 <code>config.yaml</code> 并重新加载 APISIX。</p>
+<p>如果你在容器化环境中部署 APISIX，并希望外部访问 Prometheus 指标端点，请按如下方式更新配置文件并重新加载 APISIX：</p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">conf/config.yaml</div><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">plugin_attr</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  prometheus</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    export_addr</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      ip</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">0.0.0.0</span></span></code></pre></div>
+<p>向 APISIX Prometheus 指标端点发送请求：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9091/apisix/prometheus/metrics"</span></span></code></pre></div>
+<p>你应该看到类似以下的输出：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># HELP apisix_bandwidth Total bandwidth in bytes consumed per Service in Apisix</span></span>
+<span class="line"><span># TYPE apisix_bandwidth counter</span></span>
+<span class="line"><span>apisix_bandwidth{type="egress",route="",service="",consumer="",node="",request_type="traditional_http",request_llm_model="",llm_model=""} 8417</span></span>
+<span class="line"><span>apisix_bandwidth{type="egress",route="1",service="",consumer="",node="127.0.0.1",request_type="traditional_http",request_llm_model="",llm_model=""} 1420</span></span>
+<span class="line"><span>apisix_bandwidth{type="egress",route="2",service="",consumer="",node="127.0.0.1",request_type="traditional_http",request_llm_model="",llm_model=""} 1420</span></span>
+<span class="line"><span>apisix_bandwidth{type="ingress",route="",service="",consumer="",node="",request_type="traditional_http",request_llm_model="",llm_model=""} 189</span></span>
+<span class="line"><span>apisix_bandwidth{type="ingress",route="1",service="",consumer="",node="127.0.0.1",request_type="traditional_http",request_llm_model="",llm_model=""} 332</span></span>
+<span class="line"><span>apisix_bandwidth{type="ingress",route="2",service="",consumer="",node="127.0.0.1",request_type="traditional_http",request_llm_model="",llm_model=""} 332</span></span>
+<span class="line"><span># HELP apisix_etcd_modify_indexes Etcd modify index for APISIX keys</span></span>
+<span class="line"><span># TYPE apisix_etcd_modify_indexes gauge</span></span>
+<span class="line"><span>apisix_etcd_modify_indexes{key="consumers"} 0</span></span>
+<span class="line"><span>apisix_etcd_modify_indexes{key="global_rules"} 0</span></span>
+<span class="line"><span>...</span></span></code></pre></div>
+<h3 id="在公共-api-端点上公开-apisix-指标">在公共 API 端点上公开 APISIX 指标<a class="heading-link" href="#在公共-api-端点上公开-apisix-指标" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p>以下示例演示如何禁用默认情况下在端口 <code>9091</code> 上公开的 Prometheus 导出服务器，并在 APISIX 用于监听其他客户端请求的公共 API 端点上公开 APISIX Prometheus 指标。</p>
+<div class="admonition admonition-caution"><p class="admonition-title">CAUTION</p><p>如果收集了大量指标，插件可能会占用大量 CPU 资源进行指标计算，从而对常规请求的处理产生负面影响。</p><p>为了解决这个问题，APISIX 使用<a href="https://github.com/openresty/lua-resty-core/blob/master/lib/ngx/process.md#enable_privileged_agent">特权代理</a>，将指标收集和计算卸载到一个单独的进程，并通过共享缓存供 HTTP 处理器返回。如果你使用配置文件中配置的指标端点（如<a href="#%E8%8E%B7%E5%8F%96-apisix-%E6%8C%87%E6%A0%87">上文</a>所示），此优化将自动生效。如果你使用 <code>public-api</code> 插件公开指标端点，仍然会使用这一缓存/卸载机制；不过，请求会额外经过 API 路由处理链，并且指标会暴露在公共监听端口上。</p></div>
+<p>在配置文件中禁用 Prometheus 导出服务器，并重新加载 APISIX 以使更改生效：</p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">conf/config.yaml</div><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">plugin_attr</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  prometheus</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    enable_export_server</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">false</span></span></code></pre></div>
+<p>接下来，使用 <a href="/zh/docs/apisix/plugins/public-api/"><code>public-api</code></a> 插件创建一个路由，并为 APISIX 指标公开一个公共 API 端点：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9180/apisix/admin/routes/prometheus-metrics"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: ${</span><span style="color:#E6EDF3">admin_key</span><span style="color:#A5D6FF">}"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -d</span><span style="color:#A5D6FF"> '{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/apisix/prometheus/metrics",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "public-api": {}</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">  }'</span></span></code></pre></div>
+<p>向新指标端点发送请求以进行验证：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9080/apisix/prometheus/metrics"</span></span></code></pre></div>
+<p>你应该看到类似以下的输出：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># HELP apisix_http_requests_total 自 APISIX 启动以来客户端请求的总数。</span></span>
+<span class="line"><span># TYPE apisix_http_requests_total gauge</span></span>
+<span class="line"><span>apisix_http_requests_total 1</span></span>
+<span class="line"><span># HELP apisix_nginx_http_current_connections 当前 HTTP 连接数量。</span></span>
+<span class="line"><span># TYPE apisix_nginx_http_current_connections gauge</span></span>
+<span class="line"><span>apisix_nginx_http_current_connections{state="accepted"} 1</span></span>
+<span class="line"><span>apisix_nginx_http_current_connections{state="active"} 1</span></span>
+<span class="line"><span>apisix_nginx_http_current_connections{state="handled"} 1</span></span>
+<span class="line"><span>apisix_nginx_http_current_connections{state="reading"} 0</span></span>
+<span class="line"><span>apisix_nginx_http_current_connections{state="waiting"} 0</span></span>
+<span class="line"><span>apisix_nginx_http_current_connections{state="writing"} 1</span></span>
+<span class="line"><span>...</span></span></code></pre></div>
+<h3 id="监控上游健康状态">监控上游健康状态<a class="heading-link" href="#监控上游健康状态" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p>以下示例演示如何监控上游节点的健康状态。</p>
+<p>使用 <code>prometheus</code> 插件创建一个路由，并配置上游的主动健康检查：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9180/apisix/admin/routes"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: ${</span><span style="color:#E6EDF3">admin_key</span><span style="color:#A5D6FF">}"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -d</span><span style="color:#A5D6FF"> '{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "id": "prometheus-route",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/get",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "prometheus": {}</span></span>
+<span class="line"><span style="color:#A5D6FF">    },</span></span>
+<span class="line"><span style="color:#A5D6FF">    "upstream": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "type": "roundrobin",</span></span>
+<span class="line"><span style="color:#A5D6FF">      "nodes": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "httpbin.org:80": 1,</span></span>
+<span class="line"><span style="color:#A5D6FF">        "127.0.0.1:20001": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">      },</span></span>
+<span class="line"><span style="color:#A5D6FF">      "checks": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "active": {</span></span>
+<span class="line"><span style="color:#A5D6FF">          "timeout": 5,</span></span>
+<span class="line"><span style="color:#A5D6FF">          "http_path": "/status/200",</span></span>
+<span class="line"><span style="color:#A5D6FF">          "healthy": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "interval": 2,</span></span>
+<span class="line"><span style="color:#A5D6FF">            "successes": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">          },</span></span>
+<span class="line"><span style="color:#A5D6FF">          "unhealthy": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "interval": 1,</span></span>
+<span class="line"><span style="color:#A5D6FF">            "http_failures": 2</span></span>
+<span class="line"><span style="color:#A5D6FF">          }</span></span>
+<span class="line"><span style="color:#A5D6FF">        },</span></span>
+<span class="line"><span style="color:#A5D6FF">        "passive": {</span></span>
+<span class="line"><span style="color:#A5D6FF">          "healthy": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "http_statuses": [200, 201],</span></span>
+<span class="line"><span style="color:#A5D6FF">            "successes": 3</span></span>
+<span class="line"><span style="color:#A5D6FF">          },</span></span>
+<span class="line"><span style="color:#A5D6FF">          "unhealthy": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "http_statuses": [500],</span></span>
+<span class="line"><span style="color:#A5D6FF">            "http_failures": 3,</span></span>
+<span class="line"><span style="color:#A5D6FF">            "tcp_failures": 3</span></span>
+<span class="line"><span style="color:#A5D6FF">          }</span></span>
+<span class="line"><span style="color:#A5D6FF">        }</span></span>
+<span class="line"><span style="color:#A5D6FF">      }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">  }'</span></span></code></pre></div>
+<p>向 APISIX Prometheus 指标端点发送请求：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9091/apisix/prometheus/metrics"</span></span></code></pre></div>
+<p>你应该看到类似以下的输出：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># HELP apisix_upstream_status 上游健康检查的状态</span></span>
+<span class="line"><span># TYPE apisix_upstream_status gauge</span></span>
+<span class="line"><span>apisix_upstream_status{name="/apisix/routes/prometheus-route",ip="54.237.103.220",port="80"} 1</span></span>
+<span class="line"><span>apisix_upstream_status{name="/apisix/routes/prometheus-route",ip="127.0.0.1",port="20001"} 0</span></span></code></pre></div>
+<p>假设端口 <code>20001</code> 上没有服务监听，此输出显示上游节点 <code>httpbin.org:80</code> 是健康的，而上游节点 <code>127.0.0.1:20001</code> 是不健康的。HTTPBin 在 <code>/status/200</code> 返回 <code>200</code>。实际解析的 IP 地址可能不同，健康检查也需要时间来更新节点状态。</p>
+<h3 id="为指标添加额外标签">为指标添加额外标签<a class="heading-link" href="#为指标添加额外标签" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p>以下示例演示如何为指标添加额外标签，并在标签值中使用 <a href="https://nginx.org/en/docs/http/ngx_http_core_module.html">Nginx 变量</a>。</p>
+<p><code>apisix_http_status</code>、<code>apisix_http_latency</code>、<code>apisix_bandwidth</code>、上文列出的所有 <code>apisix_llm_*</code> 指标，以及四个 <code>apisix_ai_cache_*</code> 指标均支持额外标签。</p>
+<p>在配置文件中包含以下配置以为指标添加标签，并重新加载 APISIX 以使更改生效：</p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">conf/config.yaml</div><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">plugin_attr</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  prometheus</span><span style="color:#E6EDF3">:                                </span><span style="color:#8B949E"># 插件：prometheus</span></span>
+<span class="line"><span style="color:#7EE787">    metrics</span><span style="color:#E6EDF3">:                                 </span><span style="color:#8B949E"># 根据 NGINX 变量创建额外标签。</span></span>
+<span class="line"><span style="color:#7EE787">      http_status</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        extra_labels</span><span style="color:#E6EDF3">:                        </span><span style="color:#8B949E"># 设置 `http_status` 指标的额外标签。</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#7EE787">upstream_addr</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">$upstream_addr</span><span style="color:#8B949E">    # 添加一个额外的 `upstream_addr` 标签，其值为 NGINX 变量 $upstream_addr。</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#7EE787">route_name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">$route_name</span><span style="color:#8B949E">          # 添加一个额外的 `route_name` 标签，其值为 APISIX 变量 $route_name。</span></span></code></pre></div>
+<p>请注意，如果你在标签值中定义了一个变量，但它与任何现有的 <a href="https://apisix.apache.org/zh/docs/apisix/apisix-variable/">APISIX 变量</a> 和 <a href="https://nginx.org/en/docs/http/ngx_http_core_module.html">Nginx 变量</a> 不对应，则标签值将默认为空字符串。</p>
+<p>使用 <code>prometheus</code> 插件创建一个路由：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9180/apisix/admin/routes"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: ${</span><span style="color:#E6EDF3">admin_key</span><span style="color:#A5D6FF">}"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -d</span><span style="color:#A5D6FF"> '{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "id": "prometheus-route",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "name": "extra-label",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "prometheus": {}</span></span>
+<span class="line"><span style="color:#A5D6FF">    },</span></span>
+<span class="line"><span style="color:#A5D6FF">    "upstream": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "nodes": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "httpbin.org:80": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">      }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">  }'</span></span></code></pre></div>
+<p>向路由发送请求以进行验证：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> "http://127.0.0.1:9080/get"</span></span></code></pre></div>
+<p>你应该看到 <code>HTTP/1.1 200 OK</code> 的响应。</p>
+<p>向 APISIX Prometheus 指标端点发送请求：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9091/apisix/prometheus/metrics"</span></span></code></pre></div>
+<p>你应该看到类似以下的输出：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># HELP apisix_http_status APISIX 中每个服务的 HTTP 状态代码</span></span>
+<span class="line"><span># TYPE apisix_http_status counter</span></span>
+<span class="line"><span>apisix_http_status{code="200",route="1",matched_uri="/get",matched_host="",service="",consumer="",node="54.237.103.220",upstream_addr="54.237.103.220:80",route_name="extra-label"} 1</span></span></code></pre></div>
+<h3 id="通过禁用标签降低指标基数">通过禁用标签降低指标基数<a class="heading-link" href="#通过禁用标签降低指标基数" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p>以下示例演示如何通过<a href="/zh/docs/apisix/terminology/plugin-metadata/">插件元数据（Plugin Metadata）</a>将选定内置标签的值折叠为空字符串 <code>""</code>，从而降低指标基数。这在 Kubernetes 弹性伸缩等动态环境中尤其有用：此时上游节点 IP（<code>node</code> 标签）频繁变化，否则会很快撑爆 <code>prometheus-metrics</code> 共享字典。</p>
+<p>将标签值折叠后，标签仍保留在指标 schema 中，因此现有的仪表盘、<code>absent()</code> 告警和 recording rule 都不受影响。定义指标本身含义的结构性标签（<code>http_status</code> 的 <code>code</code>、<code>http_latency</code>、<code>bandwidth</code> 与 <code>llm_latency</code> 的 <code>type</code>）不可被禁用。</p>
+<p>创建一个启用 <code>prometheus</code> 插件的路由：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9180/apisix/admin/routes"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: ${</span><span style="color:#E6EDF3">admin_key</span><span style="color:#A5D6FF">}"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -d</span><span style="color:#A5D6FF"> '{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "id": "prometheus-route",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/get",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "prometheus": {}</span></span>
+<span class="line"><span style="color:#A5D6FF">    },</span></span>
+<span class="line"><span style="color:#A5D6FF">    "upstream": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "nodes": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "httpbin.org:80": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">      }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">  }'</span></span></code></pre></div>
+<p>配置插件元数据，将 <code>apisix_http_status</code> 的 <code>node</code> 和 <code>consumer</code> 标签、以及 <code>apisix_http_latency</code> 的 <code>node</code> 标签的值折叠：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9180/apisix/admin/plugin_metadata/prometheus"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: ${</span><span style="color:#E6EDF3">admin_key</span><span style="color:#A5D6FF">}"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -d</span><span style="color:#A5D6FF"> '{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "disabled_labels": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "http_status": ["node", "consumer"],</span></span>
+<span class="line"><span style="color:#A5D6FF">      "http_latency": ["node"]</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">  }'</span></span></code></pre></div>
+<p>向路由发送请求以进行验证：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> "http://127.0.0.1:9080/get"</span></span></code></pre></div>
+<p>你应该看到 <code>HTTP/1.1 200 OK</code> 的响应。</p>
+<p>向 APISIX Prometheus 指标端点发送请求：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9091/apisix/prometheus/metrics"</span></span></code></pre></div>
+<p>你应该看到 <code>apisix_http_status</code> 中的 <code>node</code> 和 <code>consumer</code> 被折叠为空字符串，而未列出的指标（如 <code>apisix_bandwidth</code>）仍保留其所有标签值：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># HELP apisix_http_status APISIX 中每个服务的 HTTP 状态代码</span></span>
+<span class="line"><span># TYPE apisix_http_status counter</span></span>
+<span class="line"><span>apisix_http_status{code="200",route="prometheus-route",matched_uri="/get",matched_host="",service="",consumer="",node="",request_type="traditional_http",request_llm_model="",llm_model="",response_source="upstream"} 1</span></span></code></pre></div>
+<h3 id="使用-prometheus-监控-tcpudp-流量">使用 Prometheus 监控 TCP/UDP 流量<a class="heading-link" href="#使用-prometheus-监控-tcpudp-流量" title="复制本节链接" aria-label="复制本节链接"></a></h3>
+<p>以下示例演示如何在 APISIX 中收集 TCP/UDP 流量指标。</p>
+<p>在 <code>config.yaml</code> 中包含以下配置以启用 Stream 代理，并将 <code>prometheus</code> 添加到现有 Stream 插件列表中。请保留部署正在使用的其他 Stream 插件。重新加载 APISIX 以使更改生效：</p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">conf/config.yaml</div><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apisix</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  proxy_mode</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http&amp;stream</span><span style="color:#8B949E">   # 启用 L4 和 L7 代理</span></span>
+<span class="line"><span style="color:#7EE787">  stream_proxy</span><span style="color:#E6EDF3">:             </span><span style="color:#8B949E"># 配置 L4 代理</span></span>
+<span class="line"><span style="color:#7EE787">    tcp</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#79C0FF">9100</span><span style="color:#8B949E">                # 设置 TCP 代理监听端口</span></span>
+<span class="line"><span style="color:#7EE787">    udp</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#79C0FF">9200</span><span style="color:#8B949E">                # 设置 UDP 代理监听端口</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7EE787">stream_plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#A5D6FF">prometheus</span><span style="color:#8B949E">              # 为 stream proxy 启用 prometheus</span></span></code></pre></div>
+<p>使用 <code>prometheus</code> 插件创建一个 Stream Route：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9180/apisix/admin/stream_routes"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: ${</span><span style="color:#E6EDF3">admin_key</span><span style="color:#A5D6FF">}"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -d</span><span style="color:#A5D6FF"> '{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "id": "prometheus-route",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "prometheus": {}</span></span>
+<span class="line"><span style="color:#A5D6FF">    },</span></span>
+<span class="line"><span style="color:#A5D6FF">    "upstream": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "type": "roundrobin",</span></span>
+<span class="line"><span style="color:#A5D6FF">      "nodes": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "httpbin.org:80": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">      }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">  }'</span></span></code></pre></div>
+<p>向该 Stream Route 发送请求以进行验证：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> "http://127.0.0.1:9100"</span></span></code></pre></div>
+<p>你应该看到 <code>HTTP/1.1 200 OK</code> 的响应。</p>
+<p>向 APISIX Prometheus 指标端点发送请求：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9091/apisix/prometheus/metrics"</span></span></code></pre></div>
+<p>你应该看到类似以下的输出：</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">复制</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># HELP apisix_stream_connection_total APISIX 中每个 Stream Route 处理的总连接数</span></span>
+<span class="line"><span># TYPE apisix_stream_connection_total counter</span></span>
+<span class="line"><span>apisix_stream_connection_total{route="prometheus-route",service="",service_id=""} 1</span></span>
+<span class="line"><span># HELP apisix_stream_active_connections Number of stream sessions currently being proxied per listening address and service</span></span>
+<span class="line"><span># TYPE apisix_stream_active_connections gauge</span></span>
+<span class="line"><span>apisix_stream_active_connections{listen_addr="0.0.0.0:9100",service="",service_id=""} 0</span></span>
+<span class="line"><span># HELP apisix_stream_status Stream sessions per termination status in APISIX</span></span>
+<span class="line"><span># TYPE apisix_stream_status counter</span></span>
+<span class="line"><span>apisix_stream_status{code="200",listen_addr="0.0.0.0:9100",service="",service_id="",node="54.237.103.220:80"} 1</span></span>
+<span class="line"><span># HELP apisix_stream_bandwidth Total bandwidth in bytes proxied by the stream subsystem in APISIX</span></span>
+<span class="line"><span># TYPE apisix_stream_bandwidth counter</span></span>
+<span class="line"><span>apisix_stream_bandwidth{listen_addr="0.0.0.0:9100",service="",service_id="",type="ingress",side="downstream"} 78</span></span>
+<span class="line"><span>apisix_stream_bandwidth{listen_addr="0.0.0.0:9100",service="",service_id="",type="egress",side="downstream"} 219</span></span>
+<span class="line"><span>apisix_stream_bandwidth{listen_addr="0.0.0.0:9100",service="",service_id="",type="egress",side="upstream"} 78</span></span>
+<span class="line"><span>apisix_stream_bandwidth{listen_addr="0.0.0.0:9100",service="",service_id="",type="ingress",side="upstream"} 219</span></span></code></pre></div>
+<p>本例中的 Stream Route 不属于任何 Service，因此 <code>service</code> 和 <code>service_id</code> 为空。实际的上游地址和字节数取决于请求。上例中的活跃连接 gauge 为 <code>0</code>，因为抓取指标时请求已完成；如需观察正值，请在连接保持打开时抓取指标。</p>
+<div class="admonition admonition-note"><p class="admonition-title">NOTE</p><p><code>apisix_stream_active_connections</code> 和 <code>apisix_stream_bandwidth</code> 使用由 <code>nginx_config.stream.metrics_zone_size</code> 配置的 NGINX 共享内存区，默认大小为 <code>1m</code>。这两个指标依赖 APISIX-Runtime；如果运行时不提供对应模块，则不会发布这两个指标。该共享内存区为每个监听地址及其上出现的每个 Service 各分配一个 slot，<code>1m</code> 约可容纳 760 个 slot，其中最多四分之三分配给 Service。slot 用尽后，新 Service 的会话只计入其 <code>listen_addr</code> 的总量，并记录一条警告日志。</p></div> <div class="docs-meta"> <a href="https://github.com/apache/apisix/edit/release/3.21/docs/zh/latest/plugins/prometheus.md">在 GitHub 上编辑本页</a> <a href="https://github.com/apache/apisix/issues">反馈问题</a> </div> 27:[["$","div",null,{"className":"reading-bar","children":[["$","a",null,{"href":"/zh/docs/","children":[["$","$L21",null,{"icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"size":15}],"文档"]}],["$","span",null,{"children":"/"}],["$","a",null,{"href":"/zh/docs/apisix/getting-started/README/","children":["APISIX"," ","$undefined"]}],[["$","span",null,{"children":"/"}],["$","a",null,{"href":"/zh/plugins/","children":"插件中心"}]]]}],["$","$L2a",null,{"children":"prometheus"}],["$","$L2b",null,{"markdown":"/zh/docs/apisix/plugins/prometheus/index.md","zh":true}],false,["$","$L2c",null,{"className":"reader","children":["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$2d"}}]}]]
+29:null
+20:true
+6:C
+e:"$undefined"
+4:"$undefined"
+1f:"$undefined"
+18:"$undefined"

@@ -1,0 +1,212 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+9:I[484,[],"OutletBoundary"]
+a:"$Sreact.suspense"
+c:"ViewportBoundary"
+d:I[484,[],"$c"]
+f:"MetadataBoundary"
+10:I[484,[],"$f"]
+12:I[7123,[],"default",1]
+:HL["/_next/static/css/24ad36ec4aa6bf26.css","style"]
+:HL["/_next/static/css/94e7c9a8a5cd4a1e.css","style"]
+4:X
+7:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$L8",null,["$","$L9",null,{"children":["$","$a",null,{"name":"Next.MetadataOutlet","children":"$@b"}]}]]}],"p":false,"v":null}}]]
+5:[["children",{"s":{"n":"path","t":"c","k":"docs/general/blog","s":["_not-found","_global-error"]},"h":131600,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/24ad36ec4aa6bf26.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/94e7c9a8a5cd4a1e.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],"$L6"]}],"p":false,"v":null},"c":"$Q7"}]]
+0:{"P":null,"c":["","docs","general","blog",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$4"},"c":"$Q5"},"h":{"r":["$","$1","h",{"children":[null,["$","$Ld",null,{"children":"$Le"}],["$","$L10",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$a",null,{"name":"Next.Metadata","children":"$L11"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$12",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"-EiRsMi9yxGBYtkNQEQao"}
+13:"static/chunks/345-f7d5e45af562f4b6.js"
+14:"static/chunks/215-db5032698b9fbc81.js"
+15:"static/chunks/126-7fb0ba6aafa85f00.js"
+16:"static/chunks/app/%5B...path%5D/page-18e9867ea5fe1d20.js"
+17:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Providers"]
+4:C
+18:T43f,/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+6:["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$L17",null,{"zh":false,"categories":{},"children":["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","script",null,{"data-analytics":"matomo","dangerouslySetInnerHTML":{"__html":"$18"}}]]}]}]
+19:I[8765,["345","$13","215","$14","126","$15","180","$16"],"LayoutBody"]
+1a:I[209,["345","$13","215","$14","126","$15","180","$16"],"default"]
+1b:I[2126,["345","$13","215","$14","126","$15","180","$16"],"SiteMenu"]
+1c:I[2126,["345","$13","215","$14","126","$15","180","$16"],"LanguageLink"]
+:HL["/assets/apisix.svg","image"]
+8:["$","$L19",null,{"tree":{"name":"Community","children":[{"type":"page","name":"Contribute a blog post","url":"/docs/general/blog"},{"type":"page","name":"Project management structure","url":"/docs/general/committer-guide"},{"type":"page","name":"Contributing flow","url":"/docs/general/contributor-guide"},{"type":"page","name":"Documentation style guide","url":"/docs/general/documentation-style-guide"},{"type":"page","name":"How to Contribute","url":"/docs/general/how-to-contribute"},{"type":"page","name":"Join the conversation","url":"/docs/general/join"},{"type":"page","name":"Release Guide","url":"/docs/general/release-guide"},{"type":"page","name":"Report a security vulnerability","url":"/docs/general/security"},{"type":"page","name":"Submitting an issue","url":"/docs/general/submit-issue"}],"$id":"/Community"},"tabs":[],"containerProps":{"className":"article-layout"},"links":[{"type":"icon","label":"GitHub","text":"GitHub","url":"https://github.com/apache/apisix-website","icon":["$","svg",null,{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"}]}]}],"nav":{"title":["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/assets/apisix.svg","width":25,"height":21,"alt":""}],"Apache ",["$","strong",null,{"children":"APISIX"}],["$","span",null,{"children":"Docs"}]]}],"url":"/docs/"},"sidebar":{"defaultOpenLevel":0,"banner":[["$","a",null,{"className":"docs-root","aria-current":"$undefined","href":"/docs/","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"house","size":24,"node":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8","key":"5wwlr5"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","key":"r6nss1"}]],"aliases":["home"]},"className":"$undefined","size":16}],"Overview"]}],["$","nav",null,{"className":"doc-links","aria-label":"Documentation","children":[["$","a","/docs/apisix/getting-started/README/",{"href":"/docs/apisix/getting-started/README/","aria-current":"$undefined","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"layers","size":24,"node":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z","key":"zw3jo"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12","key":"1wduqc"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17","key":"kqbvx6"}]],"aliases":["layers-3"]},"className":"$undefined","size":16}],"APISIX"]}],["$","a","/docs/ingress-controller/overview/",{"href":"/docs/ingress-controller/overview/","aria-current":"$undefined","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"network","size":24,"node":[["rect",{"x":"16","y":"16","width":"6","height":"6","rx":"1","key":"4q2zg0"}],["rect",{"x":"2","y":"16","width":"6","height":"6","rx":"1","key":"8cvhb9"}],["rect",{"x":"9","y":"2","width":"6","height":"6","rx":"1","key":"1egb70"}],["path",{"d":"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3","key":"1jsf9p"}],["path",{"d":"M12 12V8","key":"2874zd"}]]},"className":"$undefined","size":16}],"Ingress Controller"]}],["$","a","/plugins/",{"href":"/plugins/","aria-current":"$undefined","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"blocks","size":24,"node":[["path",{"d":"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2","key":"1ah6g2"}],["rect",{"x":"14","y":"2","width":"8","height":"8","rx":"1","key":"88lufb"}]]},"className":"$undefined","size":16}],"Plugin Hub"]}]]}],false],"prefetch":false,"footer":["$","div",null,{"className":"side-links","children":[["$","$L1b",null,{"zh":false}],["$","$L1c",null,{"href":"/zh/docs/general/blog/","zh":false,"sections":{"areas-to-contribute":"areas-to-contribute","writing-a-new-blog":"writing-a-new-blog","configuring-blog-headers":"configuring-blog-headers","single-author-template":"single-author-template","co-author-template":"co-author-template","authors":"authors","keywords":"keywords","description":"description","tags":"tags","obtaining-authorsimage_url":"obtaining-authorsimage_url","truncate-and-summary":"truncate-and-summary","difference-between-description-and-summary":"difference-between-description-and-summary","fixing-typos-formatting-and-keeping-up-to-date":"fixing-typos-formatting-and-keeping-up-to-date"}}]]}]},"children":["$L1d","$L1e"]}]
+1f:I[2126,["345","$13","215","$14","126","$15","180","$16"],"Progress"]
+20:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsPage"]
+21:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsTitle"]
+22:I[2126,["345","$13","215","$14","126","$15","180","$16"],"ArticleTools"]
+23:I[9215,["345","$13","215","$14","126","$15","180","$16"],"DocsBody"]
+1d:["$","$L1f",null,{"zh":false}]
+24:T4282,  <p>Please follow this guide while writing/updating <a href="/blog/">blog posts</a> on the Apache APISIX website.</p>
+<p>Please <a href="/docs/general/submit-issue">submit an issue</a> if you find any issues in the published blog posts. Also feel free to <a href="/docs/general/contributor-guide/#open-a-pull-request">open a pull request</a> to fix the issue yourself.</p>
+<p>The blogs are written in both <a href="/blog/">English</a> and <a href="/zh/blog/">Chinese</a>. Contributors are encouraged to write blogs in their preferred language. Translations can be handled later and you can review the pull request.</p>
+<p>English blogs are located in the <code>/apisix-website/blog/en/blog</code>  directory, in which they are categorized by year, month and date.</p>
+<p>For example, <code>/apisix-website/blog/en/blog/2022/03/01/apisix-integration-public-api-plugin.md</code> means that a blog named <code>develop-apisix-ingress-with-nocalhost-in-kubernetes.md</code> was published on November 22nd, 2021, and it is located in the <code>/apisix-website/blog/en/blog/2021/11/22</code> directory. Once it is reviewed and megered, the URL should be: <code>https://apisix.apache.org/blog/2022/03/01/apisix-integration-public-api-plugin/</code>.</p>
+<p>Similarly, Chinese blogs are located in <code>/apisix-website/blog/zh/blog</code> directory and follow the same patterns described above.</p>
+<h2 id="areas-to-contribute">Areas to contribute<a class="heading-link" href="#areas-to-contribute" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>You are encouraged to write blogs posts about how you use Apache APISIX or how you are contributing to Apache APISIX.</p>
+<p>You can also update the existing blogs by updating the content or fixing issues like broken links and typos.</p>
+<h3 id="writing-a-new-blog">Writing a new blog<a class="heading-link" href="#writing-a-new-blog" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>Writing a new blog post is one of the best ways to contribute to Apache APISIX. Users and contributors of the project will be able to learn from your experience through your content.</p>
+<ol>
+<li>
+<p>To create a post, first find the right place to store it.</p>
+<ol>
+<li>If you are submitting a blog written in <strong>English</strong>, create a markdown file under the <code>/apisix-website/blog/en/blog</code> directory.</li>
+<li>If you are submitting a blog written in <strong>Chinese</strong>, create a markdown file under the <code>/apisix-website/blog/zh/blog</code> directory.</li>
+<li>If you don’t find a directory that matches the year, month or date, you can create one yourself to store your post.</li>
+</ol>
+</li>
+<li>
+<p>Once you find a place to store your post, you can create a markdown file in the directory. Note that the file name should be in English with no capitalized letters. Reviewers might suggest changing the file name to improve SEO (some of the file names contain capital letters and this is being fixed in <a href="https://github.com/apache/apisix-website/issues/713">#713</a>).</p>
+</li>
+<li>
+<p>You can add text, images, diagrams and charts to your post by adding them to the markdown file. You can learn more about formatting in markdown from <a href="https://www.markdownguide.org/">The Markdown Guide</a>.</p>
+<ul>
+<li>To add images to your post, first upload the images to this <a href="https://markdown.apiseven.com">public image CDN service</a> and copy the links to the markdown file.</li>
+</ul>
+ <!-- This link seems to be broken -->
+<ul>
+<li>Charts and diagrams are always cool and we are happy to see them! From experience, charts with 4 columns or less fit perfectly to any screen.</li>
+</ul>
+</li>
+<li>
+<p><a href="/docs/general/contributor-guide/#open-a-pull-request">Open a pull request</a> with your new blog post.</p>
+</li>
+</ol>
+<div class="admonition admonition-note"><p class="admonition-title">NOTE</p><p>You can inspect your changes locally by building the website. This can ensure that there aren’t any typos or issues left behind before you make a PR. We run CI checks to catch these errors but it is a recommended practice to test it locally.</p></div>
+<!-- Future: Move this to the contributing guide -->
+<p>You can check your changes by building the web environment locally. This ensures no typos or lingering issues before you submit a PR. Although the Apache APISIX Website will run CI to check and report these errors, it is recommended to test in the local environment first. For the specific construction process, please refer to <a href="https://github.com/apache/apisix-website/blob/master/README.md">Building a Webpage Environment</a>.</p>
+<h4 id="configuring-blog-headers">Configuring blog headers<a class="heading-link" href="#configuring-blog-headers" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p>Each of the blog posts have a YAML front matter or a header before the content. These are enclosed within the two <code>---</code> in the markdown file.</p>
+<p>The header section contains fields such as <code>title</code>, <code>description</code>, <code>authors</code>, and <code>tags</code>. A description of these fields and templates to copy are described below.</p>
+<h5 id="single-author-template">Single author template<a class="heading-link" href="#single-author-template" title="Copy section link" aria-label="Copy section link"></a></h5>
+<p>You can use template if your post only has a single author.</p>
+<div class="rd-snippet"><div class="rd-tools"><span>markdown</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E6EDF3">title: "Blog's Title"</span></span>
+<span class="line"><span style="color:#E6EDF3">authors:</span></span>
+<span class="line"><span style="color:#FFA657">  -</span><span style="color:#E6EDF3"> name: "Author's Name"</span></span>
+<span class="line"><span style="color:#E6EDF3">    title: "Author"</span></span>
+<span class="line"><span style="color:#E6EDF3">    url: "Author's GitHub"</span></span>
+<span class="line"><span style="color:#E6EDF3">    image_url: "Author's Image URL"</span></span>
+<span class="line"><span style="color:#E6EDF3">keywords:</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> keywords 1</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> keywords 2</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> keywords 3</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> keywords 4</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> keywords 5</span></span>
+<span class="line"><span style="color:#E6EDF3">description: Description of the post</span></span>
+<span class="line"><span style="color:#E6EDF3">tags: [</span><span style="color:#A5D6FF">tag1,tag2,...,tagn</span><span style="color:#E6EDF3">]</span></span></code></pre></div>
+<h5 id="co-author-template">Co-author template<a class="heading-link" href="#co-author-template" title="Copy section link" aria-label="Copy section link"></a></h5>
+<p>Translating and editing articles consume time and effort and deserves credit. For this, you can use the co-author template to add multiple authors to the blog post.</p>
+<div class="rd-snippet"><div class="rd-tools"><span>markdown</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E6EDF3">title: "Blog's Title"</span></span>
+<span class="line"><span style="color:#E6EDF3">authors:</span></span>
+<span class="line"><span style="color:#FFA657">  -</span><span style="color:#E6EDF3"> name: "Author's Name"</span></span>
+<span class="line"><span style="color:#E6EDF3">    title: "Author's title"</span></span>
+<span class="line"><span style="color:#E6EDF3">    url: "Author's GitHub"</span></span>
+<span class="line"><span style="color:#E6EDF3">    image_url: "Author's Image URL"</span></span>
+<span class="line"><span style="color:#FFA657">  -</span><span style="color:#E6EDF3"> name: "Translator/Technical Writer's name"</span></span>
+<span class="line"><span style="color:#E6EDF3">    title: "Translator or Technical Writer"</span></span>
+<span class="line"><span style="color:#E6EDF3">    url: "Translator/Technical Writer's GitHub"</span></span>
+<span class="line"><span style="color:#E6EDF3">    image_url: "Translator/Technical Writer's Image URL"</span></span>
+<span class="line"><span style="color:#E6EDF3">keywords:</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> keywords 1</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> keywords 2</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> keywords 3</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> keywords 4</span></span>
+<span class="line"><span style="color:#FFA657">-</span><span style="color:#E6EDF3"> keywords 5</span></span>
+<span class="line"><span style="color:#E6EDF3">description: Description of the post</span></span>
+<span class="line"><span style="color:#E6EDF3">tags: [</span><span style="color:#A5D6FF">tag1,tag2,...,tagn</span><span style="color:#E6EDF3">]</span></span></code></pre></div>
+<p>Each of these fields are described in detail below.</p>
+<h5 id="authors">authors<a class="heading-link" href="#authors" title="Copy section link" aria-label="Copy section link"></a></h5>
+<p>This is a required field to be used when the blog is co-authored by two or more people to give credit to both the authors. <code>authors</code> field is composed of the following fields.</p>
+<ul>
+<li><code>authors.name</code>: authors’ names in plain text, for example: <code>name: "John Doe"</code>.</li>
+<li><code>authors.title</code>: author’s title in plain text, for example: <code>title: "Technical Writer"</code>.</li>
+<li><code>authors.url</code>: authors’ GitHub page, for example: <code>url: "https://github.com/yzeng25"</code>.</li>
+<li><code>authors.image_url</code>: author’s GitHub avatar, for example: <code>authors.image_url: "https://avatars.githubusercontent.com/u/36651058?v=4"</code>.</li>
+</ul>
+<h5 id="keywords">keywords<a class="heading-link" href="#keywords" title="Copy section link" aria-label="Copy section link"></a></h5>
+<p>This is a required field used to enhance SEO performance.</p>
+<p>Usually the first three keywords are “APISIX”, “Apache APISIX” and “API Gateway”, and the last two are specific to the blog post.</p>
+<h5 id="description">description<a class="heading-link" href="#description" title="Copy section link" aria-label="Copy section link"></a></h5>
+<p>This is also a required field used to enhance SEO performance.</p>
+<p>A brief summary of the blog post would be a good description. A good rule of thumb is to keep the number of characters in the description between 150 and 160. You can calculate with <a href="https://charactercalculator.com/">Character Statistics Software</a>.</p>
+<h5 id="tags">tags<a class="heading-link" href="#tags" title="Copy section link" aria-label="Copy section link"></a></h5>
+<p>This is a required filed used to categorize the blog post.</p>
+<p>Each post can have multiple tags. The tags used currently are given below and each post usually fits into one or more of these tags.</p>
+<p>Each post can have more than one tag. The available tags and explanations are as follows. If none of the tags below fits, please leave a comment in your pull request, and we will handle it together. Please note that these tags and rules of applying tags could change over time.</p>
+<ul>
+<li><strong>Community</strong>: Content related to community, community activities, and version release tags, such as: “How to contribute to the community in a form other than code?”, live broadcast preview, event preview, meeting content and project meeting content.</li>
+<li><strong><a href="/blog/tags/vulnerabilities/">Vulnerabilities</a></strong> covers security advisories and how to address the reported vulnerabilities.</li>
+<li><strong>Case Studies</strong>: Blog about using Apache APISIX in the enterprise, let us know how you are using Apache APISIX!</li>
+<li><strong>Plugins</strong>: Blog related to Apache APISIX plugins.</li>
+<li><strong>Ecosystem</strong>: Content related to the surrounding ecology of Apache APISIX.</li>
+</ul>
+<p>Reviewers will help you find the right tags while reviewing your PR.</p>
+<h5 id="obtaining-authorsimage_url">Obtaining authors.image_url<a class="heading-link" href="#obtaining-authorsimage_url" title="Copy section link" aria-label="Copy section link"></a></h5>
+<ol>
+<li>Open your browser.</li>
+<li>Enter the URL of the author’s GitHub page, adding <code>.png</code> to the end of the URL, for example:</li>
+</ol>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span></span></span>
+<span class="line"><span>Author Github URL: https://github.com/yzeng25</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Author Avatar URL: https://github.com/yzeng25.png</span></span>
+<span class="line"><span></span></span></code></pre></div>
+<ol start="3">
+<li>This will open the author’s avatar image and you can copy the url to the image.</li>
+<li>Paste this image url to the <code>authors.image_url</code> field.</li>
+</ol>
+<h4 id="truncate-and-summary">Truncate and summary<a class="heading-link" href="#truncate-and-summary" title="Copy section link" aria-label="Copy section link"></a></h4>
+<div class="rd-snippet"><div class="rd-tools"><span>markdown</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E6EDF3">title: "Blog's Title"</span></span>
+<span class="line"><span style="color:#79C0FF;font-weight:bold">---</span></span>
+<span class="line"><span style="color:#E6EDF3">This is the summary.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">And this is also part of the summary.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E">&lt;!--truncate--&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">But this is not part of the summary.</span></span></code></pre></div>
+<p>You can use the <code>&lt;!--truncate--&gt;</code> marker in your posts to decide what will be shown as the post summary in the list of posts page.</p>
+<p>Anything above <code>&lt;!--truncate--&gt;</code> will be part of this summary.</p>
+<p>You can learn more from the <a href="https://docusaurus.io/docs/blog#blog-list">Docusaurus docs</a>.</p>
+<h5 id="difference-between-description-and-summary">Difference between Description and Summary<a class="heading-link" href="#difference-between-description-and-summary" title="Copy section link" aria-label="Copy section link"></a></h5>
+<p>Summary and description could essentially be the same. Then why do we repeat them on two fields?</p>
+<p>Well, the description’s primary purpose is for SEO enhancement and is mainly read by computers where as the summary gives human readers an idea about the content of the blog post.</p>
+<h3 id="fixing-typos-formatting-and-keeping-up-to-date">Fixing typos, formatting and keeping up-to-date<a class="heading-link" href="#fixing-typos-formatting-and-keeping-up-to-date" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>You can also make impactful contributions by fixing/updating the existing blog posts.</p>
+<ol>
+<li>To start, locate the file for the blog post. Note that English blogs are located in the <code>website/blog</code> directory and the Chinese blogs are located in <code>website/i18n/zh/docusaurus-plugin-content-blog</code> directory.</li>
+<li>Once you locate the file, make the necessary changes.</li>
+<li><a href="/docs/general/contributor-guide/#open-a-pull-request">Open a pull request</a> with the updated blog post.</li>
+</ol> <div class="docs-meta"> <a href="https://github.com/apache/apisix-website/edit/master/website/docs/general/blog.md">Edit this page on GitHub</a> <a href="https://github.com/apache/apisix/issues">Report an issue</a> </div> 1e:["$","$L20",null,{"full":false,"toc":[{"title":"Areas to contribute","url":"#areas-to-contribute","depth":2},{"title":"Writing a new blog","url":"#writing-a-new-blog","depth":3},{"title":"Fixing typos, formatting and keeping up-to-date","url":"#fixing-typos-formatting-and-keeping-up-to-date","depth":3}],"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true,"style":"clerk"},"tableOfContentPopover":{"enabled":true},"footer":{"className":"page-nav next-only","children":["$","footer",null,{"className":"docs-legal","children":[["$","nav",null,{"aria-label":"Apache Software Foundation","children":[["$","a","https://www.apache.org/",{"href":"https://www.apache.org/","children":"Foundation"}],["$","a","https://www.apache.org/licenses/",{"href":"https://www.apache.org/licenses/","children":"License"}],["$","a","https://www.apache.org/events/current-event",{"href":"https://www.apache.org/events/current-event","children":"Events"}],["$","a","https://www.apache.org/security/",{"href":"https://www.apache.org/security/","children":"Security"}],["$","a","https://www.apache.org/foundation/sponsorship.html",{"href":"https://www.apache.org/foundation/sponsorship.html","children":"Sponsorship"}],["$","a","https://www.apache.org/foundation/thanks.html",{"href":"https://www.apache.org/foundation/thanks.html","children":"Thanks"}]]}],["$","p",null,{"children":"Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation."}]]}],"items":{"previous":"$undefined","next":{"name":"Project management structure","url":"/docs/general/committer-guide/"}}},"children":[["$","link",null,{"rel":"sitemap","type":"application/xml","href":"/sitemap.xml"}],["$","link",null,{"rel":"canonical","href":"https://apisix.apache.org/docs/general/blog/"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"[{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\"},{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\",\"logo\":\"https://apisix.apache.org/img/logo2.svg\",\"sameAs\":[\"https://github.com/apache/apisix\",\"https://www.wikidata.org/wiki/Q89693754\",\"https://projects.apache.org/project.html?apisix\",\"https://twitter.com/ApacheAPISIX\",\"https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g\"],\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"The Apache Software Foundation\",\"url\":\"https://www.apache.org/\"}},{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Contribute a blog post\",\"description\":\"This article contains guidelines for contributors who want to write/update blogs posts on the Apache APISIX website.\",\"author\":{\"@type\":\"Organization\",\"name\":\"Apache APISIX\"},\"mainEntityOfPage\":\"https://apisix.apache.org/docs/general/blog/\"}]"}}],[["$","div",null,{"className":"reading-bar","children":[["$","a",null,{"href":"/docs/","children":[["$","$L1a",null,{"ref":"$undefined","icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"className":"$undefined","size":15}],"Docs"]}],["$","span",null,{"children":"/"}],["$","a",null,{"href":"/docs/general/join/","children":["Community"," ","$undefined"]}],false]}],["$","$L21",null,{"id":"$undefined","children":"Contribute a blog post"}],["$","$L22",null,{"markdown":"/docs/general/blog/index.md","zh":false}],false,["$","$L23",null,{"className":"reader","children":["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$24"}}]}]]]}]
+e:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+25:I[6869,[],"IconMark"]
+b:null
+11:[["$","title","0",{"children":"Contribute a blog post | Apache APISIX"}],["$","meta","1",{"name":"description","content":"This article contains guidelines for contributors who want to write/update blogs posts on the Apache APISIX website."}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"/docs/general/blog/index.md"}],["$","meta","4",{"property":"og:title","content":"Contribute a blog post | Apache APISIX"}],["$","meta","5",{"property":"og:description","content":"This article contains guidelines for contributors who want to write/update blogs posts on the Apache APISIX website."}],["$","meta","6",{"property":"og:url","content":"https://apisix.apache.org/docs/general/blog/"}],["$","meta","7",{"property":"og:site_name","content":"Apache APISIX"}],["$","meta","8",{"property":"og:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","meta","9",{"property":"og:type","content":"article"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:site","content":"@apacheapisix"}],["$","meta","12",{"name":"twitter:title","content":"Contribute a blog post | Apache APISIX"}],["$","meta","13",{"name":"twitter:description","content":"This article contains guidelines for contributors who want to write/update blogs posts on the Apache APISIX website."}],["$","meta","14",{"name":"twitter:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","link","15",{"rel":"icon","href":"/assets/apisix.svg"}],["$","$L25","16",{}]]

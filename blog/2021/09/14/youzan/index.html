@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Youzan PaaS: Microservice Governance with APISIX | Apache APISIX</title><meta name="description" content="Learn how Youzan uses APISIX as a traffic gateway in their cloud-native PaaS platform for microservice governance and canary releases."><meta name="robots" content="index,follow"><link rel="canonical" href="https://apisix.apache.org/blog/2021/09/14/youzan/"><link rel="alternate" hreflang="en" href="https://apisix.apache.org/blog/2021/09/14/youzan/"><link rel="alternate" hreflang="zh" href="https://apisix.apache.org/zh/blog/2021/09/14/youzan/"><link rel="alternate" hreflang="x-default" href="https://apisix.apache.org/blog/2021/09/14/youzan/"><link rel="alternate" type="text/markdown" href="https://apisix.apache.org/blog/2021/09/14/youzan/index.md"><link rel="icon" href="https://static.apiseven.com/202202/favicon.png"><link rel="sitemap" type="application/xml" href="/sitemap.xml"><meta property="og:type" content="article"><meta property="og:title" content="Youzan PaaS: Microservice Governance with APISIX | Apache APISIX"><meta property="og:description" content="Learn how Youzan uses APISIX as a traffic gateway in their cloud-native PaaS platform for microservice governance and canary releases."><meta property="og:url" content="https://apisix.apache.org/blog/2021/09/14/youzan/"><meta property="og:site_name" content="Apache APISIX"><meta property="og:image" content="https://static.apiseven.com/2022/blog/0817/%E6%9C%89%E8%B5%9E%E4%BA%91.png"><meta name="twitter:image" content="https://static.apiseven.com/2022/blog/0817/%E6%9C%89%E8%B5%9E%E4%BA%91.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apacheapisix"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"BlogPosting","headline":"Youzan PaaS: Microservice Governance with APISIX","description":"Learn how Youzan uses APISIX as a traffic gateway in their cloud-native PaaS platform for microservice governance and canary releases.","datePublished":"2021-09-14","image":"https://static.apiseven.com/2022/blog/0817/%E6%9C%89%E8%B5%9E%E4%BA%91.png","author":{"@type":"Person","name":"Nuojing Dai"},"publisher":{"@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org"},"mainEntityOfPage":"https://apisix.apache.org/blog/2021/09/14/youzan/"}]</script><script data-analytics="matomo">/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+</script><link rel="stylesheet" href="/_astro/Base.B_OgBLQo.css"><link rel="stylesheet" href="/marketing/site.css"><link rel="stylesheet" href="/marketing/resources.css"><script defer="" src="/marketing/site.js"></script></head> <body>  <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="logo" href="/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+        <nav aria-label="Main navigation" id="nav">
+          <details class="menu">
+            <summary>Gateway<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/api-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 20v-2c0-3 2-5 5-5h4c3 0 5-1 5-5V4M15 8l4-4 4 4M5 13V4M1 8l4-4 4 4"></path>
+  </svg>API Gateway</a><a href="/ai-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 1v6m-3-3h6M20 17v4m-2-2h4"></path>
+  </svg>AI Gateway</a><a href="/ingress-controller/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Ingress Controller</a><a href="/integrations/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"></path>
+  </svg>Integrations</a>
+            </div>
+          </details>
+          <a href="/docs/">Docs</a><a href="/plugins/">Plugins</a><a href="/comparisons/">Compare</a>
+          <details class="menu">
+            <summary>Resources<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/learning-center/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Learning Center</a><a href="/blog/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6c-4-2-7-2-10-1v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6-1-10 1Zm0 0v14"></path>
+  </svg>Blog</a><a href="/cookbooks/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 6 6 6-6 6m9 0h7"></path>
+  </svg>Cookbooks</a><a href="/downloads/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>Downloads</a><a href="/team/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20v-1a6 6 0 0 1 6-6h1a6 6 0 0 1 6 6v1M9.5 3a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8ZM16 3c4 0 4 7 0 7m1 3q5 1 5 7"></path>
+  </svg>Team</a><a href="/contribute/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg>Contribute</a>
+            </div>
+          </details>
+        </nav>
+        <div class="tools">
+          <button aria-label="Search" aria-haspopup="dialog" class="search" data-search="" disabled="">
+            <svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg><span>Search</span><kbd>⌘ K</kbd>
+          </button>
+          <details class="menu lang">
+            <summary>
+              <svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm0 0C6.6 7 6.6 17 12 22 17.4 17 17.4 7 12 2ZM2 12h20"></path>
+  </svg><span class="sr">Language</span><svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg>
+            </summary>
+            <div>
+              <a href="/blog/2021/09/14/youzan/" lang="en">English</a><a href="/zh/blog/2021/09/14/youzan/" lang="zh-CN">简体中文</a>
+            </div>
+          </details>
+          <a aria-label="GitHub" class="source-link" href="https://github.com/apache/apisix"><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg></a><a class="download" href="/downloads/"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>Downloads</a><button aria-controls="nav" aria-expanded="false" aria-label="Menu" class="toggle">
+            <svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6h18M3 12h18M3 18h18"></path>
+  </svg><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 5l14 14M19 5 5 19"></path>
+  </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <dialog class="lookup" aria-label="Site search">
+      <div class="lookup-input">
+        <svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg>
+        <input aria-label="Search pages" role="combobox" aria-controls="site-search-list" aria-autocomplete="list" aria-expanded="false" maxlength="120" autocomplete="off" placeholder="Search guides, plugins and comparisons" type="search"><button aria-label="Close">Esc</button>
+      </div>
+      <div class="lookup-scopes" role="group" aria-label="Search scope">
+        <button data-scope="all" aria-pressed="true">Full site</button><button data-scope="apisix" aria-pressed="false">APISIX</button><button data-scope="ingress" aria-pressed="false">Ingress</button><button data-scope="plugin" aria-pressed="false">Plugins</button>
+        <span aria-live="polite"></span>
+      </div>
+      <div class="results" id="site-search-list" role="listbox" aria-label="Search results"></div>
+      <div role="status" class="lookup-empty" hidden=""></div>
+      <div class="lookup-footer">
+        <kbd>↑</kbd><kbd>↓</kbd>Navigate <kbd>↵</kbd>Open
+        <kbd>Esc</kbd>Close
+      </div>
+    </dialog> <main id="main">  <div class="container article-wrap with-rails"> <aside class="article-side">  <p class="side-title">Tags</p> <div class="tag-row"> <a class="tag" href="/blog/tags/case-studies/">Case Studies</a> </div>  <a class="cta-link side-back" href="/blog/">← All posts</a> </aside> <article class="prose"> <header class="article-header"><a class="article-md" href="/blog/2021/09/14/youzan/index.md">Markdown<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg></a> <h1>Youzan PaaS: Microservice Governance with APISIX</h1> <p class="article-meta"> <time datetime="2021-09-14">Sep 14, 2021</time> · Nuojing Dai  · 8 min read </p> <div class="tag-row header-tags"> <a class="tag" href="/blog/tags/case-studies/">Case Studies</a> </div> <details class="toc-inline"> <summary>On this page</summary> <ul> <li class=""><a href="#why-need-a-traffic-gateway">Why Need a Traffic Gateway</a></li><li class="d3"><a href="#youzan-ops-platform">Youzan OPS Platform</a></li><li class="d3"><a href="#issues-with-no-gateway-layer-governance">Issues with no-gateway Layer Governance</a></li><li class=""><a href="#why-apache-apisix">Why Apache APISIX</a></li><li class=""><a href="#after-using-apache-apisix">After Using Apache APISIX</a></li><li class="d3"><a href="#effect-1-optimized-architecture-performance">Effect 1: Optimized Architecture Performance</a></li><li class="d3"><a href="#effect-2-internal-service-access-standardization">Effect 2: Internal Service Access Standardization</a></li><li class=""><a href="#more-plans-to-explore">More Plans to Explore</a></li><li class="d3"><a href="#upgrade-operations-automation">Upgrade Operations Automation</a></li><li class="d3"><a href="#use-the-traffic-split-plugin">Use the Traffic Split Plugin</a></li><li class="d3"><a href="#east-west-flow-management">East-west Flow Management</a></li><li class="d3"><a href="#with-the-internal-access-system">With the Internal Access System</a></li><li class="d3"><a href="#go-plugin-development">Go Plugin Development</a></li> </ul> </details> </header> <figure class="article-hero"> <img src="https://static.apiseven.com/2022/blog/0817/%E6%9C%89%E8%B5%9E%E4%BA%91.png" alt="" loading="eager" fetchpriority="high" decoding="async" width="1280" height="720"> </figure> <blockquote>
+<p>This article focuses on the enterprise case of using Apache APISIX for PaaS platform with Youzanyun native platform and how to use Apache APISIX as a specific example of the product traffic gateway.</p>
+</blockquote>
+<!--truncate-->
+<p>Youzan is a major retail technology SaaS provider that helps businesses open online stores, engage in social marketing, improve retention and repurchase, and expand new retail across all channels. This year, youzan Technologies is beginning to design and implement a new cloud native PaaS platform with a common model for release management and micro-service related governance of various applications. Apache APISIX played a key role.</p>
+<h2 id="why-need-a-traffic-gateway">Why Need a Traffic Gateway</h2>
+<h3 id="youzan-ops-platform">Youzan OPS Platform</h3>
+<p>Youzan OPS platform is based on FLASK in the early single application, mainly to support business-oriented. It gradually went online and deployed a lot of business-side code into the containerization phase. At that time, the gateway was only a part of the function of the internal flash application, and there was no clear concept of the gateway, only as the traffic forwarding function of business application. The following illustration shows the current Gateway 1.0 business structure.</p>
+<p><img src="https://static.apiseven.com/202108/1646730623405-a0e0b22b-40ca-49c2-bd9b-fd77547bc404.png" alt="1.0 business structure" loading="lazy" decoding="async"></p>
+<p>As the entire system in the early days mainly focused on the direction of the business, so did not generate too much momentum to carry out the transformation. From 2018 onwards, through internal communication, we found that if there is not a good gateway layer governance, the subsequent product function and business access will bring more and more obvious bottlenecks.</p>
+<h3 id="issues-with-no-gateway-layer-governance">Issues with no-gateway Layer Governance</h3>
+<h4 id="performance">Performance</h4>
+<ol>
+<li>Every time you add a back-end service, you need to make a coding change</li>
+<li>The traffic forwarding code is implemented simply in Python and is not designed as a “Gateway”</li>
+<li>The performance limitations of the FLASK framework are limited to 120-150 QPS per machine</li>
+<li>Repeat the wheel: each of the different business requirements produces a set of corresponding entrances</li>
+<li>It’s messy. It’s complicated</li>
+</ol>
+<p>Based on this problem, our action direction is: the professional work to the professional system to do.</p>
+<h4 id="internal-operational-aspects">Internal Operational Aspects</h4>
+<p><img src="https://static.apiseven.com/202108/1646730664670-a57a07d3-4a10-4201-9455-410e1d05428d.png" alt="Internal problems" loading="lazy" decoding="async"></p>
+<ol>
+<li>The number of internal services to manage is very high (hundreds)</li>
+<li>Some services do not dock with CAS implementation authentication</li>
+<li>The cost of new service docking CAS exists, and the repeated development is time-consuming and labor-consuming</li>
+<li>All services are configured directly at the access layer, with no internal service specifications or best practices</li>
+</ol>
+<p>With these two aspects of the problem, we began to gateway products related research.</p>
+<h2 id="why-apache-apisix">Why Apache APISIX</h2>
+<p>We also initially investigated a number of gateway systems, such as Apache APISIX, Kong, Traefik and MOSN, as well as two related projects within our company, YZ7 and Tether.</p>
+<p><img src="https://static.apiseven.com/202108/1631607308093-b2135819-6d17-41d4-b2fb-10cbefa3c27b.png" alt="Gateway pre-section" loading="lazy" decoding="async"></p>
+<p>Considering the maturity and extensibility of the product, we finally made a choice between Kong and Apache APISIX.</p>
+<p><img src="https://static.apiseven.com/202108/1646793171947-28500d69-44c3-4afe-9808-e21b30265aad.png" alt="Multi-dimensional comparison" loading="lazy" decoding="async"></p>
+<p>As you can see from the image above, the two are basically the same in many ways, so the storage side has become a key consideration. Because etcd is mature in our company’s internal operation and maintenance system, Apache APISIX is a little better than Kong.</p>
+<p>At the same time, considering the open source project level, Apache APISIX’s domestic communication and follow-up processing speed is very good, the project’s plug-in system is rich and comprehensive, for each phase of the use of the type are relatively consistent.</p>
+<p>So after research in 2020, <a href="https://github.com/apache/apisix">Apache APISIX</a>  was finally chosen as the gateway for the upcoming cloud native PaaS platform in Youzan.</p>
+<h2 id="after-using-apache-apisix">After Using Apache APISIX</h2>
+<p>When we started accessing Apache APISIX, the two problems mentioned above were solved one by one.</p>
+<h3 id="effect-1-optimized-architecture-performance">Effect 1: Optimized Architecture Performance</h3>
+<p>Apache APISIX is deployed as an entry point to gateway at the edge of the internal service area, through which all requests to the front end pass. At the same time, we use the plug-in function of Apache APISIX to connect with the company’s internal CAS single sign-on system. At the same time in the front end we provide a responsible for authentication SDK Apache APISIX authentication interface docking, to achieve a complete and automated process system.</p>
+<p><img src="https://static.apiseven.com/202108/1646730763458-7c60675d-4edf-4e4b-9d8b-c3619679af58.png" alt="Optimized architecture" loading="lazy" decoding="async"></p>
+<p>So the problem was solved:</p>
+<ol>
+<li>Each time you add a new back-end service, you simply call the Apache APISIX interface and write the new service configuration</li>
+<li>Traffic forwarding is done through Apache APISIX, which is excellent at what the gateway does</li>
+<li>The gateway is no longer a performance bottleneck in the architecture</li>
+<li>For different business requirements, you can use the same gateway to achieve uniformity; business details vary, you can achieve through plug-ins</li>
+</ol>
+<h3 id="effect-2-internal-service-access-standardization">Effect 2: Internal Service Access Standardization</h3>
+<p>After accessing Apache APISIX, the company’s new internal service will have its own authentication function, access costs are very low, business can directly start to develop business code. At the same time when the new service access, according to the norms of internal services for the relevant routing configuration, back-end services can be unified access authentication after the user identity, save time and effort.</p>
+<p>Some of the fine-tuning details of the in-house service are briefly described here.</p>
+<h4 id="authentication-plugin-ops-jwt-auth">Authentication Plugin OPS-JWT-Auth</h4>
+<p>The authentication plug-in is developed based on JWT-Auth protocol. When a user accesses the front end, the front end calls the SDK first to get the available JWT-Token locally. Then through the following path to get the user’s valid information, placed in the front-end of a storage, complete login authentication.</p>
+<p><img src="https://static.apiseven.com/202108/1646730872779-8ca9bc05-a3ea-4cc5-95dc-b8b2a8e3e2d1.png" alt="Login authentication" loading="lazy" decoding="async"></p>
+<h4 id="deployment-configuration-upgrade">Deployment Configuration Upgrade</h4>
+<p>At the deployment level, we implemented the current multi-cluster configuration deployment after three iterations from the simpler version.</p>
+<ul>
+<li>Version 1: Double Room 4 independent nodes, the hypervisor is written to each node’s etcd</li>
+<li>Version 2: Double Room 4 independent nodes, the main room three nodes etcd cluster</li>
+<li>Version 3: Three Rooms 6 independent nodes, three rooms etcd cluster</li>
+</ul>
+<p>For now we’re going to mix computing with storage deployment, and then we’re going to deploy a really high availability ETCD cluster that can be isolated from the governance plane Apache APISIX runtime, deploy in stateless mode.</p>
+<h4 id="new-authentication-plugin-pat-auth">New Authentication Plugin PAT-Auth</h4>
+<p>This year we added the Person Access Token (Pat) authentication plug-in, which, like calling the Open API on GitHub, generates a personal Token that can call the Open API as a Person.</p>
+<p>Because our own operating platform also has some such requirements, for example, some local development plug-ins need to personally access the interface on the cloud platform, in this case the personal way Token is more convenient, allow developers to license themselves.</p>
+<p>While multiple Auth plug-ins have been supported since Apache APISIX 2.2, one Consumer can now run multiple Auth plug-in scenario implementations.</p>
+<h2 id="more-plans-to-explore">More Plans to Explore</h2>
+<h3 id="upgrade-operations-automation">Upgrade Operations Automation</h3>
+<p>We also experienced a few version changes during our use of Apache APISIX. But each upgrade, more or less because of compatibility and lead to the transformation of development, after the completion of the online changes, operating efficiency is low. So in the future we will try to deploy a three-room etcd cluster on the storage surface at the same time as Apache APISIX runs the surface containerization implementation for automatic distribution.</p>
+<h3 id="use-the-traffic-split-plugin">Use the Traffic Split Plugin</h3>
+<p><a href="https://github.com/apache/apisix/blob/master/docs/en/latest/plugins/traffic-split.md">traffic split</a> is a plug-in that Apache APISIX has introduced in recent releases with the primary function of traffic separation. With this plug-in, we can according to some of the traffic head characteristics, use it to complete the relevant operations automatically.</p>
+<p><img src="https://static.apiseven.com/202108/1631607412159-bc84d447-ef28-4726-8ee1-b960415ac5ce.png" alt="traffic split" loading="lazy" decoding="async"></p>
+<p>As shown above, a traffic split plug-in is introduced in the routing configuration, and when region = Region1 is present, it is routed to Upstream1. Through such a rule configuration, the operation of traffic control is completed.</p>
+<h3 id="east-west-flow-management">East-west Flow Management</h3>
+<p>In our usage scenario, we are more involved in multi-service of intranet, and we can rely on Apache APISIX for traffic management when calling authentication. Both service A and service B can use it to call service C, with the addition of an authenticated plug-in to set its call object scope, environment scope, or rate, and fuse limit, etc. , to do something like this.</p>
+<p><img src="https://static.apiseven.com/202108/1631607435661-c22c61c4-396b-4412-9643-b6ccb16cfb1c.png" alt="Flow management" loading="lazy" decoding="async"></p>
+<h3 id="with-the-internal-access-system">With the Internal Access System</h3>
+<p>Then we’re going to Dock Apache Apisix with the company’s permission system, and after authentication, determine if the user has access to a resource on the back end, the administrator of the permissions only needs to make a uniform configuration on the administration plane.</p>
+<p><img src="https://static.apiseven.com/202108/1646730958671-7a7dff8f-7b4a-4488-ae31-e99bb06dc7f3.png" alt="System docking" loading="lazy" decoding="async"></p>
+<p>One of the benefits of this is that all back-end services do not need to be individually managed, since all current traffic is handled through the gateway layer.</p>
+<h3 id="go-plugin-development">Go Plugin Development</h3>
+<p>Apache APISIX currently supports multiple computing languages at the computing language level, such as Java, Go, and Python. It just so happens that our recently implemented cloud native PaaS platform is also starting to move the technology stack from Python to Go.</p>
+<p>Hopefully we will be able to update some of the plug-ins we have implemented with Go in the future with Apache APISIX, hopefully bringing more benefits to the like product in subsequent iterations.</p>  <footer class="article-footer"> <a class="cta-link" href="/blog/">
+← All posts </a> </footer> <nav class="post-nav" aria-label="More posts"> <a class="post-nav-card" href="/blog/2021/09/15/weekly-report/"> <span class="post-nav-label">← Newer post</span> <span class="post-nav-title">BiWeekly Report (Aug 30 - Sep 15)</span> </a> <a class="post-nav-card older" href="/blog/2021/09/13/china-mobile-cloud-usercase/"> <span class="post-nav-label">Older post →</span> <span class="post-nav-title">How APISIX implemented in China Mobile Cloud</span> </a> </nav> </article> <nav class="toc" aria-label="On this page"> <p class="side-title">On this page</p> <ul> <li class=""><a href="#why-need-a-traffic-gateway">Why Need a Traffic Gateway</a></li><li class="d3"><a href="#youzan-ops-platform">Youzan OPS Platform</a></li><li class="d3"><a href="#issues-with-no-gateway-layer-governance">Issues with no-gateway Layer Governance</a></li><li class=""><a href="#why-apache-apisix">Why Apache APISIX</a></li><li class=""><a href="#after-using-apache-apisix">After Using Apache APISIX</a></li><li class="d3"><a href="#effect-1-optimized-architecture-performance">Effect 1: Optimized Architecture Performance</a></li><li class="d3"><a href="#effect-2-internal-service-access-standardization">Effect 2: Internal Service Access Standardization</a></li><li class=""><a href="#more-plans-to-explore">More Plans to Explore</a></li><li class="d3"><a href="#upgrade-operations-automation">Upgrade Operations Automation</a></li><li class="d3"><a href="#use-the-traffic-split-plugin">Use the Traffic Split Plugin</a></li><li class="d3"><a href="#east-west-flow-management">East-west Flow Management</a></li><li class="d3"><a href="#with-the-internal-access-system">With the Internal Access System</a></li><li class="d3"><a href="#go-plugin-development">Go Plugin Development</a></li> </ul> </nav> </div> <div class="container"> <section class="related-posts" aria-label="Related articles"> <h2>Related articles</h2> <div class="post-list"> <a class="post-card" href="/blog/2025/09/03/360-built-unified-l7-load-balancer-with-apisix/"> <img class="cover" src="https://static.api7.ai/uploads/2025/09/05/SWaSLAns_360-zyun-cloud-use-case.webp" alt="" loading="lazy" decoding="async" width="640" height="360"> <div class="body"> <h3>360 Built Unified L7 Load Balancer Using Apache APISIX</h3> <p class="desc">360 unifies Layer 7 load balancing using APISIX, gaining VPC, cloud-native, and fine-grained routing in one seamless upgrade.</p> <p class="meta">Sep 3, 2025 · 360 ZYUN Cloud</p> </div> </a><a class="post-card" href="/blog/2025/06/04/configure-apisix-in-a-single-command-with-apisix-mcp/"> <img class="cover" src="https://static.apiseven.com/uploads/2024/12/25/dxrwyegf_api7-cover.png" alt="" loading="lazy" decoding="async" width="640" height="360"> <div class="body"> <h3>Configure APISIX in a Single Command with APISIX-MCP</h3> <p class="desc">This article is based on Zhihuang Lin's presentation at the APISIX Shenzhen Meetup on April 12, 2025.</p> <p class="meta">Jun 4, 2025 · Zhihuang Lin</p> </div> </a><a class="post-card" href="/blog/2025/05/29/apisix-ai-gateway-from-cloud-native-to-ai-native/"> <img class="cover" src="https://static.apiseven.com/uploads/2024/12/25/dxrwyegf_api7-cover.png" alt="" loading="lazy" decoding="async" width="640" height="360"> <div class="body"> <h3>APISIX AI Gateway: From Cloud-Native to AI-Native</h3> <p class="desc">Learn how Apache APISIX evolves from cloud-native API Gateway to AI Gateway for LLM traffic management, security, observability, and token governance.</p> <p class="meta">May 29, 2025 · Yuansheng Wang</p> </div> </a> </div> </section> </div> </main><div class="announcement" data-astro-cid-3ef6ksr2="">
+🤔 Introducing APISIX AI Gateway<span class="ann-detail" data-astro-cid-3ef6ksr2=""> – Built for LLMs and AI workloads</span>. <a href="/ai-gateway/" data-astro-cid-3ef6ksr2="">Learn More</a> </div> <footer class="site-footer"> <div class="container"> <div class="footer-cols"><div>
+      <a class="logo" href="/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+      <p>
+        An open source project of the Apache Software Foundation.
+      </p>
+    </div> <div> <p class="footer-title">ASF</p> <ul> <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li> </ul> </div><div> <p class="footer-title">Community</p> <ul> <li><a href="https://github.com/apache/apisix">GitHub</a></li><li><a href="https://apisix.apache.org/docs/general/join/#join-the-slack-channel">Slack</a></li><li><a href="https://twitter.com/ApacheAPISIX">Twitter</a></li><li><a href="https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g">YouTube</a></li> </ul> </div><div> <p class="footer-title">Resources</p> <ul> <li><a href="/blog/">Blog</a></li><li><a href="/learning-center/">Learning Center</a></li><li><a href="/comparisons/">Comparisons</a></li><li><a href="/integrations/">Integrations</a></li><li><a href="/cookbooks/">Cookbooks</a></li><li><a href="/docs/general/events/">Events</a></li><li><a href="/blog/tags/case-studies/">Case Studies</a></li> </ul> </div><div> <p class="footer-title">More</p> <ul> <li><a href="/plugins/">Plugin Hub</a></li><li><a href="/downloads/">Downloads</a></li><li><a href="/team/">Team</a></li><li><a href="/contribute/">Contribute</a></li> </ul> </div> <div>
+      <p class="footer-title">Documentation</p>
+      <ul>
+        <li><a href="/docs/apisix/getting-started/README/">Apache APISIX®</a></li>
+        <li><a href="/docs/ingress-controller/overview/">Ingress Controller</a></li>
+      </ul>
+    </div></div> <p class="footer-legal">Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation.</p> </div> </footer> </body></html>

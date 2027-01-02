@@ -1,0 +1,602 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+8:"static/chunks/345-f7d5e45af562f4b6.js"
+9:"static/chunks/215-db5032698b9fbc81.js"
+a:"static/chunks/126-7fb0ba6aafa85f00.js"
+b:"static/chunks/app/%5B...path%5D/page-18e9867ea5fe1d20.js"
+c:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Providers"]
+10:I[8765,["345","$8","215","$9","126","$a","180","$b"],"LayoutBody"]
+19:"ViewportBoundary"
+1a:I[484,[],"$19"]
+1b:"MetadataBoundary"
+1c:I[484,[],"$1b"]
+1d:"$Sreact.suspense"
+1e:I[6869,[],"IconMark"]
+:HL["/_next/static/css/24ad36ec4aa6bf26.css","style"]
+:HL["/_next/static/css/94e7c9a8a5cd4a1e.css","style"]
+5:X
+5:C
+6:X
+d:T43f,/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L10",null,{"tree":{"name":"APISIX","children":[{"type":"folder","name":"Getting Started","children":[{"type":"page","name":"Getting Started with Apache APISIX","url":"/docs/apisix/getting-started/README"},{"type":"page","name":"Configure Routes","url":"/docs/apisix/getting-started/configure-routes"},{"type":"page","name":"Load Balancing","url":"/docs/apisix/getting-started/load-balancing"},{"type":"page","name":"Key Authentication","url":"/docs/apisix/getting-started/key-authentication"},{"type":"page","name":"Rate Limiting","url":"/docs/apisix/getting-started/rate-limiting"}]},{"type":"page","name":"Installation","url":"/docs/apisix/installation-guide"},{"type":"page","name":"Architecture","url":"/docs/apisix/architecture-design/apisix"},{"type":"folder","name":"Tutorials","children":[{"type":"page","name":"Expose API","url":"/docs/apisix/tutorials/expose-api"},{"type":"page","name":"Proxy LocalAI APIs with Apache APISIX","url":"/docs/apisix/tutorials/proxy-localai"},{"type":"page","name":"Protect API","url":"/docs/apisix/tutorials/protect-api"},{"type":"folder","name":"Observability","children":[{"type":"page","name":"Observe APIs","url":"/docs/apisix/tutorials/observe-your-api"},{"type":"page","name":"Health Check","url":"/docs/apisix/tutorials/health-check"},{"type":"page","name":"Monitor API Health Check with Prometheus","url":"/docs/apisix/tutorials/monitor-api-health-check"}]},{"type":"page","name":"Manage API Consumers","url":"/docs/apisix/tutorials/manage-api-consumers"},{"type":"page","name":"Cache API responses","url":"/docs/apisix/tutorials/cache-api-responses"},{"type":"page","name":"Add multiple API versions","url":"/docs/apisix/tutorials/add-multiple-api-versions"},{"type":"page","name":"Client-to-Gateway mTLS Certificate Setup","url":"/docs/apisix/tutorials/client-to-apisix-mtls"},{"type":"page","name":"WebSocket Authentication","url":"/docs/apisix/tutorials/websocket-authentication"},{"type":"page","name":"Set Up SSO with Keycloak (OIDC)","url":"/docs/apisix/tutorials/keycloak-oidc"}]},{"type":"folder","name":"Terminology","children":[{"type":"page","name":"API Gateway","url":"/docs/apisix/terminology/api-gateway"},{"type":"page","name":"Consumer","url":"/docs/apisix/terminology/consumer"},{"type":"page","name":"Consumer Group","url":"/docs/apisix/terminology/consumer-group"},{"type":"page","name":"Credential","url":"/docs/apisix/terminology/credential"},{"type":"page","name":"Global Rules","url":"/docs/apisix/terminology/global-rule"},{"type":"page","name":"Plugin","url":"/docs/apisix/terminology/plugin"},{"type":"page","name":"Plugin Config","url":"/docs/apisix/terminology/plugin-config"},{"type":"page","name":"Plugin Metadata","url":"/docs/apisix/terminology/plugin-metadata"},{"type":"page","name":"Route","url":"/docs/apisix/terminology/route"},{"type":"page","name":"Router","url":"/docs/apisix/terminology/router"},{"type":"page","name":"Script","url":"/docs/apisix/terminology/script"},{"type":"page","name":"Service","url":"/docs/apisix/terminology/service"},{"type":"page","name":"Upstream","url":"/docs/apisix/terminology/upstream"},{"type":"page","name":"Secret","url":"/docs/apisix/terminology/secret"}]},{"type":"folder","name":"Plugins","children":[{"type":"folder","name":"AI","children":[{"type":"page","name":"ai-proxy","url":"/docs/apisix/plugins/ai-proxy"},{"type":"page","name":"ai-proxy-multi","url":"/docs/apisix/plugins/ai-proxy-multi"},{"type":"page","name":"ai-cache","url":"/docs/apisix/plugins/ai-cache"},{"type":"page","name":"ai-rate-limiting","url":"/docs/apisix/plugins/ai-rate-limiting"},{"type":"page","name":"ai-prompt-guard","url":"/docs/apisix/plugins/ai-prompt-guard"},{"type":"page","name":"ai-aws-content-moderation","url":"/docs/apisix/plugins/ai-aws-content-moderation"},{"type":"page","name":"ai-aliyun-content-moderation","url":"/docs/apisix/plugins/ai-aliyun-content-moderation"},{"type":"page","name":"ai-lakera-guard","url":"/docs/apisix/plugins/ai-lakera-guard"},{"type":"page","name":"ai-prompt-decorator","url":"/docs/apisix/plugins/ai-prompt-decorator"},{"type":"page","name":"ai-prompt-template","url":"/docs/apisix/plugins/ai-prompt-template"},{"type":"page","name":"ai-rag","url":"/docs/apisix/plugins/ai-rag"},{"type":"page","name":"ai-request-rewrite","url":"/docs/apisix/plugins/ai-request-rewrite"}]},{"type":"folder","name":"General","children":[{"type":"page","name":"batch-requests","url":"/docs/apisix/plugins/batch-requests"},{"type":"page","name":"redirect","url":"/docs/apisix/plugins/redirect"},{"type":"page","name":"echo","url":"/docs/apisix/plugins/echo"},{"type":"page","name":"gzip","url":"/docs/apisix/plugins/gzip"},{"type":"page","name":"brotli","url":"/docs/apisix/plugins/brotli"},{"type":"page","name":"real-ip","url":"/docs/apisix/plugins/real-ip"},{"type":"page","name":"server-info","url":"/docs/apisix/plugins/server-info"},{"type":"page","name":"ext-plugin-pre-req","url":"/docs/apisix/plugins/ext-plugin-pre-req"},{"type":"page","name":"ext-plugin-post-req","url":"/docs/apisix/plugins/ext-plugin-post-req"},{"type":"page","name":"ext-plugin-post-resp","url":"/docs/apisix/plugins/ext-plugin-post-resp"},{"type":"page","name":"inspect","url":"/docs/apisix/plugins/inspect"},{"type":"page","name":"ocsp-stapling","url":"/docs/apisix/plugins/ocsp-stapling"}]},{"type":"folder","name":"Transformation","children":[{"type":"page","name":"response-rewrite","url":"/docs/apisix/plugins/response-rewrite"},{"type":"page","name":"error-page","url":"/docs/apisix/plugins/error-page"},{"type":"page","name":"proxy-rewrite","url":"/docs/apisix/plugins/proxy-rewrite"},{"type":"page","name":"grpc-transcode","url":"/docs/apisix/plugins/grpc-transcode"},{"type":"page","name":"grpc-web","url":"/docs/apisix/plugins/grpc-web"},{"type":"page","name":"fault-injection","url":"/docs/apisix/plugins/fault-injection"},{"type":"page","name":"mocking","url":"/docs/apisix/plugins/mocking"},{"type":"page","name":"degraphql","url":"/docs/apisix/plugins/degraphql"},{"type":"page","name":"body-transformer","url":"/docs/apisix/plugins/body-transformer"},{"type":"page","name":"request-decompress","url":"/docs/apisix/plugins/request-decompress"},{"type":"page","name":"attach-consumer-label","url":"/docs/apisix/plugins/attach-consumer-label"},{"type":"page","name":"exit-transformer","url":"/docs/apisix/plugins/exit-transformer"}]},{"type":"folder","name":"Authentication","children":[{"type":"page","name":"key-auth","url":"/docs/apisix/plugins/key-auth"},{"type":"page","name":"jwt-auth","url":"/docs/apisix/plugins/jwt-auth"},{"type":"page","name":"jwe-decrypt","url":"/docs/apisix/plugins/jwe-decrypt"},{"type":"page","name":"basic-auth","url":"/docs/apisix/plugins/basic-auth"},{"type":"page","name":"authz-keycloak","url":"/docs/apisix/plugins/authz-keycloak"},{"type":"page","name":"authz-casdoor","url":"/docs/apisix/plugins/authz-casdoor"},{"type":"page","name":"wolf-rbac","url":"/docs/apisix/plugins/wolf-rbac"},{"type":"page","name":"openid-connect","url":"/docs/apisix/plugins/openid-connect"},{"type":"page","name":"cas-auth","url":"/docs/apisix/plugins/cas-auth"},{"type":"page","name":"dingtalk-auth","url":"/docs/apisix/plugins/dingtalk-auth"},{"type":"page","name":"feishu-auth","url":"/docs/apisix/plugins/feishu-auth"},{"type":"page","name":"hmac-auth","url":"/docs/apisix/plugins/hmac-auth"},{"type":"page","name":"HMAC signature examples","url":"/docs/apisix/examples/plugins-hmac-auth-generate-signature"},{"type":"page","name":"authz-casbin","url":"/docs/apisix/plugins/authz-casbin"},{"type":"page","name":"ldap-auth","url":"/docs/apisix/plugins/ldap-auth"},{"type":"page","name":"ldap-auth-advanced","url":"/docs/apisix/plugins/ldap-auth-advanced"},{"type":"page","name":"opa","url":"/docs/apisix/plugins/opa"},{"type":"page","name":"forward-auth","url":"/docs/apisix/plugins/forward-auth"},{"type":"page","name":"multi-auth","url":"/docs/apisix/plugins/multi-auth"},{"type":"page","name":"saml-auth","url":"/docs/apisix/plugins/saml-auth"}]},{"type":"folder","name":"Security","children":[{"type":"page","name":"cors","url":"/docs/apisix/plugins/cors"},{"type":"page","name":"uri-blocker","url":"/docs/apisix/plugins/uri-blocker"},{"type":"page","name":"ip-restriction","url":"/docs/apisix/plugins/ip-restriction"},{"type":"page","name":"ua-restriction","url":"/docs/apisix/plugins/ua-restriction"},{"type":"page","name":"referer-restriction","url":"/docs/apisix/plugins/referer-restriction"},{"type":"page","name":"consumer-restriction","url":"/docs/apisix/plugins/consumer-restriction"},{"type":"page","name":"acl","url":"/docs/apisix/plugins/acl"},{"type":"page","name":"csrf","url":"/docs/apisix/plugins/csrf"},{"type":"page","name":"public-api","url":"/docs/apisix/plugins/public-api"},{"type":"page","name":"gm","url":"/docs/apisix/plugins/gm"},{"type":"page","name":"chaitin-waf","url":"/docs/apisix/plugins/chaitin-waf"},{"type":"page","name":"data-mask","url":"/docs/apisix/plugins/data-mask"}]},{"type":"folder","name":"Traffic","children":[{"type":"page","name":"limit-req","url":"/docs/apisix/plugins/limit-req"},{"type":"page","name":"limit-conn","url":"/docs/apisix/plugins/limit-conn"},{"type":"page","name":"limit-count","url":"/docs/apisix/plugins/limit-count"},{"type":"page","name":"graphql-limit-count","url":"/docs/apisix/plugins/graphql-limit-count"},{"type":"page","name":"proxy-cache","url":"/docs/apisix/plugins/proxy-cache"},{"type":"page","name":"graphql-proxy-cache","url":"/docs/apisix/plugins/graphql-proxy-cache"},{"type":"page","name":"request-validation","url":"/docs/apisix/plugins/request-validation"},{"type":"page","name":"oas-validator","url":"/docs/apisix/plugins/oas-validator"},{"type":"page","name":"proxy-mirror","url":"/docs/apisix/plugins/proxy-mirror"},{"type":"page","name":"api-breaker","url":"/docs/apisix/plugins/api-breaker"},{"type":"page","name":"traffic-split","url":"/docs/apisix/plugins/traffic-split"},{"type":"page","name":"traffic-label","url":"/docs/apisix/plugins/traffic-label"},{"type":"page","name":"request-id","url":"/docs/apisix/plugins/request-id"},{"type":"page","name":"proxy-control","url":"/docs/apisix/plugins/proxy-control"},{"type":"page","name":"proxy-buffering","url":"/docs/apisix/plugins/proxy-buffering"},{"type":"page","name":"client-control","url":"/docs/apisix/plugins/client-control"},{"type":"page","name":"workflow","url":"/docs/apisix/plugins/workflow"}]},{"type":"folder","name":"Observability","children":[{"type":"folder","name":"Tracers","children":[{"type":"page","name":"zipkin","url":"/docs/apisix/plugins/zipkin"},{"type":"page","name":"skywalking","url":"/docs/apisix/plugins/skywalking"},{"type":"page","name":"opentelemetry","url":"/docs/apisix/plugins/opentelemetry"}]},{"type":"folder","name":"Metrics","children":[{"type":"page","name":"prometheus","url":"/docs/apisix/plugins/prometheus"},{"type":"page","name":"node-status","url":"/docs/apisix/plugins/node-status"},{"type":"page","name":"datadog","url":"/docs/apisix/plugins/datadog"}]},{"type":"folder","name":"Loggers","children":[{"type":"page","name":"http-logger","url":"/docs/apisix/plugins/http-logger"},{"type":"page","name":"skywalking-logger","url":"/docs/apisix/plugins/skywalking-logger"},{"type":"page","name":"tcp-logger","url":"/docs/apisix/plugins/tcp-logger"},{"type":"page","name":"kafka-logger","url":"/docs/apisix/plugins/kafka-logger"},{"type":"page","name":"rocketmq-logger","url":"/docs/apisix/plugins/rocketmq-logger"},{"type":"page","name":"udp-logger","url":"/docs/apisix/plugins/udp-logger"},{"type":"page","name":"clickhouse-logger","url":"/docs/apisix/plugins/clickhouse-logger"},{"type":"page","name":"syslog","url":"/docs/apisix/plugins/syslog"},{"type":"page","name":"log-rotate","url":"/docs/apisix/plugins/log-rotate"},{"type":"page","name":"error-log-logger","url":"/docs/apisix/plugins/error-log-logger"},{"type":"page","name":"sls-logger","url":"/docs/apisix/plugins/sls-logger"},{"type":"page","name":"google-cloud-logging","url":"/docs/apisix/plugins/google-cloud-logging"},{"type":"page","name":"splunk-hec-logging","url":"/docs/apisix/plugins/splunk-hec-logging"},{"type":"page","name":"file-logger","url":"/docs/apisix/plugins/file-logger"},{"type":"page","name":"loggly","url":"/docs/apisix/plugins/loggly"},{"type":"page","name":"elasticsearch-logger","url":"/docs/apisix/plugins/elasticsearch-logger"},{"type":"page","name":"tencent-cloud-cls","url":"/docs/apisix/plugins/tencent-cloud-cls"},{"type":"page","name":"loki-logger","url":"/docs/apisix/plugins/loki-logger"},{"type":"page","name":"lago","url":"/docs/apisix/plugins/lago"}]}]},{"type":"folder","name":"Serverless","children":[{"type":"page","name":"serverless","url":"/docs/apisix/plugins/serverless"},{"type":"page","name":"azure-functions","url":"/docs/apisix/plugins/azure-functions"},{"type":"page","name":"openwhisk","url":"/docs/apisix/plugins/openwhisk"},{"type":"page","name":"aws-lambda","url":"/docs/apisix/plugins/aws-lambda"},{"type":"page","name":"openfunction","url":"/docs/apisix/plugins/openfunction"}]},{"type":"folder","name":"Other protocols","children":[{"type":"page","name":"dubbo-proxy","url":"/docs/apisix/plugins/dubbo-proxy"},{"type":"page","name":"mqtt-proxy","url":"/docs/apisix/plugins/mqtt-proxy"},{"type":"page","name":"kafka-proxy","url":"/docs/apisix/plugins/kafka-proxy"},{"type":"page","name":"websocket-proxy","url":"/docs/apisix/plugins/websocket-proxy"},{"type":"page","name":"http-dubbo","url":"/docs/apisix/plugins/http-dubbo"},{"type":"page","name":"openapi-to-mcp","url":"/docs/apisix/plugins/openapi-to-mcp"}]}]},{"type":"folder","name":"API","children":[{"type":"page","name":"Admin API","url":"/docs/apisix/admin-api"},{"type":"page","name":"Control API","url":"/docs/apisix/control-api"},{"type":"page","name":"Status API","url":"/docs/apisix/status-api"}]},{"type":"page","name":"Apache APISIX Dashboard","url":"/docs/apisix/dashboard"},{"type":"folder","name":"Development","children":[{"type":"page","name":"Build development environment with Dev Containers","url":"/docs/apisix/build-apisix-dev-environment-devcontainers"},{"type":"page","name":"Building APISIX from source","url":"/docs/apisix/building-apisix"},{"type":"page","name":"Build development environment on Mac","url":"/docs/apisix/build-apisix-dev-environment-on-mac"},{"type":"page","name":"Support FIPS in APISIX","url":"/docs/apisix/support-fips-in-apisix"},{"type":"page","name":"External Plugin","url":"/docs/apisix/external-plugin"},{"type":"page","name":"Wasm","url":"/docs/apisix/wasm"},{"type":"folder","name":"internal","children":[{"type":"page","name":"The Implementation of Plugin Runner","url":"/docs/apisix/internal/plugin-runner"},{"type":"page","name":"Introducing APISIX's testing framework","url":"/docs/apisix/internal/testing-framework"}]},{"type":"page","name":"Plugin Develop","url":"/docs/apisix/plugin-develop"},{"type":"page","name":"Debug mode","url":"/docs/apisix/debug-mode"}]},{"type":"page","name":"Deployment modes","url":"/docs/apisix/deployment-modes"},{"type":"page","name":"Apache APISIX FAQ: API Gateway Questions","url":"/docs/apisix/FAQ"},{"type":"folder","name":"Others","children":[{"type":"folder","name":"Discovery","children":[{"type":"page","name":"Integration service discovery registry","url":"/docs/apisix/discovery"},{"type":"page","name":"DNS","url":"/docs/apisix/discovery/dns"},{"type":"page","name":"consul","url":"/docs/apisix/discovery/consul"},{"type":"page","name":"consul_kv","url":"/docs/apisix/discovery/consul_kv"},{"type":"page","name":"nacos","url":"/docs/apisix/discovery/nacos"},{"type":"page","name":"eureka","url":"/docs/apisix/discovery/eureka"},{"type":"page","name":"Control Plane Service Discovery","url":"/docs/apisix/discovery/control-plane-service-discovery"},{"type":"page","name":"Kubernetes","url":"/docs/apisix/discovery/kubernetes"}]},{"type":"folder","name":"PubSub","children":[{"type":"page","name":"PubSub","url":"/docs/apisix/pubsub"},{"type":"page","name":"Apache Kafka","url":"/docs/apisix/pubsub/kafka"}]},{"type":"folder","name":"xRPC","children":[{"type":"page","name":"redis","url":"/docs/apisix/xrpc/redis"},{"type":"page","name":"xRPC","url":"/docs/apisix/xrpc"}]},{"type":"page","name":"router-radixtree","url":"/docs/apisix/router-radixtree"},{"type":"page","name":"Stream Proxy","url":"/docs/apisix/stream-proxy"},{"type":"page","name":"gRPC Gateway Proxy over HTTP/2 & gRPCS","url":"/docs/apisix/grpc-proxy"},{"type":"page","name":"Customize Nginx configuration","url":"/docs/apisix/customize-nginx-configuration"},{"type":"page","name":"Certificate","url":"/docs/apisix/certificate"},{"type":"page","name":"Batch Processor","url":"/docs/apisix/batch-processor"},{"type":"page","name":"Benchmark","url":"/docs/apisix/benchmark"},{"type":"page","name":"Install Dependencies","url":"/docs/apisix/install-dependencies"},{"type":"page","name":"APISIX variable","url":"/docs/apisix/apisix-variable"},{"type":"page","name":"Running APISIX in AWS with AWS CDK","url":"/docs/apisix/aws"},{"type":"page","name":"mTLS Authentication & Client Certificates","url":"/docs/apisix/mtls"},{"type":"page","name":"Debug Function","url":"/docs/apisix/debug-function"},{"type":"page","name":"Configuration based on environments","url":"/docs/apisix/profile"},{"type":"page","name":"SSL Protocol","url":"/docs/apisix/ssl-protocol"},{"type":"page","name":"Post-Quantum Cryptography for API Gateway","url":"/docs/apisix/post-quantum-cryptography"},{"type":"page","name":"security-threat-model","url":"/docs/apisix/security-threat-model"},{"type":"page","name":"HTTP/3 and QUIC in Apache APISIX","url":"/docs/apisix/http3"}]},{"type":"page","name":"Upgrade Guide","url":"/docs/apisix/upgrade-guide-from-2.15.x-to-3.0.0"}],"$id":"/APISIX"},"tabs":[],"containerProps":{"className":"article-layout"},"links":[{"type":"icon","label":"GitHub","text":"GitHub","url":"https://github.com/apache/apisix","icon":"$L11"}],"nav":{"title":"$L12","url":"/docs/"},"sidebar":{"defaultOpenLevel":0,"banner":"$L13","prefetch":false,"footer":"$L14"},"children":["$L15","$L16"]}],null,"$L17"]}],"p":"$@18","v":null,"s":"$6"}}]]
+7:[["children",{"s":{"n":"path","t":"c","k":"docs/apisix/FAQ","s":["_not-found","_global-error"]},"h":131184,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/24ad36ec4aa6bf26.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/94e7c9a8a5cd4a1e.css","precedence":"next"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$Lc",null,{"zh":false,"categories":{},"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}],["$","script",null,{"data-analytics":"matomo","dangerouslySetInnerHTML":{"__html":"$d"}}]]}]}]]}],"p":"$@e","v":null,"s":"$6"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@4","v":"$5","s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Apache APISIX FAQ: API Gateway Questions | Apache APISIX"}],["$","meta","1",{"name":"description","content":"Answers to common Apache APISIX questions about API gateway routing, authentication, plugins, configuration, and troubleshooting."}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","link","3",{"rel":"alternate","hrefLang":"en","href":"https://apisix.apache.org/docs/apisix/FAQ/"}],["$","link","4",{"rel":"alternate","hrefLang":"zh","href":"https://apisix.apache.org/zh/docs/apisix/FAQ/"}],["$","link","5",{"rel":"alternate","hrefLang":"x-default","href":"https://apisix.apache.org/docs/apisix/FAQ/"}],["$","link","6",{"rel":"alternate","type":"text/markdown","href":"/docs/apisix/FAQ/index.md"}],["$","meta","7",{"property":"og:title","content":"Apache APISIX FAQ: API Gateway Questions | Apache APISIX"}],["$","meta","8",{"property":"og:description","content":"Answers to common Apache APISIX questions about API gateway routing, authentication, plugins, configuration, and troubleshooting."}],["$","meta","9",{"property":"og:url","content":"https://apisix.apache.org/docs/apisix/FAQ/"}],["$","meta","10",{"property":"og:site_name","content":"Apache APISIX"}],["$","meta","11",{"property":"og:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","meta","12",{"property":"og:type","content":"article"}],["$","meta","13",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","14",{"name":"twitter:site","content":"@apacheapisix"}],["$","meta","15",{"name":"twitter:title","content":"Apache APISIX FAQ: API Gateway Questions | Apache APISIX"}],["$","meta","16",{"name":"twitter:description","content":"Answers to common Apache APISIX questions about API gateway routing, authentication, plugins, configuration, and troubleshooting."}],["$","meta","17",{"name":"twitter:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","link","18",{"rel":"icon","href":"/assets/apisix.svg"}],["$","$L1e","19",{}]]}]}],null]}],null]}],"p":"$@1f","v":null,"s":"$6"}},"u":"$@20","b":"-EiRsMi9yxGBYtkNQEQao"}
+21:I[209,["345","$8","215","$9","126","$a","180","$b"],"default"]
+22:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Versions"]
+23:I[2126,["345","$8","215","$9","126","$a","180","$b"],"SiteMenu"]
+24:I[2126,["345","$8","215","$9","126","$a","180","$b"],"LanguageLink"]
+25:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Progress"]
+26:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsPage"]
+2c:I[484,[],"OutletBoundary"]
+:HL["/assets/apisix.svg","image"]
+11:["$","svg",null,{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"}]}]
+12:["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/assets/apisix.svg","width":25,"height":21,"alt":""}],"Apache ",["$","strong",null,{"children":"APISIX"}],["$","span",null,{"children":"Docs"}]]}]
+13:[["$","a",null,{"className":"docs-root","href":"/docs/","children":[["$","$L21",null,{"icon":{"name":"house","size":24,"node":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8","key":"5wwlr5"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","key":"r6nss1"}]],"aliases":["home"]},"size":16}],"Overview"]}],["$","nav",null,{"className":"doc-links","aria-label":"Documentation","children":[["$","a","/docs/apisix/getting-started/README/",{"href":"/docs/apisix/getting-started/README/","aria-current":"location","children":[["$","$L21",null,{"icon":{"name":"layers","size":24,"node":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z","key":"zw3jo"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12","key":"1wduqc"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17","key":"kqbvx6"}]],"aliases":["layers-3"]},"size":16}],"APISIX"]}],["$","a","/docs/ingress-controller/overview/",{"href":"/docs/ingress-controller/overview/","children":[["$","$L21",null,{"icon":{"name":"network","size":24,"node":[["rect",{"x":"16","y":"16","width":"6","height":"6","rx":"1","key":"4q2zg0"}],["rect",{"x":"2","y":"16","width":"6","height":"6","rx":"1","key":"8cvhb9"}],["rect",{"x":"9","y":"2","width":"6","height":"6","rx":"1","key":"1egb70"}],["path",{"d":"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3","key":"1jsf9p"}],["path",{"d":"M12 12V8","key":"2874zd"}]]},"size":16}],"Ingress Controller"]}],["$","a","/plugins/",{"href":"/plugins/","children":[["$","$L21",null,{"icon":{"name":"blocks","size":24,"node":[["path",{"d":"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2","key":"1ah6g2"}],["rect",{"x":"14","y":"2","width":"8","height":"8","rx":"1","key":"88lufb"}]]},"size":16}],"Plugin Hub"]}]]}],["$","$L22",null,{"items":[{"title":"APISIX 3.21.0","url":"/docs/apisix/FAQ/"},{"title":"3.20","url":"/docs/apisix/3.20/FAQ/"},{"title":"3.19","url":"/docs/apisix/3.19/FAQ/"},{"title":"3.18","url":"/docs/apisix/3.18/FAQ/"},{"title":"3.17","url":"/docs/apisix/3.17/FAQ/"},{"title":"3.16","url":"/docs/apisix/3.16/FAQ/"},{"title":"3.15","url":"/docs/apisix/3.15/FAQ/"},{"title":"3.14","url":"/docs/apisix/3.14/FAQ/"},{"title":"3.13","url":"/docs/apisix/3.13/FAQ/"},{"title":"3.12","url":"/docs/apisix/3.12/FAQ/"},{"title":"3.11","url":"/docs/apisix/3.11/FAQ/"},{"title":"3.10","url":"/docs/apisix/3.10/FAQ/"},{"title":"Next (unreleased)","url":"/docs/apisix/next/FAQ/"}],"zh":false}]]
+14:["$","div",null,{"className":"side-links","children":[["$","$L23",null,{"zh":false}],["$","$L24",null,{"href":"/zh/docs/apisix/FAQ/","zh":false,"sections":{"how-do-i-build-the-apisix-runtime-environment":"如何构建-apisix-runtime-环境"}}]]}]
+15:["$","$L25",null,{"zh":false}]
+16:["$","$L26",null,{"full":false,"toc":[{"title":"Why do I need a new API gateway?","url":"#why-do-i-need-a-new-api-gateway","depth":2},{"title":"How does Apache APISIX differ from other API gateways?","url":"#how-does-apache-apisix-differ-from-other-api-gateways","depth":2},{"title":"What is the performance impact of using Apache APISIX?","url":"#what-is-the-performance-impact-of-using-apache-apisix","depth":2},{"title":"Which platforms does Apache APISIX support?","url":"#which-platforms-does-apache-apisix-support","depth":2},{"title":"What does it mean by “Apache APISIX is fully dynamic”?","url":"#what-does-it-mean-by-apache-apisix-is-fully-dynamic","depth":2},{"title":"Does Apache APISIX have a user interface?","url":"#does-apache-apisix-have-a-user-interface","depth":2},{"title":"Can I write my own Plugins for Apache APISIX?","url":"#can-i-write-my-own-plugins-for-apache-apisix","depth":2},{"title":"Why does Apache APISIX use etcd for the configuration center?","url":"#why-does-apache-apisix-use-etcd-for-the-configuration-center","depth":2},{"title":"When installing Apache APISIX dependencies with LuaRocks, why does it cause a timeout or result in a slow or unsuccessful installation?","url":"#when-installing-apache-apisix-dependencies-with-luarocks-why-does-it-cause-a-timeout-or-result-in-a-slow-or-unsuccessful-installation","depth":2},{"title":"How do I build the APISIX-Runtime environment?","url":"#how-do-i-build-the-apisix-runtime-environment","depth":2},{"title":"How can I make a gray release with Apache APISIX?","url":"#how-can-i-make-a-gray-release-with-apache-apisix","depth":2},{"title":"How do I redirect HTTP traffic to HTTPS with Apache APISIX?","url":"#how-do-i-redirect-http-traffic-to-https-with-apache-apisix","depth":2},{"title":"How do I change Apache APISIX’s log level?","url":"#how-do-i-change-apache-apisixs-log-level","depth":2},{"title":"How do I reload my custom Plugins for Apache APISIX?","url":"#how-do-i-reload-my-custom-plugins-for-apache-apisix","depth":2},{"title":"How do I configure Apache APISIX to listen on multiple ports when handling HTTP or HTTPS requests?","url":"#how-do-i-configure-apache-apisix-to-listen-on-multiple-ports-when-handling-http-or-https-requests","depth":2},{"title":"After uploading the SSL certificate, why can’t the corresponding route be accessed through HTTPS + IP?","url":"#after-uploading-the-ssl-certificate-why-cant-the-corresponding-route-be-accessed-through-https--ip","depth":2},{"title":"How does Apache APISIX achieve millisecond-level configuration synchronization?","url":"#how-does-apache-apisix-achieve-millisecond-level-configuration-synchronization","depth":2},{"title":"How do I customize the Apache APISIX instance id?","url":"#how-do-i-customize-the-apache-apisix-instance-id","depth":2},{"title":"Why are there errors saying “failed to fetch data from etcd, failed to read etcd dir, etcd key: xxxxxx” in the error.log?","url":"#why-are-there-errors-saying-failed-to-fetch-data-from-etcd-failed-to-read-etcd-dir-etcd-key-xxxxxx-in-the-errorlog","depth":2},{"title":"How do I setup high availability Apache APISIX clusters?","url":"#how-do-i-setup-high-availability-apache-apisix-clusters","depth":2},{"title":"Why does the make deps command fail when installing Apache APISIX from source?","url":"#why-does-the-make-deps-command-fail-when-installing-apache-apisix-from-source","depth":2},{"title":"How do I use regular expressions (regex) for matching uri in a Route?","url":"#how-do-i-use-regular-expressions-regex-for-matching-uri-in-a-route","depth":2},{"title":"Does the Upstream node support configuring a FQDN address?","url":"#does-the-upstream-node-support-configuring-a-fqdn-address","depth":2},{"title":"What is the X-API-KEY of the Admin API? Can it be modified?","url":"#what-is-the-x-api-key-of-the-admin-api-can-it-be-modified","depth":2},{"title":"How do I allow all IPs to access Apache APISIX’s Admin API?","url":"#how-do-i-allow-all-ips-to-access-apache-apisixs-admin-api","depth":2},{"title":"How do I auto renew SSL certificates with acme.sh?","url":"#how-do-i-auto-renew-ssl-certificates-with-acmesh","depth":2},{"title":"How do I strip a prefix from a path before forwarding to Upstream in Apache APISIX?","url":"#how-do-i-strip-a-prefix-from-a-path-before-forwarding-to-upstream-in-apache-apisix","depth":2},{"title":"How do I fix the error unable to get local issuer certificate in Apache APISIX?","url":"#how-do-i-fix-the-error-unable-to-get-local-issuer-certificate-in-apache-apisix","depth":2},{"title":"How do I fix the error module 'resty.worker.events' not found in Apache APISIX?","url":"#how-do-i-fix-the-error-module-restyworkerevents-not-found-in-apache-apisix","depth":2},{"title":"What is the difference between plugin-metadata and plugin-configs in Apache APISIX?","url":"#what-is-the-difference-between-plugin-metadata-and-plugin-configs-in-apache-apisix","depth":2},{"title":"After deploying Apache APISIX, how to detect the survival of the APISIX data plane?","url":"#after-deploying-apache-apisix-how-to-detect-the-survival-of-the-apisix-data-plane","depth":2},{"title":"What are the scenarios with high APISIX latency related to etcd and how to fix them?","url":"#what-are-the-scenarios-with-high-apisix-latency-related-to-etcd-and-how-to-fix-them","depth":2},{"title":"Why is the file-logger logging garbled?","url":"#why-is-the-file-logger-logging-garbled","depth":2},{"title":"How does APISIX configure ETCD with authentication?","url":"#how-does-apisix-configure-etcd-with-authentication","depth":2},{"title":"What is the difference between SSLs, tls.client_cert in upstream configurations, and ssl_trusted_certificate in config.yaml?","url":"#what-is-the-difference-between-ssls-tlsclient_cert-in-upstream-configurations-and-ssl_trusted_certificate-in-configyaml","depth":2},{"title":"Where can I find more answers?","url":"#where-can-i-find-more-answers","depth":2}],"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true,"style":"clerk"},"tableOfContentPopover":{"enabled":true},"footer":{"className":"page-nav","children":"$L27","items":{"previous":{"name":"Deployment modes","url":"/docs/apisix/deployment-modes/"},"next":{"name":"Integration service discovery registry","url":"/docs/apisix/discovery/"}}},"children":["$L28","$L29","$L2a","$L2b"]}]
+17:["$","$L2c",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@2d"}]}]
+2e:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsTitle"]
+2f:I[2126,["345","$8","215","$9","126","$a","180","$b"],"ArticleTools"]
+30:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsBody"]
+6:300
+27:["$","footer",null,{"className":"docs-legal","children":[["$","nav",null,{"aria-label":"Apache Software Foundation","children":[["$","a","https://www.apache.org/",{"href":"https://www.apache.org/","children":"Foundation"}],["$","a","https://www.apache.org/licenses/",{"href":"https://www.apache.org/licenses/","children":"License"}],["$","a","https://www.apache.org/events/current-event",{"href":"https://www.apache.org/events/current-event","children":"Events"}],["$","a","https://www.apache.org/security/",{"href":"https://www.apache.org/security/","children":"Security"}],["$","a","https://www.apache.org/foundation/sponsorship.html",{"href":"https://www.apache.org/foundation/sponsorship.html","children":"Sponsorship"}],["$","a","https://www.apache.org/foundation/thanks.html",{"href":"https://www.apache.org/foundation/thanks.html","children":"Thanks"}]]}],["$","p",null,{"children":"Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation."}]]}]
+28:["$","link",null,{"rel":"sitemap","type":"application/xml","href":"/sitemap.xml"}]
+29:["$","link",null,{"rel":"canonical","href":"https://apisix.apache.org/docs/apisix/FAQ/"}]
+2a:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"[{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\"},{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\",\"logo\":\"https://apisix.apache.org/img/logo2.svg\",\"sameAs\":[\"https://github.com/apache/apisix\",\"https://www.wikidata.org/wiki/Q89693754\",\"https://projects.apache.org/project.html?apisix\",\"https://twitter.com/ApacheAPISIX\",\"https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g\"],\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"The Apache Software Foundation\",\"url\":\"https://www.apache.org/\"}},{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Apache APISIX FAQ: API Gateway Questions\",\"description\":\"Answers to common Apache APISIX questions about API gateway routing, authentication, plugins, configuration, and troubleshooting.\",\"author\":{\"@type\":\"Organization\",\"name\":\"Apache APISIX\"},\"mainEntityOfPage\":\"https://apisix.apache.org/docs/apisix/FAQ/\"}]"}}]
+31:T12810,  <!--
+#
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+-->
+<h2 id="why-do-i-need-a-new-api-gateway">Why do I need a new API gateway?<a class="heading-link" href="#why-do-i-need-a-new-api-gateway" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>As organizations move towards cloud native microservices, there is a need for an API gateway that is performant, flexible, secure and scalable.</p>
+<p>APISIX outperforms other API gateways in these metrics while being platform agnostic and fully dynamic delivering features like supporting multiple protocols, fine-grained routing and multi-language support.</p>
+<h2 id="how-does-apache-apisix-differ-from-other-api-gateways">How does Apache APISIX differ from other API gateways?<a class="heading-link" href="#how-does-apache-apisix-differ-from-other-api-gateways" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>Apache APISIX differs in the following ways:</p>
+<ul>
+<li>It uses etcd to save and synchronize configurations rather than relational databases like PostgreSQL or MySQL. The real-time event notification system in etcd is easier to scale than in these alternatives. This allows APISIX to synchronize the configuration in real-time, makes the code concise and avoids a single point of failure.</li>
+<li>Fully dynamic.</li>
+<li>Supports <a href="/docs/apisix/terminology/plugin/#hot-reload">hot loading of Plugins</a>.</li>
+</ul>
+<h2 id="what-is-the-performance-impact-of-using-apache-apisix">What is the performance impact of using Apache APISIX?<a class="heading-link" href="#what-is-the-performance-impact-of-using-apache-apisix" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>Apache APISIX delivers the best performance among other API gateways with a single-core QPS of 18,000 with an average delay of 0.2 ms.</p>
+<p>Specific results of the performance benchmarks can be found <a href="/docs/apisix/benchmark/">here</a>.</p>
+<h2 id="which-platforms-does-apache-apisix-support">Which platforms does Apache APISIX support?<a class="heading-link" href="#which-platforms-does-apache-apisix-support" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>Apache APISIX is platform agnostic and avoids vendor lock-in. It is built for cloud native environments and can run on bare-metal machines to Kubernetes. It even support Apple Silicon chips.</p>
+<h2 id="what-does-it-mean-by-apache-apisix-is-fully-dynamic">What does it mean by “Apache APISIX is fully dynamic”?<a class="heading-link" href="#what-does-it-mean-by-apache-apisix-is-fully-dynamic" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>Apache APISIX is fully dynamic in the sense that it doesn’t require restarts to change its behavior.</p>
+<p>It does the following dynamically:</p>
+<ul>
+<li>Reloading Plugins</li>
+<li>Proxy rewrites</li>
+<li>Proxy mirror</li>
+<li>Response rewrites</li>
+<li>Health checks</li>
+<li>Traffic split</li>
+</ul>
+<h2 id="does-apache-apisix-have-a-user-interface">Does Apache APISIX have a user interface?<a class="heading-link" href="#does-apache-apisix-have-a-user-interface" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>APISIX has a powerful built-in Dashboard <a href="https://github.com/apache/apisix-dashboard">APISIX Dashboard</a>. You can manage APISIX configurations through the <a href="https://github.com/apache/apisix-dashboard">APISIX Dashboard</a> user interface.</p>
+<h2 id="can-i-write-my-own-plugins-for-apache-apisix">Can I write my own Plugins for Apache APISIX?<a class="heading-link" href="#can-i-write-my-own-plugins-for-apache-apisix" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>Yes. Apache APISIX is flexible and extensible through the use of custom Plugins that can be specific to user needs.</p>
+<p>You can write your own Plugins by referring to <a href="/docs/apisix/plugin-develop/">How to write your own Plugins</a>.</p>
+<h2 id="why-does-apache-apisix-use-etcd-for-the-configuration-center">Why does Apache APISIX use etcd for the configuration center?<a class="heading-link" href="#why-does-apache-apisix-use-etcd-for-the-configuration-center" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>In addition to the basic functionality of storing the configurations, Apache APISIX also needs a storage system that supports these features:</p>
+<ol>
+<li>Distributed deployments in clusters.</li>
+<li>Guarded transactions by comparisons.</li>
+<li>Multi-version concurrency control.</li>
+<li>Notifications and watch streams.</li>
+<li>High performance with minimum read/write latency.</li>
+</ol>
+<p>etcd provides these features and more making it ideal over other databases like PostgreSQL and MySQL.</p>
+<p>To learn more on how etcd compares with other alternatives see this <a href="https://etcd.io/docs/latest/learning/why/#comparison-chart">comparison chart</a>.</p>
+<h2 id="when-installing-apache-apisix-dependencies-with-luarocks-why-does-it-cause-a-timeout-or-result-in-a-slow-or-unsuccessful-installation">When installing Apache APISIX dependencies with LuaRocks, why does it cause a timeout or result in a slow or unsuccessful installation?<a class="heading-link" href="#when-installing-apache-apisix-dependencies-with-luarocks-why-does-it-cause-a-timeout-or-result-in-a-slow-or-unsuccessful-installation" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>This is likely because the LuaRocks server used is blocked.</p>
+<p>To solve this you can use https_proxy or use the <code>--server</code> flag to specify a faster LuaRocks server.</p>
+<p>You can run the command below to see the available servers (needs LuaRocks 3.0+):</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">luarocks</span><span style="color:#A5D6FF"> config</span><span style="color:#A5D6FF"> rocks_servers</span></span></code></pre></div>
+<p>Mainland China users can use <code>luarocks.cn</code> as the LuaRocks server. You can use this wrapper with the Makefile to set this up:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>bash</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">make</span><span style="color:#A5D6FF"> deps</span><span style="color:#A5D6FF"> ENV_LUAROCKS_SERVER=https://luarocks.cn</span></span></code></pre></div>
+<p>If this does not solve your problem, you can try getting a detailed log by using the <code>--verbose</code> or <code>-v</code> flag to diagnose the problem.</p>
+<h2 id="how-do-i-build-the-apisix-runtime-environment">How do I build the APISIX-Runtime environment?<a class="heading-link" href="#how-do-i-build-the-apisix-runtime-environment" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>Some functions need to introduce additional NGINX modules, which requires APISIX to run on APISIX-Runtime. If you need these functions, you can refer to the code in <a href="https://github.com/api7/apisix-build-tools">api7/apisix-build-tools</a> to build your own APISIX-Runtime environment.</p>
+<h2 id="how-can-i-make-a-gray-release-with-apache-apisix">How can I make a gray release with Apache APISIX?<a class="heading-link" href="#how-can-i-make-a-gray-release-with-apache-apisix" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>Let’s take an example query <code>foo.com/product/index.html?id=204&amp;page=2</code> and consider that you need to make a gray release based on the <code>id</code> in the query string with this condition:</p>
+<ol>
+<li>Group A: <code>id &lt;= 1000</code></li>
+<li>Group B: <code>id &gt; 1000</code></li>
+</ol>
+<p>There are two different ways to achieve this in Apache APISIX:</p>
+<div class="admonition admonition-note"><p class="admonition-title">NOTE</p><p>You can fetch the <code>admin_key</code> from <code>config.yaml</code> and save to an environment variable with the following command:</p><div class="rd-snippet"><div class="rd-tools"><span>bash</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#E6EDF3">admin_key</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">$(</span><span style="color:#FFA657">yq</span><span style="color:#A5D6FF"> '.deployment.admin.admin_key[0].key'</span><span style="color:#A5D6FF"> conf/config.yaml</span><span style="color:#FF7B72"> |</span><span style="color:#FFA657"> sed</span><span style="color:#A5D6FF"> 's/"//g'</span><span style="color:#E6EDF3">)</span></span></code></pre></div></div>
+<ol>
+<li>Using the <code>vars</code> field in a <a href="/docs/apisix/terminology/route/">Route</a>:</li>
+</ol>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> http://127.0.0.1:9180/apisix/admin/routes/1</span><span style="color:#79C0FF"> -H</span><span style="color:#A5D6FF"> "X-API-KEY: </span><span style="color:#E6EDF3">$admin_key</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#79C0FF"> -d</span><span style="color:#A5D6FF"> '</span></span>
+<span class="line"><span style="color:#A5D6FF">{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/index.html",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "vars": [</span></span>
+<span class="line"><span style="color:#A5D6FF">        ["arg_id", "&lt;=", "1000"]</span></span>
+<span class="line"><span style="color:#A5D6FF">    ],</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "redirect": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "uri": "/test?group_id=1"</span></span>
+<span class="line"><span style="color:#A5D6FF">        }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">}'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> http://127.0.0.1:9180/apisix/admin/routes/2</span><span style="color:#79C0FF"> -H</span><span style="color:#A5D6FF"> "X-API-KEY: </span><span style="color:#E6EDF3">$admin_key</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#79C0FF"> -d</span><span style="color:#A5D6FF"> '</span></span>
+<span class="line"><span style="color:#A5D6FF">{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/index.html",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "vars": [</span></span>
+<span class="line"><span style="color:#A5D6FF">        ["arg_id", "&gt;", "1000"]</span></span>
+<span class="line"><span style="color:#A5D6FF">    ],</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "redirect": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "uri": "/test?group_id=2"</span></span>
+<span class="line"><span style="color:#A5D6FF">        }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">}'</span></span></code></pre></div>
+<p>All the available operators of the current <code>lua-resty-radixtree</code> are listed <a href="https://github.com/api7/lua-resty-radixtree#operator-list">here</a>.</p>
+<ol start="2">
+<li>Using the <a href="/docs/apisix/plugins/traffic-split/">traffic-split</a> Plugin.</li>
+</ol>
+<h2 id="how-do-i-redirect-http-traffic-to-https-with-apache-apisix">How do I redirect HTTP traffic to HTTPS with Apache APISIX?<a class="heading-link" href="#how-do-i-redirect-http-traffic-to-https-with-apache-apisix" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>For example, you need to redirect traffic from <code>http://foo.com</code> to <code>https://foo.com</code>.</p>
+<p>Apache APISIX provides several different ways to achieve this:</p>
+<ol>
+<li>Setting <code>http_to_https</code> to <code>true</code> in the <a href="/docs/apisix/plugins/redirect/">redirect</a> Plugin:</li>
+</ol>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> http://127.0.0.1:9180/apisix/admin/routes/1</span><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: </span><span style="color:#E6EDF3">$admin_key</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#79C0FF"> -d</span><span style="color:#A5D6FF"> '</span></span>
+<span class="line"><span style="color:#A5D6FF">{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/hello",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "host": "foo.com",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "redirect": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "http_to_https": true</span></span>
+<span class="line"><span style="color:#A5D6FF">        }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">}'</span></span></code></pre></div>
+<ol start="2">
+<li>Advanced routing with <code>vars</code> in the redirect Plugin:</li>
+</ol>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> http://127.0.0.1:9180/apisix/admin/routes/1</span><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: </span><span style="color:#E6EDF3">$admin_key</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#79C0FF"> -d</span><span style="color:#A5D6FF"> '</span></span>
+<span class="line"><span style="color:#A5D6FF">{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/hello",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "host": "foo.com",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "vars": [</span></span>
+<span class="line"><span style="color:#A5D6FF">        [</span></span>
+<span class="line"><span style="color:#A5D6FF">            "scheme",</span></span>
+<span class="line"><span style="color:#A5D6FF">            "==",</span></span>
+<span class="line"><span style="color:#A5D6FF">            "http"</span></span>
+<span class="line"><span style="color:#A5D6FF">        ]</span></span>
+<span class="line"><span style="color:#A5D6FF">    ],</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "redirect": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "uri": "https://$host$request_uri",</span></span>
+<span class="line"><span style="color:#A5D6FF">            "ret_code": 301</span></span>
+<span class="line"><span style="color:#A5D6FF">        }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">}'</span></span></code></pre></div>
+<ol start="3">
+<li>Using the <code>serverless</code> Plugin:</li>
+</ol>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> http://127.0.0.1:9180/apisix/admin/routes/1</span><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: </span><span style="color:#E6EDF3">$admin_key</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#79C0FF"> -d</span><span style="color:#A5D6FF"> '</span></span>
+<span class="line"><span style="color:#A5D6FF">{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/hello",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "serverless-pre-function": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "phase": "rewrite",</span></span>
+<span class="line"><span style="color:#A5D6FF">            "functions": ["return function() if ngx.var.scheme == \"http\" and ngx.var.host == \"foo.com\" then ngx.header[\"Location\"] = \"https://foo.com\" .. ngx.var.request_uri; ngx.exit(ngx.HTTP_MOVED_PERMANENTLY); end; end"]</span></span>
+<span class="line"><span style="color:#A5D6FF">        }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">}'</span></span></code></pre></div>
+<p>To test this serverless Plugin:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#79C0FF"> -H</span><span style="color:#A5D6FF"> 'Host: foo.com'</span><span style="color:#A5D6FF"> http://127.0.0.1:9080/hello</span></span></code></pre></div>
+<p>The response should be:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>plaintext</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>HTTP/1.1 301 Moved Permanently</span></span>
+<span class="line"><span>Date: Mon, 18 May 2020 02:56:04 GMT</span></span>
+<span class="line"><span>Content-Type: text/html</span></span>
+<span class="line"><span>Content-Length: 166</span></span>
+<span class="line"><span>Connection: keep-alive</span></span>
+<span class="line"><span>Location: https://foo.com/hello</span></span>
+<span class="line"><span>Server: APISIX web server</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>&lt;html&gt;</span></span>
+<span class="line"><span>&lt;head&gt;&lt;title&gt;301 Moved Permanently&lt;/title&gt;&lt;/head&gt;</span></span>
+<span class="line"><span>&lt;body&gt;</span></span>
+<span class="line"><span>&lt;center&gt;&lt;h1&gt;301 Moved Permanently&lt;/h1&gt;&lt;/center&gt;</span></span>
+<span class="line"><span>&lt;hr&gt;&lt;center&gt;openresty&lt;/center&gt;</span></span>
+<span class="line"><span>&lt;/body&gt;</span></span>
+<span class="line"><span>&lt;/html&gt;</span></span></code></pre></div>
+<h2 id="how-do-i-change-apache-apisixs-log-level">How do I change Apache APISIX’s log level?<a class="heading-link" href="#how-do-i-change-apache-apisixs-log-level" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>By default the log level of Apache APISIX is set to <code>warn</code>. You can set this to <code>info</code> to trace the messages printed by <code>core.log.info</code>.</p>
+<p>For this, you can set the <code>error_log_level</code> parameter in your configuration file (conf/config.yaml) as shown below and reload Apache APISIX.</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">nginx_config</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  error_log_level</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"info"</span></span></code></pre></div>
+<h2 id="how-do-i-reload-my-custom-plugins-for-apache-apisix">How do I reload my custom Plugins for Apache APISIX?<a class="heading-link" href="#how-do-i-reload-my-custom-plugins-for-apache-apisix" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>All Plugins in Apache APISIX are hot reloaded.</p>
+<p>You can learn more about hot reloading of Plugins <a href="/docs/apisix/terminology/plugin/#hot-reload">here</a>.</p>
+<h2 id="how-do-i-configure-apache-apisix-to-listen-on-multiple-ports-when-handling-http-or-https-requests">How do I configure Apache APISIX to listen on multiple ports when handling HTTP or HTTPS requests?<a class="heading-link" href="#how-do-i-configure-apache-apisix-to-listen-on-multiple-ports-when-handling-http-or-https-requests" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>By default, Apache APISIX listens only on port 9080 when handling HTTP requests.</p>
+<p>To configure Apache APISIX to listen on multiple ports, you can:</p>
+<ol>
+<li>
+<p>Modify the parameter <code>node_listen</code> in <code>conf/config.yaml</code>:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>plaintext</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span> apisix:</span></span>
+<span class="line"><span>   node_listen:</span></span>
+<span class="line"><span>     - 9080</span></span>
+<span class="line"><span>     - 9081</span></span>
+<span class="line"><span>     - 9082</span></span></code></pre></div>
+<p>Similarly for HTTPS requests, modify the parameter <code>ssl.listen</code> in <code>conf/config.yaml</code>:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>plaintext</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>apisix:</span></span>
+<span class="line"><span>  ssl:</span></span>
+<span class="line"><span>    enable: true</span></span>
+<span class="line"><span>    listen:</span></span>
+<span class="line"><span>      - port: 9443</span></span>
+<span class="line"><span>      - port: 9444</span></span>
+<span class="line"><span>      - port: 9445</span></span></code></pre></div>
+</li>
+<li>
+<p>Reload or restart Apache APISIX.</p>
+</li>
+</ol>
+<h2 id="after-uploading-the-ssl-certificate-why-cant-the-corresponding-route-be-accessed-through-https--ip">After uploading the SSL certificate, why can’t the corresponding route be accessed through HTTPS + IP?<a class="heading-link" href="#after-uploading-the-ssl-certificate-why-cant-the-corresponding-route-be-accessed-through-https--ip" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>If you directly use HTTPS + IP address to access the server, the server will use the IP address to compare with the bound SNI. Since the SSL certificate is bound to the domain name, the corresponding resource cannot be found in the SNI, so that the certificate will be verified. The authentication fails, and the user cannot access the gateway via HTTPS + IP.</p>
+<p>You can implement this function by setting the <code>fallback_sni</code> parameter in the configuration file and configuring the domain name. When the user uses HTTPS + IP to access the gateway, when the SNI is empty, it will fall back to the default SNI to achieve HTTPS + IP access to the gateway.</p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">./conf/config.yaml</div><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#A5D6FF">apisix</span></span>
+<span class="line"><span style="color:#A5D6FF">  ssl：</span></span>
+<span class="line"><span style="color:#7EE787">    fallback_sni</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"${your sni}"</span></span></code></pre></div>
+<h2 id="how-does-apache-apisix-achieve-millisecond-level-configuration-synchronization">How does Apache APISIX achieve millisecond-level configuration synchronization?<a class="heading-link" href="#how-does-apache-apisix-achieve-millisecond-level-configuration-synchronization" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>Apache APISIX uses etcd for its configuration center. etcd provides subscription functions like <a href="https://github.com/api7/lua-resty-etcd/blob/master/api_v3.md#watch">watch</a> and <a href="https://github.com/api7/lua-resty-etcd/blob/master/api_v3.md#watchdir">watchdir</a> that can monitor changes to specific keywords or directories.</p>
+<p>In Apache APISIX, we use <a href="https://github.com/api7/lua-resty-etcd/blob/master/api_v3.md#watchdir">etcd.watchdir</a> to monitor changes in a directory.</p>
+<p>If there is no change in the directory being monitored, the process will be blocked until it times out or run into any errors.</p>
+<p>If there are changes in the directory being monitored, etcd will return this new data within milliseconds and Apache APISIX will update the cache memory.</p>
+<h2 id="how-do-i-customize-the-apache-apisix-instance-id">How do I customize the Apache APISIX instance id?<a class="heading-link" href="#how-do-i-customize-the-apache-apisix-instance-id" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>By default, Apache APISIX reads the instance id from <code>conf/apisix.uid</code>. If this is not found and no id is configured, Apache APISIX will generate a <code>uuid</code> for the instance id.</p>
+<p>To specify a meaningful id to bind Apache APISIX to your internal system, set the <code>id</code> in your <code>conf/config.yaml</code> file:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apisix</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  id</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"your-id"</span></span></code></pre></div>
+<h2 id="why-are-there-errors-saying-failed-to-fetch-data-from-etcd-failed-to-read-etcd-dir-etcd-key-xxxxxx-in-the-errorlog">Why are there errors saying “failed to fetch data from etcd, failed to read etcd dir, etcd key: xxxxxx” in the error.log?<a class="heading-link" href="#why-are-there-errors-saying-failed-to-fetch-data-from-etcd-failed-to-read-etcd-dir-etcd-key-xxxxxx-in-the-errorlog" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>Please follow the troubleshooting steps described below:</p>
+<ol>
+<li>
+<p>Make sure that there aren’t any networking issues between Apache APISIX and your etcd deployment in your cluster.</p>
+</li>
+<li>
+<p>If your network is healthy, check whether you have enabled the <a href="https://etcd.io/docs/v3.4/dev-guide/api_grpc_gateway/">gRPC gateway</a> for etcd. The default state depends on whether you used command line options or a configuration file to start the etcd server.</p>
+<ul>
+<li>If you used command line options, gRPC gateway is enabled by default. You can enable it manually as shown below:</li>
+</ul>
+<div class="rd-snippet"><div class="rd-tools"><span>sh</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#FFA657">etcd</span><span style="color:#79C0FF"> --enable-grpc-gateway</span><span style="color:#79C0FF"> --data-dir=/path/to/data</span></span></code></pre></div>
+<p><strong>Note</strong>: This flag is not shown while running <code>etcd --help</code>.</p>
+<ul>
+<li>If you used a configuration file, gRPC gateway is disabled by default. You can manually enable it as shown below:</li>
+</ul>
+<p>In <code>etcd.json</code>:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>json</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E6EDF3">{</span></span>
+<span class="line"><span style="color:#7EE787">  "enable-grpc-gateway"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">  "data-dir"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"/path/to/data"</span></span>
+<span class="line"><span style="color:#E6EDF3">}</span></span></code></pre></div>
+<p>In <code>etcd.conf.yml</code>:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yml"><code><span class="line"><span style="color:#7EE787">enable-grpc-gateway</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span></code></pre></div>
+</li>
+</ol>
+<p><strong>Note</strong>: This distinction was eliminated by etcd in their latest master branch but wasn’t backported to previous versions.</p>
+<h2 id="how-do-i-setup-high-availability-apache-apisix-clusters">How do I setup high availability Apache APISIX clusters?<a class="heading-link" href="#how-do-i-setup-high-availability-apache-apisix-clusters" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>Apache APISIX can be made highly available by adding a load balancer in front of it as APISIX’s data plane is stateless and can be scaled when needed.</p>
+<p>The control plane of Apache APISIX is highly available as it relies only on an etcd cluster.</p>
+<h2 id="why-does-the-make-deps-command-fail-when-installing-apache-apisix-from-source">Why does the <code>make deps</code> command fail when installing Apache APISIX from source?<a class="heading-link" href="#why-does-the-make-deps-command-fail-when-installing-apache-apisix-from-source" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>When executing <code>make deps</code> to install Apache APISIX from source, you can get an error as shown below:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">$</span><span style="color:#A5D6FF"> make</span><span style="color:#A5D6FF"> deps</span></span>
+<span class="line"><span style="color:#79C0FF">......</span></span>
+<span class="line"><span style="color:#FFA657">Error:</span><span style="color:#A5D6FF"> Failed</span><span style="color:#A5D6FF"> installing</span><span style="color:#A5D6FF"> dependency:</span><span style="color:#A5D6FF"> https://luarocks.org/luasec-0.9-1.src.rock</span><span style="color:#A5D6FF"> -</span><span style="color:#A5D6FF"> Could</span><span style="color:#A5D6FF"> not</span><span style="color:#A5D6FF"> find</span><span style="color:#A5D6FF"> header</span><span style="color:#A5D6FF"> file</span><span style="color:#A5D6FF"> for</span><span style="color:#A5D6FF"> OPENSSL</span></span>
+<span class="line"><span style="color:#FFA657">  No</span><span style="color:#A5D6FF"> file</span><span style="color:#A5D6FF"> openssl/ssl.h</span><span style="color:#A5D6FF"> in</span><span style="color:#A5D6FF"> /usr/local/include</span></span>
+<span class="line"><span style="color:#FFA657">You</span><span style="color:#A5D6FF"> may</span><span style="color:#A5D6FF"> have</span><span style="color:#A5D6FF"> to</span><span style="color:#A5D6FF"> install</span><span style="color:#A5D6FF"> OPENSSL</span><span style="color:#A5D6FF"> in</span><span style="color:#A5D6FF"> your</span><span style="color:#A5D6FF"> system</span><span style="color:#A5D6FF"> and/or</span><span style="color:#A5D6FF"> pass</span><span style="color:#A5D6FF"> OPENSSL_DIR</span><span style="color:#A5D6FF"> or</span><span style="color:#A5D6FF"> OPENSSL_INCDIR</span><span style="color:#A5D6FF"> to</span><span style="color:#A5D6FF"> the</span><span style="color:#A5D6FF"> luarocks</span><span style="color:#A5D6FF"> command.</span></span>
+<span class="line"><span style="color:#FFA657">Example:</span><span style="color:#A5D6FF"> luarocks</span><span style="color:#A5D6FF"> install</span><span style="color:#A5D6FF"> luasec</span><span style="color:#A5D6FF"> OPENSSL_DIR=/usr/local</span></span>
+<span class="line"><span style="color:#FFA657">make:</span><span style="color:#79C0FF"> ***</span><span style="color:#E6EDF3"> [deps] Error 1</span></span></code></pre></div>
+<p>This is caused by the missing OpenResty openssl development kit. To install it, refer <a href="/docs/apisix/install-dependencies/">installing dependencies</a>.</p>
+<h2 id="how-do-i-use-regular-expressions-regex-for-matching-uri-in-a-route">How do I use regular expressions (regex) for matching <code>uri</code> in a Route?<a class="heading-link" href="#how-do-i-use-regular-expressions-regex-for-matching-uri-in-a-route" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>You can use the <code>vars</code> field in a Route for matching regular expressions:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> http://127.0.0.1:9180/apisix/admin/routes/1</span><span style="color:#79C0FF"> -H</span><span style="color:#A5D6FF"> "X-API-KEY: </span><span style="color:#E6EDF3">$admin_key</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#79C0FF"> -d</span><span style="color:#A5D6FF"> '</span></span>
+<span class="line"><span style="color:#A5D6FF">{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/*",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "vars": [</span></span>
+<span class="line"><span style="color:#A5D6FF">        ["uri", "~~", "^/[a-z]+$"]</span></span>
+<span class="line"><span style="color:#A5D6FF">    ],</span></span>
+<span class="line"><span style="color:#A5D6FF">    "upstream": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "type": "roundrobin",</span></span>
+<span class="line"><span style="color:#A5D6FF">            "nodes": {</span></span>
+<span class="line"><span style="color:#A5D6FF">                "127.0.0.1:1980": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">            }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">}'</span></span></code></pre></div>
+<p>And to test this request:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#8B949E"># uri matched</span></span>
+<span class="line"><span style="color:#FFA657">$</span><span style="color:#A5D6FF"> curl</span><span style="color:#A5D6FF"> http://127.0.0.1:9080/hello</span><span style="color:#79C0FF"> -i</span></span>
+<span class="line"><span style="color:#FFA657">HTTP/1.1</span><span style="color:#79C0FF"> 200</span><span style="color:#A5D6FF"> OK</span></span>
+<span class="line"><span style="color:#79C0FF">...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#8B949E"># uri didn't match</span></span>
+<span class="line"><span style="color:#FFA657">$</span><span style="color:#A5D6FF"> curl</span><span style="color:#A5D6FF"> http://127.0.0.1:9080/12ab</span><span style="color:#79C0FF"> -i</span></span>
+<span class="line"><span style="color:#FFA657">HTTP/1.1</span><span style="color:#79C0FF"> 404</span><span style="color:#A5D6FF"> Not</span><span style="color:#A5D6FF"> Found</span></span>
+<span class="line"><span style="color:#79C0FF">...</span></span></code></pre></div>
+<p>For more info on using <code>vars</code> refer to <a href="https://github.com/api7/lua-resty-expr">lua-resty-expr</a>.</p>
+<h2 id="does-the-upstream-node-support-configuring-a-fqdn-address">Does the Upstream node support configuring a <a href="https://en.wikipedia.org/wiki/Fully_qualified_domain_name">FQDN</a> address?<a class="heading-link" href="#does-the-upstream-node-support-configuring-a-fqdn-address" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>Yes. The example below shows configuring the FQDN <code>httpbin.default.svc.cluster.local</code> (a Kubernetes service):</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> http://127.0.0.1:9180/apisix/admin/routes/1</span><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: </span><span style="color:#E6EDF3">$admin_key</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#79C0FF"> -d</span><span style="color:#A5D6FF"> '</span></span>
+<span class="line"><span style="color:#A5D6FF">{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/ip",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "upstream": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "type": "roundrobin",</span></span>
+<span class="line"><span style="color:#A5D6FF">        "nodes": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "httpbin.default.svc.cluster.local": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">        }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">}'</span></span></code></pre></div>
+<p>To test this Route:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">$</span><span style="color:#A5D6FF"> curl</span><span style="color:#A5D6FF"> http://127.0.0.1:9080/ip</span><span style="color:#79C0FF"> -i</span></span>
+<span class="line"><span style="color:#FFA657">HTTP/1.1</span><span style="color:#79C0FF"> 200</span><span style="color:#A5D6FF"> OK</span></span>
+<span class="line"><span style="color:#79C0FF">...</span></span></code></pre></div>
+<h2 id="what-is-the-x-api-key-of-the-admin-api-can-it-be-modified">What is the <code>X-API-KEY</code> of the Admin API? Can it be modified?<a class="heading-link" href="#what-is-the-x-api-key-of-the-admin-api-can-it-be-modified" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p><code>X-API-KEY</code> of the Admin API refers to <code>deployment.admin.admin_key[0].key</code> in your <code>conf/config.yaml</code> file. It is the access token for the Admin API.</p>
+<p>In the default configuration, this field is empty. APISIX generates a random Admin API key during initialization and writes it back to <code>conf/config.yaml</code>. You can also set the key explicitly by changing the parameter in your <code>conf/config.yaml</code> file:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">deployment</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  admin</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    admin_key</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#7EE787">name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"admin"</span></span>
+<span class="line"><span style="color:#7EE787">        key</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">newkey</span></span>
+<span class="line"><span style="color:#7EE787">        role</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">admin</span></span></code></pre></div>
+<p>Now, to access the Admin API:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">$</span><span style="color:#A5D6FF"> curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> http://127.0.0.1:9180/apisix/admin/routes/1</span><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> 'X-API-KEY: newkey'</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#79C0FF"> -d</span><span style="color:#A5D6FF"> '</span></span>
+<span class="line"><span style="color:#A5D6FF">{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uris":[ "/*" ],</span></span>
+<span class="line"><span style="color:#A5D6FF">    "name":"admin-token-test",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "upstream":{</span></span>
+<span class="line"><span style="color:#A5D6FF">        "nodes":[</span></span>
+<span class="line"><span style="color:#A5D6FF">            {</span></span>
+<span class="line"><span style="color:#A5D6FF">                "host":"127.0.0.1",</span></span>
+<span class="line"><span style="color:#A5D6FF">                "port":1980,</span></span>
+<span class="line"><span style="color:#A5D6FF">                "weight":1</span></span>
+<span class="line"><span style="color:#A5D6FF">            }</span></span>
+<span class="line"><span style="color:#A5D6FF">        ],</span></span>
+<span class="line"><span style="color:#A5D6FF">        "type":"roundrobin"</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">}'</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FFA657">HTTP/1.1</span><span style="color:#79C0FF"> 200</span><span style="color:#A5D6FF"> OK</span></span>
+<span class="line"><span style="color:#79C0FF">......</span></span></code></pre></div>
+<p><strong>Note</strong>: By using the default token, you could be exposed to security risks. It is required to update it when deploying to a production environment.</p>
+<h2 id="how-do-i-allow-all-ips-to-access-apache-apisixs-admin-api">How do I allow all IPs to access Apache APISIX’s Admin API?<a class="heading-link" href="#how-do-i-allow-all-ips-to-access-apache-apisixs-admin-api" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>By default, Apache APISIX only allows IPs in the range <code>127.0.0.0/24</code> to access the Admin API.</p>
+<p>To allow IPs in all ranges, you can update your configuration file as show below and restart or reload Apache APISIX.</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">deployment</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  admin</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    allow_admin</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#A5D6FF">0.0.0.0/0</span></span></code></pre></div>
+<p><strong>Note</strong>: This should only be used in non-production environments to allow all clients to access Apache APISIX and is not safe for production environments. Always authorize specific IP addresses or address ranges for production environments.</p>
+<h2 id="how-do-i-auto-renew-ssl-certificates-with-acmesh">How do I auto renew SSL certificates with acme.sh?<a class="heading-link" href="#how-do-i-auto-renew-ssl-certificates-with-acmesh" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>You can run the commands below to achieve this:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>bash</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> --output</span><span style="color:#A5D6FF"> /root/.acme.sh/renew-hook-update-apisix.sh</span><span style="color:#79C0FF"> --silent</span><span style="color:#A5D6FF"> https://gist.githubusercontent.com/anjia0532/9ebf8011322f43e3f5037bc2af3aeaa6/raw/65b359a4eed0ae990f9188c2afa22bacd8471652/renew-hook-update-apisix.sh</span></span></code></pre></div>
+<div class="rd-snippet"><div class="rd-tools"><span>bash</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">chmod</span><span style="color:#A5D6FF"> +x</span><span style="color:#A5D6FF"> /root/.acme.sh/renew-hook-update-apisix.sh</span></span></code></pre></div>
+<div class="rd-snippet"><div class="rd-tools"><span>bash</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">acme.sh</span><span style="color:#79C0FF">  --issue</span><span style="color:#79C0FF">  --staging</span><span style="color:#79C0FF">  -d</span><span style="color:#A5D6FF"> demo.domain</span><span style="color:#79C0FF"> --renew-hook</span><span style="color:#A5D6FF"> "/root/.acme.sh/renew-hook-update-apisix.sh  -h http://apisix-admin:port -p /root/.acme.sh/demo.domain/demo.domain.cer -k /root/.acme.sh/demo.domain/demo.domain.key -a xxxxxxxxxxxxx"</span></span></code></pre></div>
+<div class="rd-snippet"><div class="rd-tools"><span>bash</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#FFA657">acme.sh</span><span style="color:#79C0FF"> --renew</span><span style="color:#79C0FF"> --domain</span><span style="color:#A5D6FF"> demo.domain</span></span></code></pre></div>
+<p>You can check <a href="https://juejin.cn/post/6965778290619449351">this post</a> for a more detailed instruction on setting this up.</p>
+<h2 id="how-do-i-strip-a-prefix-from-a-path-before-forwarding-to-upstream-in-apache-apisix">How do I strip a prefix from a path before forwarding to Upstream in Apache APISIX?<a class="heading-link" href="#how-do-i-strip-a-prefix-from-a-path-before-forwarding-to-upstream-in-apache-apisix" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>To strip a prefix from a path in your route, like to take <code>/foo/get</code> and strip it to <code>/get</code>, you can use the <a href="/docs/apisix/plugins/proxy-rewrite/">proxy-rewrite</a> Plugin:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> http://127.0.0.1:9180/apisix/admin/routes/1</span><span style="color:#79C0FF"> -H</span><span style="color:#A5D6FF"> "X-API-KEY: </span><span style="color:#E6EDF3">$admin_key</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#79C0FF"> -d</span><span style="color:#A5D6FF"> '</span></span>
+<span class="line"><span style="color:#A5D6FF">{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/foo/*",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "proxy-rewrite": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "regex_uri": ["^/foo/(.*)","/$1"]</span></span>
+<span class="line"><span style="color:#A5D6FF">        }</span></span>
+<span class="line"><span style="color:#A5D6FF">    },</span></span>
+<span class="line"><span style="color:#A5D6FF">    "upstream": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "type": "roundrobin",</span></span>
+<span class="line"><span style="color:#A5D6FF">        "nodes": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "httpbin.org:80": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">        }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">}'</span></span></code></pre></div>
+<p>And to test this configuration:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> http://127.0.0.1:9080/foo/get</span><span style="color:#79C0FF"> -i</span></span>
+<span class="line"><span style="color:#FFA657">HTTP/1.1</span><span style="color:#79C0FF"> 200</span><span style="color:#A5D6FF"> OK</span></span>
+<span class="line"><span style="color:#79C0FF">...</span></span>
+<span class="line"><span style="color:#E6EDF3">{</span></span>
+<span class="line"><span style="color:#79C0FF">  ...</span></span>
+<span class="line"><span style="color:#FFA657">  "url"</span><span style="color:#79C0FF">:</span><span style="color:#A5D6FF"> "http://127.0.0.1/get"</span></span>
+<span class="line"><span style="color:#E6EDF3">}</span></span></code></pre></div>
+<h2 id="how-do-i-fix-the-error-unable-to-get-local-issuer-certificate-in-apache-apisix">How do I fix the error <code>unable to get local issuer certificate</code> in Apache APISIX?<a class="heading-link" href="#how-do-i-fix-the-error-unable-to-get-local-issuer-certificate-in-apache-apisix" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>You can manually set the path to your certificate by adding it to your <code>conf/config.yaml</code> file as shown below:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apisix</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  ssl</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    ssl_trusted_certificate</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/path/to/certs/ca-certificates.crt</span></span></code></pre></div>
+<p><strong>Note</strong>: When you are trying to connect TLS services with cosocket and if APISIX does not trust the peer’s TLS certificate, you should set the parameter <code>apisix.ssl.ssl_trusted_certificate</code>.</p>
+<p>For example, if you are using Nacos for service discovery in APISIX, and Nacos has TLS enabled (configured host starts with <code>https://</code>), you should set <code>apisix.ssl.ssl_trusted_certificate</code> and use the same CA certificate as Nacos.</p>
+<h2 id="how-do-i-fix-the-error-module-restyworkerevents-not-found-in-apache-apisix">How do I fix the error <code>module 'resty.worker.events' not found</code> in Apache APISIX?<a class="heading-link" href="#how-do-i-fix-the-error-module-restyworkerevents-not-found-in-apache-apisix" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>This error is caused by installing Apache APISIX in the <code>/root</code> directory. The worker process would by run by the user “nobody” and it would not have enough permissions to access the files in the <code>/root</code> directory.</p>
+<p>To fix this, you can change the APISIX installation directory to the recommended directory: <code>/usr/local</code>.</p>
+<h2 id="what-is-the-difference-between-plugin-metadata-and-plugin-configs-in-apache-apisix">What is the difference between <code>plugin-metadata</code> and <code>plugin-configs</code> in Apache APISIX?<a class="heading-link" href="#what-is-the-difference-between-plugin-metadata-and-plugin-configs-in-apache-apisix" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>The differences between the two are described in the table below:</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="What is the difference between plugin-metadata and plugin-configs in Apache APISIX?"><div class="table-scroll" role="region" tabindex="0" aria-label="What is the difference between plugin-metadata and plugin-configs in Apache APISIX?">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th><code>plugin-metadata</code></th><th><code>plugin-config</code></th></tr></thead><tbody><tr><td>Metadata of a Plugin shared by all configuration instances of the Plugin.</td><td>Collection of configuration instances of multiple different Plugins.</td></tr><tr><td>Used when there are property changes that needs to be propagated across all configuration instances of a Plugin.</td><td>Used when you need to reuse a common set of configuration instances so that it can be extracted to a <code>plugin-config</code> and bound to different Routes.</td></tr><tr><td>Takes effect on all the entities bound to the configuration instances of the Plugin.</td><td>Takes effect on Routes bound to the <code>plugin-config</code>.</td></tr></tbody></table></div></div>
+<h2 id="after-deploying-apache-apisix-how-to-detect-the-survival-of-the-apisix-data-plane">After deploying Apache APISIX, how to detect the survival of the APISIX data plane?<a class="heading-link" href="#after-deploying-apache-apisix-how-to-detect-the-survival-of-the-apisix-data-plane" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>You can create a route named <code>health-info</code> and enable the <a href="/docs/apisix/plugins/fault-injection/">fault-injection</a> plugin (where YOUR-TOKEN is the user’s token; 127.0.0.1 is the IP address of the control plane, which can be modified by yourself):</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> http://127.0.0.1:9180/apisix/admin/routes/health-info</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#E6EDF3">-H </span><span style="color:#A5D6FF">'X-API-KEY: YOUR-TOKEN'</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#79C0FF"> -d</span><span style="color:#A5D6FF"> '</span></span>
+<span class="line"><span style="color:#A5D6FF">{</span></span>
+<span class="line"><span style="color:#A5D6FF">   "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">     "fault-injection": {</span></span>
+<span class="line"><span style="color:#A5D6FF">       "abort": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "http_status": 200,</span></span>
+<span class="line"><span style="color:#A5D6FF">        "body": "fine"</span></span>
+<span class="line"><span style="color:#A5D6FF">       }</span></span>
+<span class="line"><span style="color:#A5D6FF">     }</span></span>
+<span class="line"><span style="color:#A5D6FF">   },</span></span>
+<span class="line"><span style="color:#A5D6FF">   "uri": "/status"</span></span>
+<span class="line"><span style="color:#A5D6FF">}'</span></span></code></pre></div>
+<p>Verification:</p>
+<p>Access the <code>/status</code> of the Apache APISIX data plane to detect APISIX. If the response code is 200, it means APISIX is alive.</p>
+<div class="admonition admonition-note"><p class="admonition-title">NOTE</p><p>This method only detects whether the APISIX data plane is alive or not. It does not mean that the routing and other functions of APISIX are normal. These require more routing-level detection.</p></div>
+<h2 id="what-are-the-scenarios-with-high-apisix-latency-related-to-etcd-and-how-to-fix-them">What are the scenarios with high APISIX latency related to <a href="https://etcd.io/">etcd</a> and how to fix them?<a class="heading-link" href="#what-are-the-scenarios-with-high-apisix-latency-related-to-etcd-and-how-to-fix-them" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>etcd is the data storage component of apisix, and its stability is related to the stability of APISIX.</p>
+<p>In actual scenarios, if APISIX uses a certificate to connect to etcd through HTTPS, the following two problems of high latency for data query or writing may occur:</p>
+<ol>
+<li>Query or write data through APISIX Admin API.</li>
+<li>In the monitoring scenario, Prometheus crawls the APISIX data plane Metrics API timeout.</li>
+</ol>
+<p>These problems related to higher latency seriously affect the service stability of APISIX, and the reason why such problems occur is mainly because etcd provides two modes of operation: HTTP (HTTPS) and gRPC. And APISIX uses the HTTP (HTTPS) protocol to operate etcd by default.
+In this scenario, etcd has a bug about HTTP/2: if etcd is operated over HTTPS (HTTP is not affected), the upper limit of HTTP/2 connections is the default <code>250</code> in Golang. Therefore, when the number of APISIX data plane nodes is large, once the number of connections between all APISIX nodes and etcd exceeds this upper limit, the response of APISIX API interface will be very slow.</p>
+<p>In Golang, the default upper limit of HTTP/2 connections is <code>250</code>, the code is as follows:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>go</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="go"><code><span class="line"><span style="color:#FF7B72">package</span><span style="color:#FFA657"> http2</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">import</span><span style="color:#FF7B72"> ...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">const</span><span style="color:#E6EDF3"> (</span></span>
+<span class="line"><span style="color:#79C0FF">    prefaceTimeout</span><span style="color:#FF7B72">         =</span><span style="color:#79C0FF"> 10</span><span style="color:#FF7B72"> *</span><span style="color:#E6EDF3"> time.Second</span></span>
+<span class="line"><span style="color:#79C0FF">    firstSettingsTimeout</span><span style="color:#FF7B72">   =</span><span style="color:#79C0FF"> 2</span><span style="color:#FF7B72"> *</span><span style="color:#E6EDF3"> time.Second </span><span style="color:#8B949E">// should be in-flight with preface anyway</span></span>
+<span class="line"><span style="color:#79C0FF">    handlerChunkWriteSize</span><span style="color:#FF7B72">  =</span><span style="color:#79C0FF"> 4</span><span style="color:#FF7B72"> &lt;&lt;</span><span style="color:#79C0FF"> 10</span></span>
+<span class="line"><span style="color:#79C0FF">    defaultMaxStreams</span><span style="color:#FF7B72">      =</span><span style="color:#79C0FF"> 250</span><span style="color:#8B949E"> // TODO: make this 100 as the GFE seems to?</span></span>
+<span class="line"><span style="color:#79C0FF">    maxQueuedControlFrames</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> 10000</span></span>
+<span class="line"><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span></code></pre></div>
+<p>etcd officially maintains two main branches, <code>3.4</code> and <code>3.5</code>. In the <code>3.4</code> series, the recently released <code>3.4.20</code> version has fixed this issue. As for the <code>3.5</code> version, the official is preparing to release the <code>3.5.5</code> version a long time ago, but it has not been released as of now (2022.09.13). So, if you are using etcd version less than <code>3.5.5</code>, you can refer to the following ways to solve this problem:</p>
+<ol>
+<li>Change the communication method between APISIX and etcd from HTTPS to HTTP.</li>
+<li>Roll back the etcd to <code>3.4.20</code>.</li>
+<li>Clone the etcd source code and compile the <code>release-3.5</code> branch directly (this branch has fixed the problem of HTTP/2 connections, but the new version has not been released yet).</li>
+</ol>
+<p>The way to recompile etcd is as follows:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">git</span><span style="color:#A5D6FF"> checkout</span><span style="color:#A5D6FF"> release-3.5</span></span>
+<span class="line"><span style="color:#FFA657">make</span><span style="color:#A5D6FF"> GOOS=linux</span><span style="color:#A5D6FF"> GOARCH=amd64</span></span></code></pre></div>
+<p>The compiled binary is in the bin directory, replace it with the etcd binary of your server environment, and then restart etcd:</p>
+<p>For more information, please refer to:</p>
+<ul>
+<li><a href="https://github.com/etcd-io/etcd/issues/14185">when etcd node have many http long polling connections, it may cause etcd to respond slowly to http requests.</a></li>
+<li><a href="https://github.com/apache/apisix/issues/7078">bug: when apisix starts for a while, its communication with etcd starts to time out</a></li>
+<li><a href="https://github.com/apache/apisix/issues/7353">the prometheus metrics API is tool slow</a></li>
+<li><a href="https://github.com/etcd-io/etcd/pull/14169">Support configuring <code>MaxConcurrentStreams</code> for http2</a></li>
+</ul>
+<p>Another solution is to switch to an experimental gRPC-based configuration synchronization. This requires setting <code>use_grpc: true</code> in the configuration file <code>conf/config.yaml</code>:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">  etcd</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    use_grpc</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span></span>
+<span class="line"><span style="color:#7EE787">    host</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#A5D6FF">"http://127.0.0.1:2379"</span></span>
+<span class="line"><span style="color:#7EE787">    prefix</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"/apisix"</span></span></code></pre></div>
+<h2 id="why-is-the-file-logger-logging-garbled">Why is the file-logger logging garbled?<a class="heading-link" href="#why-is-the-file-logger-logging-garbled" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>If you are using the <code>file-logger</code> plugin but getting garbled logs, one possible reason is your upstream response has returned a compressed response body. You can fix this by setting the accept-encoding in the request header to not receive compressed responses using the <a href="/docs/apisix/plugins/proxy-rewrite/">proxy-rewrite</a> plugin:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> http://127.0.0.1:9180/apisix/admin/routes/1</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#E6EDF3">-H </span><span style="color:#A5D6FF">'X-API-KEY: YOUR-TOKEN'</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#79C0FF"> -d</span><span style="color:#A5D6FF"> '</span></span>
+<span class="line"><span style="color:#A5D6FF">{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "methods":[</span></span>
+<span class="line"><span style="color:#A5D6FF">        "GET"</span></span>
+<span class="line"><span style="color:#A5D6FF">    ],</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri":"/test/index.html",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins":{</span></span>
+<span class="line"><span style="color:#A5D6FF">        "proxy-rewrite":{</span></span>
+<span class="line"><span style="color:#A5D6FF">            "headers":{</span></span>
+<span class="line"><span style="color:#A5D6FF">                "set":{</span></span>
+<span class="line"><span style="color:#A5D6FF">                    "accept-encoding":"gzip;q=0,deflate,sdch"</span></span>
+<span class="line"><span style="color:#A5D6FF">                }</span></span>
+<span class="line"><span style="color:#A5D6FF">            }</span></span>
+<span class="line"><span style="color:#A5D6FF">        }</span></span>
+<span class="line"><span style="color:#A5D6FF">    },</span></span>
+<span class="line"><span style="color:#A5D6FF">    "upstream":{</span></span>
+<span class="line"><span style="color:#A5D6FF">        "type":"roundrobin",</span></span>
+<span class="line"><span style="color:#A5D6FF">        "nodes":{</span></span>
+<span class="line"><span style="color:#A5D6FF">            "127.0.0.1:80":1</span></span>
+<span class="line"><span style="color:#A5D6FF">        }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">}'</span></span></code></pre></div>
+<h2 id="how-does-apisix-configure-etcd-with-authentication">How does APISIX configure ETCD with authentication?<a class="heading-link" href="#how-does-apisix-configure-etcd-with-authentication" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>Suppose you have an ETCD cluster that enables the auth. To access this cluster, you need to configure the correct username and password for Apache APISIX in <code>conf/config.yaml</code>:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">deployment</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  etcd</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    host</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#A5D6FF">"http://127.0.0.1:2379"</span></span>
+<span class="line"><span style="color:#7EE787">    user</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">etcd_user</span><span style="color:#8B949E">             # username for etcd</span></span>
+<span class="line"><span style="color:#7EE787">    password</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">etcd_password</span><span style="color:#8B949E">     # password for etcd</span></span></code></pre></div>
+<p>For other ETCD configurations, such as expiration times, retries, and so on, you can refer to the <code>etcd</code> section in the sample configuration <code>conf/config.yaml.example</code> file.</p>
+<h2 id="what-is-the-difference-between-ssls-tlsclient_cert-in-upstream-configurations-and-ssl_trusted_certificate-in-configyaml">What is the difference between SSLs, <code>tls.client_cert</code> in upstream configurations, and <code>ssl_trusted_certificate</code> in <code>config.yaml</code>?<a class="heading-link" href="#what-is-the-difference-between-ssls-tlsclient_cert-in-upstream-configurations-and-ssl_trusted_certificate-in-configyaml" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>The <code>ssls</code> is managed through the <code>/apisix/admin/ssls</code> API. It’s used for managing TLS certificates. These certificates may be used during TLS handshake (between Apache APISIX and its clients). Apache APISIX uses Server Name Indication (SNI) to differentiate between certificates of different domains.</p>
+<p>The <code>tls.client_cert</code>, <code>tls.client_key</code>, and <code>tls.client_cert_id</code> in upstream are used for mTLS communication with the upstream.</p>
+<p>The <code>ssl_trusted_certificate</code> in <code>config.yaml</code> configures a trusted CA certificate. It is used for verifying some certificates signed by private authorities within APISIX, to avoid APISIX rejects the certificate. Note that APISIX does not verify the certificate of an upstream unless that upstream sets <code>tls.verify</code> to <code>true</code>, so by default an upstream using an invalid TLS certificate can still be accessed. Once <code>tls.verify</code> is enabled, the certificate is checked against the upstream’s own <code>tls.ca_certs</code> if set, and against <code>ssl_trusted_certificate</code> otherwise.</p>
+<h2 id="where-can-i-find-more-answers">Where can I find more answers?<a class="heading-link" href="#where-can-i-find-more-answers" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>You can find more answers on:</p>
+<ul>
+<li><a href="/docs/general/join/#join-the-slack-channel">Apache APISIX Slack Channel</a></li>
+<li><a href="/docs/general/join/#subscribe-to-the-mailing-list">Ask questions on APISIX mailing list</a></li>
+<li><a href="https://github.com/apache/apisix/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc">GitHub Issues</a> and <a href="https://github.com/apache/apisix/discussions">GitHub Discussions</a></li>
+</ul> <div class="docs-meta"> <a href="https://github.com/apache/apisix/edit/release/3.21/docs/en/latest/FAQ.md">Edit this page on GitHub</a> <a href="https://github.com/apache/apisix/issues">Report an issue</a> </div> 2b:[["$","div",null,{"className":"reading-bar","children":[["$","a",null,{"href":"/docs/","children":[["$","$L21",null,{"icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"size":15}],"Docs"]}],["$","span",null,{"children":"/"}],["$","a",null,{"href":"/docs/apisix/getting-started/README/","children":["APISIX"," ","$undefined"]}],false]}],["$","$L2e",null,{"children":"Apache APISIX FAQ: API Gateway Questions"}],["$","$L2f",null,{"markdown":"/docs/apisix/FAQ/index.md","zh":false}],false,["$","$L30",null,{"className":"reader","children":["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$31"}}]}]]
+2d:null
+20:true
+6:C
+e:"$undefined"
+4:"$undefined"
+1f:"$undefined"
+18:"$undefined"

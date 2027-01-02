@@ -1,0 +1,110 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+8:"static/chunks/345-f7d5e45af562f4b6.js"
+9:"static/chunks/215-db5032698b9fbc81.js"
+a:"static/chunks/126-7fb0ba6aafa85f00.js"
+b:"static/chunks/app/%5B...path%5D/page-18e9867ea5fe1d20.js"
+c:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Providers"]
+10:I[8765,["345","$8","215","$9","126","$a","180","$b"],"LayoutBody"]
+1b:"ViewportBoundary"
+1c:I[484,[],"$1b"]
+1d:"MetadataBoundary"
+1e:I[484,[],"$1d"]
+1f:"$Sreact.suspense"
+20:I[6869,[],"IconMark"]
+:HL["/_next/static/css/24ad36ec4aa6bf26.css","style"]
+:HL["/_next/static/css/94e7c9a8a5cd4a1e.css","style"]
+5:X
+5:C
+6:X
+d:T43f,/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L10",null,{"tree":{"name":"Ingress Controller","children":[{"type":"page","name":"Overview","url":"/zh/docs/ingress-controller/overview"},{"type":"folder","name":"快速入门","children":[{"type":"page","name":"Get APISIX and APISIX Ingress Controller","url":"/zh/docs/ingress-controller/getting-started/get-apisix-ingress-controller"},{"type":"page","name":"Configure Routes","url":"/zh/docs/ingress-controller/getting-started/configure-routes"},{"type":"page","name":"Load Balancing","url":"/zh/docs/ingress-controller/getting-started/load-balancing"},{"type":"page","name":"Key Authentication","url":"/zh/docs/ingress-controller/getting-started/key-authentication"},{"type":"page","name":"Rate Limiting","url":"/zh/docs/ingress-controller/getting-started/rate-limiting"}]},{"type":"folder","name":"核心概念","children":[{"type":"page","name":"APISIX Ingress Controller Resources","url":"/zh/docs/ingress-controller/concepts/resources"},{"type":"page","name":"Kubernetes Gateway API with APISIX Ingress Controller","url":"/zh/docs/ingress-controller/concepts/gateway-api"},{"type":"page","name":"Deployment Architecture","url":"/zh/docs/ingress-controller/concepts/deployment-architecture"}]},{"type":"page","name":"Install with Helm","url":"/zh/docs/ingress-controller/install"},{"type":"page","name":"控制器配置","url":"/zh/docs/ingress-controller/configure"},{"type":"page","name":"Developer Guide","url":"/zh/docs/ingress-controller/developer-guide"},{"type":"folder","name":"参考资料","children":[{"type":"page","name":"Custom Resource Definitions API Reference","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/api-reference"},{"type":"page","name":"Configuration Examples","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/examples"},{"type":"page","name":"Configuration Troubleshooting","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/configuration-troubleshoot"},{"type":"page","name":"Configuration File","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/configuration-file"},{"type":"page","name":"APISIX Ingress Controller Annotation Reference","url":"/zh/docs/ingress-controller/reference/apisix-ingress-controller/annotation"}]},{"type":"page","name":"Upgrade Guide","url":"/zh/docs/ingress-controller/upgrade-guide"},{"type":"page","name":"FAQ","url":"/zh/docs/ingress-controller/FAQ"}],"$id":"/zh/Ingress Controller"},"tabs":[],"containerProps":{"className":"article-layout"},"links":[{"type":"icon","label":"GitHub","text":"GitHub","url":"https://github.com/apache/apisix-ingress-controller","icon":"$L11"}],"nav":{"title":"$L12","url":"/zh/docs/"},"sidebar":{"defaultOpenLevel":0,"banner":["$L13","$L14","$L15"],"prefetch":false,"footer":"$L16"},"children":["$L17","$L18"]}],null,"$L19"]}],"p":"$@1a","v":null,"s":"$6"}}]]
+7:[["children",{"s":{"n":"path","t":"c","k":"zh/docs/ingress-controller/concepts/deployment-architecture","s":["_not-found","_global-error"]},"h":131184,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/24ad36ec4aa6bf26.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/94e7c9a8a5cd4a1e.css","precedence":"next"}]],["$","html",null,{"lang":"zh-CN","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$Lc",null,{"zh":true,"categories":{},"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}],["$","script",null,{"data-analytics":"matomo","dangerouslySetInnerHTML":{"__html":"$d"}}]]}]}]]}],"p":"$@e","v":null,"s":"$6"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@4","v":"$5","s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Deployment Architecture | Apache APISIX"}],["$","meta","1",{"name":"description","content":"Understand how APISIX Ingress Controller translates Kubernetes resources and configures Apache APISIX in Admin API or Standalone mode."}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"/docs/ingress-controller/concepts/deployment-architecture/index.md"}],["$","meta","4",{"property":"og:title","content":"Deployment Architecture | Apache APISIX"}],["$","meta","5",{"property":"og:description","content":"Understand how APISIX Ingress Controller translates Kubernetes resources and configures Apache APISIX in Admin API or Standalone mode."}],["$","meta","6",{"property":"og:url","content":"https://apisix.apache.org/zh/docs/ingress-controller/concepts/deployment-architecture/"}],["$","meta","7",{"property":"og:site_name","content":"Apache APISIX"}],["$","meta","8",{"property":"og:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","meta","9",{"property":"og:type","content":"article"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:site","content":"@apacheapisix"}],["$","meta","12",{"name":"twitter:title","content":"Deployment Architecture | Apache APISIX"}],["$","meta","13",{"name":"twitter:description","content":"Understand how APISIX Ingress Controller translates Kubernetes resources and configures Apache APISIX in Admin API or Standalone mode."}],["$","meta","14",{"name":"twitter:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","link","15",{"rel":"icon","href":"/assets/apisix.svg"}],["$","$L20","16",{}]]}]}],null]}],null]}],"p":"$@21","v":null,"s":"$6"}},"u":"$@22","b":"-EiRsMi9yxGBYtkNQEQao"}
+23:I[209,["345","$8","215","$9","126","$a","180","$b"],"default"]
+24:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Versions"]
+25:I[2126,["345","$8","215","$9","126","$a","180","$b"],"SiteMenu"]
+26:I[2126,["345","$8","215","$9","126","$a","180","$b"],"LanguageLink"]
+27:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Progress"]
+28:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsPage"]
+2a:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsTitle"]
+2b:I[2126,["345","$8","215","$9","126","$a","180","$b"],"ArticleTools"]
+2e:I[484,[],"OutletBoundary"]
+:HL["/assets/apisix.svg","image"]
+11:["$","svg",null,{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"}]}]
+12:["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/assets/apisix.svg","width":25,"height":21,"alt":""}],"Apache ",["$","strong",null,{"children":"APISIX"}],["$","span",null,{"children":"Docs"}]]}]
+13:["$","a",null,{"className":"docs-root","href":"/zh/docs/","children":[["$","$L23",null,{"icon":{"name":"house","size":24,"node":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8","key":"5wwlr5"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","key":"r6nss1"}]],"aliases":["home"]},"size":16}],"文档首页"]}]
+14:["$","nav",null,{"className":"doc-links","aria-label":"文档导航","children":[["$","a","/zh/docs/apisix/getting-started/README/",{"href":"/zh/docs/apisix/getting-started/README/","children":[["$","$L23",null,{"icon":{"name":"layers","size":24,"node":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z","key":"zw3jo"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12","key":"1wduqc"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17","key":"kqbvx6"}]],"aliases":["layers-3"]},"size":16}],"APISIX"]}],["$","a","/zh/docs/ingress-controller/overview/",{"href":"/zh/docs/ingress-controller/overview/","aria-current":"location","children":[["$","$L23",null,{"icon":{"name":"network","size":24,"node":[["rect",{"x":"16","y":"16","width":"6","height":"6","rx":"1","key":"4q2zg0"}],["rect",{"x":"2","y":"16","width":"6","height":"6","rx":"1","key":"8cvhb9"}],["rect",{"x":"9","y":"2","width":"6","height":"6","rx":"1","key":"1egb70"}],["path",{"d":"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3","key":"1jsf9p"}],["path",{"d":"M12 12V8","key":"2874zd"}]]},"size":16}],"Ingress Controller"]}],["$","a","/zh/plugins/",{"href":"/zh/plugins/","children":[["$","$L23",null,{"icon":{"name":"blocks","size":24,"node":[["path",{"d":"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2","key":"1ah6g2"}],["rect",{"x":"14","y":"2","width":"8","height":"8","rx":"1","key":"88lufb"}]]},"size":16}],"插件中心"]}]]}]
+15:["$","$L24",null,{"items":[{"title":"v2.3.0","url":"/zh/docs/ingress-controller/concepts/deployment-architecture/"},{"title":"开发版 (next)","url":"/zh/docs/ingress-controller/next/concepts/deployment-architecture/"}],"zh":true}]
+16:["$","div",null,{"className":"side-links","children":[["$","$L25",null,{"zh":true}],["$","$L26",null,{"href":"/docs/ingress-controller/concepts/deployment-architecture/","zh":true,"sections":{"admin-api-mode":"admin-api-mode","standalone-mode-experimental":"standalone-mode-experimental"}}]]}]
+17:["$","$L27",null,{"zh":true}]
+29:T408,[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"TechArticle","headline":"Deployment Architecture","description":"Understand how APISIX Ingress Controller translates Kubernetes resources and configures Apache APISIX in Admin API or Standalone mode.","author":{"@type":"Organization","name":"Apache APISIX"},"mainEntityOfPage":"https://apisix.apache.org/zh/docs/ingress-controller/concepts/deployment-architecture/"}]18:["$","$L28",null,{"full":false,"toc":[{"title":"Admin API Mode","url":"#admin-api-mode","depth":2},{"title":"Standalone Mode (Experimental)","url":"#standalone-mode-experimental","depth":2}],"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true,"style":"clerk"},"tableOfContentPopover":{"enabled":true},"footer":{"className":"page-nav","children":["$","footer",null,{"className":"docs-legal","children":[["$","nav",null,{"aria-label":"Apache Software Foundation","children":[["$","a","https://www.apache.org/",{"href":"https://www.apache.org/","children":"Foundation"}],["$","a","https://www.apache.org/licenses/",{"href":"https://www.apache.org/licenses/","children":"License"}],["$","a","https://www.apache.org/events/current-event",{"href":"https://www.apache.org/events/current-event","children":"Events"}],["$","a","https://www.apache.org/security/",{"href":"https://www.apache.org/security/","children":"Security"}],["$","a","https://www.apache.org/foundation/sponsorship.html",{"href":"https://www.apache.org/foundation/sponsorship.html","children":"Sponsorship"}],["$","a","https://www.apache.org/foundation/thanks.html",{"href":"https://www.apache.org/foundation/thanks.html","children":"Thanks"}]]}],["$","p",null,{"children":"Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation."}]]}],"items":{"previous":{"name":"Kubernetes Gateway API with APISIX Ingress Controller","url":"/zh/docs/ingress-controller/concepts/gateway-api/"},"next":{"name":"Install with Helm","url":"/zh/docs/ingress-controller/install/"}}},"children":[["$","link",null,{"rel":"sitemap","type":"application/xml","href":"/zh/sitemap.xml"}],["$","link",null,{"rel":"canonical","href":"https://apisix.apache.org/docs/ingress-controller/concepts/deployment-architecture/"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$29"}}],[["$","div",null,{"className":"reading-bar","children":[["$","a",null,{"href":"/zh/docs/","children":[["$","$L23",null,{"icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"size":15}],"文档"]}],["$","span",null,{"children":"/"}],["$","a",null,{"href":"/zh/docs/ingress-controller/overview/","children":["Ingress Controller"," ","$undefined"]}],false]}],["$","$L2a",null,{"children":"Deployment Architecture"}],["$","$L2b",null,{"markdown":"/docs/ingress-controller/concepts/deployment-architecture/index.md","zh":true}],["$","div",null,{"className":"translation-note","children":[["$","$L23",null,{"icon":{"name":"globe","size":24,"node":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20","key":"13o1zl"}],["path",{"d":"M2 12h20","key":"9i4pu4"}]]},"size":15}],"本页正文沿用英文版。","$L2c"]}],"$L2d"]]}]
+19:["$","$L2e",null,{"children":["$","$1f",null,{"name":"Next.MetadataOutlet","children":"$@2f"}]}]
+30:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsBody"]
+6:300
+2c:["$","a",null,{"href":"/docs/ingress-controller/concepts/deployment-architecture/","children":["查看英文原页 ",["$","$L23",null,{"icon":{"name":"arrow-up-right","size":24,"node":[["path",{"d":"M7 7h10v10","key":"1tivn9"}],["path",{"d":"M7 17 17 7","key":"1vkiza"}]]},"size":14}]]}]
+31:Teb4,  <!--
+#
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+-->
+<p>APISIX Ingress Controller watches Kubernetes Ingress, Gateway API, and APISIX custom resources, translates their desired state into Apache APISIX configuration, and keeps the gateway configuration synchronized. APISIX remains the data plane that receives and proxies traffic.</p>
+<p>The controller can deliver configuration to APISIX through Admin API mode or Standalone API-driven mode. See <a href="/zh/docs/ingress-controller/concepts/resources/">APISIX Ingress Controller Resources</a> for the Kubernetes resources the controller watches and <a href="/zh/docs/ingress-controller/getting-started/configure-routes/">Configure Routes</a> for a working routing example.</p>
+<h2 id="admin-api-mode">Admin API Mode<a class="heading-link" href="#admin-api-mode" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>In Admin API mode, APISIX uses etcd as its configuration center. APISIX Ingress Controller sends translated routes, upstreams, and other resources to the APISIX Admin API, and APISIX stores the configuration in etcd. This mode supports distributed APISIX clusters with dynamic configuration synchronization.</p>
+<p><img src="https://raw.githubusercontent.com/apache/apisix-ingress-controller/master/docs/assets/images/ingress-admin-api-architecture.png" alt="Admin API Architecture" loading="lazy" decoding="async"></p>
+<h2 id="standalone-mode-experimental">Standalone Mode (Experimental)<a class="heading-link" href="#standalone-mode-experimental" title="复制本节链接" aria-label="复制本节链接"></a></h2>
+<p>APISIX Standalone mode does not require etcd. It supports file-driven configuration through <code>conf/apisix.yaml</code> and API-driven configuration stored in memory through the <code>/apisix/admin/configs</code> endpoint.</p>
+<p>APISIX Ingress Controller uses the API-driven variant to publish the complete configuration to APISIX. This mode reduces external dependencies in Kubernetes and single-node deployments, but it is currently experimental.</p>
+<p><img src="https://raw.githubusercontent.com/apache/apisix-ingress-controller/master/docs/assets/images/ingress-standalone-architecture.png" alt="Standalone Architecture" loading="lazy" decoding="async"></p>
+<p>Configure the control plane mode, endpoint or Service, TLS verification, and authentication with <code>GatewayProxy</code>. See <a href="/zh/docs/ingress-controller/reference/apisix-ingress-controller/examples/#configure-cp-endpoint-and-admin-key">Configure CP Endpoint and Admin Key</a> for an example and the <a href="/zh/docs/ingress-controller/reference/apisix-ingress-controller/api-reference/#controlplaneprovider">ControlPlaneProvider API reference</a> for all available fields.</p> <div class="docs-meta"> <a href="https://github.com/apache/apisix-ingress-controller/edit/v2.3.0/docs/en/latest/concepts/deployment-architecture.md">在 GitHub 上编辑本页</a> <a href="https://github.com/apache/apisix/issues">反馈问题</a> </div> 2d:["$","$L30",null,{"className":"reader","children":["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$31"}}]}]
+2f:null
+22:true
+6:C
+e:"$undefined"
+4:"$undefined"
+21:"$undefined"
+1a:"$undefined"

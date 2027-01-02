@@ -1,0 +1,6 @@
+:HL["/_next/static/css/24ad36ec4aa6bf26.css","style"]
+:HL["/_next/static/css/94e7c9a8a5cd4a1e.css","style"]
+:HL["/assets/apisix.svg","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"path","t":"c","k":"docs/apisix/plugins/openid-connect","s":["_not-found","_global-error"]},"h":131184,"c":"$Q2"}]]
+0:{"b":"-EiRsMi9yxGBYtkNQEQao","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

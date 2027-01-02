@@ -1,0 +1,769 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>APISIX vs Kong 开源 API 网关对比与迁移 | Apache APISIX</title><meta name="description" content="对比 APISIX 与 Kong API 网关的开源插件、授权方式和配置更新机制，了解身份认证、灰度发布与令牌限额，并查看性能测试方法和迁移步骤。"><meta name="robots" content="index,follow"><link rel="canonical" href="https://apisix.apache.org/zh/comparisons/apisix-vs-kong/"><link rel="icon" href="/assets/apisix.svg"><link rel="sitemap" type="application/xml" href="/zh/sitemap.xml"><meta property="og:type" content="article"><meta property="og:title" content="APISIX vs Kong 开源 API 网关对比与迁移 | Apache APISIX"><meta property="og:description" content="对比 APISIX 与 Kong API 网关的开源插件、授权方式和配置更新机制，了解身份认证、灰度发布与令牌限额，并查看性能测试方法和迁移步骤。"><meta property="og:url" content="https://apisix.apache.org/zh/comparisons/apisix-vs-kong/"><meta property="og:site_name" content="Apache APISIX"><meta property="og:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apacheapisix"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"TechArticle","headline":"APISIX vs Kong 开源 API 网关对比与迁移 | Apache APISIX","description":"对比 APISIX 与 Kong API 网关的开源插件、授权方式和配置更新机制，了解身份认证、灰度发布与令牌限额，并查看性能测试方法和迁移步骤。","author":{"@type":"Organization","name":"Apache APISIX"},"publisher":{"@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org"},"mainEntityOfPage":"https://apisix.apache.org/zh/comparisons/apisix-vs-kong/","url":"https://apisix.apache.org/zh/comparisons/apisix-vs-kong/","inLanguage":"zh"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"什么场景适合选择 APISIX？","acceptedAnswer":{"@type":"Answer","text":"团队希望通过开源网关统一身份认证、OPA 授权和灰度分流时，可以选择 Apache 软件基金会旗下的 APISIX。发布频繁的团队还能在线更新路由和插件策略。"}},{"@type":"Question","name":"已有 Kong 的平台可以沿用哪些能力？","acceptedAnswer":{"@type":"Answer","text":"已使用 Kong 的团队可复用现有的 Service、Route、插件配置和发布工具。需要托管控制面的团队也可使用 Kong Konnect。"}},{"@type":"Question","name":"如何用本地文件运行 APISIX？","acceptedAnswer":{"@type":"Answer","text":"APISIX 文件驱动的独立模式从本地读取完整的 YAML 或 JSON 配置。将文件分发到各个节点，YAML 配置以 #END 结尾。需要集中管理时，可选择 etcd 并安排备份与恢复。"}},{"@type":"Question","name":"迁移后能继续用 Kubernetes Gateway API 吗？","acceptedAnswer":{"@type":"Answer","text":"两款控制器都支持 HTTPRoute。在 APISIX 中将它绑定到 Gateway，继续引用原有的 Kubernetes Service。将控制器专属注解与插件引用映射为对应的 APISIX 资源。"}},{"@type":"Question","name":"如何把 Kong 配置转换成 APISIX 配置？","acceptedAnswer":{"@type":"Answer","text":"将 Kong 的 Service 和 Route 映射到 APISIX 的路由与上游资源，再按 APISIX 的字段定义转换插件设置与调用方凭据。可通过内嵌 Dashboard 或 Admin API 管理配置。"}}]}]</script><script data-analytics="matomo">/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+</script>
+<link rel="stylesheet" href="/marketing/site.css"><link rel="stylesheet" href="/marketing/product.css"><link rel="stylesheet" href="/marketing/versus.css"><script defer="" src="/marketing/site.js"></script><link rel="alternate" hreflang="en" href="https://apisix.apache.org/learning-center/apisix-vs-kong/"><link rel="alternate" hreflang="zh" href="https://apisix.apache.org/zh/comparisons/apisix-vs-kong/"><link rel="alternate" hreflang="x-default" href="https://apisix.apache.org/learning-center/apisix-vs-kong/"><link rel="alternate" type="text/markdown" href="https://apisix.apache.org/zh/comparisons/apisix-vs-kong/index.md"></head> <body class="page-ai page-vs">  <a class="skip" href="#main">跳到主要内容</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="logo" href="/zh/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+        <nav aria-label="主导航" id="nav">
+          <details class="menu">
+            <summary>网关<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/zh/api-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 20v-2c0-3 2-5 5-5h4c3 0 5-1 5-5V4M15 8l4-4 4 4M5 13V4M1 8l4-4 4 4"></path>
+  </svg>API 网关</a><a href="/zh/ai-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 1v6m-3-3h6M20 17v4m-2-2h4"></path>
+  </svg>AI 网关</a><a href="/zh/ingress-controller/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Ingress Controller</a><a href="/zh/integrations/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"></path>
+  </svg>集成</a>
+            </div>
+          </details>
+          <a href="/zh/docs/">文档</a><a href="/zh/plugins/">插件</a><a href="/zh/comparisons/" class="current">对比</a>
+          <details class="menu">
+            <summary>资源<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/zh/learning-center/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>学习中心</a><a href="/zh/blog/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6c-4-2-7-2-10-1v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6-1-10 1Zm0 0v14"></path>
+  </svg>博客</a><a href="/zh/cookbooks/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 6 6 6-6 6m9 0h7"></path>
+  </svg>实践指南</a><a href="/zh/downloads/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>下载</a><a href="/zh/team/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20v-1a6 6 0 0 1 6-6h1a6 6 0 0 1 6 6v1M9.5 3a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8ZM16 3c4 0 4 7 0 7m1 3q5 1 5 7"></path>
+  </svg>团队</a><a href="/zh/contribute/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg>参与贡献</a>
+            </div>
+          </details>
+        </nav>
+        <div class="tools">
+          <button aria-label="搜索" aria-haspopup="dialog" class="search" data-search="" disabled="">
+            <svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg><span>搜索</span><kbd>⌘ K</kbd>
+          </button>
+          <details class="menu lang">
+            <summary>
+              <svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm0 0C6.6 7 6.6 17 12 22 17.4 17 17.4 7 12 2ZM2 12h20"></path>
+  </svg><span class="sr">语言</span><svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg>
+            </summary>
+            <div>
+              <a href="/learning-center/apisix-vs-kong/" lang="en">English</a><a href="/zh/comparisons/apisix-vs-kong/" lang="zh-CN">简体中文</a>
+            </div>
+          </details>
+          <a aria-label="GitHub" class="source-link" href="https://github.com/apache/apisix"><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg></a><a class="download" href="/zh/downloads/"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>下载</a><button aria-controls="nav" aria-expanded="false" aria-label="菜单" class="toggle">
+            <svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6h18M3 12h18M3 18h18"></path>
+  </svg><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 5l14 14M19 5 5 19"></path>
+  </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <dialog class="lookup" aria-label="站内搜索">
+      <div class="lookup-input">
+        <svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg>
+        <input aria-label="搜索页面" role="combobox" aria-controls="site-search-list" aria-autocomplete="list" aria-expanded="false" maxlength="120" autocomplete="off" placeholder="搜索文档、插件与对比文章" type="search"><button aria-label="关闭">Esc</button>
+      </div>
+      <div class="lookup-scopes" role="group" aria-label="搜索范围">
+        <button data-scope="all" aria-pressed="true">全站</button><button data-scope="apisix" aria-pressed="false">APISIX</button><button data-scope="ingress" aria-pressed="false">Ingress</button><button data-scope="plugin" aria-pressed="false">插件</button>
+        <span aria-live="polite"></span>
+      </div>
+      <div class="results" id="site-search-list" role="listbox" aria-label="搜索结果"></div>
+      <div role="status" class="lookup-empty" hidden=""></div>
+      <div class="lookup-footer">
+        <kbd>↑</kbd><kbd>↓</kbd>选择 <kbd>↵</kbd>打开
+        <kbd>Esc</kbd>关闭
+      </div>
+    </dialog> <main id="main"><section class="opening">
+      <div class="wrap front">
+        <div class="position">
+          <a class="kicker" href="/zh/comparisons/">API 网关对比</a>
+          <h1>APISIX <em>vs</em> Kong</h1>
+          <p class="pitch">
+            Apache APISIX 开源版提供 OpenID Connect 身份认证、请求校验、OPA 授权和灰度分流。Kong 将对应的四个官方插件列为企业版专属。
+          </p>
+          <div class="buttons">
+            <a class="btn red" href="#apisix-vs-kong-at-a-glance">对比插件<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 9l7 7 7-7"></path>
+  </svg></a><a class="btn line" href="#migration-considerations">从 Kong 迁移<svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+          </div>
+        </div>
+        <div aria-label="探索 APISIX 插件" class="tower" role="group">
+          <svg aria-hidden="true" class="machine" fill="none" viewBox="0 0 690 480"><defs>
+<linearGradient id="ruby" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ff8668"></stop><stop offset=".44" stop-color="#fc4935"></stop><stop offset="1" stop-color="#d7190d"></stop></linearGradient>
+<linearGradient id="ruby-edge"><stop stop-color="#dd2418"></stop><stop offset=".05" stop-color="#fa4333"></stop><stop offset=".47" stop-color="#e82814"></stop><stop offset=".54" stop-color="#c51f12"></stop><stop offset=".94" stop-color="#b81a0d"></stop><stop offset="1" stop-color="#e93528"></stop></linearGradient>
+<linearGradient id="porcelain" x1=".1" x2=".9" y1="1" y2="0"><stop stop-color="#fff"></stop><stop offset=".6" stop-color="#f5f6fa"></stop><stop offset="1" stop-color="#d7dce6"></stop></linearGradient>
+<linearGradient id="porcelain-edge"><stop stop-color="#e3e6ee"></stop><stop offset=".05" stop-color="#fafbfc"></stop><stop offset=".45" stop-color="#ebedf3"></stop><stop offset=".5" stop-color="#d6dae4"></stop><stop offset=".89" stop-color="#c6ceda"></stop><stop offset="1" stop-color="#e3e9f3"></stop></linearGradient>
+<filter height="240%" id="soft" width="180%" x="-40%" y="-60%"><feGaussianBlur stdDeviation="9"></feGaussianBlur></filter>
+<pattern height="26" id="isogrid" patternUnits="userSpaceOnUse" width="52"><path d="M0 13L26 0 52 13 26 26Z" stroke="#c1c8d3" stroke-width=".65"></path><circle cx="26" cy="0" fill="#aeb7c6" r="1.8"></circle></pattern>
+<radialGradient id="mask-gradient"><stop stop-color="#fff"></stop><stop offset="100%" stop-color="#fff" stop-opacity="0"></stop></radialGradient>
+<mask id="fade"><rect fill="url(#mask-gradient)" height="480" width="690"></rect></mask></defs>
+<rect fill="url(#isogrid)" height="480" mask="url(#fade)" opacity=".79" width="690"></rect>
+<g mask="url(#fade)" opacity=".65"><path d="M-9 25L68 63L126 36" stroke="#b9c2ce" stroke-width="1.1"></path><circle cx="68" cy="63" fill="#d6dce4" r="3"></circle><path d="M-9 109L68 147L126 120" stroke="#b9c2ce" stroke-width="1.1"></path><circle cx="68" cy="147" fill="#d6dce4" r="3"></circle><path d="M-9 193L68 231L126 204" stroke="#b9c2ce" stroke-width="1.1"></path><circle cx="68" cy="231" fill="#d6dce4" r="3"></circle><path d="M-9 277L68 315L126 288" stroke="#b9c2ce" stroke-width="1.1"></path><circle cx="68" cy="315" fill="#d6dce4" r="3"></circle></g><g transform="translate(211 350)"><g class="slab slab3">
+<path d="M-137 -6 -16 -66Q0 -74 16 -66L137 -6Q151 1 137 8L16 68Q0 76 -16 68L-137 8Q-151 1 -137 -6Z" fill="#293246" filter="url(#soft)" opacity=".18" transform="translate(0 32)"></path>
+<path d="M-144 1V23Q-144 27 -137 30L-16 90Q0 98 16 90L137 30Q144 27 144 23V1" fill="url(#porcelain-edge)" stroke="#c4cbd6"></path>
+<path d="M-137 -6 -16 -66Q0 -74 16 -66L137 -6Q151 1 137 8L16 68Q0 76 -16 68L-137 8Q-151 1 -137 -6Z" fill="url(#porcelain)" stroke="#c4cbd6" stroke-width="1.2"></path>
+<path d="M-137 -6 -16 -66Q0 -74 16 -66L137 -6Q151 1 137 8L16 68Q0 76 -16 68L-137 8Q-151 1 -137 -6Z" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.2" transform="scale(.952)"></path>
+<path d="M-136 11 -16 71 Q0 79 16 71 L136 11" stroke="white" stroke-opacity=".65"></path>
+<path d="M-120 24v6" stroke="#fb6151" stroke-linecap="round" stroke-width="3.7"></path><path d="M-112 28v6" stroke="#fb6151" stroke-linecap="round" stroke-width="3.7"></path><path d="M-104 32v6" stroke="#fb6151" stroke-linecap="round" stroke-width="3.7"></path><path d="M-96 36v6" stroke="#adb6c1" stroke-linecap="round" stroke-width="3.7"></path><path d="M-88 40v6" stroke="#adb6c1" stroke-linecap="round" stroke-width="3.7"></path><path d="M-80 44v6" stroke="#adb6c1" stroke-linecap="round" stroke-width="3.7"></path><path d="M-72 48v6" stroke="#adb6c1" stroke-linecap="round" stroke-width="3.7"></path><path d="M-64 52v6" stroke="#adb6c1" stroke-linecap="round" stroke-width="3.7"></path><g transform="matrix(1 -.5 0 1 73 45)"><rect fill="#98a3b5" height="5" rx="2.5" width="13" x="0" y="0"></rect><rect fill="#98a3b5" height="5" rx="2.5" width="13" x="18" y="0"></rect><rect fill="#98a3b5" height="5" rx="2.5" width="13" x="36" y="0"></rect></g></g></g><g transform="translate(211 266)"><g class="slab slab2">
+<path d="M-137 -6 -16 -66Q0 -74 16 -66L137 -6Q151 1 137 8L16 68Q0 76 -16 68L-137 8Q-151 1 -137 -6Z" fill="#293246" filter="url(#soft)" opacity=".18" transform="translate(0 32)"></path>
+<path d="M-144 1V23Q-144 27 -137 30L-16 90Q0 98 16 90L137 30Q144 27 144 23V1" fill="url(#porcelain-edge)" stroke="#c4cbd6"></path>
+<path d="M-137 -6 -16 -66Q0 -74 16 -66L137 -6Q151 1 137 8L16 68Q0 76 -16 68L-137 8Q-151 1 -137 -6Z" fill="url(#porcelain)" stroke="#c4cbd6" stroke-width="1.2"></path>
+<path d="M-137 -6 -16 -66Q0 -74 16 -66L137 -6Q151 1 137 8L16 68Q0 76 -16 68L-137 8Q-151 1 -137 -6Z" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.2" transform="scale(.952)"></path>
+<path d="M-136 11 -16 71 Q0 79 16 71 L136 11" stroke="white" stroke-opacity=".65"></path>
+<path d="M-120 24v6" stroke="#fb6151" stroke-linecap="round" stroke-width="3.7"></path><path d="M-112 28v6" stroke="#fb6151" stroke-linecap="round" stroke-width="3.7"></path><path d="M-104 32v6" stroke="#fb6151" stroke-linecap="round" stroke-width="3.7"></path><path d="M-96 36v6" stroke="#adb6c1" stroke-linecap="round" stroke-width="3.7"></path><path d="M-88 40v6" stroke="#adb6c1" stroke-linecap="round" stroke-width="3.7"></path><path d="M-80 44v6" stroke="#adb6c1" stroke-linecap="round" stroke-width="3.7"></path><path d="M-72 48v6" stroke="#adb6c1" stroke-linecap="round" stroke-width="3.7"></path><path d="M-64 52v6" stroke="#adb6c1" stroke-linecap="round" stroke-width="3.7"></path><g transform="matrix(1 -.5 0 1 73 45)"><rect fill="#98a3b5" height="5" rx="2.5" width="13" x="0" y="0"></rect><rect fill="#98a3b5" height="5" rx="2.5" width="13" x="18" y="0"></rect><rect fill="#98a3b5" height="5" rx="2.5" width="13" x="36" y="0"></rect></g></g></g><g transform="translate(211 182)"><g class="slab slab1">
+<path d="M-137 -6 -16 -66Q0 -74 16 -66L137 -6Q151 1 137 8L16 68Q0 76 -16 68L-137 8Q-151 1 -137 -6Z" fill="#293246" filter="url(#soft)" opacity=".18" transform="translate(0 32)"></path>
+<path d="M-144 1V23Q-144 27 -137 30L-16 90Q0 98 16 90L137 30Q144 27 144 23V1" fill="url(#porcelain-edge)" stroke="#c4cbd6"></path>
+<path d="M-137 -6 -16 -66Q0 -74 16 -66L137 -6Q151 1 137 8L16 68Q0 76 -16 68L-137 8Q-151 1 -137 -6Z" fill="url(#porcelain)" stroke="#c4cbd6" stroke-width="1.2"></path>
+<path d="M-137 -6 -16 -66Q0 -74 16 -66L137 -6Q151 1 137 8L16 68Q0 76 -16 68L-137 8Q-151 1 -137 -6Z" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.2" transform="scale(.952)"></path>
+<path d="M-136 11 -16 71 Q0 79 16 71 L136 11" stroke="white" stroke-opacity=".65"></path>
+<path d="M-120 24v6" stroke="#fb6151" stroke-linecap="round" stroke-width="3.7"></path><path d="M-112 28v6" stroke="#fb6151" stroke-linecap="round" stroke-width="3.7"></path><path d="M-104 32v6" stroke="#fb6151" stroke-linecap="round" stroke-width="3.7"></path><path d="M-96 36v6" stroke="#adb6c1" stroke-linecap="round" stroke-width="3.7"></path><path d="M-88 40v6" stroke="#adb6c1" stroke-linecap="round" stroke-width="3.7"></path><path d="M-80 44v6" stroke="#adb6c1" stroke-linecap="round" stroke-width="3.7"></path><path d="M-72 48v6" stroke="#adb6c1" stroke-linecap="round" stroke-width="3.7"></path><path d="M-64 52v6" stroke="#adb6c1" stroke-linecap="round" stroke-width="3.7"></path><g transform="matrix(1 -.5 0 1 73 45)"><rect fill="#98a3b5" height="5" rx="2.5" width="13" x="0" y="0"></rect><rect fill="#98a3b5" height="5" rx="2.5" width="13" x="18" y="0"></rect><rect fill="#98a3b5" height="5" rx="2.5" width="13" x="36" y="0"></rect></g></g></g><g transform="translate(211 98)"><g class="slab slab0">
+<path d="M-137 -6 -16 -66Q0 -74 16 -66L137 -6Q151 1 137 8L16 68Q0 76 -16 68L-137 8Q-151 1 -137 -6Z" fill="#293246" filter="url(#soft)" opacity=".18" transform="translate(0 32)"></path>
+<path d="M-144 1V23Q-144 27 -137 30L-16 90Q0 98 16 90L137 30Q144 27 144 23V1" fill="url(#ruby-edge)" stroke="#f87869"></path>
+<path d="M-137 -6 -16 -66Q0 -74 16 -66L137 -6Q151 1 137 8L16 68Q0 76 -16 68L-137 8Q-151 1 -137 -6Z" fill="url(#ruby)" stroke="#f87869" stroke-width="1.2"></path>
+<path d="M-137 -6 -16 -66Q0 -74 16 -66L137 -6Q151 1 137 8L16 68Q0 76 -16 68L-137 8Q-151 1 -137 -6Z" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="1.2" transform="scale(.952)"></path>
+<path d="M-136 11 -16 71 Q0 79 16 71 L136 11" stroke="white" stroke-opacity=".65"></path>
+<path d="M-120 24v6" stroke="#fff" stroke-linecap="round" stroke-width="3.7"></path><path d="M-112 28v6" stroke="#fff" stroke-linecap="round" stroke-width="3.7"></path><path d="M-104 32v6" stroke="#fff" stroke-linecap="round" stroke-width="3.7"></path><path d="M-96 36v6" stroke="#ff988a" stroke-linecap="round" stroke-width="3.7"></path><path d="M-88 40v6" stroke="#ff988a" stroke-linecap="round" stroke-width="3.7"></path><path d="M-80 44v6" stroke="#ff988a" stroke-linecap="round" stroke-width="3.7"></path><path d="M-72 48v6" stroke="#ff988a" stroke-linecap="round" stroke-width="3.7"></path><path d="M-64 52v6" stroke="#ff988a" stroke-linecap="round" stroke-width="3.7"></path><g transform="matrix(1 -.5 0 1 73 45)"><rect fill="#ffd4c7" height="5" rx="2.5" width="13" x="0" y="0"></rect><rect fill="#ffd4c7" height="5" rx="2.5" width="13" x="18" y="0"></rect><rect fill="#ffd4c7" height="5" rx="2.5" width="13" x="36" y="0"></rect></g><g fill="#fff" transform="matrix(.59 0 0 .44 -54 -34)">
+<path d="M0 155.5L94 0L185 155.5H140L94 83L42.5 155.5H0Z"></path>
+<path d="M94 82.5L42.5 155H0L76.5 57L94 82.5Z" fill="#ffdcd4"></path>
+<path d="M140 155.5H185L94 0Z" fill="#ffb1a6"></path></g></g></g><path d="M356 109H376C396 109 388 83 410 83H455" stroke="#ed3827" stroke-width="1.4"></path><circle cx="356" cy="109" fill="#ed3827" r="4.2" stroke="white" stroke-width="1.4"></circle><path class="packet" d="M356 109H376C396 109 388 83 410 83H455" pathLength="100" style="animation-delay:-0.0s"></path><path d="M356 193H376C396 193 388 183 410 183H455" stroke="#aeb6c3" stroke-width="1.4"></path><circle cx="356" cy="193" fill="#aeb6c3" r="4.2" stroke="white" stroke-width="1.4"></circle><path class="packet" d="M356 193H376C396 193 388 183 410 183H455" pathLength="100" style="animation-delay:-0.6s"></path><path d="M356 277H376C396 277 388 283 410 283H455" stroke="#aeb6c3" stroke-width="1.4"></path><circle cx="356" cy="277" fill="#aeb6c3" r="4.2" stroke="white" stroke-width="1.4"></circle><path class="packet" d="M356 277H376C396 277 388 283 410 283H455" pathLength="100" style="animation-delay:-1.2s"></path><path d="M356 361H376C396 361 388 383 410 383H455" stroke="#aeb6c3" stroke-width="1.4"></path><circle cx="356" cy="361" fill="#aeb6c3" r="4.2" stroke="white" stroke-width="1.4"></circle><path class="packet" d="M356 361H376C396 361 388 383 410 383H455" pathLength="100" style="animation-delay:-1.7999999999999998s"></path></svg>
+<a data-policy="0" href="#openid-connect" style="top:17.292%"><svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 3a5 5 0 1 0 .01 0 M12 12l-9 9 M4 20l-2-2 M7 17l-2-2 M17 7h.1"></path>
+  </svg><span>身份认证</span><svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><a data-policy="1" href="#request-validation" style="top:38.125%"><svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 5h5M4 10h5M4 15h5M14 5h6M14 10h6M12 17l3 3 6-7"></path>
+  </svg><span>请求校验</span><svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><a data-policy="2" href="#opa" style="top:58.958%"><svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2l9 4v6c0 6-9 10-9 10S3 18 3 12V6zM12 7a2 2 0 1 0 .01 0M12 11v4"></path>
+  </svg><span>OPA 授权</span><svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><a data-policy="3" href="#traffic-split" style="top:79.792%"><svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 18h3q6 0 6-6t6-6h3m-4-4 4 4-4 4 M3 6h3q2 0 3.5 2m5 8q1.5 2 3.5 2h3m-4-4 4 4-4 4"></path>
+  </svg><span>灰度分流</span><svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="matrix wrap" id="apisix-vs-kong-at-a-glance">
+      <div class="lead-in">
+        <div>
+          <span class="kicker">插件授权</span>
+          <h2>哪些插件开源可用？</h2>
+        </div>
+        <p>
+          APISIX 3.21.0 在 Apache 2.0 许可下提供以下六个插件。展开使用场景，看看它们如何用于订单 API。
+        </p>
+      </div>
+      <table id="policies">
+        <caption class="sr">
+          Apache APISIX 3.21.0 与 Kong Gateway 官方插件授权对比
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">使用场景</th>
+            <th id="apache-apisix" scope="col">
+              <img alt="" height="19" src="/assets/apisix.svg" width="23">Apache APISIX
+            </th>
+            <th id="kong" scope="col">Kong Gateway</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">
+              <details class="use" id="openid-connect">
+                <summary>
+                  <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 3a5 5 0 1 0 .01 0 M12 12l-9 9 M4 20l-2-2 M7 17l-2-2 M17 7h.1"></path>
+  </svg><span>用户身份认证</span><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14 M5 12h14"></path>
+  </svg>
+                </summary>
+                <p>
+                  接入 OpenID Connect 身份提供商，在网关验证访问订单 API 的用户身份。
+                </p>
+              </details>
+            </th>
+            <td>
+              <a href="/zh/docs/apisix/plugins/openid-connect/">openid-connect<svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><span class="tier"><svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12l5 5L20 6"></path>
+  </svg>开源</span>
+            </td>
+            <td>
+              <a href="https://developer.konghq.com/plugins/openid-connect/">OpenID Connect<svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><span class="tier">企业版</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <details class="use" id="request-validation">
+                <summary>
+                  <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 5h5M4 10h5M4 15h5M14 5h6M14 10h6M12 17l3 3 6-7"></path>
+  </svg><span>请求校验</span><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14 M5 12h14"></path>
+  </svg>
+                </summary>
+                <p>
+                  订单进入后端前，在网关检查商品编号是否存在、数量是否大于零。
+                </p>
+              </details>
+            </th>
+            <td>
+              <a href="/zh/docs/apisix/plugins/request-validation/">request-validation<svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><span class="tier"><svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12l5 5L20 6"></path>
+  </svg>开源</span>
+            </td>
+            <td>
+              <a href="https://developer.konghq.com/plugins/request-validator/">Request Validator<svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><span class="tier">企业版</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <details class="use" id="opa">
+                <summary>
+                  <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2l9 4v6c0 6-9 10-9 10S3 18 3 12V6zM12 7a2 2 0 1 0 .01 0M12 11v4"></path>
+  </svg><span>OPA 策略授权</span><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14 M5 12h14"></path>
+  </svg>
+                </summary>
+                <p>
+                  将调用方与门店信息交给 Open Policy Agent，判断用户能否审批这家门店的订单。
+                </p>
+              </details>
+            </th>
+            <td>
+              <a href="/zh/docs/apisix/plugins/opa/">opa<svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><span class="tier"><svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12l5 5L20 6"></path>
+  </svg>开源</span>
+            </td>
+            <td>
+              <a href="https://developer.konghq.com/plugins/opa/">OPA<svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><span class="tier">企业版</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <details class="use" id="traffic-split">
+                <summary>
+                  <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 18h3q6 0 6-6t6-6h3m-4-4 4 4-4 4 M3 6h3q2 0 3.5 2m5 8q1.5 2 3.5 2h3m-4-4 4 4-4 4"></path>
+  </svg><span>灰度发布</span><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14 M5 12h14"></path>
+  </svg>
+                </summary>
+                <p>
+                  将新版本的目标流量占比设为 10%，再调整权重，逐步把订单请求切到 v2。
+                </p>
+              </details>
+            </th>
+            <td>
+              <a href="/zh/docs/apisix/plugins/traffic-split/">traffic-split<svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><span class="tier"><svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12l5 5L20 6"></path>
+  </svg>开源</span>
+            </td>
+            <td>
+              <a href="https://developer.konghq.com/plugins/canary/">Canary Release<svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><span class="tier">企业版</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <details class="use" id="ai-rate-limiting">
+                <summary>
+                  <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 18a10 10 0 1 1 17 0z M12 14l5-6 M5 12h1m12 0h1M12 5v1"></path>
+  </svg><span>大模型令牌限额</span><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14 M5 12h14"></path>
+  </svg>
+                </summary>
+                <p>
+                  为订单查询助手的不同调用方分配独立的模型令牌额度。
+                </p>
+              </details>
+            </th>
+            <td>
+              <a href="/zh/docs/apisix/plugins/ai-rate-limiting/">ai-rate-limiting<svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><span class="tier"><svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12l5 5L20 6"></path>
+  </svg>开源</span>
+            </td>
+            <td>
+              <a href="https://developer.konghq.com/plugins/ai-rate-limiting-advanced/">AI Rate Limiting Advanced<svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><span class="tier">需 AI 授权</span>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <details class="use" id="grpc-transcode">
+                <summary>
+                  <svg class="ico" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 8h16l-4-4m4 12H4l4 4"></path>
+  </svg><span>HTTP 转 gRPC</span><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14 M5 12h14"></path>
+  </svg>
+                </summary>
+                <p>
+                  订单后端改用 gRPC 时，客户端可以保留现有 HTTP 接口。
+                </p>
+              </details>
+            </th>
+            <td>
+              <a href="/zh/docs/apisix/plugins/grpc-transcode/">grpc-transcode<svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><span class="tier"><svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12l5 5L20 6"></path>
+  </svg>开源</span>
+            </td>
+            <td>
+              <a href="https://developer.konghq.com/plugins/grpc-gateway/">gRPC-Gateway<svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><span class="tier">开源</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="catalog">
+        <span>插件目录</span><a href="https://github.com/apache/apisix/blob/3.21.0/apisix/cli/config.lua#L209-L270">APISIX 3.21.0 <svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><a href="https://github.com/apache/apisix/blob/3.21.0/LICENSE">Apache 2.0 <svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><a href="https://developer.konghq.com/plugins/">Kong Plugin Hub <svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><a href="/zh/plugins/">浏览 120 个 APISIX 插件<svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+      </div>
+    </section>
+
+    <section class="reuse" id="architecture-and-configuration">
+      <div class="wrap stage" id="route-change">
+        <div class="choices">
+          <p class="kicker">架构与配置</p>
+          <h2 id="configuration-propagation">
+            一次路由变更，怎样在集群生效？
+          </h2>
+          <p class="setup" id="operational-tradeoffs">
+            订单服务升级到 v2。切换部署方式，看看两个网关如何把变更传递到各个节点。
+          </p>
+          <div aria-label="部署模式" class="case-buttons" id="configuration-dependencies" role="group">
+            <button aria-controls="mode-cluster" aria-pressed="true" data-view="cluster" type="button">
+              <svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0 M3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0"></path>
+  </svg>集群动态更新<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></button><button aria-controls="mode-file" aria-pressed="false" data-view="file" type="button">
+              <svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 11h20"></path>
+  </svg>文件驱动部署<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></button><button aria-controls="mode-planes" aria-pressed="false" data-view="planes" type="button">
+              <svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"></path>
+  </svg>控制面与数据面分离<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg>
+            </button>
+          </div>
+        </div>
+        <div class="scenes">
+          <article class="scene" id="mode-cluster">
+            <h3>为 /orders 切换后端</h3>
+            <div class="delivery">
+              <a href="https://github.com/apache/apisix/blob/3.21.0/apisix/core/config_etcd.lua#L198-L207">Apache APISIX<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a>
+              <div aria-hidden="true" class="pipeline">
+                <span>Admin API</span><i></i><span>etcd watch</span><i></i><span>网关集群</span>
+              </div>
+              <p>
+                传统模式下，通过 Admin API 修改上游后，各 APISIX 节点通过 etcd Watch 接收变更。工作进程在内存中更新路由，持续处理请求。
+              </p>
+            </div>
+            <div class="delivery">
+              <a href="https://developer.konghq.com/gateway/traditional-mode/">Kong Gateway<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a>
+              <div aria-hidden="true" class="pipeline">
+                <span>Admin API</span><i></i><span>PostgreSQL</span><i></i><span>网关集群</span>
+              </div>
+              <p>
+                传统模式将变更写入 PostgreSQL。其他 Kong 节点按设定的间隔轮询数据库，刷新受影响的缓存。
+              </p>
+            </div>
+          </article>
+          <article class="scene" id="mode-file">
+            <h3>用文件发布路由变更</h3>
+            <div class="delivery">
+              <a href="/zh/docs/apisix/deployment-modes/#standalone">Apache APISIX<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a>
+              <div aria-hidden="true" class="pipeline">
+                <span>YAML / JSON</span><i></i><span>文件检测</span><i></i><span>路由更新</span>
+              </div>
+              <p>
+                将配置文件分发到各节点。APISIX 独立模式默认每秒检查一次本地 YAML 或 JSON 文件，检测到变更后原地加载。
+              </p>
+            </div>
+            <div class="delivery">
+              <a href="https://developer.konghq.com/gateway/db-less-mode/">Kong Gateway<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a>
+              <div aria-hidden="true" class="pipeline">
+                <span>YAML / JSON</span><i></i><span>/config</span><i></i><span>路由更新</span>
+              </div>
+              <p>
+                Kong DB-less 模式在启动时加载声明式配置。运行时更新可将完整配置提交到每个节点的 /config 接口。
+              </p>
+            </div>
+          </article>
+          <article class="scene" id="mode-planes">
+            <h3>统一管理多个数据面</h3>
+            <div class="delivery">
+              <a href="/zh/docs/apisix/deployment-modes/#decoupled">Apache APISIX<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a>
+              <div aria-hidden="true" class="pipeline">
+                <span>控制面</span><i></i><span>etcd</span><i></i><span>数据面</span>
+              </div>
+              <p>
+                APISIX 分离模式下，控制面把配置写入 etcd。数据面实例监听配置变更，负责转发 API 请求。
+              </p>
+            </div>
+            <div class="delivery">
+              <a href="https://developer.konghq.com/gateway/hybrid-mode/">Kong Gateway<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a>
+              <div aria-hidden="true" class="pipeline">
+                <span>控制面</span><i></i><span>配置推送</span><i></i><span>数据面</span>
+              </div>
+              <p>
+                Kong 自托管混合模式由控制面连接数据库，并向已连接的数据面推送配置。各数据面在本地缓存配置。
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="platform wrap">
+      <div class="centerpiece">
+        <p class="kicker">扩展与集成</p>
+        <h2>如何接入现有技术栈？</h2>
+      </div>
+      <div class="trio">
+        <article id="plugins-and-extensibility">
+          <img alt="" height="134" loading="lazy" src="/marketing/labs/kube-crd.svg" width="320">
+          <h3>自定义插件</h3>
+          <div>
+            <a href="/zh/docs/apisix/plugin-develop/">APISIX<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a>
+            <p>
+              用 Lua 编写插件，也可通过独立进程运行 Java、Go 和 Python 插件。
+            </p>
+          </div>
+          <div>
+            <a href="https://developer.konghq.com/custom-plugins/">Kong<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a>
+            <p>
+              用 Kong 插件开发套件编写 Lua、Go、Python 或 JavaScript 插件。
+            </p>
+          </div>
+        </article>
+        <article id="protocol-support">
+          <img alt="" height="134" loading="lazy" src="/marketing/labs/api-protocol.svg" width="320">
+          <h3>多协议代理</h3>
+          <div>
+            <a href="/zh/docs/apisix/plugins/mqtt-proxy/">APISIX<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a>
+            <p>
+              代理 HTTP、gRPC、WebSocket、TCP 和 UDP，通过 mqtt-proxy 为 MQTT 连接做负载均衡。
+            </p>
+          </div>
+          <div>
+            <a href="https://developer.konghq.com/gateway/traffic-control/proxying/">Kong<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a>
+            <p>
+              代理 HTTP、gRPC 和 TCP 流量。WebSocket 连接可复用 HTTP 路由，消息处理可使用 WS 路由。
+            </p>
+          </div>
+        </article>
+        <article id="kubernetes-integration">
+          <img alt="" height="134" loading="lazy" src="/marketing/labs/kubernetes.svg" width="320">
+          <h3>Kubernetes 路由</h3>
+          <div>
+            <a href="/zh/ingress-controller/">APISIX<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a>
+            <p>
+              使用 Ingress、Gateway API 或 ApisixRoute，通过 ApisixPluginConfig 在多条路由间复用插件配置。
+            </p>
+          </div>
+          <div>
+            <a href="https://developer.konghq.com/kubernetes-ingress-controller/">Kong<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a>
+            <p>
+              Kong Ingress Controller 将 Ingress、HTTPRoute 和 Kong 自定义资源转换成网关配置。
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="proof" id="how-to-compare-performance">
+      <div class="wrap">
+        <div class="number">
+          <p class="kicker">APISIX 生产实践</p>
+          <strong>1M <em>QPS</em></strong>
+          <p>
+            2024 年第四季度，荣耀基于 APISIX 定制的网关在单个生产集群达到每秒 100 万次查询。
+          </p>
+          <a href="/zh/blog/2025/04/27/apisix-honor-gateway-practice-in-massive-business/">阅读荣耀实践案例<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a>
+        </div>
+        <div>
+          <h2>
+            怎样对比 APISIX 与 Kong 的性能？
+          </h2>
+          <p>
+            在两个网关上回放相同的订单请求。保持 CPU、内存、TLS、并发数和报文大小一致。先测纯路由，再加入认证、限流与链路追踪。
+          </p>
+          <p>
+            预热后记录吞吐量、错误率和 p50、p95、p99 延迟，再记录一次路由变更覆盖全部节点的时间。
+          </p>
+          <div class="bench-links">
+            <a href="/zh/docs/apisix/benchmark/">APISIX 基准测试<svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a><a href="https://developer.konghq.com/gateway/performance/benchmarks/">Kong 基准测试<svg class="ico" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 19 19 5M6 5h13v13"></path>
+  </svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="move wrap" id="migration-considerations">
+      <div>
+        <p class="kicker">迁移指南</p>
+        <h2>
+          从 Kong 迁移到 APISIX，从一条路由开始。
+        </h2>
+        <a href="/zh/docs/apisix/getting-started/configure-routes/">创建第一条 APISIX 路由<svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+      </div>
+      <div class="steps">
+        <details open="">
+          <summary>
+            <span>01</span>梳理一条 API 及其策略<svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14 M5 12h14"></path>
+  </svg>
+          </summary>
+          <p>
+            从 /orders 开始，将 Kong Route 匹配条件映射到 APISIX Route，把服务目标映射到 Upstream。核对域名、路径、方法和重写规则，列出调用方、凭据、证书和插件。
+          </p>
+        </details>
+        <details>
+          <summary>
+            <span>02</span>并行验证请求<svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14 M5 12h14"></path>
+  </svg>
+          </summary>
+          <p>
+            并行运行两套网关。向隔离的后端回放测试订单，核对状态码、响应、日志和链路。覆盖凭据失效、重试、超时、限流和上游故障等场景。
+          </p>
+        </details>
+        <details>
+          <summary>
+            <span>03</span>分批切换流量<svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5v14 M5 12h14"></path>
+  </svg>
+          </summary>
+          <p>
+            在两套网关前的负载均衡器上，先把少量请求交给 APISIX。延迟和错误率达到目标后再逐步放量，保留原有后端池作为回退路径。
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap questions-v4" id="compare-faq">
+      <div class="reference-group">
+        <div>
+          <p class="kicker">网关选型</p>
+          <h2 id="make-the-decision-with-your-own-requirements">
+            常见问题
+          </h2>
+        </div>
+        <div class="reading">
+          <div class="answers">
+            <details id="when-apisix-may-be-a-better-fit">
+              <summary>
+                什么场景适合选择 APISIX？<svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 9l7 7 7-7"></path>
+  </svg>
+              </summary>
+              <p>
+                团队希望通过开源网关统一身份认证、OPA 授权和灰度分流时，可以选择 Apache 软件基金会旗下的 APISIX。发布频繁的团队还能在线更新路由和插件策略。
+              </p>
+              <a class="text-link" href="/zh/api-gateway/">了解 APISIX API 网关 →</a>
+            </details>
+            <details id="when-kong-may-be-a-better-fit">
+              <summary>
+                已有 Kong 的平台可以沿用哪些能力？<svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 9l7 7 7-7"></path>
+  </svg>
+              </summary>
+              <p>
+                已使用 Kong 的团队可复用现有的 Service、Route、插件配置和发布工具。需要托管控制面的团队也可使用 Kong Konnect。
+              </p>
+              <a class="text-link" href="https://developer.konghq.com/gateway/deployment-topologies/">Kong 部署方式 →</a>
+            </details>
+            <details id="standalone">
+              <summary>
+                如何用本地文件运行 APISIX？<svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 9l7 7 7-7"></path>
+  </svg>
+              </summary>
+              <p>
+                APISIX 文件驱动的独立模式从本地读取完整的 YAML 或 JSON 配置。将文件分发到各个节点，YAML 配置以 #END 结尾。需要集中管理时，可选择 etcd 并安排备份与恢复。
+              </p>
+              <a class="text-link" href="/zh/docs/apisix/deployment-modes/">APISIX 部署模式 →</a>
+            </details>
+            <details id="kubernetes">
+              <summary>
+                迁移后能继续用 Kubernetes Gateway API 吗？<svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 9l7 7 7-7"></path>
+  </svg>
+              </summary>
+              <p>
+                两款控制器都支持 HTTPRoute。在 APISIX 中将它绑定到 Gateway，继续引用原有的 Kubernetes Service。将控制器专属注解与插件引用映射为对应的 APISIX 资源。
+              </p>
+              <a class="text-link" href="/zh/docs/ingress-controller/concepts/gateway-api/">Gateway API 支持清单 →</a>
+            </details>
+            <details id="configuration-mapping">
+              <summary>
+                如何把 Kong 配置转换成 APISIX 配置？<svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 9l7 7 7-7"></path>
+  </svg>
+              </summary>
+              <p>
+                将 Kong 的 Service 和 Route 映射到 APISIX 的路由与上游资源，再按 APISIX 的字段定义转换插件设置与调用方凭据。可通过内嵌 Dashboard 或 Admin API 管理配置。
+              </p>
+              <a class="text-link" href="/zh/docs/apisix/dashboard/">APISIX 控制台 →</a>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap related" id="related-articles">
+      <a href="/zh/comparisons/">全部对比<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a><a href="/learning-center/open-source-api-gateway-comparison/">开源网关选型（英文）<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a><a href="/learning-center/apisix-vs-nginx/">APISIX vs NGINX（英文）<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a><a href="/learning-center/apisix-vs-envoy/">APISIX vs Envoy（英文）<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+    </div>
+
+    <section class="finish">
+    <svg aria-hidden="true" class="waves" fill="none" preserveAspectRatio="none" viewBox="0 0 1400 380"><path d="M-60 50 Q110 -14 240 145 T700 420 T1140 40 T1480 34"></path><path d="M-60 61 Q110 -9 240 156 T700 425 T1140 49 T1480 46"></path><path d="M-60 72 Q110 -4 240 167 T700 430 T1140 58 T1480 58"></path><path d="M-60 83 Q110 1 240 178 T700 435 T1140 67 T1480 70"></path><path d="M-60 94 Q110 6 240 189 T700 440 T1140 76 T1480 82"></path><path d="M-60 105 Q110 11 240 200 T700 445 T1140 85 T1480 94"></path><path d="M-60 116 Q110 16 240 211 T700 450 T1140 94 T1480 106"></path><path d="M-60 127 Q110 21 240 222 T700 455 T1140 103 T1480 118"></path><path d="M-60 138 Q110 26 240 233 T700 460 T1140 112 T1480 130"></path><path d="M-60 149 Q110 31 240 244 T700 465 T1140 121 T1480 142"></path><path d="M-60 160 Q110 36 240 255 T700 470 T1140 130 T1480 154"></path><path d="M-60 171 Q110 41 240 266 T700 475 T1140 139 T1480 166"></path><path d="M-60 182 Q110 46 240 277 T700 480 T1140 148 T1480 178"></path><path d="M-60 193 Q110 51 240 288 T700 485 T1140 157 T1480 190"></path><path d="M-60 204 Q110 56 240 299 T700 490 T1140 166 T1480 202"></path><path d="M-60 215 Q110 61 240 310 T700 495 T1140 175 T1480 214"></path><path d="M-60 226 Q110 66 240 321 T700 500 T1140 184 T1480 226"></path><path d="M-60 237 Q110 71 240 332 T700 505 T1140 193 T1480 238"></path><path d="M-60 248 Q110 76 240 343 T700 510 T1140 202 T1480 250"></path><path d="M-60 259 Q110 81 240 354 T700 515 T1140 211 T1480 262"></path><path d="M-60 270 Q110 86 240 365 T700 520 T1140 220 T1480 274"></path><path d="M-60 281 Q110 91 240 376 T700 525 T1140 229 T1480 286"></path><path d="M-60 292 Q110 96 240 387 T700 530 T1140 238 T1480 298"></path><path d="M-60 303 Q110 101 240 398 T700 535 T1140 247 T1480 310"></path></svg>
+
+    <div class="wrap">
+      <h2>用 APISIX 接入第一个 API。</h2>
+      <div class="buttons">
+        <a class="btn" href="/zh/api-gateway/">体验 API 网关<svg class="ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h16m-6-6 6 6-6 6"></path>
+  </svg></a>
+        <a class="btn" href="/zh/docs/apisix/getting-started/README/">快速开始</a>
+      </div>
+    </div>
+  </section></main><div class="announcement" data-astro-cid-3ef6ksr2="">
+🤔 Introducing APISIX AI Gateway<span class="ann-detail" data-astro-cid-3ef6ksr2=""> – Built for LLMs and AI workloads</span>. <a href="/zh/ai-gateway/" data-astro-cid-3ef6ksr2="">Learn More</a> </div> <footer class="site-footer"> <div class="container"> <div class="footer-cols"><div>
+      <a class="logo" href="/zh/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+      <p>
+        Apache 软件基金会的开源项目。
+      </p>
+    </div> <div> <p class="footer-title">ASF</p> <ul> <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li> </ul> </div><div> <p class="footer-title">Community</p> <ul> <li><a href="https://github.com/apache/apisix">GitHub</a></li><li><a href="https://apisix.apache.org/docs/general/join/#join-the-slack-channel">Slack</a></li><li><a href="https://twitter.com/ApacheAPISIX">Twitter</a></li><li><a href="https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g">YouTube</a></li> </ul> </div><div> <p class="footer-title">Resources</p> <ul> <li><a href="/zh/blog/">Blog</a></li><li><a href="/zh/learning-center/">Learning Center</a></li><li><a href="/zh/comparisons/">Comparisons</a></li><li><a href="/zh/integrations/">Integrations</a></li><li><a href="/zh/cookbooks/">Cookbooks</a></li><li><a href="/zh/docs/general/events/">Events</a></li><li><a href="/zh/blog/tags/case-studies/">Case Studies</a></li> </ul> </div><div> <p class="footer-title">More</p> <ul> <li><a href="/zh/plugins/">Plugin Hub</a></li><li><a href="/zh/downloads/">Downloads</a></li><li><a href="/zh/team/">Team</a></li><li><a href="/zh/contribute/">Contribute</a></li> </ul> </div> <div>
+      <p class="footer-title">文档</p>
+      <ul>
+        <li><a href="/zh/docs/apisix/getting-started/README/">Apache APISIX®</a></li>
+        <li><a href="/zh/docs/ingress-controller/overview/">Ingress Controller</a></li>
+      </ul>
+    </div></div> <p class="footer-legal">Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation.</p> </div> </footer> </body></html>

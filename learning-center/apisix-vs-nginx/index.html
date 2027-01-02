@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>APISIX vs NGINX: API Gateway vs Proxy | Apache APISIX</title><meta name="description" content="Compare Apache APISIX and NGINX as API gateways. APISIX is built on NGINX but adds dynamic config, 100+ plugins, and an Admin API; NGINX Plus too."><meta name="robots" content="index,follow"><link rel="canonical" href="https://apisix.apache.org/learning-center/apisix-vs-nginx/"><link rel="alternate" type="text/markdown" href="https://apisix.apache.org/learning-center/apisix-vs-nginx/index.md"><link rel="icon" href="https://static.apiseven.com/202202/favicon.png"><link rel="sitemap" type="application/xml" href="/sitemap.xml"><meta property="og:type" content="article"><meta property="og:title" content="APISIX vs NGINX: API Gateway vs Proxy | Apache APISIX"><meta property="og:description" content="Compare Apache APISIX and NGINX as API gateways. APISIX is built on NGINX but adds dynamic config, 100+ plugins, and an Admin API; NGINX Plus too."><meta property="og:url" content="https://apisix.apache.org/learning-center/apisix-vs-nginx/"><meta property="og:site_name" content="Apache APISIX"><meta property="og:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apacheapisix"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"TechArticle","headline":"APISIX vs NGINX: API Gateway vs Proxy","description":"Compare Apache APISIX and NGINX as API gateways. APISIX is built on NGINX but adds dynamic config, 100+ plugins, and an Admin API; NGINX Plus too.","datePublished":"2026-06-24","author":{"@type":"Organization","name":"Apache APISIX"},"publisher":{"@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org"},"mainEntityOfPage":"https://apisix.apache.org/learning-center/apisix-vs-nginx/"},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Isn't Apache APISIX just NGINX with extra steps?","acceptedAnswer":{"@type":"Answer","text":"APISIX is built on top of NGINX and LuaJIT (via OpenResty), so it inherits NGINX's proven performance, but it is not just NGINX. APISIX adds a full API gateway layer that plain NGINX lacks: dynamic configuration through etcd with no reloads, an Admin API, a 100+ plugin ecosystem for authentication, rate limiting, and observability, service discovery, and a dashboard. You get NGINX's data plane plus a complete control plane out of the box."}},{"@type":"Question","name":"Do I need to know NGINX to run Apache APISIX?","acceptedAnswer":{"@type":"Answer","text":"No. APISIX is configured through its Admin API, declarative YAML, or its dashboard, using high-level concepts like routes, upstreams, services, and plugins. You do not write or maintain nginx.conf. Familiarity with NGINX concepts can help with advanced tuning, but day-to-day operation does not require editing NGINX configuration files."}},{"@type":"Question","name":"How does Apache APISIX compare to NGINX Plus?","acceptedAnswer":{"@type":"Answer","text":"NGINX Plus is the commercial edition of NGINX, adding dynamic reconfiguration, active health checks, JWT authentication, and a dashboard on a subscription. APISIX provides comparable dynamic configuration, health checking, and authentication, plus a much larger plugin ecosystem and AI gateway features, as open-source software under the Apache 2.0 license with no per-instance fee. Teams evaluating NGINX Plus for gateway features often find APISIX covers the same needs without licensing cost."}},{"@type":"Question","name":"Can I migrate my nginx.conf to Apache APISIX?","acceptedAnswer":{"@type":"Answer","text":"Most nginx.conf reverse-proxy setups map cleanly onto APISIX concepts: server and location blocks become routes, proxy_pass upstreams become APISIX upstreams, and directives like rate limiting, header rewriting, and access control become plugins. The main shift is moving from a static file that requires reloads to dynamic configuration managed through the Admin API, which removes reload-related downtime."}}]}]</script><script data-analytics="matomo">/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+</script><link rel="stylesheet" href="/_astro/Base.B_OgBLQo.css"><link rel="stylesheet" href="/marketing/site.css"><link rel="stylesheet" href="/marketing/resources.css"><script defer="" src="/marketing/site.js"></script></head> <body>  <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="logo" href="/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+        <nav aria-label="Main navigation" id="nav">
+          <details class="menu">
+            <summary>Gateway<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/api-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 20v-2c0-3 2-5 5-5h4c3 0 5-1 5-5V4M15 8l4-4 4 4M5 13V4M1 8l4-4 4 4"></path>
+  </svg>API Gateway</a><a href="/ai-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 1v6m-3-3h6M20 17v4m-2-2h4"></path>
+  </svg>AI Gateway</a><a href="/ingress-controller/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Ingress Controller</a><a href="/integrations/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"></path>
+  </svg>Integrations</a>
+            </div>
+          </details>
+          <a href="/docs/">Docs</a><a href="/plugins/">Plugins</a><a href="/comparisons/">Compare</a>
+          <details class="menu">
+            <summary>Resources<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/learning-center/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Learning Center</a><a href="/blog/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6c-4-2-7-2-10-1v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6-1-10 1Zm0 0v14"></path>
+  </svg>Blog</a><a href="/cookbooks/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 6 6 6-6 6m9 0h7"></path>
+  </svg>Cookbooks</a><a href="/downloads/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>Downloads</a><a href="/team/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20v-1a6 6 0 0 1 6-6h1a6 6 0 0 1 6 6v1M9.5 3a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8ZM16 3c4 0 4 7 0 7m1 3q5 1 5 7"></path>
+  </svg>Team</a><a href="/contribute/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg>Contribute</a>
+            </div>
+          </details>
+        </nav>
+        <div class="tools">
+          <button aria-label="Search" aria-haspopup="dialog" class="search" data-search="" disabled="">
+            <svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg><span>Search</span><kbd>⌘ K</kbd>
+          </button>
+          <details class="menu lang">
+            <summary>
+              <svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm0 0C6.6 7 6.6 17 12 22 17.4 17 17.4 7 12 2ZM2 12h20"></path>
+  </svg><span class="sr">Language</span><svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg>
+            </summary>
+            <div>
+              <a href="/learning-center/apisix-vs-nginx/" lang="en">English</a><a href="/zh/learning-center/" lang="zh-CN">简体中文</a>
+            </div>
+          </details>
+          <a aria-label="GitHub" class="source-link" href="https://github.com/apache/apisix"><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg></a><a class="download" href="/downloads/"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>Downloads</a><button aria-controls="nav" aria-expanded="false" aria-label="Menu" class="toggle">
+            <svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6h18M3 12h18M3 18h18"></path>
+  </svg><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 5l14 14M19 5 5 19"></path>
+  </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <dialog class="lookup" aria-label="Site search">
+      <div class="lookup-input">
+        <svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg>
+        <input aria-label="Search pages" role="combobox" aria-controls="site-search-list" aria-autocomplete="list" aria-expanded="false" maxlength="120" autocomplete="off" placeholder="Search guides, plugins and comparisons" type="search"><button aria-label="Close">Esc</button>
+      </div>
+      <div class="lookup-scopes" role="group" aria-label="Search scope">
+        <button data-scope="all" aria-pressed="true">Full site</button><button data-scope="apisix" aria-pressed="false">APISIX</button><button data-scope="ingress" aria-pressed="false">Ingress</button><button data-scope="plugin" aria-pressed="false">Plugins</button>
+        <span aria-live="polite"></span>
+      </div>
+      <div class="results" id="site-search-list" role="listbox" aria-label="Search results"></div>
+      <div role="status" class="lookup-empty" hidden=""></div>
+      <div class="lookup-footer">
+        <kbd>↑</kbd><kbd>↓</kbd>Navigate <kbd>↵</kbd>Open
+        <kbd>Esc</kbd>Close
+      </div>
+    </dialog> <main id="main">  <div class="container article-wrap with-rails"> <aside class="article-side">  <p class="side-title">Tags</p> <div class="tag-row"> <a class="tag" href="/learning-center/tags/comparison/">comparison</a><a class="tag" href="/learning-center/tags/apisix/">apisix</a><a class="tag" href="/learning-center/tags/nginx/">nginx</a><a class="tag" href="/learning-center/tags/api-gateway/">api-gateway</a> </div>  <a class="cta-link side-back" href="/learning-center/">← All posts</a> </aside> <article class="prose"> <header class="article-header"><a class="article-md" href="/learning-center/apisix-vs-nginx/index.md">Markdown<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg></a> <h1>APISIX vs NGINX: API Gateway vs Proxy</h1> <p class="article-meta"> <time datetime="2026-06-24">Jun 24, 2026</time>  · 5 min read </p> <div class="tag-row header-tags"> <a class="tag" href="/learning-center/tags/comparison/">comparison</a><a class="tag" href="/learning-center/tags/apisix/">apisix</a><a class="tag" href="/learning-center/tags/nginx/">nginx</a><a class="tag" href="/learning-center/tags/api-gateway/">api-gateway</a> </div> <details class="toc-inline"> <summary>On this page</summary> <ul> <li class=""><a href="#overview">Overview</a></li><li class=""><a href="#architecture-comparison">Architecture Comparison</a></li><li class="d3"><a href="#apache-apisix-architecture">Apache APISIX Architecture</a></li><li class="d3"><a href="#nginx-architecture">NGINX Architecture</a></li><li class=""><a href="#dynamic-configuration">Dynamic Configuration</a></li><li class=""><a href="#feature-comparison">Feature Comparison</a></li><li class=""><a href="#when-to-choose-apache-apisix">When to Choose Apache APISIX</a></li><li class=""><a href="#when-to-choose-nginx">When to Choose NGINX</a></li><li class=""><a href="#faq">FAQ</a></li><li class="d3"><a href="#isnt-apache-apisix-just-nginx-with-extra-steps">Isn’t Apache APISIX just NGINX with extra steps?</a></li><li class="d3"><a href="#do-i-need-to-know-nginx-to-run-apache-apisix">Do I need to know NGINX to run Apache APISIX?</a></li><li class="d3"><a href="#how-does-apache-apisix-compare-to-nginx-plus">How does Apache APISIX compare to NGINX Plus?</a></li><li class="d3"><a href="#can-i-migrate-my-nginxconf-to-apache-apisix">Can I migrate my nginx.conf to Apache APISIX?</a></li><li class=""><a href="#related">Related</a></li> </ul> </details> </header>  <p>NGINX is the foundation that powers much of the web as a reverse proxy and load balancer, and Apache APISIX is built directly on top of it. The real comparison is not NGINX versus a competitor, but whether to assemble an API gateway from NGINX yourself versus using a purpose-built gateway that already provides the gateway layer on the same high-performance core.</p>
+<h2 id="overview">Overview</h2>
+<p>NGINX (open source) is a web server, reverse proxy, and load balancer. It can act as an API gateway, but you build that capability yourself through configuration files and, for advanced logic, the njs scripting module or Lua. NGINX Plus, the commercial edition, adds dynamic reconfiguration, active health checks, JWT authentication, and a monitoring dashboard.</p>
+<p>Apache APISIX uses NGINX and LuaJIT (through OpenResty) as its data plane, then adds a complete API gateway on top: etcd-backed dynamic configuration, an Admin API, 100+ plugins, service discovery, and a dashboard. It is an Apache Software Foundation top-level project under the Apache 2.0 license.</p>
+<h2 id="architecture-comparison">Architecture Comparison</h2>
+<h3 id="apache-apisix-architecture">Apache APISIX Architecture</h3>
+<p>APISIX keeps NGINX’s event-driven request handling for raw performance, but moves configuration out of static files and into etcd. Changes to routes, upstreams, and plugins propagate to every node in real time, with no reloads. Cross-cutting concerns are handled by plugins rather than hand-written configuration, and everything is managed through a REST Admin API. The result is NGINX-class throughput with the operational model of a modern, dynamic gateway.</p>
+<h3 id="nginx-architecture">NGINX Architecture</h3>
+<p>Plain NGINX stores its configuration in <code>nginx.conf</code> and related files. Applying a change requires a reload, and while reloads are graceful, configuration is fundamentally static at runtime. API gateway behavior such as per-consumer rate limiting, token authentication, or request transformation must be expressed through directives, njs, or Lua modules that you write and maintain. NGINX Plus relaxes some of these limits with a runtime reconfiguration API and built-in modules, on a commercial subscription.</p>
+<h2 id="dynamic-configuration">Dynamic Configuration</h2>
+<p>This is the clearest practical difference. With open-source NGINX, adding a route or changing an upstream means editing configuration and reloading the process. In dynamic environments, such as Kubernetes with ephemeral pods or frequent deployments, this static model adds friction.</p>
+<p>APISIX treats configuration as live data. Routes and policies can be created, updated, and removed through the Admin API and take effect within milliseconds, with no reload and no dropped connections. This makes APISIX a natural fit for service discovery, canary releases, and automation-driven platforms.</p>
+<h2 id="feature-comparison">Feature Comparison</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Feature</th><th>Apache APISIX</th><th>NGINX (OSS)</th><th>NGINX Plus</th></tr></thead><tbody><tr><td>Core data plane</td><td>NGINX + LuaJIT</td><td>NGINX</td><td>NGINX</td></tr><tr><td>Configuration</td><td>etcd, dynamic, no reload</td><td>Static files, reload required</td><td>Dynamic API (subset)</td></tr><tr><td>Plugin ecosystem</td><td>100+ built-in plugins</td><td>Modules / njs / Lua (DIY)</td><td>Selected built-in modules</td></tr><tr><td>Admin API</td><td>Full REST API</td><td>None (file-based)</td><td>Reconfiguration API</td></tr><tr><td>Authentication</td><td>Key, JWT, OAuth 2.0, OIDC, LDAP, mTLS</td><td>DIY / njs</td><td>JWT, basic</td></tr><tr><td>Service discovery</td><td>Nacos, Consul, Eureka, DNS, Kubernetes</td><td>DNS (limited)</td><td>DNS, some integrations</td></tr><tr><td>AI gateway capabilities</td><td>ai-proxy plugin, multi-LLM routing</td><td>None</td><td>None</td></tr><tr><td>Dashboard</td><td>Apache APISIX Dashboard (OSS)</td><td>None</td><td>Included</td></tr><tr><td>License</td><td>Apache 2.0 (free)</td><td>BSD-like (free)</td><td>Commercial subscription</td></tr></tbody></table>
+<h2 id="when-to-choose-apache-apisix">When to Choose Apache APISIX</h2>
+<ul>
+<li><strong>You need API gateway features</strong> (dynamic routing, authentication, rate limiting, transformation) without hand-building them in NGINX configuration.</li>
+<li><strong>Dynamic, automation-driven environments</strong> where reload-based config is a bottleneck.</li>
+<li><strong>A rich plugin ecosystem and AI gateway</strong> without a commercial license.</li>
+<li><strong>NGINX-class performance</strong> combined with a modern control plane.</li>
+</ul>
+<h2 id="when-to-choose-nginx">When to Choose NGINX</h2>
+<ul>
+<li><strong>Simple reverse proxy, load balancing, or static web serving</strong> without full gateway requirements.</li>
+<li><strong>An existing, finely tuned NGINX deployment</strong> that already meets your needs.</li>
+<li><strong>Deep, low-level control</strong> over NGINX directives for specialized use cases.</li>
+<li><strong>An existing NGINX Plus subscription</strong> that already covers your dynamic configuration and authentication needs.</li>
+</ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="isnt-apache-apisix-just-nginx-with-extra-steps">Isn’t Apache APISIX just NGINX with extra steps?</h3>
+<p>APISIX is built on top of NGINX and LuaJIT (via OpenResty), so it inherits NGINX’s proven performance, but it is not just NGINX. APISIX adds a full API gateway layer that plain NGINX lacks: dynamic configuration through etcd with no reloads, an Admin API, a 100+ plugin ecosystem for authentication, rate limiting, and observability, service discovery, and a dashboard. You get NGINX’s data plane plus a complete control plane out of the box.</p>
+<h3 id="do-i-need-to-know-nginx-to-run-apache-apisix">Do I need to know NGINX to run Apache APISIX?</h3>
+<p>No. APISIX is configured through its Admin API, declarative YAML, or its dashboard, using high-level concepts like routes, upstreams, services, and plugins. You do not write or maintain nginx.conf. Familiarity with NGINX concepts can help with advanced tuning, but day-to-day operation does not require editing NGINX configuration files.</p>
+<h3 id="how-does-apache-apisix-compare-to-nginx-plus">How does Apache APISIX compare to NGINX Plus?</h3>
+<p>NGINX Plus is the commercial edition of NGINX, adding dynamic reconfiguration, active health checks, JWT authentication, and a dashboard on a subscription. APISIX provides comparable dynamic configuration, health checking, and authentication, plus a much larger plugin ecosystem and AI gateway features, as open-source software under the Apache 2.0 license with no per-instance fee. Teams evaluating NGINX Plus for gateway features often find APISIX covers the same needs without licensing cost.</p>
+<h3 id="can-i-migrate-my-nginxconf-to-apache-apisix">Can I migrate my nginx.conf to Apache APISIX?</h3>
+<p>Most nginx.conf reverse-proxy setups map cleanly onto APISIX concepts: server and location blocks become routes, proxy_pass upstreams become APISIX upstreams, and directives like rate limiting, header rewriting, and access control become plugins. The main shift is moving from a static file that requires reloads to dynamic configuration managed through the Admin API, which removes reload-related downtime.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="/comparisons/">All API gateway comparisons</a></li>
+<li><a href="/learning-center/what-is-an-api-gateway/">What is an API gateway?</a></li>
+<li><a href="/learning-center/apisix-vs-envoy/">Apache APISIX vs Envoy</a></li>
+<li><a href="/learning-center/apisix-vs-traefik/">Apache APISIX vs Traefik</a></li>
+<li><a href="/docs/apisix/getting-started/">Get started with Apache APISIX</a></li>
+</ul>  <footer class="article-footer"> <a class="cta-link" href="/learning-center/">
+← All posts </a> </footer> <nav class="post-nav" aria-label="More posts"> <a class="post-nav-card" href="/learning-center/apisix-vs-envoy/"> <span class="post-nav-label">← Newer post</span> <span class="post-nav-title">APISIX vs Envoy: API Gateway vs Proxy</span> </a> <a class="post-nav-card older" href="/learning-center/apisix-vs-traefik/"> <span class="post-nav-label">Older post →</span> <span class="post-nav-title">APISIX vs Traefik: Routing &amp; Kubernetes</span> </a> </nav> </article> <nav class="toc" aria-label="On this page"> <p class="side-title">On this page</p> <ul> <li class=""><a href="#overview">Overview</a></li><li class=""><a href="#architecture-comparison">Architecture Comparison</a></li><li class="d3"><a href="#apache-apisix-architecture">Apache APISIX Architecture</a></li><li class="d3"><a href="#nginx-architecture">NGINX Architecture</a></li><li class=""><a href="#dynamic-configuration">Dynamic Configuration</a></li><li class=""><a href="#feature-comparison">Feature Comparison</a></li><li class=""><a href="#when-to-choose-apache-apisix">When to Choose Apache APISIX</a></li><li class=""><a href="#when-to-choose-nginx">When to Choose NGINX</a></li><li class=""><a href="#faq">FAQ</a></li><li class="d3"><a href="#isnt-apache-apisix-just-nginx-with-extra-steps">Isn’t Apache APISIX just NGINX with extra steps?</a></li><li class="d3"><a href="#do-i-need-to-know-nginx-to-run-apache-apisix">Do I need to know NGINX to run Apache APISIX?</a></li><li class="d3"><a href="#how-does-apache-apisix-compare-to-nginx-plus">How does Apache APISIX compare to NGINX Plus?</a></li><li class="d3"><a href="#can-i-migrate-my-nginxconf-to-apache-apisix">Can I migrate my nginx.conf to Apache APISIX?</a></li><li class=""><a href="#related">Related</a></li> </ul> </nav> </div> <div class="container"> <section class="related-posts" aria-label="Related articles"> <h2>Related articles</h2> <div class="post-list"> <a class="post-card" href="/learning-center/kubernetes-api-gateway/"> <div class="cover cover-fallback" aria-hidden="true"> <img src="/img/logo2.svg" alt="" width="64" height="64" loading="lazy"> <span>kubernetes</span> </div> <div class="body"> <h3>Kubernetes API Gateway: Gateway API Guide</h3> <p class="desc">Compare Kubernetes API gateway options and migrate from ingress-nginx to Apache APISIX with Gateway API, rewrite examples, traffic checks and rollback.</p> <p class="meta">Apr 14, 2026</p> </div> </a><a class="post-card" href="/learning-center/api-gateway-vs-load-balancer/"> <div class="cover cover-fallback" aria-hidden="true"> <img src="/img/logo2.svg" alt="" width="64" height="64" loading="lazy"> <span>api-gateway</span> </div> <div class="body"> <h3>API Gateway vs Load Balancer Differences</h3> <p class="desc">Understand the differences between an API gateway and a load balancer. Learn when to use each, how they complement each other, and where they overlap.</p> <p class="meta">Apr 14, 2026</p> </div> </a><a class="post-card" href="/learning-center/open-source-api-gateway-comparison/"> <div class="cover cover-fallback" aria-hidden="true"> <img src="/img/logo2.svg" alt="" width="64" height="64" loading="lazy"> <span>comparison</span> </div> <div class="body"> <h3>Open Source API Gateway Comparison Guide</h3> <p class="desc">Compare open-source API gateways—Apache APISIX, Kong OSS, Envoy, and Traefik—across architecture, dynamic routing, plugins, Kubernetes, and selection fit.</p> <p class="meta">Apr 14, 2026</p> </div> </a> </div> </section> </div> </main><div class="announcement" data-astro-cid-3ef6ksr2="">
+🤔 Introducing APISIX AI Gateway<span class="ann-detail" data-astro-cid-3ef6ksr2=""> – Built for LLMs and AI workloads</span>. <a href="/ai-gateway/" data-astro-cid-3ef6ksr2="">Learn More</a> </div> <footer class="site-footer"> <div class="container"> <div class="footer-cols"><div>
+      <a class="logo" href="/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+      <p>
+        An open source project of the Apache Software Foundation.
+      </p>
+    </div> <div> <p class="footer-title">ASF</p> <ul> <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li> </ul> </div><div> <p class="footer-title">Community</p> <ul> <li><a href="https://github.com/apache/apisix">GitHub</a></li><li><a href="https://apisix.apache.org/docs/general/join/#join-the-slack-channel">Slack</a></li><li><a href="https://twitter.com/ApacheAPISIX">Twitter</a></li><li><a href="https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g">YouTube</a></li> </ul> </div><div> <p class="footer-title">Resources</p> <ul> <li><a href="/blog/">Blog</a></li><li><a href="/learning-center/">Learning Center</a></li><li><a href="/comparisons/">Comparisons</a></li><li><a href="/integrations/">Integrations</a></li><li><a href="/cookbooks/">Cookbooks</a></li><li><a href="/docs/general/events/">Events</a></li><li><a href="/blog/tags/case-studies/">Case Studies</a></li> </ul> </div><div> <p class="footer-title">More</p> <ul> <li><a href="/plugins/">Plugin Hub</a></li><li><a href="/downloads/">Downloads</a></li><li><a href="/team/">Team</a></li><li><a href="/contribute/">Contribute</a></li> </ul> </div> <div>
+      <p class="footer-title">Documentation</p>
+      <ul>
+        <li><a href="/docs/apisix/getting-started/README/">Apache APISIX®</a></li>
+        <li><a href="/docs/ingress-controller/overview/">Ingress Controller</a></li>
+      </ul>
+    </div></div> <p class="footer-legal">Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation.</p> </div> </footer> </body></html>

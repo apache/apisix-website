@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>从新手村出来，我在 Apache APISIX 社区发出了第一个 PR | Apache APISIX</title><meta name="description" content="本文介绍了云原生 API 网关 Apache APISIX 社区屠正松成为 Apache APISIX committer 的成长经历，以及为什么要参与 Apache APISIX 社区以及他为社区做的贡献。"><meta name="robots" content="index,follow"><link rel="canonical" href="https://apisix.apache.org/zh/blog/2021/08/11/interview-tuzhengsong/"><link rel="alternate" hreflang="en" href="https://apisix.apache.org/blog/2021/08/11/interview-tuzhengsong/"><link rel="alternate" hreflang="zh" href="https://apisix.apache.org/zh/blog/2021/08/11/interview-tuzhengsong/"><link rel="alternate" hreflang="x-default" href="https://apisix.apache.org/blog/2021/08/11/interview-tuzhengsong/"><link rel="alternate" type="text/markdown" href="https://apisix.apache.org/zh/blog/2021/08/11/interview-tuzhengsong/index.md"><link rel="icon" href="https://static.apiseven.com/202202/favicon.png"><link rel="sitemap" type="application/xml" href="/zh/sitemap.xml"><meta property="og:type" content="article"><meta property="og:title" content="从新手村出来，我在 Apache APISIX 社区发出了第一个 PR | Apache APISIX"><meta property="og:description" content="本文介绍了云原生 API 网关 Apache APISIX 社区屠正松成为 Apache APISIX committer 的成长经历，以及为什么要参与 Apache APISIX 社区以及他为社区做的贡献。"><meta property="og:url" content="https://apisix.apache.org/zh/blog/2021/08/11/interview-tuzhengsong/"><meta property="og:site_name" content="Apache APISIX"><meta property="og:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:image" content="https://apisix.apache.org/img/apache-apisix.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@apacheapisix"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Apache APISIX","url":"https://apisix.apache.org"},{"@context":"https://schema.org","@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org","logo":"https://apisix.apache.org/img/logo2.svg","sameAs":["https://github.com/apache/apisix","https://www.wikidata.org/wiki/Q89693754","https://projects.apache.org/project.html?apisix","https://twitter.com/ApacheAPISIX","https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g"],"parentOrganization":{"@type":"Organization","name":"The Apache Software Foundation","url":"https://www.apache.org/"}},{"@context":"https://schema.org","@type":"BlogPosting","headline":"从新手村出来，我在 Apache APISIX 社区发出了第一个 PR","description":"本文介绍了云原生 API 网关 Apache APISIX 社区屠正松成为 Apache APISIX committer 的成长经历，以及为什么要参与 Apache APISIX 社区以及他为社区做的贡献。","datePublished":"2021-08-11","author":{"@type":"Person","name":"Apache APISIX 社区"},"publisher":{"@type":"Organization","name":"Apache APISIX","url":"https://apisix.apache.org"},"mainEntityOfPage":"https://apisix.apache.org/zh/blog/2021/08/11/interview-tuzhengsong/"}]</script><script data-analytics="matomo">/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+</script><link rel="stylesheet" href="/_astro/Base.B_OgBLQo.css"><link rel="stylesheet" href="/marketing/site.css"><link rel="stylesheet" href="/marketing/resources.css"><script defer="" src="/marketing/site.js"></script></head> <body>  <a class="skip" href="#main">跳到主要内容</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="logo" href="/zh/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+        <nav aria-label="主导航" id="nav">
+          <details class="menu">
+            <summary>网关<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/zh/api-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 20v-2c0-3 2-5 5-5h4c3 0 5-1 5-5V4M15 8l4-4 4 4M5 13V4M1 8l4-4 4 4"></path>
+  </svg>API 网关</a><a href="/zh/ai-gateway/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 1v6m-3-3h6M20 17v4m-2-2h4"></path>
+  </svg>AI 网关</a><a href="/zh/ingress-controller/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>Ingress Controller</a><a href="/zh/integrations/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"></path>
+  </svg>集成</a>
+            </div>
+          </details>
+          <a href="/zh/docs/">文档</a><a href="/zh/plugins/">插件</a><a href="/zh/comparisons/">对比</a>
+          <details class="menu">
+            <summary>资源<svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg></summary>
+            <div>
+              <a href="/zh/learning-center/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"></path>
+  </svg>学习中心</a><a href="/zh/blog/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6c-4-2-7-2-10-1v14c3-1 6-1 10 1 4-2 7-2 10-1V5c-3-1-6-1-10 1Zm0 0v14"></path>
+  </svg>博客</a><a href="/zh/cookbooks/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4 6 6 6-6 6m9 0h7"></path>
+  </svg>实践指南</a><a href="/zh/downloads/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>下载</a><a href="/zh/team/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 20v-1a6 6 0 0 1 6-6h1a6 6 0 0 1 6 6v1M9.5 3a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 1 0 0-6.8ZM16 3c4 0 4 7 0 7m1 3q5 1 5 7"></path>
+  </svg>团队</a><a href="/zh/contribute/"><svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg>参与贡献</a>
+            </div>
+          </details>
+        </nav>
+        <div class="tools">
+          <button aria-label="搜索" aria-haspopup="dialog" class="search" data-search="" disabled="">
+            <svg class="ico" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg><span>搜索</span><kbd>⌘ K</kbd>
+          </button>
+          <details class="menu lang">
+            <summary>
+              <svg class="ico" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm0 0C6.6 7 6.6 17 12 22 17.4 17 17.4 7 12 2ZM2 12h20"></path>
+  </svg><span class="sr">语言</span><svg class="ico" aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m6 9 6 6 6-6"></path>
+  </svg>
+            </summary>
+            <div>
+              <a href="/blog/2021/08/11/interview-tuzhengsong/" lang="en">English</a><a href="/zh/blog/2021/08/11/interview-tuzhengsong/" lang="zh-CN">简体中文</a>
+            </div>
+          </details>
+          <a aria-label="GitHub" class="source-link" href="https://github.com/apache/apisix"><svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 .7A11.6 11.6 0 0 0 8.3 23.3c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"></path>
+  </svg></a><a class="download" href="/zh/downloads/"><svg class="ico" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg>下载</a><button aria-controls="nav" aria-expanded="false" aria-label="菜单" class="toggle">
+            <svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6h18M3 12h18M3 18h18"></path>
+  </svg><svg class="ico" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 5l14 14M19 5 5 19"></path>
+  </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <dialog class="lookup" aria-label="站内搜索">
+      <div class="lookup-input">
+        <svg class="ico" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 21l-5-5M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15Z"></path>
+  </svg>
+        <input aria-label="搜索页面" role="combobox" aria-controls="site-search-list" aria-autocomplete="list" aria-expanded="false" maxlength="120" autocomplete="off" placeholder="搜索文档、插件与对比文章" type="search"><button aria-label="关闭">Esc</button>
+      </div>
+      <div class="lookup-scopes" role="group" aria-label="搜索范围">
+        <button data-scope="all" aria-pressed="true">全站</button><button data-scope="apisix" aria-pressed="false">APISIX</button><button data-scope="ingress" aria-pressed="false">Ingress</button><button data-scope="plugin" aria-pressed="false">插件</button>
+        <span aria-live="polite"></span>
+      </div>
+      <div class="results" id="site-search-list" role="listbox" aria-label="搜索结果"></div>
+      <div role="status" class="lookup-empty" hidden=""></div>
+      <div class="lookup-footer">
+        <kbd>↑</kbd><kbd>↓</kbd>选择 <kbd>↵</kbd>打开
+        <kbd>Esc</kbd>关闭
+      </div>
+    </dialog> <main id="main">  <div class="container article-wrap with-rails"> <aside class="article-side">  <p class="side-title">标签</p> <div class="tag-row"> <a class="tag" href="/zh/blog/tags/community/">Community</a> </div>  <a class="cta-link side-back" href="/zh/blog/">← 所有文章</a> </aside> <article class="prose"> <header class="article-header"><a class="article-md" href="/zh/blog/2021/08/11/interview-tuzhengsong/index.md">Markdown<svg class="ico" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path>
+  </svg></a> <h1>从新手村出来，我在 Apache APISIX 社区发出了第一个 PR</h1> <p class="article-meta"> <time datetime="2021-08-11">2021年8月11日</time> · Apache APISIX 社区  · 约 8 分钟 </p> <div class="tag-row header-tags"> <a class="tag" href="/zh/blog/tags/community/">Community</a> </div> <details class="toc-inline"> <summary>本页目录</summary> <ul> <li class=""><a href="#大学我的大学">大学，我的大学</a></li><li class=""><a href="#出象牙塔记">出象牙塔记</a></li><li class=""><a href="#出新手村">出新手村</a></li><li class=""><a href="#在社区印象深刻的事">在社区印象深刻的事</a></li><li class=""><a href="#sir-this-way">Sir, this way</a></li><li class=""><a href="#社区欢迎所有人">社区欢迎所有人</a></li><li class=""><a href="#关于-apache-way">关于 Apache Way</a></li><li class=""><a href="#最后">最后</a></li> </ul> </details> </header>  <blockquote>
+<p>这篇采访稿讲述了屠正松从开源社区小白成长为 Apache 顶级开源项目 APISIX committer 的历程。屠正松（GitHub ID：tzssangglass）因深度参与 Apache APISIX 的开发，在社区中贡献很多，2021 年 7 月 22 日被推选为 Apache APISIX committer。</p>
+</blockquote>
+<!--truncate-->
+<blockquote>
+<p>当我看到那个 issue 后，就有种强烈的想要参与到社区的冲动。看了社区的新手指南后，我像从新手村出来的勇者，准备打怪。</p>
+<p>—— Apache APISIX committer 屠正松</p>
+</blockquote>
+<p>历时 282 天，屠正松（GitHub ID：tzssangglass）从开源社区的小白成长为了 Apache APISIX 的 committer。</p>
+<p><img src="https://static.apiseven.com/202108/1639549454040-de5d7598-83b7-483f-a5da-55fedeb5fa90.png" alt="Apache APISIX committer tzssangglass github" loading="lazy" decoding="async"></p>
+<p>屠正松因深度参与 Apache APISIX 的开发，在社区中贡献很多，2021 年 7 月 22 日被推选为 Apache APISIX committer。</p>
+<p>在一个平淡的下午，我们和正松连线聊了聊。因为疫情关系，居住在南京的他已经多日未外出。在没有和他聊天之前，我没有想到，胡子拉碴的他，竟然走过了这么曲折的路。</p>
+<h2 id="大学我的大学">大学，我的大学</h2>
+<blockquote>
+<p>我大学的时候学的是通信工程，每天最开心的事就是踢球。现在有时候会想，如果能带着现在的记忆回到大学时光就好了。</p>
+</blockquote>
+<p>正松在大学期间里面其实没怎么接触过编程，他当年其实有 C 语言的编程课，但是因为忙着踢球，挂科了。可是，他挂科之后的补考也没过，导致重修。最尴尬的是，他重修也没过，后来怎么办呢？毕业之前还有毕业清考。这可不能再挂了，于是正松就去图书馆去借了一本 C 语言的书来看。</p>
+<p>“我当时心想，C 语言真的这么难吗？”正松说。</p>
+<p>然后他就一直看一直看，看着看着就突然发现编程好像有那么点意思，他看懂了！最后他在毕业前顺利通过了考试。在毕业之后，找到了一份做程序员的工作。</p>
+<p>“我本来都准备毕业回家找个厂上班了。”，他半开玩笑地说。</p>
+<p>彼时，他可能不会想到如今的他会成为数个知名开源项目的 developer，参与一些支撑着千万级并发流量的基础设施的开发。</p>
+<h2 id="出象牙塔记">出象牙塔记</h2>
+<blockquote>
+<p>在工业界，真实的业务场景和学校里学的很不一样的</p>
+</blockquote>
+<p>正松的第一份工作就职于一家做穿戴设备的创业公司，从事智能手环的研发工作。正松和他的前同事们需要通过处理从智能手环上的获取的各种传感器数据，来完成对用户的心率、运动量、血压等的监测。</p>
+<p>“工作蛮好玩的，因为在工业界，真实的业务场景和学校里学的很不一样的，很多东西都得从头开始学”，正松说。</p>
+<p>有一天下班之后，这家公司的老板娘突然发了一条信息，说公司的员工暂时休假，什么时候上班等通知。</p>
+<p>正松当时就觉得不对劲，怎么好好的上着班，突然就休假了？然后他立马打开招聘软件，开始找新的工作。后来才知道，公司的老板跟供应商有合同纠纷，公司短暂停摆了。</p>
+<p>然后，正松便到另外一家公司从事后端业务开发的工作，学习业界规范、进一步增进技术。过了快一年，因为正松比较喜欢 Nginx、OpenResty、Netty 这类简洁和高性能的技术，他进入一家大公司的开发团队，从事中间件相关开发工作。</p>
+<p>“在这家大公司，我做的离业务稍微远那么一点点，更偏向技术一些。“正松说。</p>
+<p>正松接触 Apache APISIX 的时间是 2020 年 9 月份，那时候，他所在的团队使用的是 Kong，但是当时 Kong 无法完全满足他们的需求，于是他们便重新做网关的技术选型，试图寻找更好的方案。正松担任本次技术选型的负责人，于是他关注到了 Apache 基金会的顶级项目 Apache APISIX，进而接触了 Apache APISIX 的社区。</p>
+<p>彼时的他，已经毕业三年多了。</p>
+<h2 id="出新手村">出新手村</h2>
+<blockquote>
+<p>我可以给 Apache 基金会的顶级项目提交代码了！作为一个技术工作者，这是一种技术上的自信。</p>
+</blockquote>
+<p>正松在开源社区的第一个 PR 是一个 enhancement（功能增强）类型的 PR，这个 PR 让 Apache APISIX 支持了多端口监听。</p>
+<ul>
+<li>issue：<a href="https://github.com/apache/apisix/issues/1195">https://github.com/apache/apisix/issues/1195</a></li>
+<li>PR：<a href="https://github.com/apache/apisix/pull/2409">https://github.com/apache/apisix/pull/2409</a></li>
+</ul>
+<p>这个功能是正松公司需要的，在 issue 区也早有人提到，但是不知为何一直无人认领。之前，正松正好对这方面的知识有所了解，于是他想：”我可以给 Apache APISIX 提个 PR 来 fix 这个问题。“所以他在 issue 里主动要求把这个问题指派给他。</p>
+<p>他说：“当时我有一种强烈的参与社区的冲动，然后我看了一下 Apache APISIX 社区的新手指南，然后就像拿着武器从新手村出来一样，兴致冲冲的准备参与。”</p>
+<p>选择了这个 issue 之后，正松开始在 GitHub 上面开始跟社区的伙伴讨论细节上的问题，像是配置端口的 style、实现的思路等。在讨论完之后，他开始动手实现。每天晚上下班之后去翻看 Apache APISIX 的代码，测试相关用例。在经历了三四个晚上的奋斗后，测试第一次跑通了！</p>
+<p>当时正松内心非常的兴奋，马上按照那个新手指南的引导把 PR 提上去了。然后接受 Code Review 的意见，进一步修改代码。终于，在 10 月 18 号，PR 顺利地 merge 进了仓库。</p>
+<p><img src="https://static.apiseven.com/202108/1639549390155-6b6cb167-8c9a-43fb-8859-f58cd6b1aae7.png" alt="Apache APISIX committer tzssangglass pr" loading="lazy" decoding="async"></p>
+<p>“当时我非常的激动，感觉自己终于实质性地参与到开源社区里面去了。我可以给 Apache 基金会的顶级项目提交代码了！作为一个技术工作者，这是一种技术上的自信。”</p>
+<p><strong>这是正松在开源世界的第一个 PR。</strong></p>
+<h2 id="在社区印象深刻的事">在社区印象深刻的事</h2>
+<blockquote>
+<p>因为 etcd 有 MaxCallRecvMsgSize 的限制，就从 etcd 的源头去解决，这是最优雅，也是最适合的。</p>
+</blockquote>
+<p>当我们问到，正松在社区印象最深刻的事情是什么的时候，正松想了想说，可能是一个和 bug 有关的问题：etcd 的 MaxCallRecvMsgSize 限制。</p>
+<p>正松曾经被 etcd 限制返回体大小的问题折磨过，社区内也多次反映、讨论过这个问题，但在 Apache APISIX 上无论怎么处理都不是很优雅。</p>
+<p>直到今年 4 月份，<a href="https://api7.ai/">支流科技</a>的一位小伙伴给 etcd 提交了 PR，最终解决了这个问题。正松听说这个消息时，感到非常的震撼，当时他没有想过这个事情会以这样的方式去解决。但是现在来看的话，这个方法确实是最适合的。</p>
+<p>“因为 etcd 有 MaxCallRecvMsgSize 的限制，就从 etcd 的源头去解决，这是最优雅，也是最适合的。这是很棒的跨社区合作的示例”，正松说。</p>
+<h2 id="sir-this-way">Sir, this way</h2>
+<blockquote>
+<p>大家分工合作不同，但是都是在为开源做贡献。</p>
+</blockquote>
+<p>正松说，他刚开始参与社区的时候，把当时能看到的 APISIX 文档大部分都过了一遍。所以当时在所在公司工作的时候，同事问他问题，他虽然并不是很清楚，但是他清楚项目的文档分布情况，直接把文档找出来看一下，就大概知道是什么问题了。他认为看文档是熟悉项目的一个合适的方式。</p>
+<p>Apache APISIX 的项目官网上，有完善的包括如何提 PR 的新手指南。如果想参与社区的话，可以先把官网和 Github 上的主要的文档都看一下，对项目有基本的了解，也清楚项目的文档分布情况，后面再按需索引文档。</p>
+<p>如果想在代码方面做贡献，或者参与设计的话，一些 Nginx 或者 OpenResty 方面的知识的储备是必要的。包括看他们官方的文档及和代码，学习他们对于相关 feature 的实现等。</p>
+<p>正松说：“我觉得这一步是无法跳过的。”</p>
+<p>当然，你可以以使用者的身份，去参与到社区里。比如说你觉得文档有问题，或者说你按照文档去实践的时候，发现并不是那样，你也可以去提一些 issue 指出这些问题。</p>
+<p>大家分工合作不同，但是都是在为开源做贡献。</p>
+<h2 id="社区欢迎所有人">社区欢迎所有人</h2>
+<blockquote>
+<p>但这样做更好</p>
+</blockquote>
+<p>正松说，大家都在开源社区，首先要注意的就是要遵守社区的一些规矩，和社区的小伙伴平等交流。</p>
+<p>交流时要注意的点可以分成两种。</p>
+<p>第一种是，假如你遇到了一些问题，那你应该尽量准确地描述问题，提供可复现的用例。这个其实是最受欢迎的，或者说最能提高沟通效率的一个方式。如果你能把一个问题描述的很清晰，那大家回答问题的效率自然会非常高。</p>
+<p>第二种是，如果是提出想法，解决问题等，在动手做之前，对于有歧义的点，需要在公开的场合，比如 issue ，邮件列表等上面讨论，在社区内达成一致，取得共识之后，再开始做。</p>
+<h2 id="关于-apache-way">关于 Apache Way</h2>
+<blockquote>
+<p>共识也会更新，它是社区推动项目前进的一种力量。</p>
+</blockquote>
+<p>正松理解的 Apache Way，是社区大于代码。</p>
+<p>他认为，社区本质上是人与人之间的合作，大家分工合作，各司其职。但是在合作和各司其职之前，大家是需要形成一些共识。</p>
+<p>共识是一点点积累起来的。社区参与者们抛出一个个问题，社区内会讨论，辩驳，验证，直至最后解决这些问题。在这个过程中，共识在社区内慢慢形成，共识可能是规范，也可能是边界，或者其他的形式。共识也会更新，它是社区推动项目前进的一种力量。这个过程带有一些理想主义色彩。</p>
+<p>社区的共识其实比你做代码贡献更重要，因为有了共识之后，后面去回溯某一个改动的点的时候，会更加清晰，知道这个改动的起源和当时的视角。</p>
+<h2 id="最后">最后</h2>
+<p>最后在关麦之前，我们请正松给我们推荐一些东西。正松想了想，说：“我推荐了一部德国电影，跟社会工程学相关的《我是谁：没有绝对安全的系统》，和一本书，孔飞力老师的《叫魂：1768 年中国妖术大恐慌》。希望大家在忙碌的工作中，也不要忘了充实自己的精神生活。“</p>
+<p>这就是这次的采访啦！下回，我们会采访哪位社区的小伙伴呢？快来 Apache APISIX 社区瞧一瞧吧！没准，下一位 committer 就是你！</p>  <footer class="article-footer"> <a class="cta-link" href="/zh/blog/">
+← 所有文章 </a> </footer> <nav class="post-nav" aria-label="更多文章"> <a class="post-nav-card" href="/zh/blog/2021/08/14/contributors-the-golden-metric-of-opensource-projects/"> <span class="post-nav-label">← 较新文章</span> <span class="post-nav-title">贡献者，是衡量开源项目的金指标</span> </a> <a class="post-nav-card older" href="/zh/blog/2021/08/10/apisix-nginx/"> <span class="post-nav-label">较早文章 →</span> <span class="post-nav-title">Apache APISIX 架构分析：如何动态管理 Nginx 集群？</span> </a> </nav> </article> <nav class="toc" aria-label="本页目录"> <p class="side-title">本页目录</p> <ul> <li class=""><a href="#大学我的大学">大学，我的大学</a></li><li class=""><a href="#出象牙塔记">出象牙塔记</a></li><li class=""><a href="#出新手村">出新手村</a></li><li class=""><a href="#在社区印象深刻的事">在社区印象深刻的事</a></li><li class=""><a href="#sir-this-way">Sir, this way</a></li><li class=""><a href="#社区欢迎所有人">社区欢迎所有人</a></li><li class=""><a href="#关于-apache-way">关于 Apache Way</a></li><li class=""><a href="#最后">最后</a></li> </ul> </nav> </div> <div class="container"> <section class="related-posts" aria-label="相关文章"> <h2>相关文章</h2> <div class="post-list"> <a class="post-card" href="/zh/blog/2026/12/31/2026-dec-monthly-report/"> <img class="cover" src="https://static.api7.ai/uploads/2026/12/31/pFwhkWSs_2026-12-monthly-report-cover-cn.webp" alt="" loading="lazy" decoding="async" width="640" height="360"> <div class="body"> <h3>2026 社区月报 (12.01 - 12.31)</h3> <p class="desc">Apache APISIX 新增 Coraza WAF 插件，支持在网关内检查请求并拦截攻击。用户退出登录时，OpenID Connect 插件可借助 Redis 撤销会话，使本次退出时提交的 Cookie 失效。新增的会话票据密钥共享功能还支持客户端切换节点后恢复 TLS 会话。</p> <p class="meta">2026年12月31日</p> </div> </a><a class="post-card" href="/zh/blog/2026/11/30/2026-nov-monthly-report/"> <img class="cover" src="https://static.api7.ai/uploads/2026/12/01/cKWe6rUv_2026-nov-monthly-report-cover-cn.webp" alt="" loading="lazy" decoding="async" width="640" height="360"> <div class="body"> <h3>2026 社区月报 (11.01 - 11.30)</h3> <p class="desc">Apache APISIX 2026 年 11 月支持配置请求头读取数量，为加密插件配置增加自描述标记，并强化 Eureka 服务发现和日志传输链路的证书校验。</p> <p class="meta">2026年11月30日</p> </div> </a><a class="post-card" href="/zh/blog/2026/11/20/release-apache-apisix-3.21.0/"> <div class="cover cover-fallback" aria-hidden="true"> <img src="/img/logo2.svg" alt="" width="64" height="64" loading="lazy"> <span>Community</span> </div> <div class="body"> <h3>Apache APISIX 3.21.0 正式发布</h3> <p class="desc">Apache APISIX 3.21.0 于 2026 年 11 月 20 日发布。该版本以安全为重点，包含 10 项 NGINX 安全修复，并加强 Admin API 密钥校验，避免配置校验和插件执行日志记录敏感值，同时提升上游恢复和日志投递的可靠性。</p> <p class="meta">2026年11月20日 · Ming Wen</p> </div> </a> </div> </section> </div> </main><div class="announcement" data-astro-cid-3ef6ksr2="">
+🤔 Introducing APISIX AI Gateway<span class="ann-detail" data-astro-cid-3ef6ksr2=""> – Built for LLMs and AI workloads</span>. <a href="/zh/ai-gateway/" data-astro-cid-3ef6ksr2="">Learn More</a> </div> <footer class="site-footer"> <div class="container"> <div class="footer-cols"><div>
+      <a class="logo" href="/zh/"><img alt="" height="27" src="/assets/apisix.svg" width="31">Apache <b>APISIX</b><sup>®</sup></a>
+      <p>
+        Apache 软件基金会的开源项目。
+      </p>
+    </div> <div> <p class="footer-title">ASF</p> <ul> <li><a href="https://www.apache.org/">Foundation</a></li><li><a href="https://www.apache.org/licenses/">License</a></li><li><a href="https://www.apache.org/events/current-event">Events</a></li><li><a href="https://www.apache.org/security/">Security</a></li><li><a href="https://www.apache.org/foundation/sponsorship.html">Sponsorship</a></li><li><a href="https://www.apache.org/foundation/thanks.html">Thanks</a></li> </ul> </div><div> <p class="footer-title">Community</p> <ul> <li><a href="https://github.com/apache/apisix">GitHub</a></li><li><a href="https://apisix.apache.org/docs/general/join/#join-the-slack-channel">Slack</a></li><li><a href="https://twitter.com/ApacheAPISIX">Twitter</a></li><li><a href="https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g">YouTube</a></li> </ul> </div><div> <p class="footer-title">Resources</p> <ul> <li><a href="/zh/blog/">Blog</a></li><li><a href="/zh/learning-center/">Learning Center</a></li><li><a href="/zh/comparisons/">Comparisons</a></li><li><a href="/zh/integrations/">Integrations</a></li><li><a href="/zh/cookbooks/">Cookbooks</a></li><li><a href="/zh/docs/general/events/">Events</a></li><li><a href="/zh/blog/tags/case-studies/">Case Studies</a></li> </ul> </div><div> <p class="footer-title">More</p> <ul> <li><a href="/zh/plugins/">Plugin Hub</a></li><li><a href="/zh/downloads/">Downloads</a></li><li><a href="/zh/team/">Team</a></li><li><a href="/zh/contribute/">Contribute</a></li> </ul> </div> <div>
+      <p class="footer-title">文档</p>
+      <ul>
+        <li><a href="/zh/docs/apisix/getting-started/README/">Apache APISIX®</a></li>
+        <li><a href="/zh/docs/ingress-controller/overview/">Ingress Controller</a></li>
+      </ul>
+    </div></div> <p class="footer-legal">Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation.</p> </div> </footer> </body></html>

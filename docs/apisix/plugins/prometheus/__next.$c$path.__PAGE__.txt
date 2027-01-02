@@ -1,0 +1,1336 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+8:"static/chunks/345-f7d5e45af562f4b6.js"
+9:"static/chunks/215-db5032698b9fbc81.js"
+a:"static/chunks/126-7fb0ba6aafa85f00.js"
+b:"static/chunks/app/%5B...path%5D/page-18e9867ea5fe1d20.js"
+c:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Providers"]
+10:I[8765,["345","$8","215","$9","126","$a","180","$b"],"LayoutBody"]
+19:"ViewportBoundary"
+1a:I[484,[],"$19"]
+1b:"MetadataBoundary"
+1c:I[484,[],"$1b"]
+1d:"$Sreact.suspense"
+1e:I[6869,[],"IconMark"]
+:HL["/_next/static/css/24ad36ec4aa6bf26.css","style"]
+:HL["/_next/static/css/94e7c9a8a5cd4a1e.css","style"]
+5:X
+5:C
+6:X
+d:T43f,/* eslint-disable no-underscore-dangle */
+(() => {
+  if (window.location.hostname !== 'apisix.apache.org') return;
+  const trackerUrl = 'https://analytics.apache.org/';
+  window._paq = window._paq || [];
+  const queue = window._paq;
+  /* tracker methods like "setCustomDimension" should be called before
+  "trackPageView" */
+  /* We explicitly disable cookie tracking to avoid privacy issues */
+  queue.push(['disableCookies']);
+  queue.push(['setTrackerUrl', `${trackerUrl}matomo.php`]);
+  queue.push(['setSiteId', '17']);
+  queue.push(['setCustomUrl', window.location.href]);
+  queue.push(['setDocumentTitle', document.title]);
+  queue.push(['trackPageView']);
+  queue.push(['enableLinkTracking']);
+
+  const loadMatomo = () => {
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `${trackerUrl}matomo.js`;
+    document.head.appendChild(script);
+  };
+
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadMatomo, { timeout: 3000 });
+  } else {
+    window.addEventListener('load', loadMatomo, { once: true });
+  }
+})();
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$L10",null,{"tree":{"name":"APISIX","children":[{"type":"folder","name":"Getting Started","children":[{"type":"page","name":"Getting Started with Apache APISIX","url":"/docs/apisix/getting-started/README"},{"type":"page","name":"Configure Routes","url":"/docs/apisix/getting-started/configure-routes"},{"type":"page","name":"Load Balancing","url":"/docs/apisix/getting-started/load-balancing"},{"type":"page","name":"Key Authentication","url":"/docs/apisix/getting-started/key-authentication"},{"type":"page","name":"Rate Limiting","url":"/docs/apisix/getting-started/rate-limiting"}]},{"type":"page","name":"Installation","url":"/docs/apisix/installation-guide"},{"type":"page","name":"Architecture","url":"/docs/apisix/architecture-design/apisix"},{"type":"folder","name":"Tutorials","children":[{"type":"page","name":"Expose API","url":"/docs/apisix/tutorials/expose-api"},{"type":"page","name":"Proxy LocalAI APIs with Apache APISIX","url":"/docs/apisix/tutorials/proxy-localai"},{"type":"page","name":"Protect API","url":"/docs/apisix/tutorials/protect-api"},{"type":"folder","name":"Observability","children":[{"type":"page","name":"Observe APIs","url":"/docs/apisix/tutorials/observe-your-api"},{"type":"page","name":"Health Check","url":"/docs/apisix/tutorials/health-check"},{"type":"page","name":"Monitor API Health Check with Prometheus","url":"/docs/apisix/tutorials/monitor-api-health-check"}]},{"type":"page","name":"Manage API Consumers","url":"/docs/apisix/tutorials/manage-api-consumers"},{"type":"page","name":"Cache API responses","url":"/docs/apisix/tutorials/cache-api-responses"},{"type":"page","name":"Add multiple API versions","url":"/docs/apisix/tutorials/add-multiple-api-versions"},{"type":"page","name":"Client-to-Gateway mTLS Certificate Setup","url":"/docs/apisix/tutorials/client-to-apisix-mtls"},{"type":"page","name":"WebSocket Authentication","url":"/docs/apisix/tutorials/websocket-authentication"},{"type":"page","name":"Set Up SSO with Keycloak (OIDC)","url":"/docs/apisix/tutorials/keycloak-oidc"}]},{"type":"folder","name":"Terminology","children":[{"type":"page","name":"API Gateway","url":"/docs/apisix/terminology/api-gateway"},{"type":"page","name":"Consumer","url":"/docs/apisix/terminology/consumer"},{"type":"page","name":"Consumer Group","url":"/docs/apisix/terminology/consumer-group"},{"type":"page","name":"Credential","url":"/docs/apisix/terminology/credential"},{"type":"page","name":"Global Rules","url":"/docs/apisix/terminology/global-rule"},{"type":"page","name":"Plugin","url":"/docs/apisix/terminology/plugin"},{"type":"page","name":"Plugin Config","url":"/docs/apisix/terminology/plugin-config"},{"type":"page","name":"Plugin Metadata","url":"/docs/apisix/terminology/plugin-metadata"},{"type":"page","name":"Route","url":"/docs/apisix/terminology/route"},{"type":"page","name":"Router","url":"/docs/apisix/terminology/router"},{"type":"page","name":"Script","url":"/docs/apisix/terminology/script"},{"type":"page","name":"Service","url":"/docs/apisix/terminology/service"},{"type":"page","name":"Upstream","url":"/docs/apisix/terminology/upstream"},{"type":"page","name":"Secret","url":"/docs/apisix/terminology/secret"}]},{"type":"folder","name":"Plugins","children":[{"type":"folder","name":"AI","children":[{"type":"page","name":"ai-proxy","url":"/docs/apisix/plugins/ai-proxy"},{"type":"page","name":"ai-proxy-multi","url":"/docs/apisix/plugins/ai-proxy-multi"},{"type":"page","name":"ai-cache","url":"/docs/apisix/plugins/ai-cache"},{"type":"page","name":"ai-rate-limiting","url":"/docs/apisix/plugins/ai-rate-limiting"},{"type":"page","name":"ai-prompt-guard","url":"/docs/apisix/plugins/ai-prompt-guard"},{"type":"page","name":"ai-aws-content-moderation","url":"/docs/apisix/plugins/ai-aws-content-moderation"},{"type":"page","name":"ai-aliyun-content-moderation","url":"/docs/apisix/plugins/ai-aliyun-content-moderation"},{"type":"page","name":"ai-lakera-guard","url":"/docs/apisix/plugins/ai-lakera-guard"},{"type":"page","name":"ai-prompt-decorator","url":"/docs/apisix/plugins/ai-prompt-decorator"},{"type":"page","name":"ai-prompt-template","url":"/docs/apisix/plugins/ai-prompt-template"},{"type":"page","name":"ai-rag","url":"/docs/apisix/plugins/ai-rag"},{"type":"page","name":"ai-request-rewrite","url":"/docs/apisix/plugins/ai-request-rewrite"}]},{"type":"folder","name":"General","children":[{"type":"page","name":"batch-requests","url":"/docs/apisix/plugins/batch-requests"},{"type":"page","name":"redirect","url":"/docs/apisix/plugins/redirect"},{"type":"page","name":"echo","url":"/docs/apisix/plugins/echo"},{"type":"page","name":"gzip","url":"/docs/apisix/plugins/gzip"},{"type":"page","name":"brotli","url":"/docs/apisix/plugins/brotli"},{"type":"page","name":"real-ip","url":"/docs/apisix/plugins/real-ip"},{"type":"page","name":"server-info","url":"/docs/apisix/plugins/server-info"},{"type":"page","name":"ext-plugin-pre-req","url":"/docs/apisix/plugins/ext-plugin-pre-req"},{"type":"page","name":"ext-plugin-post-req","url":"/docs/apisix/plugins/ext-plugin-post-req"},{"type":"page","name":"ext-plugin-post-resp","url":"/docs/apisix/plugins/ext-plugin-post-resp"},{"type":"page","name":"inspect","url":"/docs/apisix/plugins/inspect"},{"type":"page","name":"ocsp-stapling","url":"/docs/apisix/plugins/ocsp-stapling"}]},{"type":"folder","name":"Transformation","children":[{"type":"page","name":"response-rewrite","url":"/docs/apisix/plugins/response-rewrite"},{"type":"page","name":"error-page","url":"/docs/apisix/plugins/error-page"},{"type":"page","name":"proxy-rewrite","url":"/docs/apisix/plugins/proxy-rewrite"},{"type":"page","name":"grpc-transcode","url":"/docs/apisix/plugins/grpc-transcode"},{"type":"page","name":"grpc-web","url":"/docs/apisix/plugins/grpc-web"},{"type":"page","name":"fault-injection","url":"/docs/apisix/plugins/fault-injection"},{"type":"page","name":"mocking","url":"/docs/apisix/plugins/mocking"},{"type":"page","name":"degraphql","url":"/docs/apisix/plugins/degraphql"},{"type":"page","name":"body-transformer","url":"/docs/apisix/plugins/body-transformer"},{"type":"page","name":"request-decompress","url":"/docs/apisix/plugins/request-decompress"},{"type":"page","name":"attach-consumer-label","url":"/docs/apisix/plugins/attach-consumer-label"},{"type":"page","name":"exit-transformer","url":"/docs/apisix/plugins/exit-transformer"}]},{"type":"folder","name":"Authentication","children":[{"type":"page","name":"key-auth","url":"/docs/apisix/plugins/key-auth"},{"type":"page","name":"jwt-auth","url":"/docs/apisix/plugins/jwt-auth"},{"type":"page","name":"jwe-decrypt","url":"/docs/apisix/plugins/jwe-decrypt"},{"type":"page","name":"basic-auth","url":"/docs/apisix/plugins/basic-auth"},{"type":"page","name":"authz-keycloak","url":"/docs/apisix/plugins/authz-keycloak"},{"type":"page","name":"authz-casdoor","url":"/docs/apisix/plugins/authz-casdoor"},{"type":"page","name":"wolf-rbac","url":"/docs/apisix/plugins/wolf-rbac"},{"type":"page","name":"openid-connect","url":"/docs/apisix/plugins/openid-connect"},{"type":"page","name":"cas-auth","url":"/docs/apisix/plugins/cas-auth"},{"type":"page","name":"dingtalk-auth","url":"/docs/apisix/plugins/dingtalk-auth"},{"type":"page","name":"feishu-auth","url":"/docs/apisix/plugins/feishu-auth"},{"type":"page","name":"hmac-auth","url":"/docs/apisix/plugins/hmac-auth"},{"type":"page","name":"HMAC signature examples","url":"/docs/apisix/examples/plugins-hmac-auth-generate-signature"},{"type":"page","name":"authz-casbin","url":"/docs/apisix/plugins/authz-casbin"},{"type":"page","name":"ldap-auth","url":"/docs/apisix/plugins/ldap-auth"},{"type":"page","name":"ldap-auth-advanced","url":"/docs/apisix/plugins/ldap-auth-advanced"},{"type":"page","name":"opa","url":"/docs/apisix/plugins/opa"},{"type":"page","name":"forward-auth","url":"/docs/apisix/plugins/forward-auth"},{"type":"page","name":"multi-auth","url":"/docs/apisix/plugins/multi-auth"},{"type":"page","name":"saml-auth","url":"/docs/apisix/plugins/saml-auth"}]},{"type":"folder","name":"Security","children":[{"type":"page","name":"cors","url":"/docs/apisix/plugins/cors"},{"type":"page","name":"uri-blocker","url":"/docs/apisix/plugins/uri-blocker"},{"type":"page","name":"ip-restriction","url":"/docs/apisix/plugins/ip-restriction"},{"type":"page","name":"ua-restriction","url":"/docs/apisix/plugins/ua-restriction"},{"type":"page","name":"referer-restriction","url":"/docs/apisix/plugins/referer-restriction"},{"type":"page","name":"consumer-restriction","url":"/docs/apisix/plugins/consumer-restriction"},{"type":"page","name":"acl","url":"/docs/apisix/plugins/acl"},{"type":"page","name":"csrf","url":"/docs/apisix/plugins/csrf"},{"type":"page","name":"public-api","url":"/docs/apisix/plugins/public-api"},{"type":"page","name":"gm","url":"/docs/apisix/plugins/gm"},{"type":"page","name":"chaitin-waf","url":"/docs/apisix/plugins/chaitin-waf"},{"type":"page","name":"data-mask","url":"/docs/apisix/plugins/data-mask"}]},{"type":"folder","name":"Traffic","children":[{"type":"page","name":"limit-req","url":"/docs/apisix/plugins/limit-req"},{"type":"page","name":"limit-conn","url":"/docs/apisix/plugins/limit-conn"},{"type":"page","name":"limit-count","url":"/docs/apisix/plugins/limit-count"},{"type":"page","name":"graphql-limit-count","url":"/docs/apisix/plugins/graphql-limit-count"},{"type":"page","name":"proxy-cache","url":"/docs/apisix/plugins/proxy-cache"},{"type":"page","name":"graphql-proxy-cache","url":"/docs/apisix/plugins/graphql-proxy-cache"},{"type":"page","name":"request-validation","url":"/docs/apisix/plugins/request-validation"},{"type":"page","name":"oas-validator","url":"/docs/apisix/plugins/oas-validator"},{"type":"page","name":"proxy-mirror","url":"/docs/apisix/plugins/proxy-mirror"},{"type":"page","name":"api-breaker","url":"/docs/apisix/plugins/api-breaker"},{"type":"page","name":"traffic-split","url":"/docs/apisix/plugins/traffic-split"},{"type":"page","name":"traffic-label","url":"/docs/apisix/plugins/traffic-label"},{"type":"page","name":"request-id","url":"/docs/apisix/plugins/request-id"},{"type":"page","name":"proxy-control","url":"/docs/apisix/plugins/proxy-control"},{"type":"page","name":"proxy-buffering","url":"/docs/apisix/plugins/proxy-buffering"},{"type":"page","name":"client-control","url":"/docs/apisix/plugins/client-control"},{"type":"page","name":"workflow","url":"/docs/apisix/plugins/workflow"}]},{"type":"folder","name":"Observability","children":[{"type":"folder","name":"Tracers","children":[{"type":"page","name":"zipkin","url":"/docs/apisix/plugins/zipkin"},{"type":"page","name":"skywalking","url":"/docs/apisix/plugins/skywalking"},{"type":"page","name":"opentelemetry","url":"/docs/apisix/plugins/opentelemetry"}]},{"type":"folder","name":"Metrics","children":[{"type":"page","name":"prometheus","url":"/docs/apisix/plugins/prometheus"},{"type":"page","name":"node-status","url":"/docs/apisix/plugins/node-status"},{"type":"page","name":"datadog","url":"/docs/apisix/plugins/datadog"}]},{"type":"folder","name":"Loggers","children":[{"type":"page","name":"http-logger","url":"/docs/apisix/plugins/http-logger"},{"type":"page","name":"skywalking-logger","url":"/docs/apisix/plugins/skywalking-logger"},{"type":"page","name":"tcp-logger","url":"/docs/apisix/plugins/tcp-logger"},{"type":"page","name":"kafka-logger","url":"/docs/apisix/plugins/kafka-logger"},{"type":"page","name":"rocketmq-logger","url":"/docs/apisix/plugins/rocketmq-logger"},{"type":"page","name":"udp-logger","url":"/docs/apisix/plugins/udp-logger"},{"type":"page","name":"clickhouse-logger","url":"/docs/apisix/plugins/clickhouse-logger"},{"type":"page","name":"syslog","url":"/docs/apisix/plugins/syslog"},{"type":"page","name":"log-rotate","url":"/docs/apisix/plugins/log-rotate"},{"type":"page","name":"error-log-logger","url":"/docs/apisix/plugins/error-log-logger"},{"type":"page","name":"sls-logger","url":"/docs/apisix/plugins/sls-logger"},{"type":"page","name":"google-cloud-logging","url":"/docs/apisix/plugins/google-cloud-logging"},{"type":"page","name":"splunk-hec-logging","url":"/docs/apisix/plugins/splunk-hec-logging"},{"type":"page","name":"file-logger","url":"/docs/apisix/plugins/file-logger"},{"type":"page","name":"loggly","url":"/docs/apisix/plugins/loggly"},{"type":"page","name":"elasticsearch-logger","url":"/docs/apisix/plugins/elasticsearch-logger"},{"type":"page","name":"tencent-cloud-cls","url":"/docs/apisix/plugins/tencent-cloud-cls"},{"type":"page","name":"loki-logger","url":"/docs/apisix/plugins/loki-logger"},{"type":"page","name":"lago","url":"/docs/apisix/plugins/lago"}]}]},{"type":"folder","name":"Serverless","children":[{"type":"page","name":"serverless","url":"/docs/apisix/plugins/serverless"},{"type":"page","name":"azure-functions","url":"/docs/apisix/plugins/azure-functions"},{"type":"page","name":"openwhisk","url":"/docs/apisix/plugins/openwhisk"},{"type":"page","name":"aws-lambda","url":"/docs/apisix/plugins/aws-lambda"},{"type":"page","name":"openfunction","url":"/docs/apisix/plugins/openfunction"}]},{"type":"folder","name":"Other protocols","children":[{"type":"page","name":"dubbo-proxy","url":"/docs/apisix/plugins/dubbo-proxy"},{"type":"page","name":"mqtt-proxy","url":"/docs/apisix/plugins/mqtt-proxy"},{"type":"page","name":"kafka-proxy","url":"/docs/apisix/plugins/kafka-proxy"},{"type":"page","name":"websocket-proxy","url":"/docs/apisix/plugins/websocket-proxy"},{"type":"page","name":"http-dubbo","url":"/docs/apisix/plugins/http-dubbo"},{"type":"page","name":"openapi-to-mcp","url":"/docs/apisix/plugins/openapi-to-mcp"}]}]},{"type":"folder","name":"API","children":[{"type":"page","name":"Admin API","url":"/docs/apisix/admin-api"},{"type":"page","name":"Control API","url":"/docs/apisix/control-api"},{"type":"page","name":"Status API","url":"/docs/apisix/status-api"}]},{"type":"page","name":"Apache APISIX Dashboard","url":"/docs/apisix/dashboard"},{"type":"folder","name":"Development","children":[{"type":"page","name":"Build development environment with Dev Containers","url":"/docs/apisix/build-apisix-dev-environment-devcontainers"},{"type":"page","name":"Building APISIX from source","url":"/docs/apisix/building-apisix"},{"type":"page","name":"Build development environment on Mac","url":"/docs/apisix/build-apisix-dev-environment-on-mac"},{"type":"page","name":"Support FIPS in APISIX","url":"/docs/apisix/support-fips-in-apisix"},{"type":"page","name":"External Plugin","url":"/docs/apisix/external-plugin"},{"type":"page","name":"Wasm","url":"/docs/apisix/wasm"},{"type":"folder","name":"internal","children":[{"type":"page","name":"The Implementation of Plugin Runner","url":"/docs/apisix/internal/plugin-runner"},{"type":"page","name":"Introducing APISIX's testing framework","url":"/docs/apisix/internal/testing-framework"}]},{"type":"page","name":"Plugin Develop","url":"/docs/apisix/plugin-develop"},{"type":"page","name":"Debug mode","url":"/docs/apisix/debug-mode"}]},{"type":"page","name":"Deployment modes","url":"/docs/apisix/deployment-modes"},{"type":"page","name":"Apache APISIX FAQ: API Gateway Questions","url":"/docs/apisix/FAQ"},{"type":"folder","name":"Others","children":[{"type":"folder","name":"Discovery","children":[{"type":"page","name":"Integration service discovery registry","url":"/docs/apisix/discovery"},{"type":"page","name":"DNS","url":"/docs/apisix/discovery/dns"},{"type":"page","name":"consul","url":"/docs/apisix/discovery/consul"},{"type":"page","name":"consul_kv","url":"/docs/apisix/discovery/consul_kv"},{"type":"page","name":"nacos","url":"/docs/apisix/discovery/nacos"},{"type":"page","name":"eureka","url":"/docs/apisix/discovery/eureka"},{"type":"page","name":"Control Plane Service Discovery","url":"/docs/apisix/discovery/control-plane-service-discovery"},{"type":"page","name":"Kubernetes","url":"/docs/apisix/discovery/kubernetes"}]},{"type":"folder","name":"PubSub","children":[{"type":"page","name":"PubSub","url":"/docs/apisix/pubsub"},{"type":"page","name":"Apache Kafka","url":"/docs/apisix/pubsub/kafka"}]},{"type":"folder","name":"xRPC","children":[{"type":"page","name":"redis","url":"/docs/apisix/xrpc/redis"},{"type":"page","name":"xRPC","url":"/docs/apisix/xrpc"}]},{"type":"page","name":"router-radixtree","url":"/docs/apisix/router-radixtree"},{"type":"page","name":"Stream Proxy","url":"/docs/apisix/stream-proxy"},{"type":"page","name":"gRPC Gateway Proxy over HTTP/2 & gRPCS","url":"/docs/apisix/grpc-proxy"},{"type":"page","name":"Customize Nginx configuration","url":"/docs/apisix/customize-nginx-configuration"},{"type":"page","name":"Certificate","url":"/docs/apisix/certificate"},{"type":"page","name":"Batch Processor","url":"/docs/apisix/batch-processor"},{"type":"page","name":"Benchmark","url":"/docs/apisix/benchmark"},{"type":"page","name":"Install Dependencies","url":"/docs/apisix/install-dependencies"},{"type":"page","name":"APISIX variable","url":"/docs/apisix/apisix-variable"},{"type":"page","name":"Running APISIX in AWS with AWS CDK","url":"/docs/apisix/aws"},{"type":"page","name":"mTLS Authentication & Client Certificates","url":"/docs/apisix/mtls"},{"type":"page","name":"Debug Function","url":"/docs/apisix/debug-function"},{"type":"page","name":"Configuration based on environments","url":"/docs/apisix/profile"},{"type":"page","name":"SSL Protocol","url":"/docs/apisix/ssl-protocol"},{"type":"page","name":"Post-Quantum Cryptography for API Gateway","url":"/docs/apisix/post-quantum-cryptography"},{"type":"page","name":"security-threat-model","url":"/docs/apisix/security-threat-model"},{"type":"page","name":"HTTP/3 and QUIC in Apache APISIX","url":"/docs/apisix/http3"}]},{"type":"page","name":"Upgrade Guide","url":"/docs/apisix/upgrade-guide-from-2.15.x-to-3.0.0"}],"$id":"/APISIX"},"tabs":[],"containerProps":{"className":"article-layout"},"links":[{"type":"icon","label":"GitHub","text":"GitHub","url":"https://github.com/apache/apisix","icon":"$L11"}],"nav":{"title":"$L12","url":"/docs/"},"sidebar":{"defaultOpenLevel":0,"banner":"$L13","prefetch":false,"footer":"$L14"},"children":["$L15","$L16"]}],null,"$L17"]}],"p":"$@18","v":null,"s":"$6"}}]]
+7:[["children",{"s":{"n":"path","t":"c","k":"docs/apisix/plugins/prometheus","s":["_not-found","_global-error"]},"h":131184,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/24ad36ec4aa6bf26.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/css/94e7c9a8a5cd4a1e.css","precedence":"next"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","$Lc",null,{"zh":false,"categories":{},"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}],["$","script",null,{"data-analytics":"matomo","dangerouslySetInnerHTML":{"__html":"$d"}}]]}]}]]}],"p":"$@e","v":null,"s":"$6"},"c":"$Qf"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}],"p":"$@4","v":"$5","s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"prometheus | Apache APISIX"}],["$","meta","1",{"name":"description","content":"The prometheus Plugin provides the capability to integrate APISIX with Prometheus for metric collection and continuous monitoring."}],["$","meta","2",{"name":"robots","content":"index,follow"}],["$","link","3",{"rel":"alternate","type":"text/markdown","href":"/docs/apisix/plugins/prometheus/index.md"}],["$","meta","4",{"property":"og:title","content":"prometheus | Apache APISIX"}],["$","meta","5",{"property":"og:description","content":"The prometheus Plugin provides the capability to integrate APISIX with Prometheus for metric collection and continuous monitoring."}],["$","meta","6",{"property":"og:url","content":"https://apisix.apache.org/docs/apisix/plugins/prometheus/"}],["$","meta","7",{"property":"og:site_name","content":"Apache APISIX"}],["$","meta","8",{"property":"og:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","meta","9",{"property":"og:type","content":"article"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:site","content":"@apacheapisix"}],["$","meta","12",{"name":"twitter:title","content":"prometheus | Apache APISIX"}],["$","meta","13",{"name":"twitter:description","content":"The prometheus Plugin provides the capability to integrate APISIX with Prometheus for metric collection and continuous monitoring."}],["$","meta","14",{"name":"twitter:image","content":"https://apisix.apache.org/img/apache-apisix.png"}],["$","link","15",{"rel":"icon","href":"/assets/apisix.svg"}],["$","$L1e","16",{}]]}]}],null]}],null]}],"p":"$@1f","v":null,"s":"$6"}},"u":"$@20","b":"-EiRsMi9yxGBYtkNQEQao"}
+21:I[209,["345","$8","215","$9","126","$a","180","$b"],"default"]
+22:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Versions"]
+23:I[2126,["345","$8","215","$9","126","$a","180","$b"],"SiteMenu"]
+24:I[2126,["345","$8","215","$9","126","$a","180","$b"],"LanguageLink"]
+25:I[2126,["345","$8","215","$9","126","$a","180","$b"],"Progress"]
+26:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsPage"]
+2b:I[484,[],"OutletBoundary"]
+:HL["/assets/apisix.svg","image"]
+11:["$","svg",null,{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"currentColor","children":["$","path",null,{"d":"M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.9 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"}]}]
+12:["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/assets/apisix.svg","width":25,"height":21,"alt":""}],"Apache ",["$","strong",null,{"children":"APISIX"}],["$","span",null,{"children":"Docs"}]]}]
+13:[["$","a",null,{"className":"docs-root","href":"/docs/","children":[["$","$L21",null,{"icon":{"name":"house","size":24,"node":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8","key":"5wwlr5"}],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","key":"r6nss1"}]],"aliases":["home"]},"size":16}],"Overview"]}],["$","nav",null,{"className":"doc-links","aria-label":"Documentation","children":[["$","a","/docs/apisix/getting-started/README/",{"href":"/docs/apisix/getting-started/README/","aria-current":"location","children":[["$","$L21",null,{"icon":{"name":"layers","size":24,"node":[["path",{"d":"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z","key":"zw3jo"}],["path",{"d":"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12","key":"1wduqc"}],["path",{"d":"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17","key":"kqbvx6"}]],"aliases":["layers-3"]},"size":16}],"APISIX"]}],["$","a","/docs/ingress-controller/overview/",{"href":"/docs/ingress-controller/overview/","children":[["$","$L21",null,{"icon":{"name":"network","size":24,"node":[["rect",{"x":"16","y":"16","width":"6","height":"6","rx":"1","key":"4q2zg0"}],["rect",{"x":"2","y":"16","width":"6","height":"6","rx":"1","key":"8cvhb9"}],["rect",{"x":"9","y":"2","width":"6","height":"6","rx":"1","key":"1egb70"}],["path",{"d":"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3","key":"1jsf9p"}],["path",{"d":"M12 12V8","key":"2874zd"}]]},"size":16}],"Ingress Controller"]}],["$","a","/plugins/",{"href":"/plugins/","children":[["$","$L21",null,{"icon":{"name":"blocks","size":24,"node":[["path",{"d":"M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2","key":"1ah6g2"}],["rect",{"x":"14","y":"2","width":"8","height":"8","rx":"1","key":"88lufb"}]]},"size":16}],"Plugin Hub"]}]]}],["$","$L22",null,{"items":[{"title":"APISIX 3.21.0","url":"/docs/apisix/plugins/prometheus/"},{"title":"3.20","url":"/docs/apisix/3.20/plugins/prometheus/"},{"title":"3.19","url":"/docs/apisix/3.19/plugins/prometheus/"},{"title":"3.18","url":"/docs/apisix/3.18/plugins/prometheus/"},{"title":"3.17","url":"/docs/apisix/3.17/plugins/prometheus/"},{"title":"3.16","url":"/docs/apisix/3.16/plugins/prometheus/"},{"title":"3.15","url":"/docs/apisix/3.15/plugins/prometheus/"},{"title":"3.14","url":"/docs/apisix/3.14/plugins/prometheus/"},{"title":"3.13","url":"/docs/apisix/3.13/plugins/prometheus/"},{"title":"3.12","url":"/docs/apisix/3.12/plugins/prometheus/"},{"title":"3.11","url":"/docs/apisix/3.11/plugins/prometheus/"},{"title":"3.10","url":"/docs/apisix/3.10/plugins/prometheus/"},{"title":"Next (unreleased)","url":"/docs/apisix/next/plugins/prometheus/"}],"zh":false}]]
+14:["$","div",null,{"className":"side-links","children":[["$","$L23",null,{"zh":false}],["$","$L24",null,{"href":"/zh/docs/apisix/plugins/prometheus/","zh":false,"sections":{"description":"描述","static-configurations":"静态配置","metadata":"元数据","examples":"示例","get-apisix-metrics":"示例","expose-apisix-metrics-on-public-api-endpoint":"示例","monitor-upstream-health-statuses":"示例","add-extra-labels-for-metrics":"示例","reduce-metric-cardinality-by-disabling-labels":"示例","monitor-tcpudp-traffic-with-prometheus":"示例"}}]]}]
+15:["$","$L25",null,{"zh":false}]
+16:["$","$L26",null,{"full":false,"toc":[{"title":"Description","url":"#description","depth":2},{"title":"Static Configurations","url":"#static-configurations","depth":2},{"title":"Attribute","url":"#attribute","depth":2},{"title":"Metadata","url":"#metadata","depth":2},{"title":"Metrics","url":"#metrics","depth":2},{"title":"Labels","url":"#labels","depth":2},{"title":"Labels for apisix_http_status","url":"#labels-for-apisix_http_status","depth":3},{"title":"Service labels on the Stream metrics","url":"#service-labels-on-the-stream-metrics","depth":3},{"title":"Labels for apisix_stream_connection_total","url":"#labels-for-apisix_stream_connection_total","depth":3},{"title":"Labels for apisix_stream_active_connections","url":"#labels-for-apisix_stream_active_connections","depth":3},{"title":"Labels for apisix_stream_status","url":"#labels-for-apisix_stream_status","depth":3},{"title":"Labels for apisix_stream_bandwidth","url":"#labels-for-apisix_stream_bandwidth","depth":3},{"title":"Labels for apisix_bandwidth","url":"#labels-for-apisix_bandwidth","depth":3},{"title":"Labels for apisix_llm_latency","url":"#labels-for-apisix_llm_latency","depth":3},{"title":"Labels for apisix_llm_active_connections","url":"#labels-for-apisix_llm_active_connections","depth":3},{"title":"Labels for apisix_llm_completion_tokens","url":"#labels-for-apisix_llm_completion_tokens","depth":3},{"title":"Labels for apisix_llm_prompt_tokens","url":"#labels-for-apisix_llm_prompt_tokens","depth":3},{"title":"Labels for apisix_llm_prompt_tokens_dist","url":"#labels-for-apisix_llm_prompt_tokens_dist","depth":3},{"title":"Labels for apisix_llm_completion_tokens_dist","url":"#labels-for-apisix_llm_completion_tokens_dist","depth":3},{"title":"Labels for the apisix_ai_cache_* metrics","url":"#labels-for-the-apisix_ai_cache_-metrics","depth":3},{"title":"Labels for apisix_http_latency","url":"#labels-for-apisix_http_latency","depth":3},{"title":"Labels for apisix_upstream_status","url":"#labels-for-apisix_upstream_status","depth":3},{"title":"Labels for the NGINX process metrics","url":"#labels-for-the-nginx-process-metrics","depth":3},{"title":"Examples","url":"#examples","depth":2},{"title":"Get APISIX Metrics","url":"#get-apisix-metrics","depth":3},{"title":"Expose APISIX Metrics on Public API Endpoint","url":"#expose-apisix-metrics-on-public-api-endpoint","depth":3},{"title":"Monitor Upstream Health Statuses","url":"#monitor-upstream-health-statuses","depth":3},{"title":"Add Extra Labels for Metrics","url":"#add-extra-labels-for-metrics","depth":3},{"title":"Reduce Metric Cardinality by Disabling Labels","url":"#reduce-metric-cardinality-by-disabling-labels","depth":3},{"title":"Monitor TCP/UDP Traffic with Prometheus","url":"#monitor-tcpudp-traffic-with-prometheus","depth":3}],"breadcrumb":{"enabled":false},"tableOfContent":{"enabled":true,"style":"clerk"},"tableOfContentPopover":{"enabled":true},"footer":{"className":"page-nav","children":["$","footer",null,{"className":"docs-legal","children":[["$","nav",null,{"aria-label":"Apache Software Foundation","children":[["$","a","https://www.apache.org/",{"href":"https://www.apache.org/","children":"Foundation"}],["$","a","https://www.apache.org/licenses/",{"href":"https://www.apache.org/licenses/","children":"License"}],["$","a","https://www.apache.org/events/current-event",{"href":"https://www.apache.org/events/current-event","children":"Events"}],["$","a","https://www.apache.org/security/",{"href":"https://www.apache.org/security/","children":"Security"}],["$","a","https://www.apache.org/foundation/sponsorship.html",{"href":"https://www.apache.org/foundation/sponsorship.html","children":"Sponsorship"}],["$","a","https://www.apache.org/foundation/thanks.html",{"href":"https://www.apache.org/foundation/thanks.html","children":"Thanks"}]]}],["$","p",null,{"children":"Copyright © 2019-2026 The Apache Software Foundation. Apache APISIX, APISIX®, Apache, the Apache feather logo, and the Apache APISIX project logo are either registered trademarks or trademarks of the Apache Software Foundation."}]]}],"items":{"previous":{"name":"opentelemetry","url":"/docs/apisix/plugins/opentelemetry/"},"next":{"name":"node-status","url":"/docs/apisix/plugins/node-status/"}}},"children":["$L27","$L28","$L29","$L2a"]}]
+17:["$","$L2b",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]
+2d:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsTitle"]
+2e:I[2126,["345","$8","215","$9","126","$a","180","$b"],"ArticleTools"]
+2f:I[9215,["345","$8","215","$9","126","$a","180","$b"],"DocsBody"]
+6:300
+27:["$","link",null,{"rel":"sitemap","type":"application/xml","href":"/sitemap.xml"}]
+28:["$","link",null,{"rel":"canonical","href":"https://docs.api7.ai/hub/prometheus"}]
+29:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"[{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\"},{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Apache APISIX\",\"url\":\"https://apisix.apache.org\",\"logo\":\"https://apisix.apache.org/img/logo2.svg\",\"sameAs\":[\"https://github.com/apache/apisix\",\"https://www.wikidata.org/wiki/Q89693754\",\"https://projects.apache.org/project.html?apisix\",\"https://twitter.com/ApacheAPISIX\",\"https://www.youtube.com/channel/UCgPD18cMhOg5rmPVnQhAC8g\"],\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"The Apache Software Foundation\",\"url\":\"https://www.apache.org/\"}},{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"prometheus\",\"description\":\"The prometheus Plugin provides the capability to integrate APISIX with Prometheus for metric collection and continuous monitoring.\",\"author\":{\"@type\":\"Organization\",\"name\":\"Apache APISIX\"},\"mainEntityOfPage\":\"https://apisix.apache.org/docs/apisix/plugins/prometheus/\"}]"}}]
+30:T18938,  <!--
+#
+# Licensed to the Apache Software Foundation (ASF) under one or more
+# contributor license agreements.  See the NOTICE file distributed with
+# this work for additional information regarding copyright ownership.
+# The ASF licenses this file to You under the Apache License, Version 2.0
+# (the "License"); you may not use this file except in compliance with
+# the License.  You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+-->
+<h2 id="description">Description<a class="heading-link" href="#description" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>The <code>prometheus</code> Plugin provides the capability to integrate APISIX with <a href="https://prometheus.io">Prometheus</a>.</p>
+<p>After enabling the Plugin, APISIX will start collecting relevant metrics, such as API requests and latencies, and exporting them in a <a href="https://prometheus.io/docs/instrumenting/exposition_formats/#exposition-formats">text-based exposition format</a> to Prometheus. You can then create event monitoring and alerting in Prometheus to monitor the health of your API gateway and APIs.</p>
+<h2 id="static-configurations">Static Configurations<a class="heading-link" href="#static-configurations" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>By default, <code>prometheus</code> configurations are pre-configured in the <a href="https://github.com/apache/apisix/blob/master/apisix/cli/config.lua">default configuration</a>.</p>
+<p>The prompt- and completion-token histograms default to buckets at <code>1</code>, <code>10</code>, <code>50</code>, <code>100</code>, <code>200</code>, <code>500</code>, <code>1000</code>, <code>2000</code>, <code>5000</code>, <code>10000</code>, <code>20000</code>, <code>50000</code>, <code>100000</code>, <code>200000</code>, <code>500000</code>, and <code>1000000</code> tokens. Configure <code>llm_prompt_tokens_buckets</code> and <code>llm_completion_tokens_buckets</code> when different boundaries better fit the workload.</p>
+<p><code>remove_expired_keys_interval</code> controls expired metric cleanup in both HTTP and stream workers. It defaults to 3600 seconds; larger values are capped at 3600, and non-positive values disable cleanup. Automatic reclamation remains enabled for positive intervals. This is independent of <code>refresh_interval</code>, which controls the metrics exposition cache. Shorter cleanup intervals reclaim expired entries sooner but scan the shared dictionary more often. Instances sharing the dictionary use the same interval; after shortening it on reload, reclamation can still wait for the previous interval to elapse.</p>
+<p>To customize these values, add the corresponding configurations to <code>config.yaml</code>. For example:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>yaml</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">plugin_attr</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  prometheus</span><span style="color:#E6EDF3">:                               </span><span style="color:#8B949E"># Plugin: prometheus attributes</span></span>
+<span class="line"><span style="color:#7EE787">    export_uri</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">/apisix/prometheus/metrics</span><span style="color:#8B949E">  # Set the URI for the Prometheus metrics endpoint.</span></span>
+<span class="line"><span style="color:#7EE787">    metric_prefix</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">apisix_</span><span style="color:#8B949E">                  # Set the prefix for Prometheus metrics generated by APISIX.</span></span>
+<span class="line"><span style="color:#7EE787">    remove_expired_keys_interval</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">3600</span><span style="color:#8B949E">       # Cleanup interval in seconds.</span></span>
+<span class="line"><span style="color:#7EE787">    enable_export_server</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span><span style="color:#8B949E">              # Enable the Prometheus export server.</span></span>
+<span class="line"><span style="color:#7EE787">    export_addr</span><span style="color:#E6EDF3">:                            </span><span style="color:#8B949E"># Set the address for the Prometheus export server.</span></span>
+<span class="line"><span style="color:#7EE787">      ip</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">127.0.0.1</span><span style="color:#8B949E">                         # Set the IP.</span></span>
+<span class="line"><span style="color:#7EE787">      port</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">9091</span><span style="color:#8B949E">                            # Set the port.</span></span>
+<span class="line"><span style="color:#8B949E">    # metrics:                              # Create extra labels for metrics.</span></span>
+<span class="line"><span style="color:#8B949E">    #  http_status:                         # These metrics will be prefixed with `apisix_`.</span></span>
+<span class="line"><span style="color:#8B949E">    #    extra_labels:                      # Set the extra labels for http_status metrics.</span></span>
+<span class="line"><span style="color:#8B949E">    #      - upstream_addr: $upstream_addr</span></span>
+<span class="line"><span style="color:#8B949E">    #      - status: $upstream_status</span></span>
+<span class="line"><span style="color:#8B949E">    #    expire: 0                          # The expiration time of metrics in seconds.</span></span>
+<span class="line"><span style="color:#8B949E">                                            # 0 means the metrics will not expire.</span></span>
+<span class="line"><span style="color:#8B949E">    #  http_latency:</span></span>
+<span class="line"><span style="color:#8B949E">    #    extra_labels:                      # Set the extra labels for http_latency metrics.</span></span>
+<span class="line"><span style="color:#8B949E">    #      - upstream_addr: $upstream_addr</span></span>
+<span class="line"><span style="color:#8B949E">    #    expire: 0                          # The expiration time of metrics in seconds.</span></span>
+<span class="line"><span style="color:#8B949E">                                            # 0 means the metrics will not expire.</span></span>
+<span class="line"><span style="color:#8B949E">    #  bandwidth:</span></span>
+<span class="line"><span style="color:#8B949E">    #    extra_labels:                      # Set the extra labels for bandwidth metrics.</span></span>
+<span class="line"><span style="color:#8B949E">    #      - upstream_addr: $upstream_addr</span></span>
+<span class="line"><span style="color:#8B949E">    #    expire: 0                          # The expiration time of metrics in seconds.</span></span>
+<span class="line"><span style="color:#8B949E">                                            # 0 means the metrics will not expire.</span></span>
+<span class="line"><span style="color:#8B949E">    # default_buckets:                      # Built-in `http_latency` histogram buckets in milliseconds when this key is omitted.</span></span>
+<span class="line"><span style="color:#8B949E">                                            # Uncomment the list only to override those defaults.</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 1</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 2</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 5</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 10</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 20</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 50</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 100</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 200</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 500</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 1000</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 2000</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 5000</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 10000</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 30000</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 60000</span></span>
+<span class="line"><span style="color:#8B949E">    # llm_latency_buckets:                  # Buckets for `apisix_llm_latency`, in milliseconds.</span></span>
+<span class="line"><span style="color:#8B949E">                                            # Applies to both `type=total` and `type=ttft` in APISIX 3.18.0 and later.</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 100</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 500</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 1000</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 5000</span></span>
+<span class="line"><span style="color:#8B949E">    # llm_prompt_tokens_buckets:            # Buckets for `apisix_llm_prompt_tokens_dist`, in tokens.</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 100</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 1000</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 10000</span></span>
+<span class="line"><span style="color:#8B949E">    # llm_completion_tokens_buckets:        # Buckets for `apisix_llm_completion_tokens_dist`, in tokens.</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 100</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 1000</span></span>
+<span class="line"><span style="color:#8B949E">    #   - 10000</span></span></code></pre></div>
+<p>You can use the <a href="https://nginx.org/en/docs/http/ngx_http_core_module.html">Nginx variable</a> to create <code>extra_labels</code>. See <a href="#add-extra-labels-for-metrics">add extra labels</a>.</p>
+<p>Reload APISIX for changes to take effect.</p>
+<h2 id="attribute">Attribute<a class="heading-link" href="#attribute" title="Copy section link" aria-label="Copy section link"></a></h2>
+<div class="table-shell table-shell--attributes" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Attribute"><div class="table-scroll" role="region" tabindex="0" aria-label="Attribute">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table docs-table--attributes"><thead><tr><th class="docs-table__col--name">Name</th><th class="docs-table__col--type">Type</th><th class="docs-table__col--required">Required</th><th class="docs-table__col--default">Default</th><th class="docs-table__col--valid-values">Valid values</th><th class="docs-table__col--description">Description</th></tr></thead><tbody><tr><td class="docs-table__col--name" data-label="Name">prefer_name</td><td class="docs-table__col--type" data-label="Type">boolean</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--default" data-label="Default">false</td><td class="docs-table__col--valid-values" data-label="Valid values"></td><td class="docs-table__col--description" data-label="Description">If true, export Route/Service name instead of their ID in Prometheus metrics.</td></tr></tbody></table></div></div>
+<h2 id="metadata">Metadata<a class="heading-link" href="#metadata" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>You can configure the Plugin through its <a href="/docs/apisix/terminology/plugin-metadata/">Plugin Metadata</a>, which is set dynamically through the Admin API and takes effect at runtime without a restart.</p>
+<div class="table-shell table-shell--attributes" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Metadata"><div class="table-scroll" role="region" tabindex="0" aria-label="Metadata">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table docs-table--attributes"><thead><tr><th class="docs-table__col--name">Name</th><th class="docs-table__col--type">Type</th><th class="docs-table__col--required">Required</th><th class="docs-table__col--description">Description</th></tr></thead><tbody><tr><td class="docs-table__col--name" data-label="Name">disabled_labels</td><td class="docs-table__col--type" data-label="Type">object</td><td class="docs-table__col--required" data-label="Required">False</td><td class="docs-table__col--description" data-label="Description">Per-metric map of built-in label names whose values are collapsed to an empty string <code>""</code> to reduce metric cardinality. Keyed by metric name: <code>http_status</code>, <code>http_latency</code>, <code>bandwidth</code>, <code>llm_latency</code>, <code>llm_prompt_tokens</code>, <code>llm_completion_tokens</code>, <code>llm_active_connections</code>, <code>llm_prompt_tokens_dist</code>, <code>llm_completion_tokens_dist</code>, <code>ai_cache_hits_total</code>, <code>ai_cache_misses_total</code>, <code>ai_cache_bypasses_total</code>, <code>ai_cache_embedding_latency</code>. Structural labels that define a metric’s identity (<code>code</code> on <code>http_status</code>, <code>type</code> on <code>http_latency</code>, <code>bandwidth</code> and <code>llm_latency</code>, <code>layer</code> on <code>ai_cache_hits_total</code>) cannot be disabled.</td></tr></tbody></table></div></div>
+<p>The following built-in labels can be disabled for each metadata key:</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Metadata"><div class="table-scroll" role="region" tabindex="0" aria-label="Metadata">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Metadata key</th><th>Labels that can be disabled</th></tr></thead><tbody><tr><td><code>http_status</code></td><td><code>route</code>, <code>matched_uri</code>, <code>matched_host</code>, <code>service</code>, <code>consumer</code>, <code>node</code>, <code>request_type</code>, <code>request_llm_model</code>, <code>llm_model</code>, <code>response_source</code></td></tr><tr><td><code>http_latency</code></td><td><code>route</code>, <code>service</code>, <code>consumer</code>, <code>node</code>, <code>request_type</code>, <code>request_llm_model</code>, <code>llm_model</code></td></tr><tr><td><code>bandwidth</code></td><td><code>route</code>, <code>service</code>, <code>consumer</code>, <code>node</code>, <code>request_type</code>, <code>request_llm_model</code>, <code>llm_model</code></td></tr><tr><td><code>llm_latency</code></td><td><code>route_id</code>, <code>service_id</code>, <code>consumer</code>, <code>node</code>, <code>request_type</code>, <code>request_llm_model</code>, <code>llm_model</code></td></tr><tr><td><code>llm_prompt_tokens</code>, <code>llm_completion_tokens</code>, <code>llm_prompt_tokens_dist</code>, <code>llm_completion_tokens_dist</code></td><td><code>route_id</code>, <code>service_id</code>, <code>consumer</code>, <code>node</code>, <code>request_type</code>, <code>request_llm_model</code>, <code>llm_model</code></td></tr><tr><td><code>llm_active_connections</code></td><td><code>route</code>, <code>route_id</code>, <code>matched_uri</code>, <code>matched_host</code>, <code>service</code>, <code>service_id</code>, <code>consumer</code>, <code>node</code>, <code>request_type</code>, <code>request_llm_model</code>, <code>llm_model</code></td></tr><tr><td><code>ai_cache_hits_total</code>, <code>ai_cache_misses_total</code>, <code>ai_cache_bypasses_total</code>, <code>ai_cache_embedding_latency</code></td><td><code>route</code>, <code>route_id</code>, <code>service</code>, <code>service_id</code>, <code>consumer</code>, <code>node</code>, <code>request_type</code>, <code>request_llm_model</code>, <code>llm_model</code></td></tr></tbody></table></div></div>
+<p>Collapsing a label’s value to <code>""</code> keeps the label registered in the metric schema, so existing dashboards, <code>absent()</code> alerts, and recording rules keep working — only the high-cardinality time series that differ solely by those labels are collapsed into one. This is useful in dynamic environments such as Kubernetes autoscaling, where the upstream node IP (<code>node</code> label) churns rapidly and would otherwise overflow the <code>prometheus-metrics</code> shared dict.</p>
+<p>See <a href="#reduce-metric-cardinality-by-disabling-labels">Reduce Metric Cardinality by Disabling Labels</a> for an example.</p>
+<p>The <code>request_llm_model</code> label comes from the model requested by the client. The <code>llm_model</code> label identifies the effective target model: it uses the model configured on the AI instance when present, otherwise it uses the requested model. To bound cardinality, APISIX truncates each label value to 128 bytes before recording. If you do not need per-model breakdowns, list <code>request_llm_model</code> and <code>llm_model</code> under <code>disabled_labels</code> for the LLM metrics to collapse them to a single empty-valued series.</p>
+<h2 id="metrics">Metrics<a class="heading-link" href="#metrics" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>There are different types of metrics in Prometheus. To understand their differences, see <a href="https://prometheus.io/docs/concepts/metric_types/">metrics types</a>.</p>
+<p>The following table lists the core metrics registered directly by the <code>prometheus</code> Plugin. Configured xRPC protocols can register additional protocol-specific metrics. For example, Redis xRPC registers <code>apisix_redis_commands_total</code> and <code>apisix_redis_commands_latency_seconds</code>. See <a href="#get-apisix-metrics">get APISIX metrics</a> for an example. A metric series appears only after its data source is active. For example, Stream metrics require <code>prometheus</code> to be enabled as a Stream Plugin, LLM metrics require AI traffic, AI cache metrics require the <code>ai-cache</code> Plugin, and <code>apisix_batch_process_entries</code> requires a batch-processing Plugin to have data.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Metrics"><div class="table-scroll" role="region" tabindex="0" aria-label="Metrics">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Type</th><th>Description</th></tr></thead><tbody><tr><td>apisix_bandwidth</td><td>counter</td><td>Total amount of traffic flowing through APISIX in bytes.</td></tr><tr><td>apisix_etcd_modify_indexes</td><td>gauge</td><td>Number of changes to etcd by APISIX keys.</td></tr><tr><td>apisix_batch_process_entries</td><td>gauge</td><td>Number of remaining entries in a batch when sending data in batches, such as with <code>http logger</code>, and other logging Plugins.</td></tr><tr><td>apisix_etcd_reachable</td><td>gauge</td><td>Whether APISIX can reach etcd. A value of <code>1</code> represents reachable and <code>0</code> represents unreachable.</td></tr><tr><td>apisix_http_status</td><td>counter</td><td>HTTP status codes returned to clients after Plugin processing and proxying. This value can differ from the Upstream status.</td></tr><tr><td>apisix_http_requests_total</td><td>gauge</td><td>Number of HTTP requests from clients.</td></tr><tr><td>apisix_nginx_http_current_connections</td><td>gauge</td><td>Number of current connections with clients.</td></tr><tr><td>apisix_nginx_metric_errors_total</td><td>counter</td><td>Total number of <code>nginx-lua-prometheus</code> errors.</td></tr><tr><td>apisix_http_latency</td><td>histogram</td><td>HTTP request latency in milliseconds.</td></tr><tr><td>apisix_llm_latency</td><td>histogram</td><td>LLM request latency in milliseconds, including total latency and time to first token.</td></tr><tr><td>apisix_llm_prompt_tokens</td><td>counter</td><td>Total number of prompt tokens consumed by LLM requests.</td></tr><tr><td>apisix_llm_completion_tokens</td><td>counter</td><td>Total number of completion tokens generated by LLM requests.</td></tr><tr><td>apisix_llm_active_connections</td><td>gauge</td><td>Gauge of LLM upstream activity. It reflects active requests without fallback retries, but <code>ai-proxy-multi</code> fallback retries can overcount failed-instance series. See the <a href="#labels-for-apisix_llm_active_connections">label reference</a> for details.</td></tr><tr><td>apisix_llm_prompt_tokens_dist</td><td>histogram</td><td>Distribution of prompt tokens consumed per LLM request.</td></tr><tr><td>apisix_llm_completion_tokens_dist</td><td>histogram</td><td>Distribution of completion tokens generated per LLM request.</td></tr><tr><td>apisix_ai_cache_hits_total</td><td>counter</td><td>Total number of AI cache hits, grouped by cache layer.</td></tr><tr><td>apisix_ai_cache_misses_total</td><td>counter</td><td>Total number of AI cache misses.</td></tr><tr><td>apisix_ai_cache_bypasses_total</td><td>counter</td><td>Total number of requests that bypassed the AI cache.</td></tr><tr><td>apisix_ai_cache_embedding_latency</td><td>histogram</td><td>Latency of AI cache embedding calls in milliseconds.</td></tr><tr><td>apisix_node_info</td><td>gauge</td><td>Information of the APISIX node, such as host name and the current APISIX version.</td></tr><tr><td>apisix_shared_dict_capacity_bytes</td><td>gauge</td><td>The total capacity of an <a href="https://github.com/openresty/lua-nginx-module#ngxshareddict">NGINX shared dictionary</a>.</td></tr><tr><td>apisix_shared_dict_free_space_bytes</td><td>gauge</td><td>The remaining space in an <a href="https://github.com/openresty/lua-nginx-module#ngxshareddict">NGINX shared dictionary</a>.</td></tr><tr><td>apisix_nginx_timers</td><td>gauge</td><td>Number of running and pending Lua timers of each NGINX process, per subsystem.</td></tr><tr><td>apisix_nginx_timers_max</td><td>gauge</td><td>Configured maximum number of running and pending Lua timers per process (<code>nginx_config.max_running_timers</code> and <code>nginx_config.max_pending_timers</code>).</td></tr><tr><td>apisix_nginx_process_connections</td><td>gauge</td><td>Number of connection slots in use by each NGINX process, including listening sockets, client connections and outgoing cosocket connections.</td></tr><tr><td>apisix_nginx_process_connections_max</td><td>gauge</td><td>Number of connection slots of each NGINX process: <code>worker_connections</code> for workers, and 512 for the privileged agent.</td></tr><tr><td>apisix_nginx_lua_memory_bytes</td><td>gauge</td><td>Memory allocated by the Lua VM of each NGINX process, per subsystem.</td></tr><tr><td>apisix_upstream_status</td><td>gauge</td><td>Health check status of upstream nodes, available if health checks are configured on the upstream. A value of <code>1</code> represents healthy and <code>0</code> represents unhealthy.</td></tr><tr><td>apisix_stream_connection_total</td><td>counter</td><td>Total number of connections handled per Stream Route.</td></tr><tr><td>apisix_stream_active_connections</td><td>gauge</td><td>Number of Stream sessions currently being proxied, per listening address. Covers TCP connections and UDP sessions alike.</td></tr><tr><td>apisix_stream_status</td><td>counter</td><td>Counted once per Stream session when it ends, classified by how it ended.</td></tr><tr><td>apisix_stream_bandwidth</td><td>counter</td><td>Total bandwidth in bytes proxied by the Stream subsystem, per listening address and direction.</td></tr></tbody></table></div></div>
+<h2 id="labels">Labels<a class="heading-link" href="#labels" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p><a href="https://prometheus.io/docs/practices/naming/#labels">Labels</a> are attributes of metrics that are used to differentiate metrics.</p>
+<p>For example, the <code>apisix_http_status</code> metric can be labeled with <code>route</code> information to identify which Route the HTTP status originates from.</p>
+<p>The following are labels for a non-exhaustive list of APISIX metrics and their descriptions.</p>
+<h3 id="labels-for-apisix_http_status">Labels for <code>apisix_http_status</code><a class="heading-link" href="#labels-for-apisix_http_status" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The following labels are used to differentiate <code>apisix_http_status</code> metrics.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Labels for apisix_http_status"><div class="table-scroll" role="region" tabindex="0" aria-label="Labels for apisix_http_status">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>code</td><td>HTTP response code returned to the client.</td></tr><tr><td>route</td><td>ID of the Route that the HTTP status originates from when <code>prefer_name</code> is <code>false</code> (default), and name of the Route when <code>prefer_name</code> to <code>true</code>. Default to an empty string if a request does not match any Route.</td></tr><tr><td>matched_uri</td><td>URI of the Route that matches the request. Default to an empty string if a request does not match any Route.</td></tr><tr><td>matched_host</td><td>Host of the Route that matches the request. Default to an empty string if a request does not match any Route, or host is not configured on the Route.</td></tr><tr><td>service</td><td>ID of the Service that the HTTP status originates from when <code>prefer_name</code> is <code>false</code> (default), and name of the Service when <code>prefer_name</code> to <code>true</code>. Default to the configured value of host on the Route if the matched Route does not belong to any Service.</td></tr><tr><td>consumer</td><td>Name of the Consumer associated with a request. Default to an empty string if no Consumer is associated with the request.</td></tr><tr><td>node</td><td>IP address of the Upstream node. For AI Routes, this is the LLM instance name reported by <code>ai-proxy</code> or <code>ai-proxy-multi</code>.</td></tr><tr><td>request_type</td><td>Request category: <code>traditional_http</code>, <code>websocket</code>, <code>ai_chat</code>, or <code>ai_stream</code>. A request answered with <code>101 Switching Protocols</code> is <code>websocket</code>.</td></tr><tr><td>request_llm_model</td><td>Model name requested by the client.</td></tr><tr><td>llm_model</td><td>Effective target model for the AI request. Uses the model configured on the AI instance when present; otherwise uses the model requested by the client. Empty for traditional HTTP traffic.</td></tr><tr><td>response_source</td><td>Response origin: <code>apisix</code> for responses generated by APISIX, <code>nginx</code> for NGINX proxy errors, or <code>upstream</code> for responses received from the Upstream.</td></tr></tbody></table></div></div>
+<h3 id="service-labels-on-the-stream-metrics">Service labels on the Stream metrics<a class="heading-link" href="#service-labels-on-the-stream-metrics" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>All four Stream metrics carry <code>service</code> and <code>service_id</code>, following the same rule as the HTTP metrics: <code>service_id</code> is the ID of the Service the session’s Stream Route belongs to, and <code>service</code> is that ID too, or the Service’s name when <code>prefer_name</code> is <code>true</code> on the Route’s <code>prometheus</code> Plugin. Both are empty for a session that never reached a Stream Route with a Service, for example one that failed its TLS handshake or matched no Route. Such sessions are only counted in the per <code>listen_addr</code> total, so summing over <code>service</code> gives the same totals as before.</p>
+<p><code>apisix_stream_active_connections</code> and <code>apisix_stream_bandwidth</code> are split per Service while sessions are still open: the Stream <code>prometheus</code> Plugin labels each session with its Service when it starts, and from then on its active count and the bytes it moves are accounted under that Service.</p>
+<h3 id="labels-for-apisix_stream_connection_total">Labels for <code>apisix_stream_connection_total</code><a class="heading-link" href="#labels-for-apisix_stream_connection_total" title="Copy section link" aria-label="Copy section link"></a></h3>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Labels for apisix_stream_connection_total"><div class="table-scroll" role="region" tabindex="0" aria-label="Labels for apisix_stream_connection_total">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>route</td><td>ID of the matched Stream Route, or its name when <code>prefer_name</code> is <code>true</code>.</td></tr><tr><td>service</td><td>ID of the Service of the matched Stream Route when <code>prefer_name</code> is <code>false</code> (default), and name of the Service when <code>prefer_name</code> is <code>true</code>. Empty when the session did not reach a Stream Route that belongs to a Service.</td></tr><tr><td>service_id</td><td>ID of the Service of the matched Stream Route. Empty when the session did not reach a Stream Route that belongs to a Service.</td></tr></tbody></table></div></div>
+<h3 id="labels-for-apisix_stream_active_connections">Labels for <code>apisix_stream_active_connections</code><a class="heading-link" href="#labels-for-apisix_stream_active_connections" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The gauge is incremented when a session is accepted and decremented when it
+ends, so it reflects live concurrency without waiting for sessions to finish.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Labels for apisix_stream_active_connections"><div class="table-scroll" role="region" tabindex="0" aria-label="Labels for apisix_stream_active_connections">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>listen_addr</td><td>Listening address the client connected to, for example <code>0.0.0.0:9100</code>.</td></tr><tr><td>service</td><td>ID of the Service of the matched Stream Route when <code>prefer_name</code> is <code>false</code> (default), and name of the Service when <code>prefer_name</code> is <code>true</code>. Empty when the session did not reach a Stream Route that belongs to a Service.</td></tr><tr><td>service_id</td><td>ID of the Service of the matched Stream Route. Empty when the session did not reach a Stream Route that belongs to a Service.</td></tr></tbody></table></div></div>
+<h3 id="labels-for-apisix_stream_status">Labels for <code>apisix_stream_status</code><a class="heading-link" href="#labels-for-apisix_stream_status" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>NGINX reports a Stream <code>$status</code> of 200 for failures that happen after the
+upstream connection is established, so a timeout or a reset is
+indistinguishable from a clean close on its own. This metric maps recognized
+termination reasons onto the status codes NGINX uses for Stream sessions. A
+code of <code>200</code> also covers worker shutdown and is the fallback when the runtime
+does not record a recognized termination reason, so it does not always prove a
+clean close. No synthetic code is introduced.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Labels for apisix_stream_status"><div class="table-scroll" role="region" tabindex="0" aria-label="Labels for apisix_stream_status">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>code</td><td>How the session ended: <code>200</code> for a normal close, worker shutdown, or a missing or unrecognized termination reason; <code>400</code> for a client-side problem such as a reset or invalid preread data; <code>403</code> when rejected by an access rule; <code>500</code> for an internal error; <code>502</code> for an upstream or transport problem such as a connect failure, reset, or idle timeout; <code>503</code> when rejected by a connection limit.</td></tr><tr><td>listen_addr</td><td>Listening address the client connected to, for example <code>0.0.0.0:9100</code>.</td></tr><tr><td>service</td><td>ID of the Service of the matched Stream Route when <code>prefer_name</code> is <code>false</code> (default), and name of the Service when <code>prefer_name</code> is <code>true</code>. Empty when the session did not reach a Stream Route that belongs to a Service.</td></tr><tr><td>service_id</td><td>ID of the Service of the matched Stream Route. Empty when the session did not reach a Stream Route that belongs to a Service.</td></tr><tr><td>node</td><td>Address of the upstream node used, empty when no node was selected.</td></tr></tbody></table></div></div>
+<p>For UDP only a subset of the codes occurs, since UDP has no close, FIN or
+reset to observe.</p>
+<h3 id="labels-for-apisix_stream_bandwidth">Labels for <code>apisix_stream_bandwidth</code><a class="heading-link" href="#labels-for-apisix_stream_bandwidth" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>Bytes keep accumulating while a connection is open rather than only at session
+end, so a long-lived connection is visible as it runs. Only Stream traffic is
+counted; the HTTP subsystem cannot contribute to it.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Labels for apisix_stream_bandwidth"><div class="table-scroll" role="region" tabindex="0" aria-label="Labels for apisix_stream_bandwidth">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>listen_addr</td><td>Listening address the client connected to, for example <code>0.0.0.0:9100</code>.</td></tr><tr><td>service</td><td>ID of the Service of the matched Stream Route when <code>prefer_name</code> is <code>false</code> (default), and name of the Service when <code>prefer_name</code> is <code>true</code>. Empty when the session did not reach a Stream Route that belongs to a Service.</td></tr><tr><td>service_id</td><td>ID of the Service of the matched Stream Route. Empty when the session did not reach a Stream Route that belongs to a Service.</td></tr><tr><td>side</td><td>Which connection the bytes crossed: <code>downstream</code> between APISIX and the client, <code>upstream</code> between APISIX and the upstream.</td></tr><tr><td>type</td><td>Direction relative to APISIX, matching <code>apisix_bandwidth</code>: <code>ingress</code> for bytes APISIX received, <code>egress</code> for bytes APISIX sent.</td></tr></tbody></table></div></div>
+<p>Under plain forwarding <code>downstream</code>/<code>ingress</code> tracks <code>upstream</code>/<code>egress</code>, and
+<code>upstream</code>/<code>ingress</code> tracks <code>downstream</code>/<code>egress</code>; a lasting mismatch is itself
+a signal that one side stopped reading.</p>
+<p>A Service is counted from its first session, including sessions that end
+before the next <code>refresh_interval</code>.</p>
+<h3 id="labels-for-apisix_bandwidth">Labels for <code>apisix_bandwidth</code><a class="heading-link" href="#labels-for-apisix_bandwidth" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The following labels are used to differentiate <code>apisix_bandwidth</code> metrics.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Labels for apisix_bandwidth"><div class="table-scroll" role="region" tabindex="0" aria-label="Labels for apisix_bandwidth">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>type</td><td>Type of traffic, <code>egress</code> or <code>ingress</code>.</td></tr><tr><td>route</td><td>ID of the Route that bandwidth corresponds to when <code>prefer_name</code> is <code>false</code> (default), and name of the Route when <code>prefer_name</code> to <code>true</code>. Default to an empty string if a request does not match any Route.</td></tr><tr><td>service</td><td>ID of the Service that bandwidth corresponds to when <code>prefer_name</code> is <code>false</code> (default), and name of the Service when <code>prefer_name</code> to <code>true</code>. Default to the configured value of host on the Route if the matched Route does not belong to any Service.</td></tr><tr><td>consumer</td><td>Name of the Consumer associated with a request. Default to an empty string if no Consumer is associated with the request.</td></tr><tr><td>node</td><td>IP address of the Upstream node. For AI Routes, this is the LLM instance name reported by <code>ai-proxy</code> or <code>ai-proxy-multi</code>.</td></tr><tr><td>request_type</td><td>Request category: <code>traditional_http</code>, <code>websocket</code>, <code>ai_chat</code>, or <code>ai_stream</code>. A request answered with <code>101 Switching Protocols</code> is <code>websocket</code>.</td></tr><tr><td>request_llm_model</td><td>Model name requested by the client.</td></tr><tr><td>llm_model</td><td>Effective target model for the AI request. Uses the model configured on the AI instance when present; otherwise uses the model requested by the client. Empty for traditional HTTP traffic.</td></tr></tbody></table></div></div>
+<h3 id="labels-for-apisix_llm_latency">Labels for <code>apisix_llm_latency</code><a class="heading-link" href="#labels-for-apisix_llm_latency" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The <code>type</code> label distinguishes the kind of latency, similar to <code>apisix_http_latency</code>:</p>
+<ul>
+<li><code>total</code>: the full response latency, recorded for both <code>ai_chat</code> and <code>ai_stream</code> requests.</li>
+<li><code>ttft</code>: the time to first token, recorded for <code>ai_stream</code> requests only (non-streaming responses do not expose a first-token moment).</li>
+</ul>
+<p>For request-scoped LLM metrics, the labels named <code>route_id</code> and <code>service_id</code> follow <code>prefer_name</code>: they contain IDs by default and names when <code>prefer_name</code> is <code>true</code>. <code>apisix_llm_active_connections</code> is different because it exports separate name and ID labels.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Labels for apisix_llm_latency"><div class="table-scroll" role="region" tabindex="0" aria-label="Labels for apisix_llm_latency">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>type</td><td>Kind of latency: <code>total</code> or <code>ttft</code>.</td></tr><tr><td>route_id</td><td>ID of the Route that the metric corresponds to when <code>prefer_name</code> is <code>false</code> (default), and name of the Route when <code>prefer_name</code> is <code>true</code>. Defaults to an empty string if a request does not match any Route.</td></tr><tr><td>service_id</td><td>ID of the Service that the metric corresponds to when <code>prefer_name</code> is <code>false</code> (default), and name of the Service when <code>prefer_name</code> is <code>true</code>. Defaults to an empty string if the matched Route does not belong to any Service.</td></tr><tr><td>consumer</td><td>Name of the Consumer associated with a request. Default to an empty string if no Consumer is associated with the request.</td></tr><tr><td>node</td><td>Identifier of the selected AI Upstream, typically the LLM instance name reported by <code>ai-proxy</code> or <code>ai-proxy-multi</code>.</td></tr><tr><td>request_type</td><td>Request category: <code>ai_chat</code> or <code>ai_stream</code>.</td></tr><tr><td>request_llm_model</td><td>Model name requested by the client.</td></tr><tr><td>llm_model</td><td>Effective target model for the AI request. Uses the model configured on the AI instance when present; otherwise uses the model requested by the client.</td></tr></tbody></table></div></div>
+<h3 id="labels-for-apisix_llm_active_connections">Labels for <code>apisix_llm_active_connections</code><a class="heading-link" href="#labels-for-apisix_llm_active_connections" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>APISIX increments this gauge when an LLM upstream attempt starts and decrements it once during the request log phase. Without fallback retries, it represents active LLM upstream requests. With <code>ai-proxy-multi</code> fallback retries, each retry increments a new per-instance series, while the request is decremented only once using the final labels. A failed-instance series can therefore remain above the actual active count and, with the default non-expiring metric, remain until the metric storage is reset. Treat this gauge as approximate when fallback retries occur.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Labels for apisix_llm_active_connections"><div class="table-scroll" role="region" tabindex="0" aria-label="Labels for apisix_llm_active_connections">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>route</td><td>Name of the matched Route. Defaults to an empty string if the Route has no name or no Route is matched.</td></tr><tr><td>route_id</td><td>ID of the matched Route. Defaults to an empty string if no Route is matched.</td></tr><tr><td>matched_uri</td><td>URI of the Route that matches the request. Default to an empty string if a request does not match any Route.</td></tr><tr><td>matched_host</td><td>Host of the Route that matches the request. Default to an empty string if a request does not match any Route, or host is not configured on the Route.</td></tr><tr><td>service</td><td>Name of the Service referenced by the matched Route. Defaults to an empty string if the Route does not reference a Service.</td></tr><tr><td>service_id</td><td>ID of the Service referenced by the matched Route. Defaults to an empty string if the Route does not reference a Service.</td></tr><tr><td>consumer</td><td>Name of the Consumer associated with a request. Default to an empty string if no Consumer is associated with the request.</td></tr><tr><td>node</td><td>Identifier of the selected AI Upstream, typically the LLM instance name reported by <code>ai-proxy</code> or <code>ai-proxy-multi</code>.</td></tr><tr><td>request_type</td><td>Request category: <code>ai_chat</code> or <code>ai_stream</code>.</td></tr><tr><td>request_llm_model</td><td>Model name requested by the client.</td></tr><tr><td>llm_model</td><td>Effective target model for the AI request. Uses the model configured on the AI instance when present; otherwise uses the model requested by the client.</td></tr></tbody></table></div></div>
+<h3 id="labels-for-apisix_llm_completion_tokens">Labels for <code>apisix_llm_completion_tokens</code><a class="heading-link" href="#labels-for-apisix_llm_completion_tokens" title="Copy section link" aria-label="Copy section link"></a></h3>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Labels for apisix_llm_completion_tokens"><div class="table-scroll" role="region" tabindex="0" aria-label="Labels for apisix_llm_completion_tokens">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>route_id</td><td>ID of the Route that the metric corresponds to when <code>prefer_name</code> is <code>false</code> (default), and name of the Route when <code>prefer_name</code> is <code>true</code>. Defaults to an empty string if no Route is matched.</td></tr><tr><td>service_id</td><td>ID of the Service that the metric corresponds to when <code>prefer_name</code> is <code>false</code> (default), and name of the Service when <code>prefer_name</code> is <code>true</code>. Defaults to an empty string if the matched Route does not reference a Service.</td></tr><tr><td>consumer</td><td>Name of the Consumer associated with a request. Default to an empty string if no Consumer is associated with the request.</td></tr><tr><td>node</td><td>Identifier of the selected AI Upstream, typically the LLM instance name reported by <code>ai-proxy</code> or <code>ai-proxy-multi</code>.</td></tr><tr><td>request_type</td><td>Request category: <code>ai_chat</code> or <code>ai_stream</code>.</td></tr><tr><td>request_llm_model</td><td>Model name requested by the client.</td></tr><tr><td>llm_model</td><td>Effective target model for the AI request. Uses the model configured on the AI instance when present; otherwise uses the model requested by the client.</td></tr></tbody></table></div></div>
+<h3 id="labels-for-apisix_llm_prompt_tokens">Labels for <code>apisix_llm_prompt_tokens</code><a class="heading-link" href="#labels-for-apisix_llm_prompt_tokens" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>Prompt tokens include tokens read from and written to the prompt cache. For the Anthropic Messages API, this is <code>input_tokens + cache_read_input_tokens + cache_creation_input_tokens</code>, which matches the meaning of OpenAI’s <code>prompt_tokens</code>.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Labels for apisix_llm_prompt_tokens"><div class="table-scroll" role="region" tabindex="0" aria-label="Labels for apisix_llm_prompt_tokens">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>route_id</td><td>ID of the Route that the metric corresponds to when <code>prefer_name</code> is <code>false</code> (default), and name of the Route when <code>prefer_name</code> is <code>true</code>. Defaults to an empty string if no Route is matched.</td></tr><tr><td>service_id</td><td>ID of the Service that the metric corresponds to when <code>prefer_name</code> is <code>false</code> (default), and name of the Service when <code>prefer_name</code> is <code>true</code>. Defaults to an empty string if the matched Route does not reference a Service.</td></tr><tr><td>consumer</td><td>Name of the Consumer associated with a request. Default to an empty string if no Consumer is associated with the request.</td></tr><tr><td>node</td><td>Identifier of the selected AI Upstream, typically the LLM instance name reported by <code>ai-proxy</code> or <code>ai-proxy-multi</code>.</td></tr><tr><td>request_type</td><td>Request category: <code>ai_chat</code> or <code>ai_stream</code>.</td></tr><tr><td>request_llm_model</td><td>Model name requested by the client.</td></tr><tr><td>llm_model</td><td>Effective target model for the AI request. Uses the model configured on the AI instance when present; otherwise uses the model requested by the client.</td></tr></tbody></table></div></div>
+<h3 id="labels-for-apisix_llm_prompt_tokens_dist">Labels for <code>apisix_llm_prompt_tokens_dist</code><a class="heading-link" href="#labels-for-apisix_llm_prompt_tokens_dist" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p><code>apisix_llm_prompt_tokens_dist</code> is a histogram of prompt tokens consumed per request, complementing the <code>apisix_llm_prompt_tokens</code> counter with a distribution so that quantiles (such as p95 prompt size) can be computed.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Labels for apisix_llm_prompt_tokens_dist"><div class="table-scroll" role="region" tabindex="0" aria-label="Labels for apisix_llm_prompt_tokens_dist">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>route_id</td><td>ID of the Route that the metric corresponds to when <code>prefer_name</code> is <code>false</code> (default), and name of the Route when <code>prefer_name</code> to <code>true</code>. Default to an empty string if a request does not match any Route.</td></tr><tr><td>service_id</td><td>ID of the Service that the metric corresponds to when <code>prefer_name</code> is <code>false</code> (default), and name of the Service when <code>prefer_name</code> is <code>true</code>. Defaults to an empty string if the matched Route does not reference a Service.</td></tr><tr><td>consumer</td><td>Name of the Consumer associated with a request. Default to an empty string if no Consumer is associated with the request.</td></tr><tr><td>node</td><td>Identifier of the selected AI Upstream, typically the LLM instance name reported by <code>ai-proxy</code> or <code>ai-proxy-multi</code>.</td></tr><tr><td>request_type</td><td>Request category: <code>ai_chat</code> or <code>ai_stream</code>.</td></tr><tr><td>request_llm_model</td><td>Model name requested by the client.</td></tr><tr><td>llm_model</td><td>Effective target model for the AI request. Uses the model configured on the AI instance when present; otherwise uses the model requested by the client.</td></tr></tbody></table></div></div>
+<h3 id="labels-for-apisix_llm_completion_tokens_dist">Labels for <code>apisix_llm_completion_tokens_dist</code><a class="heading-link" href="#labels-for-apisix_llm_completion_tokens_dist" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p><code>apisix_llm_completion_tokens_dist</code> is a histogram of completion tokens generated per request, complementing the <code>apisix_llm_completion_tokens</code> counter with a distribution.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Labels for apisix_llm_completion_tokens_dist"><div class="table-scroll" role="region" tabindex="0" aria-label="Labels for apisix_llm_completion_tokens_dist">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>route_id</td><td>ID of the Route that the metric corresponds to when <code>prefer_name</code> is <code>false</code> (default), and name of the Route when <code>prefer_name</code> to <code>true</code>. Default to an empty string if a request does not match any Route.</td></tr><tr><td>service_id</td><td>ID of the Service that the metric corresponds to when <code>prefer_name</code> is <code>false</code> (default), and name of the Service when <code>prefer_name</code> is <code>true</code>. Defaults to an empty string if the matched Route does not reference a Service.</td></tr><tr><td>consumer</td><td>Name of the Consumer associated with a request. Default to an empty string if no Consumer is associated with the request.</td></tr><tr><td>node</td><td>Identifier of the selected AI Upstream, typically the LLM instance name reported by <code>ai-proxy</code> or <code>ai-proxy-multi</code>.</td></tr><tr><td>request_type</td><td>Request category: <code>ai_chat</code> or <code>ai_stream</code>.</td></tr><tr><td>request_llm_model</td><td>Model name requested by the client.</td></tr><tr><td>llm_model</td><td>Effective target model for the AI request. Uses the model configured on the AI instance when present; otherwise uses the model requested by the client.</td></tr></tbody></table></div></div>
+<h3 id="labels-for-the-apisix_ai_cache_-metrics">Labels for the <code>apisix_ai_cache_*</code> metrics<a class="heading-link" href="#labels-for-the-apisix_ai_cache_-metrics" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The <a href="/docs/apisix/plugins/ai-cache/"><code>ai-cache</code></a> Plugin exports four metrics:</p>
+<ul>
+<li><code>apisix_ai_cache_hits_total</code> counts requests served from the cache, per serving layer.</li>
+<li><code>apisix_ai_cache_misses_total</code> counts requests the Plugin looked up but could not serve from the cache.</li>
+<li><code>apisix_ai_cache_bypasses_total</code> counts requests that bypassed the cache lookup entirely.</li>
+<li><code>apisix_ai_cache_embedding_latency</code> is a histogram of the latency, in milliseconds, of the embedding calls made by the semantic layer, measured around the embedding provider round-trip for successful and failed calls alike.</li>
+</ul>
+<p>They share the following labels:</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Labels for the apisix_ai_cache_* metrics"><div class="table-scroll" role="region" tabindex="0" aria-label="Labels for the apisix_ai_cache_* metrics">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>layer</td><td>Only on <code>apisix_ai_cache_hits_total</code>. Cache layer that served the hit: <code>exact</code> or <code>semantic</code>.</td></tr><tr><td>route</td><td>Name of the Route that the metric corresponds to. Default to an empty string if the Route has no name or a request does not match any Route.</td></tr><tr><td>route_id</td><td>ID of the Route that the metric corresponds to. Default to an empty string if a request does not match any Route.</td></tr><tr><td>service</td><td>Name of the Service that the matched Route belongs to. Default to an empty string if the matched Route does not belong to any Service.</td></tr><tr><td>service_id</td><td>ID of the Service that the matched Route belongs to. Default to an empty string if the matched Route does not belong to any Service.</td></tr><tr><td>consumer</td><td>Name of the Consumer associated with a request. Default to an empty string if no Consumer is associated with the request.</td></tr><tr><td>node</td><td>Name of the LLM instance picked by the <code>ai-proxy</code> or <code>ai-proxy-multi</code> Plugin, such as <code>ai-proxy-openai</code>. These Plugins report the instance name instead of an upstream IP address, on cache hits and misses alike.</td></tr><tr><td>request_type</td><td>AI request category: <code>ai_chat</code> or <code>ai_stream</code>.</td></tr><tr><td>request_llm_model</td><td>Model name requested by the client.</td></tr><tr><td>llm_model</td><td>Effective target model for the Upstream AI request. Uses the model configured on the AI instance when present; otherwise uses the model requested by the client. Empty on cache hits, which are served without reaching the LLM.</td></tr></tbody></table></div></div>
+<h3 id="labels-for-apisix_http_latency">Labels for <code>apisix_http_latency</code><a class="heading-link" href="#labels-for-apisix_http_latency" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The following labels are used to differentiate <code>apisix_http_latency</code> metrics.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Labels for apisix_http_latency"><div class="table-scroll" role="region" tabindex="0" aria-label="Labels for apisix_http_latency">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>type</td><td>Type of latencies. See <a href="#latency-types">latency types</a> for details.</td></tr><tr><td>route</td><td>ID of the Route that latencies correspond to when <code>prefer_name</code> is <code>false</code> (default), and name of the Route when <code>prefer_name</code> to <code>true</code>. Default to an empty string if a request does not match any Route.</td></tr><tr><td>service</td><td>ID of the Service that latencies correspond to when <code>prefer_name</code> is <code>false</code> (default), and name of the Service when <code>prefer_name</code> to <code>true</code>. Default to the configured value of host on the Route if the matched Route does not belong to any Service.</td></tr><tr><td>consumer</td><td>Name of the Consumer associated with latencies. Default to an empty string if no Consumer is associated with the request.</td></tr><tr><td>node</td><td>IP address of the Upstream node associated with latencies. For AI Routes, this is the LLM instance name reported by <code>ai-proxy</code> or <code>ai-proxy-multi</code>.</td></tr><tr><td>request_type</td><td>Request category: <code>traditional_http</code>, <code>websocket</code>, <code>ai_chat</code>, or <code>ai_stream</code>. A request answered with <code>101 Switching Protocols</code> is <code>websocket</code>.</td></tr><tr><td>request_llm_model</td><td>Model name requested by the client.</td></tr><tr><td>llm_model</td><td>Effective target model for the AI request. Uses the model configured on the AI instance when present; otherwise uses the model requested by the client. Empty for traditional HTTP traffic.</td></tr></tbody></table></div></div>
+<h4 id="latency-types">Latency Types<a class="heading-link" href="#latency-types" title="Copy section link" aria-label="Copy section link"></a></h4>
+<p><code>apisix_http_latency</code> can be labeled with one of the three types:</p>
+<ul>
+<li>
+<p><code>request</code> represents the time elapsed between the first byte was read from the client and the log write after the last byte was sent to the client.</p>
+</li>
+<li>
+<p><code>upstream</code> represents the time elapsed waiting on responses from the upstream Service.</p>
+</li>
+<li>
+<p><code>apisix</code> represents the difference between the <code>request</code> latency and <code>upstream</code> latency.</p>
+</li>
+</ul>
+<p>In other words, the APISIX latency is not only attributed to the Lua processing. It should be understood as follows:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>APISIX latency</span></span>
+<span class="line"><span>  = downstream request time - upstream response time</span></span>
+<span class="line"><span>  = downstream traffic latency + NGINX latency</span></span></code></pre></div>
+<h3 id="labels-for-apisix_upstream_status">Labels for <code>apisix_upstream_status</code><a class="heading-link" href="#labels-for-apisix_upstream_status" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The following labels are used to differentiate <code>apisix_upstream_status</code> metrics.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Labels for apisix_upstream_status"><div class="table-scroll" role="region" tabindex="0" aria-label="Labels for apisix_upstream_status">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>name</td><td>Resource ID corresponding to the upstream configured with health checks, such as <code>/apisix/routes/1</code> and <code>/apisix/upstreams/1</code>.</td></tr><tr><td>ip</td><td>IP address of the upstream node.</td></tr><tr><td>port</td><td>Port number of the node.</td></tr></tbody></table></div></div>
+<h3 id="labels-for-the-nginx-process-metrics">Labels for the NGINX process metrics<a class="heading-link" href="#labels-for-the-nginx-process-metrics" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p><code>apisix_nginx_timers</code>, <code>apisix_nginx_timers_max</code>, <code>apisix_nginx_process_connections</code>, <code>apisix_nginx_process_connections_max</code> and <code>apisix_nginx_lua_memory_bytes</code> describe the internals of each NGINX process, so a resource running out in a single process, such as the privileged agent, shows up before it causes errors. Every process writes its own values every <code>refresh_interval</code>, and the process building the exposition refreshes its own values first.</p>
+<div class="table-shell" data-overflow="unknown" data-at-start="true" data-at-end="false" data-table-label="Labels for the NGINX process metrics"><div class="table-scroll" role="region" tabindex="0" aria-label="Labels for the NGINX process metrics">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table class="docs-table"><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>process</td><td>The process the value belongs to: <code>worker-&lt;id&gt;</code> for a worker process, or <code>privileged-agent</code>.</td></tr><tr><td>subsystem</td><td><code>http</code> or <code>stream</code>. Each subsystem has a Lua VM of its own, with its own timers and memory. Only on <code>apisix_nginx_timers</code> and <code>apisix_nginx_lua_memory_bytes</code>.</td></tr><tr><td>state</td><td><code>running</code> or <code>pending</code>. Only on <code>apisix_nginx_timers</code> and <code>apisix_nginx_timers_max</code>.</td></tr></tbody></table></div></div>
+<p>The connection metrics are read from NGINX’s internal cycle structure. When a worker finds that the number of connection slots it reads does not match <code>worker_connections</code> in the configuration, APISIX logs a warning and leaves both connection metrics out for every process instead of exporting wrong numbers.</p>
+<h2 id="examples">Examples<a class="heading-link" href="#examples" title="Copy section link" aria-label="Copy section link"></a></h2>
+<p>The examples below demonstrate how you can work with the <code>prometheus</code> Plugin for different scenarios.</p>
+<h3 id="get-apisix-metrics">Get APISIX Metrics<a class="heading-link" href="#get-apisix-metrics" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The following example demonstrates how you can get metrics from APISIX.</p>
+<p>The default Prometheus metrics endpoint and other Prometheus related configurations can be found in the <a href="#static-configurations">static configuration</a>. If you would like to customize these configuration, update <code>config.yaml</code> and reload APISIX.</p>
+<p>If you deploy APISIX in a containerized environment and would like to access the Prometheus metrics endpoint externally, update the configuration file as follows and reload APISIX:</p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">conf/config.yaml</div><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">plugin_attr</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  prometheus</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    export_addr</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">      ip</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">0.0.0.0</span></span></code></pre></div>
+<p>Send a request to the APISIX Prometheus metrics endpoint:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9091/apisix/prometheus/metrics"</span></span></code></pre></div>
+<p>You should see an output similar to the following:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># HELP apisix_bandwidth Total bandwidth in bytes consumed per Service in Apisix</span></span>
+<span class="line"><span># TYPE apisix_bandwidth counter</span></span>
+<span class="line"><span>apisix_bandwidth{type="egress",route="",service="",consumer="",node="",request_type="traditional_http",request_llm_model="",llm_model=""} 8417</span></span>
+<span class="line"><span>apisix_bandwidth{type="egress",route="1",service="",consumer="",node="127.0.0.1",request_type="traditional_http",request_llm_model="",llm_model=""} 1420</span></span>
+<span class="line"><span>apisix_bandwidth{type="egress",route="2",service="",consumer="",node="127.0.0.1",request_type="traditional_http",request_llm_model="",llm_model=""} 1420</span></span>
+<span class="line"><span>apisix_bandwidth{type="ingress",route="",service="",consumer="",node="",request_type="traditional_http",request_llm_model="",llm_model=""} 189</span></span>
+<span class="line"><span>apisix_bandwidth{type="ingress",route="1",service="",consumer="",node="127.0.0.1",request_type="traditional_http",request_llm_model="",llm_model=""} 332</span></span>
+<span class="line"><span>apisix_bandwidth{type="ingress",route="2",service="",consumer="",node="127.0.0.1",request_type="traditional_http",request_llm_model="",llm_model=""} 332</span></span>
+<span class="line"><span># HELP apisix_etcd_modify_indexes Etcd modify index for APISIX keys</span></span>
+<span class="line"><span># TYPE apisix_etcd_modify_indexes gauge</span></span>
+<span class="line"><span>apisix_etcd_modify_indexes{key="consumers"} 0</span></span>
+<span class="line"><span>apisix_etcd_modify_indexes{key="global_rules"} 0</span></span>
+<span class="line"><span>...</span></span></code></pre></div>
+<h3 id="expose-apisix-metrics-on-public-api-endpoint">Expose APISIX Metrics on Public API Endpoint<a class="heading-link" href="#expose-apisix-metrics-on-public-api-endpoint" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The following example demonstrates how you can disable the Prometheus export server that, by default, exposes an endpoint on port <code>9091</code>, and expose APISIX Prometheus metrics on a new public API endpoint on port <code>9080</code>, which APISIX uses to listen to other client requests.</p>
+<div class="admonition admonition-caution"><p class="admonition-title">CAUTION</p><p>If a large quantity of metrics are being collected, the Plugin could take up a significant amount of CPU resources for metric computations and negatively impact the processing of regular requests.</p><p>To address this issue, APISIX uses <a href="https://github.com/openresty/lua-resty-core/blob/master/lib/ngx/process.md#enable_privileged_agent">privileged agent</a> and offloads metric computations to a separate process. This optimization applies automatically if you use the metric endpoint configured in the configuration files, as demonstrated <a href="#get-apisix-metrics">above</a>. When you expose the metric endpoint with the <code>public-api</code> Plugin, the offloading and cached metric serving still apply; however, the endpoint is then exposed on the public listener and requests to it go through the normal public API request path, which can add request-path overhead compared with the dedicated export server.</p></div>
+<p>Disable the Prometheus export server in the configuration file and reload APISIX for changes to take effect:</p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">conf/config.yaml</div><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">plugin_attr</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  prometheus</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">    enable_export_server</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">false</span></span></code></pre></div>
+<p>Next, create a Route with <a href="/docs/apisix/plugins/public-api/"><code>public-api</code></a> Plugin and expose a public API endpoint for APISIX metrics:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9180/apisix/admin/routes/prometheus-metrics"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: ${</span><span style="color:#E6EDF3">admin_key</span><span style="color:#A5D6FF">}"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -d</span><span style="color:#A5D6FF"> '{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/apisix/prometheus/metrics",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "public-api": {}</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">  }'</span></span></code></pre></div>
+<p>Send a request to the new metrics endpoint to verify:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9080/apisix/prometheus/metrics"</span></span></code></pre></div>
+<p>You should see an output similar to the following:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># HELP apisix_http_requests_total The total number of client requests since APISIX started</span></span>
+<span class="line"><span># TYPE apisix_http_requests_total gauge</span></span>
+<span class="line"><span>apisix_http_requests_total 1</span></span>
+<span class="line"><span># HELP apisix_nginx_http_current_connections Number of HTTP connections</span></span>
+<span class="line"><span># TYPE apisix_nginx_http_current_connections gauge</span></span>
+<span class="line"><span>apisix_nginx_http_current_connections{state="accepted"} 1</span></span>
+<span class="line"><span>apisix_nginx_http_current_connections{state="active"} 1</span></span>
+<span class="line"><span>apisix_nginx_http_current_connections{state="handled"} 1</span></span>
+<span class="line"><span>apisix_nginx_http_current_connections{state="reading"} 0</span></span>
+<span class="line"><span>apisix_nginx_http_current_connections{state="waiting"} 0</span></span>
+<span class="line"><span>apisix_nginx_http_current_connections{state="writing"} 1</span></span>
+<span class="line"><span>...</span></span></code></pre></div>
+<h3 id="monitor-upstream-health-statuses">Monitor Upstream Health Statuses<a class="heading-link" href="#monitor-upstream-health-statuses" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The following example demonstrates how to monitor the health status of upstream nodes.</p>
+<p>Create a Route with the <code>prometheus</code> Plugin and configure upstream active health checks:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9180/apisix/admin/routes"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: ${</span><span style="color:#E6EDF3">admin_key</span><span style="color:#A5D6FF">}"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -d</span><span style="color:#A5D6FF"> '{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "id": "prometheus-route",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/get",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "prometheus": {}</span></span>
+<span class="line"><span style="color:#A5D6FF">    },</span></span>
+<span class="line"><span style="color:#A5D6FF">    "upstream": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "type": "roundrobin",</span></span>
+<span class="line"><span style="color:#A5D6FF">      "nodes": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "httpbin.org:80": 1,</span></span>
+<span class="line"><span style="color:#A5D6FF">        "127.0.0.1:20001": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">      },</span></span>
+<span class="line"><span style="color:#A5D6FF">      "checks": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "active": {</span></span>
+<span class="line"><span style="color:#A5D6FF">          "timeout": 5,</span></span>
+<span class="line"><span style="color:#A5D6FF">          "http_path": "/status/200",</span></span>
+<span class="line"><span style="color:#A5D6FF">          "healthy": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "interval": 2,</span></span>
+<span class="line"><span style="color:#A5D6FF">            "successes": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">          },</span></span>
+<span class="line"><span style="color:#A5D6FF">          "unhealthy": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "interval": 1,</span></span>
+<span class="line"><span style="color:#A5D6FF">            "http_failures": 2</span></span>
+<span class="line"><span style="color:#A5D6FF">          }</span></span>
+<span class="line"><span style="color:#A5D6FF">        },</span></span>
+<span class="line"><span style="color:#A5D6FF">        "passive": {</span></span>
+<span class="line"><span style="color:#A5D6FF">          "healthy": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "http_statuses": [200, 201],</span></span>
+<span class="line"><span style="color:#A5D6FF">            "successes": 3</span></span>
+<span class="line"><span style="color:#A5D6FF">          },</span></span>
+<span class="line"><span style="color:#A5D6FF">          "unhealthy": {</span></span>
+<span class="line"><span style="color:#A5D6FF">            "http_statuses": [500],</span></span>
+<span class="line"><span style="color:#A5D6FF">            "http_failures": 3,</span></span>
+<span class="line"><span style="color:#A5D6FF">            "tcp_failures": 3</span></span>
+<span class="line"><span style="color:#A5D6FF">          }</span></span>
+<span class="line"><span style="color:#A5D6FF">        }</span></span>
+<span class="line"><span style="color:#A5D6FF">      }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">  }'</span></span></code></pre></div>
+<p>Send a request to the APISIX Prometheus metrics endpoint:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9091/apisix/prometheus/metrics"</span></span></code></pre></div>
+<p>You should see an output similar to the following:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># HELP apisix_upstream_status upstream status from health check</span></span>
+<span class="line"><span># TYPE apisix_upstream_status gauge</span></span>
+<span class="line"><span>apisix_upstream_status{name="/apisix/routes/prometheus-route",ip="54.237.103.220",port="80"} 1</span></span>
+<span class="line"><span>apisix_upstream_status{name="/apisix/routes/prometheus-route",ip="127.0.0.1",port="20001"} 0</span></span></code></pre></div>
+<p>This shows that the upstream node <code>httpbin.org:80</code> is healthy and the upstream node <code>127.0.0.1:20001</code> is unhealthy, assuming no service is listening on port <code>20001</code>. HTTPBin returns <code>200</code> for <code>/status/200</code>. The resolved IP address can differ, and health checks need time to update the node statuses.</p>
+<h3 id="add-extra-labels-for-metrics">Add Extra Labels for Metrics<a class="heading-link" href="#add-extra-labels-for-metrics" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The following example demonstrates how to add additional labels to metrics and use the <a href="https://nginx.org/en/docs/http/ngx_http_core_module.html">Nginx variable</a> in label values.</p>
+<p>Extra labels are supported for <code>apisix_http_status</code>, <code>apisix_http_latency</code>, <code>apisix_bandwidth</code>, all <code>apisix_llm_*</code> metrics listed above, and all four <code>apisix_ai_cache_*</code> metrics.</p>
+<p>Include the following configurations in the configuration file to add labels for metrics and reload APISIX for changes to take effect:</p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">conf/config.yaml</div><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">plugin_attr</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  prometheus</span><span style="color:#E6EDF3">:                                </span><span style="color:#8B949E"># Plugin: prometheus</span></span>
+<span class="line"><span style="color:#7EE787">    metrics</span><span style="color:#E6EDF3">:                                 </span><span style="color:#8B949E"># Create extra labels from the NGINX variables.</span></span>
+<span class="line"><span style="color:#7EE787">      http_status</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">        extra_labels</span><span style="color:#E6EDF3">:                        </span><span style="color:#8B949E"># Set the extra labels for http_status metrics.</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#7EE787">upstream_addr</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">$upstream_addr</span><span style="color:#8B949E">    # Add an extra upstream_addr label with value being the NGINX variable $upstream_addr.</span></span>
+<span class="line"><span style="color:#E6EDF3">          - </span><span style="color:#7EE787">route_name</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">$route_name</span><span style="color:#8B949E">          # Add an extra route_name label with value being the APISIX variable $route_name.</span></span></code></pre></div>
+<p>Note that if you define a variable in the label value but it does not correspond to any existing <a href="/docs/apisix/apisix-variable/">APISIX variables</a> and <a href="https://nginx.org/en/docs/http/ngx_http_core_module.html">Nginx variable</a>, the label value will default to an empty string.</p>
+<p>Create a Route with the <code>prometheus</code> Plugin:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9180/apisix/admin/routes"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: ${</span><span style="color:#E6EDF3">admin_key</span><span style="color:#A5D6FF">}"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -d</span><span style="color:#A5D6FF"> '{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "id": "prometheus-route",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/get",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "name": "extra-label",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "prometheus": {}</span></span>
+<span class="line"><span style="color:#A5D6FF">    },</span></span>
+<span class="line"><span style="color:#A5D6FF">    "upstream": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "nodes": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "httpbin.org:80": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">      }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">  }'</span></span></code></pre></div>
+<p>Send a request to the Route to verify:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> "http://127.0.0.1:9080/get"</span></span></code></pre></div>
+<p>You should see an <code>HTTP/1.1 200 OK</code> response.</p>
+<p>Send a request to the APISIX Prometheus metrics endpoint:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9091/apisix/prometheus/metrics"</span></span></code></pre></div>
+<p>You should see an output similar to the following:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># HELP apisix_http_status HTTP status codes per Service in APISIX</span></span>
+<span class="line"><span># TYPE apisix_http_status counter</span></span>
+<span class="line"><span>apisix_http_status{code="200",route="1",matched_uri="/get",matched_host="",service="",consumer="",node="54.237.103.220",upstream_addr="54.237.103.220:80",route_name="extra-label"} 1</span></span></code></pre></div>
+<h3 id="reduce-metric-cardinality-by-disabling-labels">Reduce Metric Cardinality by Disabling Labels<a class="heading-link" href="#reduce-metric-cardinality-by-disabling-labels" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The following example demonstrates how to reduce metric cardinality by collapsing the values of selected built-in labels to an empty string <code>""</code> using the <a href="/docs/apisix/terminology/plugin-metadata/">Plugin Metadata</a>. This is useful in dynamic environments such as Kubernetes autoscaling, where the upstream node IP (<code>node</code> label) churns rapidly and would otherwise overflow the <code>prometheus-metrics</code> shared dict.</p>
+<p>Collapsing a label’s value keeps the label registered in the metric schema, so existing dashboards, <code>absent()</code> alerts, and recording rules keep working. Structural labels that define a metric’s identity (<code>code</code> on <code>http_status</code>, <code>type</code> on <code>http_latency</code>, <code>bandwidth</code> and <code>llm_latency</code>) cannot be disabled.</p>
+<p>Create a Route with the <code>prometheus</code> Plugin:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9180/apisix/admin/routes"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: ${</span><span style="color:#E6EDF3">admin_key</span><span style="color:#A5D6FF">}"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -d</span><span style="color:#A5D6FF"> '{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "id": "prometheus-route",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "uri": "/get",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "prometheus": {}</span></span>
+<span class="line"><span style="color:#A5D6FF">    },</span></span>
+<span class="line"><span style="color:#A5D6FF">    "upstream": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "nodes": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "httpbin.org:80": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">      }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">  }'</span></span></code></pre></div>
+<p>Configure the Plugin Metadata to collapse the <code>node</code> and <code>consumer</code> labels on <code>apisix_http_status</code> and the <code>node</code> label on <code>apisix_http_latency</code>:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9180/apisix/admin/plugin_metadata/prometheus"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: ${</span><span style="color:#E6EDF3">admin_key</span><span style="color:#A5D6FF">}"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -d</span><span style="color:#A5D6FF"> '{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "disabled_labels": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "http_status": ["node", "consumer"],</span></span>
+<span class="line"><span style="color:#A5D6FF">      "http_latency": ["node"]</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">  }'</span></span></code></pre></div>
+<p>Send a request to the Route to verify:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> "http://127.0.0.1:9080/get"</span></span></code></pre></div>
+<p>You should see an <code>HTTP/1.1 200 OK</code> response.</p>
+<p>Send a request to the APISIX Prometheus metrics endpoint:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9091/apisix/prometheus/metrics"</span></span></code></pre></div>
+<p>You should see that <code>node</code> and <code>consumer</code> are collapsed to empty strings on <code>apisix_http_status</code>, while metrics that are not listed (such as <code>apisix_bandwidth</code>) keep all their label values:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># HELP apisix_http_status HTTP status codes per service in APISIX</span></span>
+<span class="line"><span># TYPE apisix_http_status counter</span></span>
+<span class="line"><span>apisix_http_status{code="200",route="prometheus-route",matched_uri="/get",matched_host="",service="",consumer="",node="",request_type="traditional_http",request_llm_model="",llm_model="",response_source="upstream"} 1</span></span></code></pre></div>
+<h3 id="monitor-tcpudp-traffic-with-prometheus">Monitor TCP/UDP Traffic with Prometheus<a class="heading-link" href="#monitor-tcpudp-traffic-with-prometheus" title="Copy section link" aria-label="Copy section link"></a></h3>
+<p>The following example demonstrates how to collect TCP/UDP traffic metrics in APISIX.</p>
+<p>Include the following configurations in <code>config.yaml</code> to enable Stream proxy and add <code>prometheus</code> to the existing Stream Plugin list. Preserve any other Stream Plugins used by the deployment. Reload APISIX for changes to take effect:</p>
+
+<div class="rd-snippet"><div class="rd-tools"><div class="code-title">conf/config.yaml</div><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#7EE787">apisix</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#7EE787">  proxy_mode</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">http&amp;stream</span><span style="color:#8B949E">   # Enable both L4 &amp; L7 proxies</span></span>
+<span class="line"><span style="color:#7EE787">  stream_proxy</span><span style="color:#E6EDF3">:             </span><span style="color:#8B949E"># Configure L4 proxy</span></span>
+<span class="line"><span style="color:#7EE787">    tcp</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#79C0FF">9100</span><span style="color:#8B949E">                # Set TCP proxy listening port</span></span>
+<span class="line"><span style="color:#7EE787">    udp</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">      - </span><span style="color:#79C0FF">9200</span><span style="color:#8B949E">                # Set UDP proxy listening port</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#7EE787">stream_plugins</span><span style="color:#E6EDF3">:</span></span>
+<span class="line"><span style="color:#E6EDF3">  - </span><span style="color:#A5D6FF">prometheus</span><span style="color:#8B949E">              # Enable prometheus for stream proxy</span></span></code></pre></div>
+<p>Create a Stream Route with the <code>prometheus</code> Plugin:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9180/apisix/admin/stream_routes"</span><span style="color:#79C0FF"> -X</span><span style="color:#A5D6FF"> PUT</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -H</span><span style="color:#A5D6FF"> "X-API-KEY: ${</span><span style="color:#E6EDF3">admin_key</span><span style="color:#A5D6FF">}"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  -d</span><span style="color:#A5D6FF"> '{</span></span>
+<span class="line"><span style="color:#A5D6FF">    "id": "prometheus-route",</span></span>
+<span class="line"><span style="color:#A5D6FF">    "plugins": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "prometheus":{}</span></span>
+<span class="line"><span style="color:#A5D6FF">    },</span></span>
+<span class="line"><span style="color:#A5D6FF">    "upstream": {</span></span>
+<span class="line"><span style="color:#A5D6FF">      "type": "roundrobin",</span></span>
+<span class="line"><span style="color:#A5D6FF">      "nodes": {</span></span>
+<span class="line"><span style="color:#A5D6FF">        "httpbin.org:80": 1</span></span>
+<span class="line"><span style="color:#A5D6FF">      }</span></span>
+<span class="line"><span style="color:#A5D6FF">    }</span></span>
+<span class="line"><span style="color:#A5D6FF">  }'</span></span></code></pre></div>
+<p>Send a request to the Stream Route to verify:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#A5D6FF"> "http://127.0.0.1:9100"</span></span></code></pre></div>
+<p>You should see an <code>HTTP/1.1 200 OK</code> response.</p>
+<p>Send a request to the APISIX Prometheus metrics endpoint:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>shell</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="shell"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> "http://127.0.0.1:9091/apisix/prometheus/metrics"</span></span></code></pre></div>
+<p>You should see an output similar to the following:</p>
+<div class="rd-snippet"><div class="rd-tools"><span>text</span><button type="button" hidden="" aria-live="polite">Copy</button></div><pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span># HELP apisix_stream_connection_total Total number of connections handled per Stream Route in APISIX</span></span>
+<span class="line"><span># TYPE apisix_stream_connection_total counter</span></span>
+<span class="line"><span>apisix_stream_connection_total{route="prometheus-route",service="",service_id=""} 1</span></span>
+<span class="line"><span># HELP apisix_stream_active_connections Number of stream sessions currently being proxied per listening address and service</span></span>
+<span class="line"><span># TYPE apisix_stream_active_connections gauge</span></span>
+<span class="line"><span>apisix_stream_active_connections{listen_addr="0.0.0.0:9100",service="",service_id=""} 0</span></span>
+<span class="line"><span># HELP apisix_stream_status Stream sessions per termination status in APISIX</span></span>
+<span class="line"><span># TYPE apisix_stream_status counter</span></span>
+<span class="line"><span>apisix_stream_status{code="200",listen_addr="0.0.0.0:9100",service="",service_id="",node="54.237.103.220:80"} 1</span></span>
+<span class="line"><span># HELP apisix_stream_bandwidth Total bandwidth in bytes proxied by the stream subsystem in APISIX</span></span>
+<span class="line"><span># TYPE apisix_stream_bandwidth counter</span></span>
+<span class="line"><span>apisix_stream_bandwidth{listen_addr="0.0.0.0:9100",service="",service_id="",type="ingress",side="downstream"} 78</span></span>
+<span class="line"><span>apisix_stream_bandwidth{listen_addr="0.0.0.0:9100",service="",service_id="",type="egress",side="downstream"} 219</span></span>
+<span class="line"><span>apisix_stream_bandwidth{listen_addr="0.0.0.0:9100",service="",service_id="",type="egress",side="upstream"} 78</span></span>
+<span class="line"><span>apisix_stream_bandwidth{listen_addr="0.0.0.0:9100",service="",service_id="",type="ingress",side="upstream"} 219</span></span></code></pre></div>
+<p>The Stream Route in this example does not belong to a Service, so <code>service</code> and <code>service_id</code> are empty. The exact Upstream address and byte counts depend on the request. The active-connections gauge is <code>0</code> above because the request completed before the scrape; scrape while a connection remains open to observe a positive value.</p>
+<div class="admonition admonition-note"><p class="admonition-title">NOTE</p><p><code>apisix_stream_active_connections</code> and <code>apisix_stream_bandwidth</code> are backed by
+an NGINX shared memory zone, sized by <code>nginx_config.stream.metrics_zone_size</code>
+(default <code>1m</code>). They require APISIX-Runtime; on a runtime without it the two
+metrics are simply not published. The zone holds one slot per listening address
+plus one per Service seen on it, about 760 slots for <code>1m</code>; at most three
+quarters of them go to Services. When they run out, sessions of a new Service
+are only counted in their <code>listen_addr</code> total and a warning is logged.</p></div> <div class="docs-meta"> <a href="https://github.com/apache/apisix/edit/release/3.21/docs/en/latest/plugins/prometheus.md">Edit this page on GitHub</a> <a href="https://github.com/apache/apisix/issues">Report an issue</a> </div> 2a:[["$","div",null,{"className":"reading-bar","children":[["$","a",null,{"href":"/docs/","children":[["$","$L21",null,{"icon":{"name":"book-open","size":24,"node":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z","key":"1hjely"}]]},"size":15}],"Docs"]}],["$","span",null,{"children":"/"}],["$","a",null,{"href":"/docs/apisix/getting-started/README/","children":["APISIX"," ","$undefined"]}],[["$","span",null,{"children":"/"}],["$","a",null,{"href":"/plugins/","children":"Plugin Hub"}]]]}],["$","$L2d",null,{"children":"prometheus"}],["$","$L2e",null,{"markdown":"/docs/apisix/plugins/prometheus/index.md","zh":false}],false,["$","$L2f",null,{"className":"reader","children":["$","div",null,{"dangerouslySetInnerHTML":{"__html":"$30"}}]}]]
+2c:null
+20:true
+6:C
+e:"$undefined"
+4:"$undefined"
+1f:"$undefined"
+18:"$undefined"
